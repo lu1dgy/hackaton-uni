@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .engine import analyze, load_settings, ui_payload
 from .validation import number
+from .operator_checks import operator_checks
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -24,13 +25,22 @@ def evaluate(row, changes=None):
         cfg[key] = value
     inputs = {key: row.get(key) for key in ("request", "weather", "water")}
     risk, diagnostics = analyze(**inputs, archive=True, settings=cfg)
-    return dict(inputs=inputs, settings=cfg, diagnostics=diagnostics,
+    if "operator" in row:
+        inputs["operator"] = row["operator"]
+    op = inputs.get("operator") or {}
+    checks = operator_checks(inputs["request"], op.get("site_id"), op.get("samples"),
+                             op.get("lab_results"), op.get("filter_log"), op.get("catalog"))
+    return dict(inputs=inputs, settings=cfg, diagnostics=diagnostics, operator_checks=checks,
                 **ui_payload(inputs["request"], risk, diagnostics))
 
 
 def catalog(*, include_examples=False):
     items = []
     if include_examples:
+        cases = ROOT / "AlgaDoc-checks.json"
+        if cases.is_file():
+            for case in json.loads(cases.read_text(encoding="utf-8-sig")):
+                items.append(dict(group="operator", scenario=case["scenario"], **evaluate(case["inputs"])))
         for name in ("biwa-team-v3", "kinneret-team-v3", "garda", "land-check-team-v3"):
             path = ROOT / "examples" / f"AlgaDoc-{name}.json"
             if path.is_file():

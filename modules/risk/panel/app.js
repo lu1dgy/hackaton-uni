@@ -7,10 +7,10 @@ const quality={high:'Высокое',medium:'Среднее',low:'Низкое'}
 const metrics={air_temp_c:'Температура, °C',wind_m_s:'Ветер, м/с',precip_mm:'Осадки, мм',shortwave_w_m2:'Радиация, Вт/м²'};
 const fields={ndci_level:'Порог NDCI',ndci_increase:'Порог роста',quality_fresh_hours:'Свежесть, ч',max_observation_age_hours:'Срок снимка, ч'};
 let items=[],base,current,serial=0;
-const title=x=>names[x.scenario || x.inputs.request.reservoir_id]||x.inputs.request.reservoir_id;
+const title=x=>names[x.scenario]||x.scenario||names[x.inputs.request.reservoir_id]||x.inputs.request.reservoir_id;
 function nav(){
  const root=$('places');root.replaceChildren();
- for(const [id,label] of Object.entries({team:'КАЧЕСТВО · V3',real:'ОЗЁРА',checks:'ПРОВЕРКА',demo:'СИМУЛЯЦИЯ'})){
+ for(const [id,label] of Object.entries({operator:'ПОЛИВ · СИМУЛЯЦИЯ',team:'КАЧЕСТВО · V3',real:'ОЗЁРА',checks:'ПРОВЕРКА',demo:'СИМУЛЯЦИЯ'})){
   const rows=items.filter(x=>x.group===id && (title(x)+' '+x.inputs.request.reservoir_id).toLowerCase().includes($('search').value.toLowerCase().trim()));
   if(!rows.length)continue;
   const h=document.createElement('h3');h.textContent=label;root.append(h);
@@ -54,7 +54,33 @@ function weather(){
  $('chart').innerHTML=(d.hours?plot(points):'<p>Нет доступного прогноза.</p>')+
  '<small>UTC · '+d.present_by_field[key]+' из '+d.expected_hours+' ч. '+(d.expected_hours>384?'Показаны первые 384 ч. ':'')+'Пропуски не соединяются.</small>';
 }
+function renderChecks(checks){
+ const dates={current:'В пределах срока',expired:'Срок истёк',dated:'Срок неизвестен'};
+ const note=s=>'<small>'+esc(s)+'</small>';
+ function entry(x){
+  const lines=[];
+  if(x.lab)lines.push([x.lab.qualifier,x.lab.method,x.lab.lod!=null?'Предел обнаружения '+x.lab.lod+' '+(x.lab.unit||''):''].filter(Boolean).join(' · '));
+  if(x.reference){
+   const fields={cell_diameter_um:'Клетка',colony_diameter_um:'Колония',filament_width_um:'Ширина нити',filament_length_um:'Длина нити'};
+   for(const [k,label] of Object.entries(fields))if(x.reference[k])lines.push(label+' · '+x.reference[k]+' мкм (справочно)');
+   if(x.reference.source_url)lines.push(x.reference.source_url);
+  }
+  if(x.filter_id){
+   lines.push(x.filter_id+' · ΔP '+(x.pressure_drop==null?'—':x.pressure_drop+' '+x.unit)+' · обычная смена '+(x.normal_drop==null?'—':x.normal_drop+' '+x.unit));
+   lines.push('Промывки по ΔP на 1 000 м³ · '+(x.pressure_washes_per_1000m3??'—'));
+  }
+  return '<div class="reading"><strong>'+esc(x.reason)+'</strong>'+lines.map(note).join('')+
+   note([x.source||'Источник не указан',x.date,dates[x.validity]].filter(Boolean).join(' · '))+
+   note(x.limitation)+'<p>'+esc(x.action)+'</p></div>';
+ }
+ $('operator').innerHTML=Object.entries({species:'Вид в пробе',toxins:'Анализ на токсины',filter:'Нагрузка на фильтр'}).map(([key,title])=>{
+  const x=checks[key], alert=['inspect','measured'].includes(x.status);
+  return '<article class="check'+(alert?' attention':'')+'"><b>'+title+'</b>'+
+   (x.results?.length?x.results:[x]).map(entry).join('')+'</article>';
+ }).join('');
+}
 function render(){
+ renderChecks(current.operator_checks);
  const {request:r,risk,settings,diagnostics:d,data_quality:q}=current,w=d.weather;
  $('name').textContent=title(current);$('mode').textContent=risk.mode==='simulation'?'СИМУЛЯЦИЯ':'АРХИВ';
  $('meta').textContent=r.reservoir_id+'  ·  '+r.lat+', '+r.lon+'  ·  '+r.as_of+'  ·  '+r.horizon_hours+' ч';
@@ -62,7 +88,7 @@ function render(){
  const same=base===current;$('compare').hidden=same;
  $('compare').textContent='Тестовый расчёт относительно «'+title(base)+'»   ·   Статус: '+labels[base.risk.status]+' → '+labels[risk.status]+'   ·   Качество: '+quality[base.data_quality.level]+' → '+quality[q.level]+'   ·   Погода: '+base.data_quality.weather_coverage+'% → '+q.weather_coverage+'%';
  const stat=(label,value,note,cls='')=>'<div class="stat '+cls+'"><span>'+label+'</span><b>'+esc(value)+'</b><small>'+esc(note)+'</small></div>';
- $('stats').innerHTML=stat('Статус',labels[risk.status],risk.status==='unknown'?risk.reasons[0]:risk.status,risk.status)+stat('Качество данных',quality[q.level],q.water_observations+' набл. воды')+
+ $('stats').innerHTML=stat('Спутниковый статус',labels[risk.status],risk.status==='unknown'?risk.reasons[0]:risk.status,risk.status)+stat('Качество данных',quality[q.level],q.water_observations+' набл. воды')+
  stat('Полные часы',q.weather_coverage+'%',w.complete_hours+' из '+w.expected_hours+' ч')+
  stat('Возраст данных',q.latest_usable_age_hours===null?'—':q.latest_usable_age_hours+' ч','Последнее наблюдение');
  $('why').innerHTML=risk.reasons.map(s=>'<p>'+esc(s)+'</p>').join('')+'<small>'+esc(risk.action_id)+' · '+esc(d.model)+'</small>';
@@ -74,7 +100,7 @@ function render(){
  samples.map(x=>'<div class="line"><span>'+esc(x.observed_at.slice(0,10))+' · '+x.valid_pixels+'/'+settings.total_pixels+' пикс.</span><b>'+x.value+'</b></div>').join('');
  weather();
  $('fields').innerHTML=Object.entries(fields).map(([key,text])=>'<label>'+text+'<input required type="number" step="any" id="'+key+'" value="'+settings[key]+'"></label>').join('');
- $('uiResponse').textContent=pretty({request:r,risk,data_quality:q});
+ $('uiResponse').textContent=pretty({request:r,risk,data_quality:q,operator_checks:current.operator_checks});
  $('response').textContent=pretty({risk,diagnostics:d,settings});
 }
 function parse(){return JSON.parse($('json').value)}
@@ -118,4 +144,8 @@ $('downloadUi').onclick=()=>saveJson('AlgaDoc-assessment.json',$('uiResponse').t
 $('download').onclick=()=>{
  saveJson('AlgaDoc-debug.json',pretty({...current.inputs,settings:current.settings,risk:current.risk,data_quality:current.data_quality,diagnostics:current.diagnostics}));
 };
-fetch('/catalog').then(r=>r.json()).then(data=>{items=data;choose(items[0])}).catch(e=>{$('error').hidden=false;$('error').textContent=e.message});
+fetch('/catalog').then(r=>r.json()).then(data=>{
+ items=data;
+ const demos=items.filter(x=>x.group==='operator');
+ choose(demos[Number(location.hash.slice(1))-1]||demos[3]||items[0]);
+}).catch(e=>{$('error').hidden=false;$('error').textContent=e.message});

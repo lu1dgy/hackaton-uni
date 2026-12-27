@@ -1,0 +1,858 @@
+[
+  {
+    "mode": "simulation",
+    "scenario": "Высокий NDCI",
+    "inputs": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "weather": null,
+      "water": {
+        "mode": "simulation",
+        "source": "demo",
+        "available_at": "2026-12-27T09:00:00Z",
+        "observations": [
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-22T05:00:00Z",
+            "value": 0.01
+          },
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-27T05:00:00Z",
+            "value": 0.2
+          }
+        ]
+      },
+      "operator": {
+        "site_id": "A",
+        "samples": [],
+        "lab_results": [],
+        "filter_log": [],
+        "catalog": [
+          {
+            "mode": "simulation",
+            "taxon_id": "demo-a",
+            "scientific_name": "Учебный вид A",
+            "cell_diameter_um": "4-6",
+            "colony_diameter_um": "60-90"
+          }
+        ]
+      }
+    },
+    "output": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "risk": {
+        "mode": "simulation",
+        "status": "priority",
+        "valid_until": "2026-12-28T09:00:00Z",
+        "reasons": [
+          "NDCI 0.20000 на 2026-12-27 (4.0 ч назад). Порог уровня 0.1.",
+          "На 2026-12-22 NDCI был 0.01000. Изменение +0.19000, порог роста +0.05.",
+          "Оба порога достигнуты. Проверить участок в первую очередь."
+        ],
+        "limitation": "Прогноз недоступен на момент оценки. Полные погодные данные за 0 из 24 ч. Пробные пороги NDCI для одного участка. Погода показана отдельно. Учебная симуляция.",
+        "action_id": "priority_review"
+      },
+      "data_quality": {
+        "level": "low",
+        "weather_coverage": 0.0,
+        "weather_field_coverage": {
+          "air_temp_c": 0.0,
+          "wind_m_s": 0.0,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        "missing_fields": [
+          "air_temp_c",
+          "wind_m_s",
+          "precip_mm",
+          "shortwave_w_m2"
+        ],
+        "missing_hours": {
+          "air_temp_c": 24,
+          "wind_m_s": 24,
+          "precip_mm": 24,
+          "shortwave_w_m2": 24
+        },
+        "water_observations": 2,
+        "latest_usable_age_hours": 4.0,
+        "limitations": [
+          "Прогноз недоступен на момент оценки.",
+          "Полные погодные данные за 0 из 24 ч.",
+          "Пропуски по часам — температура (24), ветер (24), осадки (24), солнечная радиация (24).",
+          "Учебные данные."
+        ]
+      },
+      "operator_checks": {
+        "species": {
+          "status": "unknown",
+          "label": "Species unidentified",
+          "reason": "Вид не определён",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Снимок и справочник не заменяют пробу.",
+          "action": "Запросить идентификацию пробы."
+        },
+        "toxins": {
+          "status": "missing",
+          "label": "No lab result",
+          "reason": "Нет результатов анализа",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Вид и NDCI не показывают концентрацию.",
+          "action": "Запросить анализ.",
+          "results": []
+        },
+        "filter": {
+          "status": "unknown",
+          "label": "Load unknown",
+          "reason": "Нагрузка неизвестна",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Нет журнала выбранного узла.",
+          "action": "Запросить журнал фильтра."
+        }
+      }
+    }
+  },
+  {
+    "mode": "simulation",
+    "scenario": "Обнаружение в пробе",
+    "inputs": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "weather": null,
+      "water": {
+        "mode": "simulation",
+        "source": "demo",
+        "available_at": "2026-12-27T09:00:00Z",
+        "observations": [
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-22T05:00:00Z",
+            "value": 0.01
+          },
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-27T05:00:00Z",
+            "value": 0.02
+          }
+        ]
+      },
+      "operator": {
+        "site_id": "A",
+        "samples": [],
+        "lab_results": [
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "source": "Лаборатория L1",
+            "analyte": "Микроцистин-LR",
+            "fraction": "Растворённая",
+            "result": "measured",
+            "qualifier": "Обнаружено",
+            "method": "LC-MS/MS",
+            "value": 0.3,
+            "unit": "мкг/л",
+            "lod": 0.1
+          }
+        ],
+        "filter_log": [],
+        "catalog": [
+          {
+            "mode": "simulation",
+            "taxon_id": "demo-a",
+            "scientific_name": "Учебный вид A",
+            "cell_diameter_um": "4-6",
+            "colony_diameter_um": "60-90"
+          }
+        ]
+      }
+    },
+    "output": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "risk": {
+        "mode": "simulation",
+        "status": "routine",
+        "valid_until": "2026-12-28T09:00:00Z",
+        "reasons": [
+          "NDCI 0.02000 на 2026-12-27 (4.0 ч назад). Порог уровня 0.1.",
+          "На 2026-12-22 NDCI был 0.01000. Изменение +0.01000, порог роста +0.05.",
+          "Ни один порог не достигнут."
+        ],
+        "limitation": "Прогноз недоступен на момент оценки. Полные погодные данные за 0 из 24 ч. Пробные пороги NDCI для одного участка. Погода показана отдельно. Учебная симуляция.",
+        "action_id": "monitor"
+      },
+      "data_quality": {
+        "level": "low",
+        "weather_coverage": 0.0,
+        "weather_field_coverage": {
+          "air_temp_c": 0.0,
+          "wind_m_s": 0.0,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        "missing_fields": [
+          "air_temp_c",
+          "wind_m_s",
+          "precip_mm",
+          "shortwave_w_m2"
+        ],
+        "missing_hours": {
+          "air_temp_c": 24,
+          "wind_m_s": 24,
+          "precip_mm": 24,
+          "shortwave_w_m2": 24
+        },
+        "water_observations": 2,
+        "latest_usable_age_hours": 4.0,
+        "limitations": [
+          "Прогноз недоступен на момент оценки.",
+          "Полные погодные данные за 0 из 24 ч.",
+          "Пропуски по часам — температура (24), ветер (24), осадки (24), солнечная радиация (24).",
+          "Учебные данные."
+        ]
+      },
+      "operator_checks": {
+        "species": {
+          "status": "unknown",
+          "label": "Species unidentified",
+          "reason": "Вид не определён",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Снимок и справочник не заменяют пробу.",
+          "action": "Запросить идентификацию пробы."
+        },
+        "toxins": {
+          "status": "measured",
+          "label": "Measured",
+          "reason": "Микроцистин-LR · Растворённая · 0.3 мкг/л",
+          "source": "Лаборатория L1",
+          "date": "2026-12-27T06:00:00Z",
+          "available_at": "2026-12-27T08:00:00Z",
+          "limitation": "Результат относится к пробе. Вывода о безопасности нет.",
+          "action": "Сверить результат с местным регламентом.",
+          "validity": "current",
+          "lab": {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "source": "Лаборатория L1",
+            "analyte": "Микроцистин-LR",
+            "fraction": "Растворённая",
+            "result": "measured",
+            "qualifier": "Обнаружено",
+            "method": "LC-MS/MS",
+            "value": 0.3,
+            "unit": "мкг/л",
+            "lod": 0.1
+          },
+          "results": [
+            {
+              "status": "measured",
+              "label": "Measured",
+              "reason": "Микроцистин-LR · Растворённая · 0.3 мкг/л",
+              "source": "Лаборатория L1",
+              "date": "2026-12-27T06:00:00Z",
+              "available_at": "2026-12-27T08:00:00Z",
+              "limitation": "Результат относится к пробе. Вывода о безопасности нет.",
+              "action": "Сверить результат с местным регламентом.",
+              "validity": "current",
+              "lab": {
+                "reservoir_id": "demo-01",
+                "site_id": "A",
+                "mode": "simulation",
+                "observed_at": "2026-12-27T06:00:00Z",
+                "available_at": "2026-12-27T08:00:00Z",
+                "valid_until": "2026-12-27T12:00:00Z",
+                "source": "Лаборатория L1",
+                "analyte": "Микроцистин-LR",
+                "fraction": "Растворённая",
+                "result": "measured",
+                "qualifier": "Обнаружено",
+                "method": "LC-MS/MS",
+                "value": 0.3,
+                "unit": "мкг/л",
+                "lod": 0.1
+              }
+            }
+          ]
+        },
+        "filter": {
+          "status": "unknown",
+          "label": "Load unknown",
+          "reason": "Нагрузка неизвестна",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Нет журнала выбранного узла.",
+          "action": "Запросить журнал фильтра."
+        }
+      }
+    }
+  },
+  {
+    "mode": "simulation",
+    "scenario": "Плановая промывка",
+    "inputs": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "weather": null,
+      "water": {
+        "mode": "simulation",
+        "source": "demo",
+        "available_at": "2026-12-27T09:00:00Z",
+        "observations": [
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-22T05:00:00Z",
+            "value": 0.01
+          },
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-27T05:00:00Z",
+            "value": 0.02
+          }
+        ]
+      },
+      "operator": {
+        "site_id": "A",
+        "samples": [
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "source": "Проба S1",
+            "original_name": "Учебный вид A",
+            "method": "Микроскопия",
+            "location": "Водозабор A",
+            "depth_m": 2,
+            "taxon_id": "demo-a"
+          }
+        ],
+        "lab_results": [
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "source": "Лаборатория L1",
+            "analyte": "Микроцистин-LR",
+            "fraction": "Растворённая",
+            "result": "below_lod",
+            "qualifier": "<0.1",
+            "method": "LC-MS/MS",
+            "value": null,
+            "unit": "мкг/л",
+            "lod": 0.1
+          }
+        ],
+        "filter_log": [
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-26T06:00:00Z",
+            "available_at": "2026-12-26T07:00:00Z",
+            "valid_until": "2026-12-26T12:00:00Z",
+            "filter_id": "F1",
+            "source": "Контроллер F1",
+            "inlet": 3,
+            "outlet": 2.8,
+            "unit": "bar",
+            "flow_m3h": 100,
+            "volume_m3": 500,
+            "wash_causes": [
+              "timer"
+            ],
+            "normal_shift": true
+          },
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "filter_id": "F1",
+            "source": "Контроллер F1",
+            "inlet": 3,
+            "outlet": 2.8,
+            "unit": "bar",
+            "flow_m3h": 100,
+            "volume_m3": 500,
+            "wash_causes": [
+              "timer"
+            ]
+          }
+        ],
+        "catalog": [
+          {
+            "mode": "simulation",
+            "taxon_id": "demo-a",
+            "scientific_name": "Учебный вид A",
+            "cell_diameter_um": "4-6",
+            "colony_diameter_um": "60-90"
+          }
+        ]
+      }
+    },
+    "output": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "risk": {
+        "mode": "simulation",
+        "status": "routine",
+        "valid_until": "2026-12-28T09:00:00Z",
+        "reasons": [
+          "NDCI 0.02000 на 2026-12-27 (4.0 ч назад). Порог уровня 0.1.",
+          "На 2026-12-22 NDCI был 0.01000. Изменение +0.01000, порог роста +0.05.",
+          "Ни один порог не достигнут."
+        ],
+        "limitation": "Прогноз недоступен на момент оценки. Полные погодные данные за 0 из 24 ч. Пробные пороги NDCI для одного участка. Погода показана отдельно. Учебная симуляция.",
+        "action_id": "monitor"
+      },
+      "data_quality": {
+        "level": "low",
+        "weather_coverage": 0.0,
+        "weather_field_coverage": {
+          "air_temp_c": 0.0,
+          "wind_m_s": 0.0,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        "missing_fields": [
+          "air_temp_c",
+          "wind_m_s",
+          "precip_mm",
+          "shortwave_w_m2"
+        ],
+        "missing_hours": {
+          "air_temp_c": 24,
+          "wind_m_s": 24,
+          "precip_mm": 24,
+          "shortwave_w_m2": 24
+        },
+        "water_observations": 2,
+        "latest_usable_age_hours": 4.0,
+        "limitations": [
+          "Прогноз недоступен на момент оценки.",
+          "Полные погодные данные за 0 из 24 ч.",
+          "Пропуски по часам — температура (24), ветер (24), осадки (24), солнечная радиация (24).",
+          "Учебные данные."
+        ]
+      },
+      "operator_checks": {
+        "species": {
+          "status": "identified",
+          "label": "Species in sample",
+          "reason": "Учебный вид A · Микроскопия · Водозабор A · 2 м",
+          "source": "Проба S1",
+          "date": "2026-12-27T06:00:00Z",
+          "available_at": "2026-12-27T08:00:00Z",
+          "limitation": "Только для этой пробы. Размеры из атласа справочные.",
+          "action": "Сверить с лабораторным анализом.",
+          "sample": {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "source": "Проба S1",
+            "original_name": "Учебный вид A",
+            "method": "Микроскопия",
+            "location": "Водозабор A",
+            "depth_m": 2,
+            "taxon_id": "demo-a"
+          },
+          "reference": {
+            "mode": "simulation",
+            "taxon_id": "demo-a",
+            "scientific_name": "Учебный вид A",
+            "cell_diameter_um": "4-6",
+            "colony_diameter_um": "60-90"
+          }
+        },
+        "toxins": {
+          "status": "below_lod",
+          "label": "Below detection limit",
+          "reason": "Микроцистин-LR · Растворённая · Ниже предела обнаружения",
+          "source": "Лаборатория L1",
+          "date": "2026-12-27T06:00:00Z",
+          "available_at": "2026-12-27T08:00:00Z",
+          "limitation": "Результат относится к пробе. Вывода о безопасности нет.",
+          "action": "Сверить результат с местным регламентом.",
+          "validity": "current",
+          "lab": {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "source": "Лаборатория L1",
+            "analyte": "Микроцистин-LR",
+            "fraction": "Растворённая",
+            "result": "below_lod",
+            "qualifier": "<0.1",
+            "method": "LC-MS/MS",
+            "value": null,
+            "unit": "мкг/л",
+            "lod": 0.1
+          },
+          "results": [
+            {
+              "status": "below_lod",
+              "label": "Below detection limit",
+              "reason": "Микроцистин-LR · Растворённая · Ниже предела обнаружения",
+              "source": "Лаборатория L1",
+              "date": "2026-12-27T06:00:00Z",
+              "available_at": "2026-12-27T08:00:00Z",
+              "limitation": "Результат относится к пробе. Вывода о безопасности нет.",
+              "action": "Сверить результат с местным регламентом.",
+              "validity": "current",
+              "lab": {
+                "reservoir_id": "demo-01",
+                "site_id": "A",
+                "mode": "simulation",
+                "observed_at": "2026-12-27T06:00:00Z",
+                "available_at": "2026-12-27T08:00:00Z",
+                "valid_until": "2026-12-27T12:00:00Z",
+                "source": "Лаборатория L1",
+                "analyte": "Микроцистин-LR",
+                "fraction": "Растворённая",
+                "result": "below_lod",
+                "qualifier": "<0.1",
+                "method": "LC-MS/MS",
+                "value": null,
+                "unit": "мкг/л",
+                "lod": 0.1
+              }
+            }
+          ]
+        },
+        "filter": {
+          "status": "logged",
+          "label": "Filter log",
+          "reason": "Показания журнала",
+          "source": "Контроллер F1",
+          "date": "2026-12-27T06:00:00Z",
+          "available_at": "2026-12-27T08:00:00Z",
+          "limitation": "Причина засора неизвестна.",
+          "action": "Сверить с регламентом узла.",
+          "filter_id": "F1",
+          "validity": "current",
+          "pressure_drop": 0.2,
+          "unit": "bar",
+          "flow_m3h": 100,
+          "baseline": {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-26T06:00:00Z",
+            "available_at": "2026-12-26T07:00:00Z",
+            "valid_until": "2026-12-26T12:00:00Z",
+            "filter_id": "F1",
+            "source": "Контроллер F1",
+            "inlet": 3,
+            "outlet": 2.8,
+            "unit": "bar",
+            "flow_m3h": 100,
+            "volume_m3": 500,
+            "wash_causes": [
+              "timer"
+            ],
+            "normal_shift": true
+          },
+          "normal_drop": 0.2,
+          "pressure_washes_per_1000m3": 0.0
+        }
+      }
+    }
+  },
+  {
+    "mode": "simulation",
+    "scenario": "Осмотр фильтра",
+    "inputs": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "weather": null,
+      "water": {
+        "mode": "simulation",
+        "source": "demo",
+        "available_at": "2026-12-27T09:00:00Z",
+        "observations": [
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-22T05:00:00Z",
+            "value": 0.01
+          },
+          {
+            "metric": "ndci",
+            "unit": "1",
+            "valid_pixels": 25,
+            "total_pixels": 25,
+            "observed_at": "2026-12-27T05:00:00Z",
+            "value": 0.02
+          }
+        ]
+      },
+      "operator": {
+        "site_id": "A",
+        "samples": [],
+        "lab_results": [],
+        "filter_log": [
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-26T06:00:00Z",
+            "available_at": "2026-12-26T07:00:00Z",
+            "valid_until": "2026-12-26T12:00:00Z",
+            "filter_id": "F1",
+            "source": "Контроллер F1",
+            "inlet": 3,
+            "outlet": 2.8,
+            "unit": "bar",
+            "flow_m3h": 100,
+            "volume_m3": 500,
+            "wash_causes": [
+              "timer"
+            ],
+            "normal_shift": true
+          },
+          {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-27T06:00:00Z",
+            "available_at": "2026-12-27T08:00:00Z",
+            "valid_until": "2026-12-27T12:00:00Z",
+            "filter_id": "F1",
+            "source": "Контроллер F1",
+            "inlet": 3,
+            "outlet": 2.2,
+            "unit": "bar",
+            "flow_m3h": 100,
+            "volume_m3": 500,
+            "wash_causes": [
+              "timer",
+              "pressure"
+            ],
+            "controller_alert": true
+          }
+        ],
+        "catalog": [
+          {
+            "mode": "simulation",
+            "taxon_id": "demo-a",
+            "scientific_name": "Учебный вид A",
+            "cell_diameter_um": "4-6",
+            "colony_diameter_um": "60-90"
+          }
+        ]
+      }
+    },
+    "output": {
+      "request": {
+        "reservoir_id": "demo-01",
+        "lat": 32.82,
+        "lon": 35.59,
+        "horizon_hours": 24,
+        "as_of": "2026-12-27T09:00:00Z",
+        "site_id": "A",
+        "filter_id": "F1"
+      },
+      "risk": {
+        "mode": "simulation",
+        "status": "routine",
+        "valid_until": "2026-12-28T09:00:00Z",
+        "reasons": [
+          "NDCI 0.02000 на 2026-12-27 (4.0 ч назад). Порог уровня 0.1.",
+          "На 2026-12-22 NDCI был 0.01000. Изменение +0.01000, порог роста +0.05.",
+          "Ни один порог не достигнут."
+        ],
+        "limitation": "Прогноз недоступен на момент оценки. Полные погодные данные за 0 из 24 ч. Пробные пороги NDCI для одного участка. Погода показана отдельно. Учебная симуляция.",
+        "action_id": "monitor"
+      },
+      "data_quality": {
+        "level": "low",
+        "weather_coverage": 0.0,
+        "weather_field_coverage": {
+          "air_temp_c": 0.0,
+          "wind_m_s": 0.0,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        "missing_fields": [
+          "air_temp_c",
+          "wind_m_s",
+          "precip_mm",
+          "shortwave_w_m2"
+        ],
+        "missing_hours": {
+          "air_temp_c": 24,
+          "wind_m_s": 24,
+          "precip_mm": 24,
+          "shortwave_w_m2": 24
+        },
+        "water_observations": 2,
+        "latest_usable_age_hours": 4.0,
+        "limitations": [
+          "Прогноз недоступен на момент оценки.",
+          "Полные погодные данные за 0 из 24 ч.",
+          "Пропуски по часам — температура (24), ветер (24), осадки (24), солнечная радиация (24).",
+          "Учебные данные."
+        ]
+      },
+      "operator_checks": {
+        "species": {
+          "status": "unknown",
+          "label": "Species unidentified",
+          "reason": "Вид не определён",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Снимок и справочник не заменяют пробу.",
+          "action": "Запросить идентификацию пробы."
+        },
+        "toxins": {
+          "status": "missing",
+          "label": "No lab result",
+          "reason": "Нет результатов анализа",
+          "source": null,
+          "date": null,
+          "available_at": null,
+          "limitation": "Вид и NDCI не показывают концентрацию.",
+          "action": "Запросить анализ.",
+          "results": []
+        },
+        "filter": {
+          "status": "inspect",
+          "label": "Inspect filter",
+          "reason": "Сигнал контроллера",
+          "source": "Контроллер F1",
+          "date": "2026-12-27T06:00:00Z",
+          "available_at": "2026-12-27T08:00:00Z",
+          "limitation": "Причина засора неизвестна.",
+          "action": "Осмотреть фильтр по регламенту.",
+          "filter_id": "F1",
+          "validity": "current",
+          "pressure_drop": 0.8,
+          "unit": "bar",
+          "flow_m3h": 100,
+          "baseline": {
+            "reservoir_id": "demo-01",
+            "site_id": "A",
+            "mode": "simulation",
+            "observed_at": "2026-12-26T06:00:00Z",
+            "available_at": "2026-12-26T07:00:00Z",
+            "valid_until": "2026-12-26T12:00:00Z",
+            "filter_id": "F1",
+            "source": "Контроллер F1",
+            "inlet": 3,
+            "outlet": 2.8,
+            "unit": "bar",
+            "flow_m3h": 100,
+            "volume_m3": 500,
+            "wash_causes": [
+              "timer"
+            ],
+            "normal_shift": true
+          },
+          "normal_drop": 0.2,
+          "pressure_washes_per_1000m3": 2.0
+        }
+      }
+    }
+  }
+]

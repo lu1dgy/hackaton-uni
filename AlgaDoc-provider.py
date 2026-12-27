@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modules.risk import assessment as calculate_assessment
+from modules.risk import operator_checks
 
 
 def assessment(request, weather, water):
