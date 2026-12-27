@@ -4,6 +4,8 @@ Standalone Python 3.11+ module, standard library only. It implements the current
 contract in [main/tasks/contract.md](https://github.com/lu1dgy/hackaton-uni/blob/main/tasks/contract.md)
 and [main/tasks/yasha.md](https://github.com/lu1dgy/hackaton-uni/blob/main/tasks/yasha.md).
 Russian integration notes: [HANDOFF_RU.md](HANDOFF_RU.md).
+**V3 outage/recovery acceptance and server integration:** [HANDOFF_V3_RU.md](HANDOFF_V3_RU.md);
+three controlled risk inputs and observed diagnostics in [examples/weather_v3_ilya](examples/weather_v3_ilya).
 
 ## Quick start
 
