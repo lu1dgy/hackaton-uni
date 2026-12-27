@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .env
+modules/water/water_cache.sqlite3*
+modules/water/result.json
+modules/water/result2.json

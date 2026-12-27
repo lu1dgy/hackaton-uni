@@ -1,0 +1,14 @@
+[
+    {
+        "reservoir_id": "erie",
+        "lat": 42.2,
+        "lon": -81.2,
+        "horizon_hours": 6
+    },
+    {
+        "reservoir_id": "land_test",
+        "lat": 31.25,
+        "lon": 34.8,
+        "horizon_hours": 6
+    }
+]
