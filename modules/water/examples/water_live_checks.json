@@ -1,0 +1,64 @@
+[
+  {
+    "request": {
+      "reservoir_id": "erie",
+      "lat": 42.21,
+      "lon": -81.2,
+      "horizon_hours": 6,
+      "as_of": "2026-12-27T19:58:34.313188Z"
+    },
+    "water": {
+      "mode": "live",
+      "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+      "source_status": "available",
+      "available_at": "2026-12-27T19:58:34.313188Z",
+      "observations": [
+        {
+          "observed_at": "2026-12-21T16:21:48.781000Z",
+          "metric": "ndci",
+          "value": -0.27866,
+          "unit": "1",
+          "valid_pixels": 25,
+          "total_pixels": 25,
+          "area_m2": 10000,
+          "scene_id": "S2C_T17TMG_20261221T161704_L2A",
+          "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T17TMG_20261221T161704_L2A",
+          "available_at": "2026-12-27T19:58:29.755330Z"
+        },
+        {
+          "observed_at": "2026-12-16T16:21:49.335000Z",
+          "metric": "ndci",
+          "value": -0.1938,
+          "unit": "1",
+          "valid_pixels": 25,
+          "total_pixels": 25,
+          "area_m2": 10000,
+          "scene_id": "S2B_T17TMG_20261216T161701_L2A",
+          "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T17TMG_20261216T161701_L2A",
+          "available_at": "2026-12-27T19:58:34.309196Z"
+        }
+      ],
+      "limitation": "NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов.",
+      "errors": []
+    }
+  },
+  {
+    "request": {
+      "reservoir_id": "land-check",
+      "lat": 31.25,
+      "lon": 34.8,
+      "horizon_hours": 6,
+      "as_of": "2026-12-27T19:58:44.818289Z"
+    },
+    "water": {
+      "mode": "live",
+      "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+      "source_status": "available",
+      "available_at": "2026-12-27T19:58:44.817285Z",
+      "observations": [],
+      "limitation": "NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов. Нет пригодных наблюдений за 45 дней: все найденные снимки отклонены фильтром воды и качества.",
+      "errors": [],
+      "empty_reason": "filtered_out"
+    }
+  }
+]

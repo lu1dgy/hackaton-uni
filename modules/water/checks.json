@@ -1,14 +1,16 @@
 [
-    {
-        "reservoir_id": "erie",
-        "lat": 42.2,
-        "lon": -81.2,
-        "horizon_hours": 6
-    },
-    {
-        "reservoir_id": "land_test",
-        "lat": 31.25,
-        "lon": 34.8,
-        "horizon_hours": 6
-    }
+  {
+    "reservoir_id": "erie",
+    "lat": 42.21,
+    "lon": -81.2,
+    "horizon_hours": 6,
+    "as_of": "2026-12-27T16:18:43Z"
+  },
+  {
+    "reservoir_id": "land-check",
+    "lat": 31.25,
+    "lon": 34.8,
+    "horizon_hours": 6,
+    "as_of": "2026-12-27T16:18:41Z"
+  }
 ]

@@ -1,0 +1,19 @@
+{
+  "request": {
+    "reservoir_id": "land-check",
+    "lat": 31.25,
+    "lon": 34.8,
+    "horizon_hours": 6,
+    "as_of": "2026-12-27T18:00:00Z"
+  },
+  "water": {
+    "mode": "simulation",
+    "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+    "source_status": "available",
+    "available_at": "2026-12-27T18:00:00Z",
+    "observations": [],
+    "limitation": "Симуляция для проверки интерфейса. NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов. Нет пригодных наблюдений за 45 дней: все найденные снимки отклонены фильтром воды и качества.",
+    "errors": [],
+    "empty_reason": "filtered_out"
+  }
+}

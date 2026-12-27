@@ -8,6 +8,7 @@ from datetime import datetime, UTC, timedelta
 import sqlite3
 from pathlib import Path
 import argparse
+from contextlib import closing
 
 STAC = "https://earth-search.aws.element84.com/v1"
 COLLECTION = "sentinel-2-c1-l2a"
@@ -19,7 +20,7 @@ CACHE_PATH = Path(__file__).with_name(
 ALGORITHM_VERSION = "ndci-v1"
 
 def init_cache():
-    with sqlite3.connect(CACHE_PATH) as conn:
+    with closing(sqlite3.connect(CACHE_PATH)) as conn, conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS scene_cache (
                 reservoir_id TEXT NOT NULL,
@@ -49,7 +50,7 @@ def cache_key(point, scene_id):
     )
 
 def get_cached_scene(point, scene_id):
-    with sqlite3.connect(CACHE_PATH) as conn:
+    with closing(sqlite3.connect(CACHE_PATH)) as conn, conn:
         row = conn.execute("""
             SELECT result
             FROM scene_cache
@@ -66,7 +67,7 @@ def get_cached_scene(point, scene_id):
     return True, json.loads(row[0])
 
 def save_cached_scene(point, scene_id, result):
-    with sqlite3.connect(CACHE_PATH) as conn:
+    with closing(sqlite3.connect(CACHE_PATH)) as conn, conn:
         conn.execute("""
             INSERT OR IGNORE INTO scene_cache
             VALUES (?, ?, ?, ?, ?, ?)
@@ -78,7 +79,7 @@ def save_cached_scene(point, scene_id, result):
 def get_cached_observations(point):
     init_cache()
 
-    with sqlite3.connect(CACHE_PATH) as conn:
+    with closing(sqlite3.connect(CACHE_PATH)) as conn, conn:
         rows = conn.execute("""
             SELECT result
             FROM scene_cache
@@ -107,6 +108,22 @@ def utcnow():
     return datetime.now(UTC).isoformat().replace(
         "+00:00", "Z"
     )
+
+def archive_time(point):
+    value = point.get("as_of")
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(
+            "Historical requests require as_of (ISO 8601 with timezone, "
+            "for example 2026-12-27T18:00:00Z); the archive uses only "
+            "observations available at that time."
+        )
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as error:
+        raise ValueError("as_of must be a valid ISO 8601 timestamp") from error
+    if result.tzinfo is None:
+        raise ValueError("as_of must include a timezone")
+    return result
 
 def search_scenes(point):
     lon = point["lon"]
@@ -230,14 +247,9 @@ def read_band(scene, name, bounds, crs, factor):
         return values.reshape(
             5, factor, 5, factor
         ).mean(axis=(1, 3))
-    
-def water(point):
-    as_of = datetime.fromisoformat(
-        point["as_of"].replace("Z", "+00:00")
-    )
 
-    if as_of.tzinfo is None:
-        raise ValueError("as_of must include a timezone")
+def water(point):
+    as_of = archive_time(point)
 
     start = as_of - timedelta(days=45)
 
@@ -280,7 +292,11 @@ def water(point):
             break
 
     if not observations:
-        limitation = "Нет пригодных наблюдений на момент оценки."
+        limitation = (
+            "Нет пригодных наблюдений в локальном архиве на момент оценки. "
+            "Архивный режим не загружает снимки из сети; "
+            "на новой машине кэш может быть пустым."
+        )
         available_at = None
     else:
         available_at = max(
@@ -355,7 +371,29 @@ def refresh_water(point):
 
     try:
         scenes = search_scenes(query_point)
+        if not isinstance(scenes, list):
+            raise ValueError("Earth Search features must be a list")
+        for scene in scenes:
+            if not isinstance(scene.get("properties", {}).get("datetime"), str):
+                raise ValueError("Earth Search scene datetime is missing")
+    except (
+        requests.RequestException, ValueError, KeyError, TypeError, AttributeError
+    ) as error:
+        return {
+            "mode": "live",
+            "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+            "source_status": "unavailable",
+            "available_at": utcnow(),
+            "observations": [],
+            "errors": [{"stage": "search", "code": type(error).__name__}],
+            "limitation": (
+                "Источник Earth Search недоступен: поиск снимков не выполнен "
+                "или вернул некорректный ответ. Наличие пригодных наблюдений "
+                "не установлено."
+            )
+        }
 
+    if scenes:
         with rasterio.Env(
             GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR",
             GDAL_HTTP_TIMEOUT="15",
@@ -404,7 +442,11 @@ def refresh_water(point):
                     KeyError,
                     OSError
                 ) as error:
-                    errors.append(type(error).__name__)
+                    errors.append({
+                        "stage": "scene",
+                        "code": type(error).__name__,
+                        "scene_id": scene.get("id")
+                    })
                     continue
 
                 if result is None:
@@ -415,20 +457,24 @@ def refresh_water(point):
                 if len(observations) == 2:
                     break
 
-    except (
-        requests.RequestException,
-        ValueError,
-        KeyError
-    ) as error:
-        errors.append(type(error).__name__)
-
     limitation = (
         "NDCI рассчитан для участка 100 × 100 м. "
         "Не подтверждает цветение или наличие токсинов."
     )
 
     if len(observations) == 0:
-        limitation += " Нет пригодных наблюдений за 45 дней."
+        if errors:
+            empty_reason = "read_errors"
+            limitation += " Поиск выполнен, но часть снимков не удалось прочитать."
+        elif scenes:
+            empty_reason = "filtered_out"
+            limitation += (
+                " Нет пригодных наблюдений за 45 дней: "
+                "все найденные снимки отклонены фильтром воды и качества."
+            )
+        else:
+            empty_reason = "no_scenes"
+            limitation += " Поиск выполнен, снимков за 45 дней не найдено."
 
     elif len(observations) == 1:
         limitation += " Доступно только одно наблюдение."
@@ -439,9 +485,12 @@ def refresh_water(point):
     return {
         "mode": "live",
         "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+        "source_status": "degraded" if errors else "available",
         "available_at": utcnow(),
         "observations": observations,
-        "limitation": limitation
+        "limitation": limitation,
+        "errors": errors,
+        **({"empty_reason": empty_reason} if not observations else {})
     }
 
 def fetch(point, historical=False):
@@ -482,13 +531,22 @@ if __name__ == "__main__":
         Path(args.input).read_text(encoding="utf-8-sig")
     )
 
-    if isinstance(data, list):
-        result = [
-            fetch(point, historical=args.historical)
-            for point in data
-        ]
-    else:
-        result = fetch(data, historical=args.historical)
+    try:
+        if isinstance(data, list):
+            if args.historical:
+                for index, point in enumerate(data):
+                    try:
+                        archive_time(point)
+                    except ValueError as error:
+                        raise ValueError(f"input[{index}]: {error}") from error
+            result = [
+                fetch(point, historical=args.historical)
+                for point in data
+            ]
+        else:
+            result = fetch(data, historical=args.historical)
+    except ValueError as error:
+        parser.error(str(error))
 
     output = json.dumps(
         result,
@@ -503,4 +561,4 @@ if __name__ == "__main__":
         )
     else:
         print(output)
-        
+
