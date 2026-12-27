@@ -1,0 +1,857 @@
+{
+  "assumed_iolr_delay_days_after_end_of_sample_date": 7,
+  "date_spacing_days": 7,
+  "end": "2020-12-31",
+  "inputs": {
+    "features": "c25f6adab41036e968ab93f3b7fd9e915cebd82bba051518a7464b87ab6b0d03",
+    "iolr": "b92d0c30c9f834e14a945093489b4eb24f7ce0263f5d00207fcf73e3bd9572fc",
+    "labels": "f97e530a6955d7f9e94c2823cac1d5ed27bee05392aad96e6e0c8fe29963ca55",
+    "satellite": {}
+  },
+  "iolr": {
+    "Ammonium": {
+      "longest_missing_run_weeks": 0,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 3
+    },
+    "Cryptophytes": {
+      "longest_missing_run_weeks": 6,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 599,
+      "n": 1096,
+      "present": 497,
+      "zero": 3
+    },
+    "Diatomaceae": {
+      "longest_missing_run_weeks": 6,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 488,
+      "n": 1096,
+      "present": 608,
+      "zero": 26
+    },
+    "Haptophytes": {
+      "longest_missing_run_weeks": 19,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 717,
+      "n": 1096,
+      "present": 379,
+      "zero": 8
+    },
+    "Microcystis flos-aquae": {
+      "longest_missing_run_weeks": 10,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 437,
+      "n": 1096,
+      "present": 659,
+      "zero": 74
+    },
+    "Nitrite": {
+      "longest_missing_run_weeks": 2,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 3,
+      "n": 1096,
+      "present": 1093,
+      "zero": 2
+    },
+    "Norg": {
+      "longest_missing_run_weeks": 0,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 1
+    },
+    "Oxygen": {
+      "longest_missing_run_weeks": 0,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 3
+    },
+    "Phosphate": {
+      "longest_missing_run_weeks": 0,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 45
+    },
+    "Prasinophyte": {
+      "longest_missing_run_weeks": 26,
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 830,
+      "n": 1096,
+      "present": 266,
+      "zero": 2
+    },
+    "Temperature": {
+      "longest_missing_run_weeks": 0,
+      "max": 24.198,
+      "min": 13.804,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    }
+  },
+  "iolr_lag_coverage": {
+    "ammonium_age_days": {
+      "max": 14.0,
+      "min": 14.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "ammonium_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 3
+    },
+    "ammonium_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 3
+    },
+    "ammonium_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "ammonium_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 3
+    },
+    "cryptophytes_age_days": {
+      "max": 56.0,
+      "min": 14.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 0
+    },
+    "cryptophytes_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 599,
+      "n": 1096,
+      "present": 497,
+      "zero": 3
+    },
+    "cryptophytes_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 599,
+      "n": 1096,
+      "present": 497,
+      "zero": 3
+    },
+    "cryptophytes_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "cryptophytes_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 10
+    },
+    "diatomaceae_age_days": {
+      "max": 56.0,
+      "min": 14.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 0
+    },
+    "diatomaceae_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 488,
+      "n": 1096,
+      "present": 608,
+      "zero": 26
+    },
+    "diatomaceae_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 488,
+      "n": 1096,
+      "present": 608,
+      "zero": 26
+    },
+    "diatomaceae_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "diatomaceae_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 50
+    },
+    "haptophytes_age_days": {
+      "max": 56.0,
+      "min": 14.0,
+      "missing": 87,
+      "n": 1096,
+      "present": 1009,
+      "zero": 0
+    },
+    "haptophytes_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 717,
+      "n": 1096,
+      "present": 379,
+      "zero": 8
+    },
+    "haptophytes_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 717,
+      "n": 1096,
+      "present": 379,
+      "zero": 8
+    },
+    "haptophytes_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "haptophytes_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 87,
+      "n": 1096,
+      "present": 1009,
+      "zero": 20
+    },
+    "microcystis_age_days": {
+      "max": 56.0,
+      "min": 14.0,
+      "missing": 13,
+      "n": 1096,
+      "present": 1083,
+      "zero": 0
+    },
+    "microcystis_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 437,
+      "n": 1096,
+      "present": 659,
+      "zero": 74
+    },
+    "microcystis_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 437,
+      "n": 1096,
+      "present": 659,
+      "zero": 74
+    },
+    "microcystis_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "microcystis_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 13,
+      "n": 1096,
+      "present": 1083,
+      "zero": 119
+    },
+    "nitrite_age_days": {
+      "max": 28.0,
+      "min": 14.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "nitrite_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 5,
+      "n": 1096,
+      "present": 1091,
+      "zero": 2
+    },
+    "nitrite_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 7,
+      "n": 1096,
+      "present": 1089,
+      "zero": 2
+    },
+    "nitrite_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "nitrite_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 2
+    },
+    "norg_age_days": {
+      "max": 14.0,
+      "min": 14.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "norg_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 1
+    },
+    "norg_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 1
+    },
+    "norg_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "norg_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 1
+    },
+    "oxygen_age_days": {
+      "max": 14.0,
+      "min": 14.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "oxygen_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 3
+    },
+    "oxygen_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 3
+    },
+    "oxygen_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "oxygen_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 3
+    },
+    "phosphate_age_days": {
+      "max": 14.0,
+      "min": 14.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "phosphate_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 45
+    },
+    "phosphate_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 45
+    },
+    "phosphate_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "phosphate_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 45
+    },
+    "prasinophyte_age_days": {
+      "max": 56.0,
+      "min": 14.0,
+      "missing": 171,
+      "n": 1096,
+      "present": 925,
+      "zero": 0
+    },
+    "prasinophyte_lag_14d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 830,
+      "n": 1096,
+      "present": 266,
+      "zero": 2
+    },
+    "prasinophyte_lag_28d": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 830,
+      "n": 1096,
+      "present": 266,
+      "zero": 2
+    },
+    "prasinophyte_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "prasinophyte_last": {
+      "max": 1.0,
+      "min": 0.0,
+      "missing": 171,
+      "n": 1096,
+      "present": 925,
+      "zero": 4
+    },
+    "water_temperature_age_days": {
+      "max": 14.0,
+      "min": 14.0,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "water_temperature_lag_14d": {
+      "max": 24.198,
+      "min": 13.804,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    },
+    "water_temperature_lag_28d": {
+      "max": 24.198,
+      "min": 13.804,
+      "missing": 4,
+      "n": 1096,
+      "present": 1092,
+      "zero": 0
+    },
+    "water_temperature_lag_7d": {
+      "max": null,
+      "min": null,
+      "missing": 1096,
+      "n": 1096,
+      "present": 0,
+      "zero": 0
+    },
+    "water_temperature_last": {
+      "max": 24.198,
+      "min": 13.804,
+      "missing": 2,
+      "n": 1096,
+      "present": 1094,
+      "zero": 0
+    }
+  },
+  "normalization_risk": "published scale; fit period and raw observations unknown; retrospective only",
+  "outputs": {
+    "A_iolr_lags.csv.gz": "07ee149a9a99856da3b056402afc1e624dcf93c203dfd4404bc9bf22067ae862",
+    "A_weather.csv.gz": "0087cd10d416f947ac0dc5fa611a0d624f5729ff613813a2833eadcd4c98f047",
+    "B_satellite_asof.csv": "fdec003121f10029d902014bcc46dd51fd8575af2b14391cb2d27e5d579928e7",
+    "C_ndci_observations.csv": "3fcf345db2db1650935cfba5336de57d55c109910450abfad3ade5d3586ebec0",
+    "dictionary.json": "b491edff0b0a4f6a144d313025090689f08647e10f2db5cc2c82f399d41eddf6",
+    "feature_allowlists.json": "79b0ab8cb93688854df96dde227ba004039c284231bf8739ec77aadc6f5d0959",
+    "iolr_coverage_by_month.csv": "564502e21956b183f322cd617288375747a2b3e694e52319cdaf083b6dae9fa1",
+    "iolr_coverage_by_year.csv": "f7fcc095e42455a08f072745bc5f966b7e7af96d6600e5e206f17e656940fc40",
+    "rolling_folds.csv": "55e0b7170086be45b318cbcfd911c5db70bd10232d95343233fcc641b896fbfb",
+    "targets.csv": "45b30ff2c016efef37206f3b0e605ac9fd090adecb4051500ddbd6b5d52483bb"
+  },
+  "pinned_iolr_match": true,
+  "rows": 1096,
+  "satellite": {
+    "accepted_scenes": 0,
+    "matched_asof_rows": 0,
+    "rejected": []
+  },
+  "source_iolr_md5": "21cdeb2d2be850513bd78cbf26b13f13",
+  "split_counts": {
+    "historical_test": {
+      "rows": 208,
+      "target_delta_t7": 49,
+      "target_t7": 108
+    },
+    "purged_boundary": {
+      "rows": 3,
+      "target_delta_t7": 1,
+      "target_t7": 1
+    },
+    "train": {
+      "rows": 677,
+      "target_delta_t7": 306,
+      "target_t7": 441
+    },
+    "validation": {
+      "rows": 208,
+      "target_delta_t7": 43,
+      "target_t7": 109
+    }
+  },
+  "start": "2000-01-06",
+  "strict_operational_rows": 0,
+  "weather_feature_coverage": {
+    "air_temp_c_168h": {
+      "max": 33.84880952380953,
+      "min": 8.939285714285713,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "air_temp_c_24h": {
+      "max": 36.233333333333334,
+      "min": 8.204166666666667,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "air_temp_c_72h": {
+      "max": 35.02222222222222,
+      "min": 8.113888888888889,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "air_temp_c_anomaly_168h": {
+      "max": 6.920832999999998,
+      "min": -5.904762,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    },
+    "air_temp_c_anomaly_24h": {
+      "max": 10.142708000000002,
+      "min": -6.735416500000003,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 1
+    },
+    "air_temp_c_anomaly_72h": {
+      "max": 8.031250499999999,
+      "min": -6.351041500000003,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    },
+    "precip_mm_168h": {
+      "max": 114.5,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 346
+    },
+    "precip_mm_24h": {
+      "max": 55.7,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 820
+    },
+    "precip_mm_72h": {
+      "max": 90.8,
+      "min": 0.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 613
+    },
+    "precip_mm_anomaly_168h": {
+      "max": 102.6,
+      "min": -24.0,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 85
+    },
+    "precip_mm_anomaly_24h": {
+      "max": 55.7,
+      "min": -0.15000000000000002,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 686
+    },
+    "precip_mm_anomaly_72h": {
+      "max": 89.2,
+      "min": -4.8,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 395
+    },
+    "season_cos": {
+      "max": 1.0,
+      "min": -1.0,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "season_sin": {
+      "max": 0.9999907397361901,
+      "min": -0.9999907397361901,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 3
+    },
+    "shortwave_w_m2_168h": {
+      "max": 337.6666666666667,
+      "min": 68.93452380952381,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "shortwave_w_m2_24h": {
+      "max": 345.25,
+      "min": 26.541666666666668,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "shortwave_w_m2_72h": {
+      "max": 339.59722222222223,
+      "min": 62.541666666666664,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "shortwave_w_m2_anomaly_168h": {
+      "max": 56.41666699999999,
+      "min": -88.779762,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    },
+    "shortwave_w_m2_anomaly_24h": {
+      "max": 77.10416699999999,
+      "min": -170.145833,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 1
+    },
+    "shortwave_w_m2_anomaly_72h": {
+      "max": 65.90972274999999,
+      "min": -122.27083300000001,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    },
+    "wind_from_cos_168h": {
+      "max": 0.9999975494115735,
+      "min": -0.9999848636586924,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_from_cos_24h": {
+      "max": 0.9996404941608299,
+      "min": -0.9999659830216913,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_from_cos_72h": {
+      "max": 0.9999999422128637,
+      "min": -0.999999446937201,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_from_sin_168h": {
+      "max": 0.9999970854515203,
+      "min": -0.9999999974853045,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_from_sin_24h": {
+      "max": 0.9999976812394537,
+      "min": -0.9999999963638898,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_from_sin_72h": {
+      "max": 0.9999973643775057,
+      "min": -0.9999999477734761,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_m_s_168h": {
+      "max": 2.945952380952381,
+      "min": 1.1135119047619046,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_m_s_24h": {
+      "max": 4.8116666666666665,
+      "min": 0.9175,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_m_s_72h": {
+      "max": 3.998472222222222,
+      "min": 1.0184722222222222,
+      "missing": 0,
+      "n": 1096,
+      "present": 1096,
+      "zero": 0
+    },
+    "wind_m_s_anomaly_168h": {
+      "max": 1.2835562500000002,
+      "min": -0.600387,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    },
+    "wind_m_s_anomaly_24h": {
+      "max": 2.94875,
+      "min": -0.8600000000000001,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    },
+    "wind_m_s_anomaly_72h": {
+      "max": 2.151805,
+      "min": -0.6446529999999999,
+      "missing": 156,
+      "n": 1096,
+      "present": 940,
+      "zero": 0
+    }
+  }
+}

@@ -1,0 +1,1 @@
+reservoir_id,site_id,lat,lon,observed_at,available_at,metric,unit,value,valid_pixels,total_pixels,area_m2,scene_id,source

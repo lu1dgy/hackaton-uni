@@ -1,0 +1,477 @@
+{
+  "A_iolr_lags": {
+    "ammonium_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "ammonium_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "ammonium_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "ammonium_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "ammonium_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "cryptophytes_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "cryptophytes_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "cryptophytes_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "cryptophytes_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "cryptophytes_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "diatomaceae_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "diatomaceae_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "diatomaceae_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "diatomaceae_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "diatomaceae_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "haptophytes_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "haptophytes_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "haptophytes_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "haptophytes_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "haptophytes_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "microcystis_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "microcystis_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "microcystis_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "microcystis_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "microcystis_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "nitrite_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "nitrite_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "nitrite_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "nitrite_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "nitrite_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "norg_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "norg_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "norg_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "norg_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "norg_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "oxygen_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "oxygen_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "oxygen_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "oxygen_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "oxygen_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "phosphate_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "phosphate_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "phosphate_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "phosphate_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "phosphate_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "prasinophyte_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "prasinophyte_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "prasinophyte_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "prasinophyte_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "prasinophyte_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "published_normalized_1"
+    },
+    "water_temperature_age_days": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "days"
+    },
+    "water_temperature_lag_14d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "degC"
+    },
+    "water_temperature_lag_28d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "degC"
+    },
+    "water_temperature_lag_7d": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "degC"
+    },
+    "water_temperature_last": {
+      "availability_verified": false,
+      "role": "experimental_feature_only",
+      "unit": "degC"
+    }
+  },
+  "A_weather": {
+    "air_temp_c_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "degC"
+    },
+    "air_temp_c_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "degC"
+    },
+    "air_temp_c_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "degC"
+    },
+    "air_temp_c_anomaly_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "degC"
+    },
+    "air_temp_c_anomaly_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "degC"
+    },
+    "air_temp_c_anomaly_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "degC"
+    },
+    "precip_mm_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "mm"
+    },
+    "precip_mm_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "mm"
+    },
+    "precip_mm_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "mm"
+    },
+    "precip_mm_anomaly_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "mm"
+    },
+    "precip_mm_anomaly_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "mm"
+    },
+    "precip_mm_anomaly_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "mm"
+    },
+    "season_cos": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "season_sin": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "shortwave_w_m2_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "W/m2"
+    },
+    "shortwave_w_m2_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "W/m2"
+    },
+    "shortwave_w_m2_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "W/m2"
+    },
+    "shortwave_w_m2_anomaly_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "W/m2"
+    },
+    "shortwave_w_m2_anomaly_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "W/m2"
+    },
+    "shortwave_w_m2_anomaly_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "W/m2"
+    },
+    "wind_from_cos_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "wind_from_cos_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "wind_from_cos_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "wind_from_sin_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "wind_from_sin_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "wind_from_sin_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "1"
+    },
+    "wind_m_s_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "m/s"
+    },
+    "wind_m_s_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "m/s"
+    },
+    "wind_m_s_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "m/s"
+    },
+    "wind_m_s_anomaly_168h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "m/s"
+    },
+    "wind_m_s_anomaly_24h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "m/s"
+    },
+    "wind_m_s_anomaly_72h": {
+      "availability_verified": false,
+      "role": "retrospective_feature",
+      "unit": "m/s"
+    }
+  },
+  "B_satellite_asof": {
+    "ndci": "dimensionless retrospective join respecting actual receipt",
+    "ndci_age_days": "days since acquisition",
+    "ndci_available_at": "provenance",
+    "ndci_observed_at": "provenance",
+    "ndci_scene_id": "provenance"
+  },
+  "C_ndci_observations": {
+    "area_m2": "source metadata",
+    "available_at": "source metadata",
+    "lat": "source metadata",
+    "lon": "source metadata",
+    "metric": "source metadata",
+    "observed_at": "source metadata",
+    "reservoir_id": "source metadata",
+    "scene_id": "source metadata",
+    "site_id": "source metadata",
+    "source": "source metadata",
+    "total_pixels": "source metadata",
+    "unit": "source metadata",
+    "valid_pixels": "source metadata",
+    "value": "source metadata"
+  },
+  "keys": {
+    "event_date": "date-only UTC midnight cutoff; join key, not predictor",
+    "site_id": "station A only"
+  },
+  "targets": {
+    "current_biomass_label_only": "label/diagnostic only, NEVER predictor",
+    "cutoff_utc": "metadata",
+    "split": "partition only",
+    "strict_operational_eligible": "false; metadata only",
+    "target_date": "exact t+7 calendar date",
+    "target_delta_t7": "t+7 minus t; requires both labels",
+    "target_t7": "published normalized M. flos-aquae at t+7; no imputation"
+  }
+}
