@@ -52,3 +52,18 @@ class ModelTests(unittest.TestCase):
     def test_threshold_change(self):
         self.cfg["ndci_increase"] = 0.2
         self.assertEqual(self.case(0.06, 0.0)[0]["status"], "routine")
+
+    def test_unknown_explains_limits(self):
+        self.cfg.update(max_observation_age_hours=48, max_pair_gap_hours=96)
+        for values, options, words in [
+            ((0.2,), {"age": 48}, ("устарел", "моложе 48 ч")),
+            ((0.0, 0.0), {"gap": 97}, ("97", "96 ч")),
+            ((0.0,), {}, ("второй", "другую дату")),
+            ((0.0, 0.0), {"gap": 1}, ("один день",)),
+            ((1.1,), {}, ("NDCI", "от −1 до 1")),
+        ]:
+            with self.subTest(values=values, options=options):
+                risk, _ = self.case(*values, **options)
+                self.assertEqual(risk["status"], "unknown")
+                for word in words:
+                    self.assertIn(word, " ".join(risk["reasons"]))

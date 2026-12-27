@@ -5,7 +5,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .engine import analyze, load_settings
+from .engine import analyze, load_settings, ui_payload
 from .validation import number
 
 HERE = Path(__file__).resolve().parent
@@ -24,11 +24,18 @@ def evaluate(row, changes=None):
         cfg[key] = value
     inputs = {key: row.get(key) for key in ("request", "weather", "water")}
     risk, diagnostics = analyze(**inputs, archive=True, settings=cfg)
-    return dict(inputs=inputs, settings=cfg, risk=risk, diagnostics=diagnostics)
+    return dict(inputs=inputs, settings=cfg, diagnostics=diagnostics,
+                **ui_payload(inputs["request"], risk, diagnostics))
 
 
-def catalog():
+def catalog(*, include_examples=False):
     items = []
+    if include_examples:
+        for name in ("biwa-team-v3", "kinneret-team-v3", "garda", "land-check-team-v3"):
+            path = ROOT / "examples" / f"AlgaDoc-{name}.json"
+            if path.is_file():
+                row = json.loads(path.read_text(encoding="utf-8-sig"))
+                items.append(dict(group="team", **evaluate(row)))
     for name in ("real", "checks", "demo"):
         for row in json.loads((ROOT / (name + ".json")).read_text(encoding="utf-8-sig")):
             items.append(dict(group=name, scenario=row.get("scenario"), **evaluate(row)))
@@ -57,7 +64,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed():
             return self.send_error(403)
         if self.path == "/catalog":
-            return self.respond(200, catalog())
+            return self.respond(200, catalog(include_examples=True))
         assets = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                   "/style.css": ("style.css", "text/css")}
         if self.path not in assets:

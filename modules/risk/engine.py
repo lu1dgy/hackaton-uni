@@ -26,7 +26,7 @@ def analyze(request, weather, water, *, archive=False, settings=None):
     limits = issues + forecast["issues"]
     status = "unknown"
     expiry = now
-    reasons = ["Недостаточно данных о воде."]
+    reasons = issues
     evidence = {}
     if samples:
         latest = samples[0]
@@ -36,7 +36,9 @@ def analyze(request, weather, water, *, archive=False, settings=None):
             expiry = end
         else:
             status, reasons, evidence = classify(samples, cfg)
-            if status != "unknown":
+            if status == "unknown":
+                reasons = issues + reasons
+            else:
                 expiry = validity(samples, cfg, end)
             limits.append("Пробные пороги NDCI для одного участка. Погода показана отдельно.")
     if mode == "simulation":
@@ -53,6 +55,16 @@ def analyze(request, weather, water, *, archive=False, settings=None):
     quality = assess_quality(forecast, samples, issues, cfg, mode)
     return risk, {"data_quality": quality, "weather": forecast, "water": samples, "review_needed": signal,
                   "evidence": evidence, "model": "demo" if mode == "simulation" else "ndci-screen-v1"}
+
+
+def ui_payload(request, risk, diagnostics):
+    """Привязка результата и качества одного расчёта к исходному запросу."""
+    return {"request": dict(request), "risk": risk, "data_quality": diagnostics["data_quality"]}
+
+
+def assessment(request, weather, water, *, archive=False, settings=None):
+    result, diagnostics = analyze(request, weather, water, archive=archive, settings=settings)
+    return ui_payload(request, result, diagnostics)
 
 
 def calculate_risk(request, weather, water, *, archive=False, settings=None) -> Risk:

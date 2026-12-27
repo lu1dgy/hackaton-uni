@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), pretty=o=>JSON.stringify(o,null,2);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const names={kinneret:'Кинерет',garda:'Гарда',tahoe:'Тахо',geneva:'Женевское',baikal:'Байкал',malawi:'Малави',titicaca:'Титикака',taupo:'Таупо',erie:'Эри','land-check':'Точка на суше',before:'Без изменений',alert:'Предупреждение',missing:'Нет наблюдений'};
+const names={'hydrolakes-1381':'Бива',kinneret:'Кинерет',garda:'Гарда',tahoe:'Тахо',geneva:'Женевское',baikal:'Байкал',malawi:'Малави',titicaca:'Титикака',taupo:'Таупо',erie:'Эри','land-check':'Точка на суше',before:'Без изменений',alert:'Предупреждение',missing:'Нет наблюдений'};
 const labels={priority:'Приоритет',watch:'Проверить',routine:'Без сигнала',unknown:'Нет оценки'};
 const quality={high:'Высокое',medium:'Среднее',low:'Низкое'};
 const metrics={air_temp_c:'Температура, °C',wind_m_s:'Ветер, м/с',precip_mm:'Осадки, мм',shortwave_w_m2:'Радиация, Вт/м²'};
@@ -10,7 +10,7 @@ let items=[],base,current,serial=0;
 const title=x=>names[x.scenario || x.inputs.request.reservoir_id]||x.inputs.request.reservoir_id;
 function nav(){
  const root=$('places');root.replaceChildren();
- for(const [id,label] of Object.entries({real:'ОЗЁРА',checks:'ПРОВЕРКА',demo:'СИМУЛЯЦИЯ'})){
+ for(const [id,label] of Object.entries({team:'КАЧЕСТВО · V3',real:'ОЗЁРА',checks:'ПРОВЕРКА',demo:'СИМУЛЯЦИЯ'})){
   const rows=items.filter(x=>x.group===id && (title(x)+' '+x.inputs.request.reservoir_id).toLowerCase().includes($('search').value.toLowerCase().trim()));
   if(!rows.length)continue;
   const h=document.createElement('h3');h.textContent=label;root.append(h);
@@ -55,14 +55,14 @@ function weather(){
  '<small>UTC · '+d.present_by_field[key]+' из '+d.expected_hours+' ч. '+(d.expected_hours>384?'Показаны первые 384 ч. ':'')+'Пропуски не соединяются.</small>';
 }
 function render(){
- const {inputs,risk,settings,diagnostics:d}=current,r=inputs.request,q=d.data_quality,w=d.weather;
+ const {request:r,risk,settings,diagnostics:d,data_quality:q}=current,w=d.weather;
  $('name').textContent=title(current);$('mode').textContent=risk.mode==='simulation'?'СИМУЛЯЦИЯ':'АРХИВ';
  $('meta').textContent=r.reservoir_id+'  ·  '+r.lat+', '+r.lon+'  ·  '+r.as_of+'  ·  '+r.horizon_hours+' ч';
  $('error').hidden=true;$('dirty').textContent='';
  const same=base===current;$('compare').hidden=same;
- $('compare').textContent='Тестовый расчёт относительно «'+title(base)+'»   ·   Статус: '+labels[base.risk.status]+' → '+labels[risk.status]+'   ·   Качество: '+quality[base.diagnostics.data_quality.level]+' → '+quality[q.level]+'   ·   Погода: '+base.diagnostics.data_quality.weather_coverage+'% → '+q.weather_coverage+'%';
+ $('compare').textContent='Тестовый расчёт относительно «'+title(base)+'»   ·   Статус: '+labels[base.risk.status]+' → '+labels[risk.status]+'   ·   Качество: '+quality[base.data_quality.level]+' → '+quality[q.level]+'   ·   Погода: '+base.data_quality.weather_coverage+'% → '+q.weather_coverage+'%';
  const stat=(label,value,note,cls='')=>'<div class="stat '+cls+'"><span>'+label+'</span><b>'+esc(value)+'</b><small>'+esc(note)+'</small></div>';
- $('stats').innerHTML=stat('Статус',labels[risk.status],risk.status,risk.status)+stat('Качество данных',quality[q.level],q.water_observations+' набл. воды')+
+ $('stats').innerHTML=stat('Статус',labels[risk.status],risk.status==='unknown'?risk.reasons[0]:risk.status,risk.status)+stat('Качество данных',quality[q.level],q.water_observations+' набл. воды')+
  stat('Полные часы',q.weather_coverage+'%',w.complete_hours+' из '+w.expected_hours+' ч')+
  stat('Возраст данных',q.latest_usable_age_hours===null?'—':q.latest_usable_age_hours+' ч','Последнее наблюдение');
  $('why').innerHTML=risk.reasons.map(s=>'<p>'+esc(s)+'</p>').join('')+'<small>'+esc(risk.action_id)+' · '+esc(d.model)+'</small>';
@@ -74,6 +74,7 @@ function render(){
  samples.map(x=>'<div class="line"><span>'+esc(x.observed_at.slice(0,10))+' · '+x.valid_pixels+'/'+settings.total_pixels+' пикс.</span><b>'+x.value+'</b></div>').join('');
  weather();
  $('fields').innerHTML=Object.entries(fields).map(([key,text])=>'<label>'+text+'<input required type="number" step="any" id="'+key+'" value="'+settings[key]+'"></label>').join('');
+ $('uiResponse').textContent=pretty({request:r,risk,data_quality:q});
  $('response').textContent=pretty({risk,diagnostics:d,settings});
 }
 function parse(){return JSON.parse($('json').value)}
@@ -109,8 +110,12 @@ $('file').onchange=async e=>{
  $('json').value=pretty(row);$('problem').textContent=''}catch(err){$('problem').textContent=err.message}
  e.target.value='';
 };
+function saveJson(filename,content){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+ a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('downloadUi').onclick=()=>saveJson('AlgaDoc-assessment.json',$('uiResponse').textContent);
 $('download').onclick=()=>{
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pretty({...current.inputs,settings:current.settings,risk:current.risk,diagnostics:current.diagnostics})],{type:'application/json'}));
- a.download='AlgaDoc-debug.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ saveJson('AlgaDoc-debug.json',pretty({...current.inputs,settings:current.settings,risk:current.risk,data_quality:current.data_quality,diagnostics:current.diagnostics}));
 };
 fetch('/catalog').then(r=>r.json()).then(data=>{items=data;choose(items[0])}).catch(e=>{$('error').hidden=false;$('error').textContent=e.message});

@@ -30,7 +30,6 @@ def classify(samples, cfg):
         reasons.append("Достигнут порог уровня." if high else "Достигнут порог роста.")
     elif rising is None:
         status = "unknown"
-        reasons.append("Для оценки изменения нужен второй пригодный снимок.")
     else:
         status = "routine"
         reasons.append("Ни один порог не достигнут.")

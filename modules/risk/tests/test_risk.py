@@ -68,7 +68,11 @@ class RiskTests(unittest.TestCase):
         one, two = self.a["observations"]
         one["valid_pixels"] = 19
         two["unit"] = "mg"
-        self.assertFalse(self.run_case()[1]["water"])
+        risk, info = self.run_case()
+        self.assertFalse(info["water"])
+        self.assertIn("19 из 25", risk["reasons"][0])
+        self.assertIn("минимум 20", risk["reasons"][0])
+        self.assertIn("единица измерения", risk["reasons"][1])
 
     def test_zero_and_missing(self):
         one, two = self.a["observations"]

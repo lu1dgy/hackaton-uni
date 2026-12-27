@@ -57,49 +57,95 @@ def weather_summary(block, now, end, settings):
             "present_by_field": counts, "issues": issues}
 
 
+def observation_issue(obs, settings, simulation):
+    if simulation and obs.get("metric") == "surface_change":
+        if obs.get("unit") != "category" or obs.get("value") not in ("no_change", "change_detected"):
+            return "В симуляции неверно указана категория изменения поверхности."
+        return None
+    if obs.get("metric") != "ndci":
+        return "В наблюдении нет показателя NDCI."
+    if obs.get("unit") != "1":
+        return "Для NDCI нужна единица измерения «1»."
+    if not number(obs.get("value")) or abs(obs["value"]) > 1:
+        return "Значение NDCI должно быть числом от −1 до 1."
+    pixels = obs.get("valid_pixels")
+    total = settings["total_pixels"]
+    minimum = settings["min_valid_pixels"]
+    if obs.get("total_pixels") != total:
+        return f"Для расчёта нужен участок из {total} пикселей."
+    if type(pixels) is not int or not 0 <= pixels <= total:
+        return f"Число пригодных пикселей должно быть целым от 0 до {total}."
+    if pixels < minimum:
+        return f"Пригодных пикселей только {pixels} из {total}. Нужно минимум {minimum}."
+    return None
+
+
 def water_summary(block, now, settings):
-    selected = {}
-    issues = []
+    if not block:
+        return [], ["Данные о воде не поступили. Одного прогноза погоды для оценки недостаточно."]
+    if not block.get("available_at"):
+        return [], ["Не указано, когда стали доступны данные о воде."]
     if not available(block, now):
-        return [], ["Наблюдения воды недоступны на момент оценки."]
-    limit = settings["max_observation_age_hours"]
-    for obs in block.get("observations") or []:
+        return [], ["Данные о воде стали доступны позже момента оценки."]
+    observations = block.get("observations") or []
+    if not observations:
+        issues = ["Нет пригодного наблюдения воды для выбранной точки."]
+        detail = block.get("limitation")
+        if isinstance(detail, str) and detail.strip():
+            issues.append(detail.strip())
+        return [], issues
+
+    selected = {}
+    rejected = []
+    same_day = False
+    for obs in observations:
         if "available_at" in obs and not available(obs, now):
+            rejected.append("Снимок стал доступен позже момента оценки." if obs.get("available_at")
+                            else "Не указано время доступности снимка.")
             continue
         if not obs.get("observed_at"):
+            rejected.append("У снимка не указано время съёмки.")
             continue
         t = timestamp(obs["observed_at"])
         if t > now:
+            rejected.append("Время съёмки позже момента оценки.")
             continue
-        if block.get("mode") == "simulation" and obs.get("metric") == "surface_change":
-            if obs.get("unit") != "category" or obs.get("value") not in ("no_change", "change_detected"):
-                continue
-        else:
-            pixels = obs.get("valid_pixels")
-            if (obs.get("metric") != "ndci" or obs.get("unit") != "1"
-                    or not number(obs.get("value")) or abs(obs["value"]) > 1 or type(pixels) is not int
-                    or obs.get("total_pixels") != settings["total_pixels"]
-                    or not settings["min_valid_pixels"] <= pixels <= settings["total_pixels"]):
-                continue
+        issue = observation_issue(obs, settings, block.get("mode") == "simulation")
+        if issue:
+            rejected.append(issue)
+            continue
         day = t.date()
+        if day in selected:
+            same_day = True
         if day not in selected or t > selected[day][0]:
             selected[day] = (t, obs)
+    rejected = list(dict.fromkeys(rejected))
+    if not selected:
+        return [], rejected
+
     samples = []
     for t, obs in sorted(selected.values(), reverse=True)[:2]:
         samples.append({"observed_at": obs["observed_at"], "metric": obs["metric"],
                         "value": obs["value"], "age_hours": round((now-t).total_seconds()/3600, 2),
                         "scene_id": obs.get("scene_id"), "valid_pixels": obs.get("valid_pixels")})
-    if not samples:
-        issues.append("Нет пригодного наблюдения воды.")
-    elif samples[0]["metric"] == "ndci":
-        latest = timestamp(samples[0]["observed_at"])
-        if limit is not None and now - latest >= timedelta(hours=limit):
-            return [], [f"Последний снимок устарел ({samples[0]['age_hours']} ч)."]
-        if len(samples) == 2:
-            gap = latest - timestamp(samples[1]["observed_at"])
-            if samples[1]["metric"] != "ndci" or gap > timedelta(hours=settings["max_pair_gap_hours"]):
-                samples.pop()
-                issues.append("Второе наблюдение не подходит для сравнения.")
-    if len(samples) == 1 and samples[0]["metric"] == "ndci":
-        issues.append("Доступен один снимок. Сравнение по датам невозможно.")
-    return samples, list(dict.fromkeys(issues))
+    if samples[0]["metric"] != "ndci":
+        return samples, []
+    latest = timestamp(samples[0]["observed_at"])
+    limit = settings["max_observation_age_hours"]
+    if limit is not None and now - latest >= timedelta(hours=limit):
+        age = samples[0]["age_hours"]
+        return [], [f"Последний пригодный снимок устарел. Ему {age} ч, нужен снимок моложе {limit:g} ч.",
+                    *rejected]
+    if len(samples) == 1:
+        issues = ["Для оценки изменения NDCI нужен второй пригодный снимок за другую дату."]
+        if same_day:
+            issues.append("Все пригодные снимки сделаны в один день по UTC.")
+        return samples, issues + rejected
+    gap = latest - timestamp(samples[1]["observed_at"])
+    max_gap = settings["max_pair_gap_hours"]
+    if samples[1]["metric"] != "ndci":
+        return samples[:1], ["На втором снимке нет NDCI для сравнения."]
+    if gap > timedelta(hours=max_gap):
+        hours = round(gap.total_seconds() / 3600, 2)
+        return samples[:1], [f"Между снимками {hours} ч. Для сравнения NDCI допустимо не более {max_gap:g} ч."]
+    return samples, []
