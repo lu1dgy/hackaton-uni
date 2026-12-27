@@ -59,18 +59,31 @@ function renderChecks(checks){
  const note=s=>'<small>'+esc(s)+'</small>';
  function entry(x){
   const lines=[];
+  let details='';
   if(x.lab)lines.push([x.lab.qualifier,x.lab.method,x.lab.lod!=null?'Предел обнаружения '+x.lab.lod+' '+(x.lab.unit||''):''].filter(Boolean).join(' · '));
   if(x.reference){
    const ref=x.reference;
    if(ref.code){
     lines.push('Справочник · '+ref.code+' · '+ref.scientific_name);
     if(ref.group)lines.push(ref.group+' · '+(ref.habitat||''));
-    if(ref.season_note)lines.push(ref.season_note);
-    if(ref.analyte_to_check)lines.push('Справочно, без результата анализа · '+ref.analyte_to_check);
+    if(ref.shape_ru)lines.push(ref.shape_ru);
+    const sections=[
+     ['Размеры и сезонность',ref.morphometry_context_ru,ref.season_note],
+     ['Анализы · справочно',ref.analyte_to_check,ref.toxicity_rule_ru,ref.lab_matrix_ru,ref.lab_methods_ru],
+     ['Фильтр · справочно',ref.filter_basis,ref.filter_retention_ru,ref.filter_operator_check_ru]
+    ];
+    for(const [title,...texts] of sections){
+     if(texts.some(Boolean))details+='<details><summary>'+title+'</summary>'+texts.filter(Boolean).map(note).join('')+'</details>';
+    }
+    if(ref.source_urls){
+     const links=Object.entries(ref.source_urls).filter(([,url])=>/^https?:\/\//i.test(url));
+     details+='<details><summary>Источники</summary>'+links.map(([id,url])=>
+      '<a target="_blank" rel="noopener noreferrer" href="'+esc(url).replaceAll('"','&quot;')+'">'+esc(id)+'</a>').join(' · ')+'</details>';
+    }
    }
-   const fields={cell_diameter_um:'Клетка',colony_diameter_um:'Колония',filament_width_um:'Ширина нити',filament_length_um:'Длина нити'};
+   const fields={cell_diameter_um:'Диаметр клетки',cell_length_um:'Длина клетки',cell_width_um:'Поперечник клетки',colony_diameter_um:'Диаметр колонии',filament_width_um:'Ширина нити',filament_length_um:'Длина нити'};
    for(const [k,label] of Object.entries(fields))if(x.reference[k])lines.push(label+' · '+x.reference[k]+' мкм (справочно)');
-   if(x.reference.source_url)lines.push(x.reference.source_url);
+   if(ref.source_url&&!ref.source_urls)lines.push(ref.source_url);
   }
   if(x.filter_id){
    if(x.drop_change!=null)lines.push('К обычной смене '+(x.drop_change>0?'+':'')+x.drop_change+' '+x.unit+' при '+x.flow_m3h+' м³/ч');
@@ -79,7 +92,7 @@ function renderChecks(checks){
   }
   return '<div class="reading"><strong>'+esc(x.reason)+'</strong>'+lines.map(note).join('')+
    note([x.source||'Источник не указан',x.date,dates[x.validity]].filter(Boolean).join(' · '))+
-   note(x.limitation)+'<p>'+esc(x.action)+'</p></div>';
+   note(x.limitation)+'<p>'+esc(x.action)+'</p>'+details+'</div>';
  }
  $('operator').innerHTML=Object.entries({species:'Вид в пробе',toxins:'Анализ на токсины',filter:'Нагрузка на фильтр'}).map(([key,title])=>{
   const x=checks[key], alert=x.status==='inspect'||x.results?.some(r=>r.status==='measured'&&r.validity==='current');

@@ -23,7 +23,8 @@ def species(rows, catalog):
     key = row.get("taxon_id")
     if catalog is None:
         catalog = load_catalog()
-    ref = next((r for r in catalog if key and key in (r.get("taxon_id"), r.get("code"))), None)
+    ref = next((r for r in catalog if key and key in (
+        r.get("taxon_id"), r.get("code"), r.get("legacy_id"))), None)
     depth = row.get("depth_m")
     place = row.get("location") or row["site_id"]
     reason = f"{row['original_name']} · {row['method']} · {place} · " + (

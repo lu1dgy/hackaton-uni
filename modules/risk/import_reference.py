@@ -7,6 +7,41 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 DEST = Path(__file__).with_name("species.json")
+DIMENSIONS = ("cell_diameter", "cell_length", "cell_width", "colony_diameter",
+              "filament_width", "filament_length")
+
+
+def from_export(records, sources):
+    cards = {r["B"]: r for r in records("Виды", "Таксон")}
+    result = []
+    table = records("Выгрузка", "scientific_name", include_header=True)
+    headers = next(table)
+    for data in table:
+        row = {name: data.get(col) or None for col, name in headers.items()}
+        card = cards.pop(row["code"])
+        if card["C"] != row["scientific_name"]:
+            raise ValueError(f"Название не совпадает для {row['code']}")
+        for dim, col in zip(DIMENSIONS, "GHIJKL"):
+            for bound in ("min", "max"):
+                key = f"{dim}_{bound}_um"
+                if row[key] is not None:
+                    row[key] = float(row[key])
+            if row[dim + "_status"] not in ("not_applicable", "no_data"):
+                row[dim + "_um"] = card[col].split(" [")[0]
+        codes = list(dict.fromkeys(code.strip() for field in (
+            "size_source_ids", "regional_source_ids", "lab_source_ids",
+            "filter_source_ids", "legacy_source_ids")
+            for code in (row[field] or "").split(",") if code.strip()))
+        row.update(legacy_id=re.sub(r"[^a-z0-9]+", "-", card["C"].lower()).strip("-"),
+                   group=card["E"], rank_note=card["D"], habitat=card["P"],
+                   season_note=card["T"], features=card["X"], analyte_to_check=card["Z"],
+                   filter_basis=card["AF"], source_codes=codes,
+                   source_urls={code: sources[code] for code in codes},
+                   source_url=sources[codes[0]])
+        result.append(row)
+    if cards:
+        raise ValueError(f"В выгрузке отсутствуют записи {list(cards)}")
+    return result
 
 
 def read_reference(path):
@@ -20,7 +55,7 @@ def read_reference(path):
         sheets = {s.get("name"): links[s.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")]
                   for s in xml("xl/workbook.xml").findall(".//{*}sheet")}
 
-        def records(name, heading):
+        def records(name, heading, include_header=False):
             target = sheets[name]
             table = xml(target.lstrip("/") if target.startswith("/") else "xl/" + target)
             started = False
@@ -33,16 +68,19 @@ def read_reference(path):
                     elif c.get("t") == "s":
                         value = shared[int(value)]
                     data[c.get("r").rstrip("0123456789")] = value.strip()
-                if data.get("B") == "Код" and data.get("C") == heading:
+                if data.get("B") in ("Код", "code") and data.get("C") == heading:
                     started = True
+                    if include_header:
+                        yield data
                 elif started and data.get("B"):
                     yield data
             if not started:
                 raise ValueError(f"Проверьте заголовки листа {name}")
 
         sources = {r["B"]: r["G"] for r in records("Источники", "Тип")}
-        result = []
-        for row in records("Виды", "Таксон"):
+        updated = "Выгрузка" in sheets
+        result = from_export(records, sources) if updated else []
+        for row in (() if updated else records("Виды", "Таксон")):
             name = row["C"]
             key = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
             codes = [s.strip() for s in row["N"].split(",")]

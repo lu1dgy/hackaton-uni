@@ -40,3 +40,5 @@ dialog{width:min(800px,94vw);border:none;border-radius:15px;padding:24px;color:i
 .check.attention{border-top-color:#ba660b;background:#fff9ed}
 .check>b{font-size:16px}.reading{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .reading small{display:block;margin:5px 0;color:#496273}.reading p{margin:10px 0 0;color:#095e58}
+.reading details{padding:8px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font-size:13px}
+.reading details:first-of-type{margin-top:10px}.reading summary,.reading a{color:#095e58}

@@ -21,7 +21,7 @@ response["operator_checks"] = operator_checks(inputs["request"], **inputs["opera
 
 ## Проверка
 
-`python -B -m unittest discover -s modules/risk/tests` — 59 тестов прошли. Четыре карточки проверены в Chrome. Для повторной генерации AlgaDoc-checks.json выполните `python -B -m modules.risk.operator_demo`. Глобус команды и живые журналы в комплект не входят.
+`python -B -m unittest discover -s modules/risk/tests` — 61 тест прошёл. Четыре карточки проверены в Chrome. Для повторной генерации AlgaDoc-checks.json выполните `python -B -m modules.risk.operator_demo`. Глобус команды и живые журналы в комплект не входят.
 
 ## Кинерет, станция A · 2020 год
 
@@ -35,4 +35,6 @@ response["operator_checks"] = operator_checks(inputs["request"], **inputs["opera
 
 ## Справочник Максима
 
-Откройте C01 в разделе «Полив». Проба учебная. Данные из листа «Виды» подключаются по taxon_id или коду записи, например microcystis-aeruginosa или C01. Передайте catalog=None для встроенного справочника, собственный список для замены или [] для отключения. Справочник не заменяет пробу, анализ или журнал. Обновление из исходного файла выполняется командой `python -B -m modules.risk.import_reference "AlgaDoc_Bloom_Reference.xlsx"`.
+Откройте C01 в разделе «Полив». Проба учебная. Данные из листа «Виды» подключаются по taxon_id или коду записи, например microcystis-aeruginosa или C01. Передайте catalog=None для встроенного справочника, собственный список для замены или [] для отключения. Справочник не заменяет пробу, анализ или журнал. Обновление из исходного файла выполняется командой `python -B -m modules.risk.import_reference "AlgaDoc_Bloom_Reference (2).xlsx"`.
+
+Новая версия использует лист «Выгрузка». Поле taxon_id содержит код из книги, legacy_id сохраняет старый ключ. Размеры в мкм используют отдельные поля min_um, max_um и status для каждого измерения. Пропуск остаётся null. В карточке видны исходные оговорки о диапазонах и доступна справка по анализам, фильтру и источникам. Эти сведения не меняют статусы оператора.
