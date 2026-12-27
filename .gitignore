@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 data/weather/*.json
 data/weather/*.tmp
+
+data/weather/
+
+weather_live_results.json

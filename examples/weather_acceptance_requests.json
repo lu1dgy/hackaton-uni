@@ -1,0 +1,79 @@
+[
+  {
+    "reservoir_id": "kinneret",
+    "lat": 32.82,
+    "lon": 35.59,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "garda",
+    "lat": 45.66,
+    "lon": 10.69,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "tahoe",
+    "lat": 39.095,
+    "lon": -120.04,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "geneva",
+    "lat": 46.45,
+    "lon": 6.57,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "baikal",
+    "lat": 53.5,
+    "lon": 108,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "malawi",
+    "lat": -12.04,
+    "lon": 34.5,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "titicaca",
+    "lat": -15.85,
+    "lon": -69.34,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "taupo",
+    "lat": -38.8,
+    "lon": 175.9,
+    "as_of": "2026-12-27T09:00:00Z",
+    "horizon_hours": 24
+  },
+  {
+    "reservoir_id": "erie",
+    "lat": 42.21,
+    "lon": -81.2,
+    "horizon_hours": 6,
+    "as_of": "2026-12-27T16:18:43Z"
+  },
+  {
+    "reservoir_id": "land-check",
+    "lat": 31.25,
+    "lon": 34.8,
+    "horizon_hours": 6,
+    "as_of": "2026-12-27T16:18:41Z"
+  },
+  {
+    "reservoir_id": "new-point",
+    "lat": 43.5,
+    "lon": -87.0,
+    "as_of": "2026-12-27T16:18:00Z",
+    "horizon_hours": 24
+  }
+]

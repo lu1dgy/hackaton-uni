@@ -1,0 +1,61 @@
+{
+  "request": {
+    "reservoir_id": "erie",
+    "lat": 42.21,
+    "lon": -81.2,
+    "as_of": "2026-12-27T16:18:43Z",
+    "horizon_hours": 6
+  },
+  "weather": {
+    "mode": "archive",
+    "source": "Open-Meteo",
+    "available_at": "2026-12-27T16:18:43Z",
+    "issued_at": null,
+    "forecast": [
+      {
+        "for_time": "2026-12-27T17:00:00Z",
+        "air_temp_c": 4.1,
+        "wind_m_s": 3.0,
+        "precip_mm": 0.0,
+        "shortwave_w_m2": 139.0
+      },
+      {
+        "for_time": "2026-12-27T18:00:00Z",
+        "air_temp_c": 4.1,
+        "wind_m_s": 4.27,
+        "precip_mm": 0.0,
+        "shortwave_w_m2": 262.0
+      },
+      {
+        "for_time": "2026-12-27T19:00:00Z",
+        "air_temp_c": 4.3,
+        "wind_m_s": 4.48,
+        "precip_mm": 0.0,
+        "shortwave_w_m2": 238.0
+      },
+      {
+        "for_time": "2026-12-27T20:00:00Z",
+        "air_temp_c": 4.4,
+        "wind_m_s": 5.59,
+        "precip_mm": 0.0,
+        "shortwave_w_m2": 152.0
+      },
+      {
+        "for_time": "2026-12-27T21:00:00Z",
+        "air_temp_c": 4.6,
+        "wind_m_s": 6.01,
+        "precip_mm": 0.0,
+        "shortwave_w_m2": 53.0
+      },
+      {
+        "for_time": "2026-12-27T22:00:00Z",
+        "air_temp_c": 4.8,
+        "wind_m_s": 6.82,
+        "precip_mm": 0.0,
+        "shortwave_w_m2": 17.0
+      }
+    ],
+    "observations": [],
+    "limitation": "Сохранённый снимок от 2026-12-27T16:18:43Z."
+  }
+}

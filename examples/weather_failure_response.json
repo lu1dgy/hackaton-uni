@@ -1,0 +1,18 @@
+{
+  "request": {
+    "reservoir_id": "erie",
+    "lat": 42.21,
+    "lon": -81.2,
+    "as_of": "2026-12-27T18:23:54Z",
+    "horizon_hours": 6
+  },
+  "weather": {
+    "mode": "live",
+    "source": "Open-Meteo",
+    "available_at": "2026-12-27T18:23:54Z",
+    "issued_at": null,
+    "forecast": [],
+    "observations": [],
+    "limitation": "Прогноз Open-Meteo недоступен (Open-Meteo connection failed: URLError). Прогноз погоды; наблюдений метеостанций нет. Не измерение качества воды или токсинов."
+  }
+}
