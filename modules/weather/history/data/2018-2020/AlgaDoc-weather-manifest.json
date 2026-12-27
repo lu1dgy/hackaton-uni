@@ -1,0 +1,61 @@
+{
+  "source_type": "reanalysis",
+  "site": {
+    "reservoir_id": "kinneret",
+    "site_id": "kinneret-tal-a",
+    "lat": 32.82058,
+    "lon": 35.58735
+  },
+  "start": "2018-01-01",
+  "end": "2020-12-31",
+  "expected_hours": 26304,
+  "positions": 26304,
+  "warmup_hours": 168,
+  "missing_by_field": {
+    "air_temp_c": 0,
+    "wind_m_s": 0,
+    "wind_from_deg": 0,
+    "precip_mm": 0,
+    "shortwave_w_m2": 0
+  },
+  "missing_all_fields": 0,
+  "duplicates": 0,
+  "requests": [
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.82058&longitude=35.58735&start_date=2017-12-25&end_date=2018-12-31&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Cshortwave_radiation&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&timezone=GMT&models=era5",
+      "retrieved_at": "2026-12-27T19:11:04.294622Z",
+      "source_type": "reanalysis",
+      "payload_sha256": "49e783c7e1ce4026ad4e74507910b4dfa1bb70369ef9f6183f445e2c2f8e5732",
+      "start": "2017-12-25",
+      "end": "2018-12-31",
+      "expected_hours": 8928,
+      "received_hours": 8928,
+      "cell_lat": 32.75,
+      "cell_lon": 35.5
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.82058&longitude=35.58735&start_date=2019-01-01&end_date=2019-12-31&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Cshortwave_radiation&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&timezone=GMT&models=era5",
+      "retrieved_at": "2026-12-27T19:11:03.876758Z",
+      "source_type": "reanalysis",
+      "payload_sha256": "3d5d57f55542c5c516d4975682aab2e6c969d7b2577e8c9dcd90331d815c0e11",
+      "start": "2019-01-01",
+      "end": "2019-12-31",
+      "expected_hours": 8760,
+      "received_hours": 8760,
+      "cell_lat": 32.75,
+      "cell_lon": 35.5
+    },
+    {
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.82058&longitude=35.58735&start_date=2020-01-01&end_date=2020-12-31&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cprecipitation%2Cshortwave_radiation&wind_speed_unit=ms&temperature_unit=celsius&precipitation_unit=mm&cell_selection=nearest&timezone=GMT&models=era5",
+      "retrieved_at": "2026-12-27T19:11:08.816978Z",
+      "source_type": "reanalysis",
+      "payload_sha256": "b1d953cde37448a0a4edb3504912b886eaf4af1156c91575006d0c1b298b4df4",
+      "start": "2020-01-01",
+      "end": "2020-12-31",
+      "expected_hours": 8784,
+      "received_hours": 8784,
+      "cell_lat": 32.75,
+      "cell_lon": 35.5
+    }
+  ]
+}

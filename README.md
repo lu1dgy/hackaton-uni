@@ -7,6 +7,8 @@ Russian integration notes: [HANDOFF_RU.md](HANDOFF_RU.md).
 **V3 outage/recovery acceptance and server integration:** [HANDOFF_V3_RU.md](HANDOFF_V3_RU.md);
 three controlled risk inputs and observed diagnostics in [examples/weather_v3_ilya](examples/weather_v3_ilya).
 
+**Historical ERA5 (station A, IOLR):** [runbook, tables and checks](modules/weather/history/README_RU.md).
+
 ## Quick start
 
 From the repository root:
