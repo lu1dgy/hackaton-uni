@@ -1,0 +1,159 @@
+[
+  {
+    "request": {
+      "reservoir_id": "erie",
+      "lat": 42.21,
+      "lon": -81.2,
+      "horizon_hours": 6,
+      "as_of": "2026-12-27T16:18:43Z"
+    },
+    "weather": {
+      "mode": "live",
+      "source": "Open-Meteo",
+      "available_at": "2026-12-27T16:18:43Z",
+      "issued_at": null,
+      "forecast": [
+        {
+          "for_time": "2026-12-27T17:00:00Z",
+          "air_temp_c": 4.1,
+          "wind_m_s": 3.0,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 139.0
+        },
+        {
+          "for_time": "2026-12-27T18:00:00Z",
+          "air_temp_c": 4.1,
+          "wind_m_s": 4.27,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 262.0
+        },
+        {
+          "for_time": "2026-12-27T19:00:00Z",
+          "air_temp_c": 4.3,
+          "wind_m_s": 4.48,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 238.0
+        },
+        {
+          "for_time": "2026-12-27T20:00:00Z",
+          "air_temp_c": 4.4,
+          "wind_m_s": 5.59,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 152.0
+        },
+        {
+          "for_time": "2026-12-27T21:00:00Z",
+          "air_temp_c": 4.6,
+          "wind_m_s": 6.01,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 53.0
+        },
+        {
+          "for_time": "2026-12-27T22:00:00Z",
+          "air_temp_c": 4.8,
+          "wind_m_s": 6.82,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 17.0
+        }
+      ],
+      "observations": [],
+      "limitation": ""
+    },
+    "water": {
+      "mode": "live",
+      "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+      "available_at": "2026-12-27T16:18:42Z",
+      "observations": [
+        {
+          "observed_at": "2026-12-21T16:21:48.781000Z",
+          "metric": "ndci",
+          "value": -0.27866,
+          "unit": "1",
+          "valid_pixels": 25,
+          "total_pixels": 25,
+          "scene_id": "S2C_T17TMG_20261221T161704_L2A",
+          "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T17TMG_20261221T161704_L2A"
+        },
+        {
+          "observed_at": "2026-12-16T16:21:49.335000Z",
+          "metric": "ndci",
+          "value": -0.1938,
+          "unit": "1",
+          "valid_pixels": 25,
+          "total_pixels": 25,
+          "scene_id": "S2B_T17TMG_20261216T161701_L2A",
+          "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T17TMG_20261216T161701_L2A"
+        }
+      ],
+      "limitation": "NDCI, медиана на участке 100 × 100 м у точки. Не характеризует весь водоём и не подтверждает цветение."
+    }
+  },
+  {
+    "request": {
+      "reservoir_id": "land-check",
+      "lat": 31.25,
+      "lon": 34.8,
+      "horizon_hours": 6,
+      "as_of": "2026-12-27T16:18:41Z"
+    },
+    "weather": {
+      "mode": "live",
+      "source": "Open-Meteo",
+      "available_at": "2026-12-27T16:18:41Z",
+      "issued_at": null,
+      "forecast": [
+        {
+          "for_time": "2026-12-27T17:00:00Z",
+          "air_temp_c": 13.6,
+          "wind_m_s": 1.44,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        {
+          "for_time": "2026-12-27T18:00:00Z",
+          "air_temp_c": 12.7,
+          "wind_m_s": 0.32,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        {
+          "for_time": "2026-12-27T19:00:00Z",
+          "air_temp_c": 11.9,
+          "wind_m_s": 0.86,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        {
+          "for_time": "2026-12-27T20:00:00Z",
+          "air_temp_c": 10.6,
+          "wind_m_s": 1.36,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        {
+          "for_time": "2026-12-27T21:00:00Z",
+          "air_temp_c": 10.5,
+          "wind_m_s": 1.41,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        {
+          "for_time": "2026-12-27T22:00:00Z",
+          "air_temp_c": 11.2,
+          "wind_m_s": 1.64,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        }
+      ],
+      "observations": [],
+      "limitation": ""
+    },
+    "water": {
+      "mode": "live",
+      "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+      "available_at": "2026-12-27T16:18:41Z",
+      "observations": [],
+      "limitation": "За 45 дней не найден пригодный участок воды в доступных снимках."
+    }
+  }
+]
