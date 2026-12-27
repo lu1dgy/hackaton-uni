@@ -1,0 +1,42 @@
+{
+  "source": "ERA5 retrospective reanalysis + normalized IOLR biomass",
+  "site": {
+    "reservoir_id": "kinneret",
+    "site_id": "kinneret-tal-a",
+    "lat": 32.82058,
+    "lon": 35.58735
+  },
+  "input_csv_sha256": "4a95a057445d3983da279c286182eebc18d5f8bfb0c49740943b32baa0017ac3",
+  "iolr_sha256": "b92d0c30c9f834e14a945093489b4eb24f7ce0263f5d00207fcf73e3bd9572fc",
+  "canonical_sha256": "bee5a58bdd801179ef5488aea4af8790de49d2b366cb9d91fc7bf3ef5537318a",
+  "scheduled_dates": 1096,
+  "weather_positions_with_warmup": 184272,
+  "labels": {
+    "biomass_normalized": 659,
+    "delta_from_previous_week": 399,
+    "next_week_biomass_normalized": 659,
+    "delta_to_next_week": 399
+  },
+  "exact_week_pair_spearman": 0.5158708311798806,
+  "comparison": {
+    "windows": 3288,
+    "metric_and_reference_checks": 29592,
+    "max_abs_unrounded_vs_csv": 4.999870384381211e-07
+  },
+  "association_rows": 120,
+  "current_biomass_sensitivity_rows": 60,
+  "minimum_prior_years_for_anomaly": 3,
+  "bootstrap_seed": 20261227,
+  "bootstrap_replicates": 1000,
+  "weather_complete_windows": 3288,
+  "versions": {
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.0"
+  },
+  "limitations": [
+    "Historical availability of ERA5 and IOLR labels not verified",
+    "No imputed target or future weather",
+    "Descriptive associations only; no causal inference, no model training or out-of-sample performance"
+  ]
+}

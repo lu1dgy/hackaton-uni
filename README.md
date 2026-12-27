@@ -8,6 +8,7 @@ Russian integration notes: [HANDOFF_RU.md](HANDOFF_RU.md).
 three controlled risk inputs and observed diagnostics in [examples/weather_v3_ilya](examples/weather_v3_ilya).
 
 **Historical ERA5 (station A, IOLR):** [runbook, tables and checks](modules/weather/history/README_RU.md).
+**Historical analysis 2000–2020:** [research report, reproducible commands and results](modules/weather/history_analysis/REPORT_RU.md).
 
 ## Quick start
 

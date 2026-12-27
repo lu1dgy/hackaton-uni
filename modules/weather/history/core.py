@@ -219,61 +219,32 @@ def window(index,event,hours):
     result={"site_id":SITE["site_id"],"event":event["event"],"event_source":event["event_source"],
             "cutoff_utc":stamp(cutoff),"window_start_utc":stamp(start),"window_hours":hours,
             "biomass_normalized":event.get("biomass_normalized")}
-    incomplete=False
+    from .window_math import aggregate
+    agg=aggregate(rows,hours)
     for field,metric in METRICS.items():
-        vals=[r[field] for r in rows if r.get(field) is not None]
-        result[field+"_filled_hours"]=len(vals)
+        result[field+"_filled_hours"]=agg["present_by_field"][field]
         if field=="wind_from_deg":
-            # Wind-speed-weighted average of meteorological FROM vectors.
-            vectors=[(math.radians(r[field]),r["wind_m_s"]) for r in rows
-                     if r.get(field) is not None and r.get("wind_m_s") is not None and r["wind_m_s"]>CALM]
-            result["wind_vector_hours"]=len(vectors)
-            x=sum(v*math.sin(a) for a,v in vectors); y=sum(v*math.cos(a) for a,v in vectors)
-            speed_sum=sum(v for _,v in vectors)
-            value=(math.degrees(math.atan2(x,y))%360) if vectors and math.hypot(x,y)>CALM*speed_sum else None
-            if value is not None and abs(value-360)<1e-9: value=0.0
-            # Missing direction on a calm hour is acceptable, but missing wind speed
-            # or direction on a moving hour means incomplete vector coverage.
-            complete=all(r.get("wind_m_s") is not None and
-                         (r["wind_m_s"]<=CALM or r.get(field) is not None) for r in rows)
-            if not complete: value=None
-            incomplete |= not complete
-            direction_complete=complete
-        else:
-            complete=len(vals)==hours
-            value=(sum(vals) if field=="precip_mm" else statistics.fmean(vals)) if complete else None
-            incomplete |= not complete
+            result["wind_vector_hours"]=agg["moving_vector_hours"]
+        value=agg["summary"][field]
         result[metric]=round(value,6) if value is not None else None
-    result["quality"]="incomplete" if incomplete else "complete"
-    result["direction_quality"]="missing" if not direction_complete else (
-        "undefined_or_missing" if result["mean_wind_from_deg"] is None else "defined")
+    status=agg["status_by_field"]
+    result["quality"]="incomplete" if "missing" in status.values() else "complete"
+    result["direction_quality"]="missing" if status["wind_from_deg"]=="missing" else (
+        "undefined_or_missing" if status["wind_from_deg"]=="undefined_resultant" else "defined")
     return result
 
 
 def climatology(index,event,hours,years_start,monthly_cache=None):
-    """Median of prior-year monthly median daily-cutoff windows; equal year weight."""
-    cutoff=event["cutoff"]
+    """Canonical shared seasonal reference, with strict complete-month policy."""
+    from .window_math import prior_reference
+    cutoff=event["cutoff"].astimezone(UTC).replace(minute=0,second=0,microsecond=0)
+    def get_window(end,h):
+        w=window(index,{"event":str(end),"event_source":"climatology","cutoff":end},h)
+        return {field:w[metric] for field,metric in METRICS.items()}
+    reference=prior_reference(get_window,cutoff,hours,years_start,{} if monthly_cache is None else monthly_cache)
     result={}
-    # For each earlier year, calculate all complete daily-cutoff windows in
-    # the same calendar month; then one median per year per scalar metric.
-    by={key:[] for key in METRICS.values() if key!="mean_wind_from_deg"}
-    import calendar
-    monthly_cache={} if monthly_cache is None else monthly_cache
-    for year in range(years_start,cutoff.year):
-        key=(year,cutoff.month,hours)
-        if key not in monthly_cache:
-            year_values={metric:[] for metric in by}
-            days=calendar.monthrange(year,cutoff.month)[1]
-            for day in range(1,days+1):
-                t=midnight(date(year,cutoff.month,day))
-                w=window(index,{"event":str(t.date()),"event_source":"climatology","cutoff":t},hours)
-                for metric in by:
-                    if w[metric] is not None: year_values[metric].append(w[metric])
-            monthly_cache[key]={metric:statistics.median(values) for metric,values in year_values.items()
-                                if len(values)==days}
-        for metric,value in monthly_cache[key].items():
-            by[metric].append(value)
-    for key,values in by.items():
-        result[key+"_prior_years"]=len(values)
-        result[key+"_prior_month_median"]=statistics.median(values) if values else None
+    for field,r in reference.items():
+        metric=METRICS[field]
+        result[metric+"_prior_years"]=r["comparison_years"]
+        result[metric+"_prior_month_median"]=r["reference_median"]
     return result

@@ -60,7 +60,7 @@ def make_windows(weather,iolr,output,*,start,end,comparison_start=None,events_fi
         for hrs in WINDOWS:
             r=window(idx,event,hrs)
             if comparison_start is not None:
-                key=(event["cutoff"].year,event["cutoff"].month,hrs)
+                key=(event["cutoff"].year,event["cutoff"].month,event["cutoff"].hour,hrs)
                 if key not in climate_cache:
                     climate_cache[key]=climatology(idx,event,hrs,comparison_start,monthly_cache)
                 r.update(climate_cache[key])
