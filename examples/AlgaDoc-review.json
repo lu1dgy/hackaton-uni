@@ -298,6 +298,7 @@
           "normal_shift": true
         },
         "normal_drop": 0.2,
+        "drop_change": 0.0,
         "pressure_washes_per_1000m3": 0.0
       }
     }

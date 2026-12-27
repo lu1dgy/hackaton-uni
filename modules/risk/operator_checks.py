@@ -36,7 +36,11 @@ def toxins(rows, now):
     results = {}
     for row in rows:
         key = row.get("analyte"), row.get("fraction")
-        if not all(key) or key in results:
+        if not all(key):
+            continue
+        period = freshness(row, now)
+        slot = (*key, period)
+        if slot in results:
             continue
         status = row.get("result")
         if status == "measured" and number(row.get("value")) and row.get("unit"):
@@ -45,9 +49,8 @@ def toxins(rows, now):
             label, detail = "Below detection limit", "Ниже предела обнаружения"
         else:
             status, label, detail = "missing", "No result", "Нет результата"
-        period = freshness(row, now)
         reason = " · ".join((*key, detail))
-        results[key] = block(row, status, label, reason,
+        results[slot] = block(row, status, label, reason,
                              "Результат относится к пробе. Вывода о безопасности нет.",
                              "Запросить актуальный анализ." if period != "current" or status == "missing"
                              else "Сверить результат с местным регламентом.",
@@ -91,11 +94,13 @@ def filter_load(rows, now):
         status, label, action = "logged", "Filter log", "Сверить с регламентом узла."
     else:
         status, label, action = "unknown", "Load unknown", "Уточнить показания."
+    normal = pressure(baseline) if baseline else None
+    change = round(dp - normal, 6) if dp is not None and normal is not None else None
     return block(row, status, label, cause or ("Нагрузка неизвестна" if status == "unknown"
                  else "Показания журнала"), "Причина засора неизвестна.", action,
                  filter_id=row["filter_id"], validity=period, pressure_drop=dp,
                  unit=row.get("unit"), flow_m3h=flow, baseline=baseline,
-                 normal_drop=pressure(baseline) if baseline else None,
+                 normal_drop=normal, drop_change=change,
                  pressure_washes_per_1000m3=rate)
 
 

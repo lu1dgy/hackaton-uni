@@ -66,6 +66,7 @@ function renderChecks(checks){
    if(x.reference.source_url)lines.push(x.reference.source_url);
   }
   if(x.filter_id){
+   if(x.drop_change!=null)lines.push('К обычной смене '+(x.drop_change>0?'+':'')+x.drop_change+' '+x.unit+' при '+x.flow_m3h+' м³/ч');
    lines.push(x.filter_id+' · ΔP '+(x.pressure_drop==null?'—':x.pressure_drop+' '+x.unit)+' · обычная смена '+(x.normal_drop==null?'—':x.normal_drop+' '+x.unit));
    lines.push('Промывки по ΔP на 1 000 м³ · '+(x.pressure_washes_per_1000m3??'—'));
   }
@@ -74,7 +75,7 @@ function renderChecks(checks){
    note(x.limitation)+'<p>'+esc(x.action)+'</p></div>';
  }
  $('operator').innerHTML=Object.entries({species:'Вид в пробе',toxins:'Анализ на токсины',filter:'Нагрузка на фильтр'}).map(([key,title])=>{
-  const x=checks[key], alert=['inspect','measured'].includes(x.status);
+  const x=checks[key], alert=x.status==='inspect'||x.results?.some(r=>r.status==='measured'&&r.validity==='current');
   return '<article class="check'+(alert?' attention':'')+'"><b>'+title+'</b>'+
    (x.results?.length?x.results:[x]).map(entry).join('')+'</article>';
  }).join('');

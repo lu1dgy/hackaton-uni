@@ -43,6 +43,7 @@ class OperatorTests(unittest.TestCase):
         out = self.cases[3]["output"]
         self.assertEqual(out["risk"]["status"], "routine")
         f = out["operator_checks"]["filter"]
+        self.assertEqual(f["drop_change"], 0.6)
         self.assertEqual((f["status"], f["pressure_drop"], f["normal_drop"],
                           f["pressure_washes_per_1000m3"]), ("inspect", 0.8, 0.2, 2))
 
@@ -56,6 +57,32 @@ class OperatorTests(unittest.TestCase):
                 rows.insert(0, dict(rows[-1], source="other", **change))
                 self.assertEqual(before, self.checks())
                 rows.pop(0)
+
+    def test_same_analyte_history(self):
+        labs = self.op["lab_results"]
+        labs.append(dict(labs[0], observed_at="2026-12-25T00:00:00Z",
+                         valid_until="2026-12-26T00:00:00Z", result="measured", value=0.4))
+        result = self.checks()["toxins"]
+        self.assertEqual(result["status"], "below_lod")
+        self.assertEqual([r["validity"] for r in result["results"]], ["current", "expired"])
+
+    def test_operator_rule(self):
+        row = self.op["filter_log"][-1]
+        row["operator_inspect"] = True
+        self.assertEqual(self.checks()["filter"]["status"], "inspect")
+        row.pop("valid_until")
+        self.assertEqual(self.checks()["filter"]["status"], "dated_alert")
+
+    def test_all_cases_reject_unrelated_evidence(self):
+        from copy import deepcopy
+        for case in self.cases:
+            inputs = deepcopy(case["inputs"])
+            for key in ("samples", "lab_results", "filter_log"):
+                record = self.op[key][-1]
+                inputs["operator"][key].extend([
+                    dict(record, available_at="2027-01-01T00:00:00Z", source="future"),
+                    dict(record, site_id="other", source="elsewhere")])
+            self.assertEqual(evaluate(inputs)["operator_checks"], case["output"]["operator_checks"])
 
     def test_node(self):
         self.inputs["request"]["filter_id"] = "F2"
