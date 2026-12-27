@@ -1,6 +1,6 @@
 ﻿# AlgaDoc · Карточка перед поливом
 
-Распакуйте архив и запустите debug_panel.cmd или выполните из корня проекта `python -B -m modules.risk.dashboard`. Первый экран показывает «Осмотр фильтра». В меню «Полив» доступны все четыре симуляции из AlgaDoc-checks.json. Кнопка «Изменить вход» принимает объект inputs одного примера.
+Распакуйте архив и запустите debug_panel.cmd или выполните из корня проекта `python -B -m modules.risk.dashboard`. Первый экран показывает C01. В меню «Полив» доступны все четыре симуляции из AlgaDoc-checks.json. Кнопка «Изменить вход» принимает объект inputs одного примера.
 
 ## Максиму на сверку
 
@@ -21,7 +21,7 @@ response["operator_checks"] = operator_checks(inputs["request"], **inputs["opera
 
 ## Проверка
 
-`python -B -m unittest discover -s modules/risk/tests` — 55 тестов прошли. Четыре карточки проверены в Chrome. Для повторной генерации AlgaDoc-checks.json выполните `python -B -m modules.risk.operator_demo`. Глобус команды и живые журналы в комплект не входят.
+`python -B -m unittest discover -s modules/risk/tests` — 59 тестов прошли. Четыре карточки проверены в Chrome. Для повторной генерации AlgaDoc-checks.json выполните `python -B -m modules.risk.operator_demo`. Глобус команды и живые журналы в комплект не входят.
 
 ## Кинерет, станция A · 2020 год
 
@@ -32,3 +32,7 @@ response["operator_checks"] = operator_checks(inputs["request"], **inputs["opera
 В ветке Robert на ca2fc5a нет AlgaDoc-water.csv станции A. Кандидаты не проверены по пикселям. Для окончательной сверки нужны пригодные сцены Роберта с observed_at и available_at. Архив не содержит меток токсинов и засоров. Данные, полученные позднее, не подставлялись в карточку оператора за 2020 год.
 
 Для повторения из репозитория с историей ветки yasha выполните команду `python -B -m modules.risk.kinneret_coverage`. Скрипт читает [архив Яши](https://github.com/lu1dgy/hackaton-uni/tree/5f0e902e0dbcf72790ca1eb745f1d7c52b20b2b7/modules/weather/history) и запрашивает каталог сцен через интернет. Готовый календарь открывается без сети.
+
+## Справочник Максима
+
+Откройте C01 в разделе «Полив». Проба учебная. Данные из листа «Виды» подключаются по taxon_id или коду записи, например microcystis-aeruginosa или C01. Передайте catalog=None для встроенного справочника, собственный список для замены или [] для отключения. Справочник не заменяет пробу, анализ или журнал. Обновление из исходного файла выполняется командой `python -B -m modules.risk.import_reference "AlgaDoc_Bloom_Reference.xlsx"`.

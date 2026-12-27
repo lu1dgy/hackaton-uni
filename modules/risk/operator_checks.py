@@ -1,5 +1,11 @@
 ﻿"""Independent, point-in-time evidence for the intake operator."""
+import json
+from pathlib import Path
 from .validation import number, timestamp
+
+
+def load_catalog():
+    return json.loads(Path(__file__).with_name("species.json").read_text(encoding="utf8"))
 
 
 def block(row, status, label, reason, limitation, action, **extra):
@@ -14,8 +20,10 @@ def species(rows, catalog):
                      "Вид не определён", "Снимок и справочник не заменяют пробу.",
                      "Запросить идентификацию пробы.")
     row = rows[0]
-    ref = next((r for r in catalog if row.get("taxon_id") and
-                r.get("taxon_id") == row["taxon_id"]), None)
+    key = row.get("taxon_id")
+    if catalog is None:
+        catalog = load_catalog()
+    ref = next((r for r in catalog if key and key in (r.get("taxon_id"), r.get("code"))), None)
     depth = row.get("depth_m")
     place = row.get("location") or row["site_id"]
     reason = f"{row['original_name']} · {row['method']} · {place} · " + (
@@ -125,5 +133,5 @@ def operator_checks(request, site_id, samples, lab_results, filter_log, catalog)
                                             timestamp(r["available_at"])), reverse=True)
 
     logs = [r for r in selected(filter_log) if node and r.get("filter_id") == node]
-    return dict(species=species(selected(samples), catalog or []),
+    return dict(species=species(selected(samples), catalog),
                 toxins=toxins(selected(lab_results), now), filter=filter_load(logs, now))

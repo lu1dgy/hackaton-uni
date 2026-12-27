@@ -41,6 +41,10 @@ def catalog(*, include_examples=False):
         if cases.is_file():
             for case in json.loads(cases.read_text(encoding="utf-8-sig")):
                 items.append(dict(group="operator", scenario=case["scenario"], **evaluate(case["inputs"])))
+        demo = ROOT / "examples" / "AlgaDoc-C01.json"
+        if demo.is_file():
+            row = json.loads(demo.read_text(encoding="utf8"))
+            items.append(dict(group="operator", scenario="C01 · Microcystis aeruginosa", **evaluate(row)))
         for name in ("biwa-team-v3", "kinneret-team-v3", "garda", "land-check-team-v3"):
             path = ROOT / "examples" / f"AlgaDoc-{name}.json"
             if path.is_file():

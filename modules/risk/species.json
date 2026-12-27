@@ -1,0 +1,1513 @@
+[
+  {
+    "taxon_id": "microcystis-aeruginosa",
+    "code": "C01",
+    "scientific_name": "Microcystis aeruginosa",
+    "rank_note": "Исторические записи M. aeruginosa s.l. и Microcystis spp. могут объединять морфотипы",
+    "group": "Цианобактерия",
+    "habitat": "Пресная; низкосолёные эстуарии при выносе",
+    "season_note": "В мелких эвтрофных озёрах нередко лето–осень. В Кинерете для рода часто зима–весна. Ветер перераспределяет плавучие колонии.",
+    "features": "Неподвижные слизистые колонии, часто неправильной формы. Поверхностный налёт может концентрироваться у подветренного берега.",
+    "analyte_to_check": "Микроцистины (MC) у части линий. Вид, концентрация клеток и доля токсигенных линий отвечают на разные вопросы.",
+    "source_codes": [
+      "WHO",
+      "K-MIC",
+      "K-2016",
+      "TAIHU",
+      "ERIE-GRAB"
+    ],
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK579445/table/ch11.tab1/"
+  },
+  {
+    "taxon_id": "microcystis-flos-aquae",
+    "code": "C02",
+    "scientific_name": "Microcystis flos-aquae",
+    "rank_note": "Морфовид Microcystis; не смешивать с Dolichospermum flos-aquae",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "В Кинерете важен в зимне-весенних цветениях. В Тайху характерен для начала сезона по данным конкретного ряда.",
+    "features": "Слизистые колонии. Определение морфовида опирается на архитектуру зрелой колонии.",
+    "analyte_to_check": "MC в пробе нельзя приписать морфовиду по одной микроскопии смешанной пробы.",
+    "source_codes": [
+      "K-FLOS",
+      "TAIHU",
+      "K-2016",
+      "WHO"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/microcystis-flos-aquae/"
+  },
+  {
+    "taxon_id": "microcystis-wesenbergii",
+    "code": "C03",
+    "scientific_name": "Microcystis wesenbergii",
+    "rank_note": "Морфовид Microcystis",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Может сменять ранние морфотипы Microcystis. Для локального прогноза использовать собственную фенологию.",
+    "features": "Плотные округлые или лопастные колонии с отчётливой границей слизистого чехла.",
+    "analyte_to_check": "Токсин смешанной пробы требует проверки его источника. Маркировать риск как MC для пробы с Microcystis.",
+    "source_codes": [
+      "K-WES",
+      "TAIHU",
+      "WHO"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/microcystis-wesenbergii/"
+  },
+  {
+    "taxon_id": "microcystis-ichthyoblabe",
+    "code": "C04",
+    "scientific_name": "Microcystis ichthyoblabe",
+    "rank_note": "Морфовид Microcystis",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Ранние фазы зарегистрированы в Тайху. В течение сезона состав колоний менялся.",
+    "features": "Мелкоклеточные колонии. Молодые или повреждённые колонии трудно различить по морфологии.",
+    "analyte_to_check": "Концентрацию MC измеряют в воде. Атрибуция конкретному морфотипу в смешанной пробе ограничена.",
+    "source_codes": [
+      "TAIHU",
+      "WHO"
+    ],
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4728545/"
+  },
+  {
+    "taxon_id": "dolichospermum-circinale",
+    "code": "C05",
+    "scientific_name": "Dolichospermum circinale",
+    "rank_note": "Anabaena circinalis",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "В эпизоде важны малый сток и устойчивое расслоение участков реки. Измеренный расход помогает отделить рост от выноса.",
+    "features": "Свободные закрученные трихомы с гетероцитами и акинетами. Форма чувствительна к состоянию популяции.",
+    "analyte_to_check": "Сакситоксины (PST) у некоторых популяций, включая австралийские. Токсин-специфичность штаммовая.",
+    "source_codes": [
+      "DARLING",
+      "WHO",
+      "ITRC"
+    ],
+    "source_url": "https://hero.epa.gov/reference/4521783/"
+  },
+  {
+    "taxon_id": "dolichospermum-flos-aquae",
+    "code": "C06",
+    "scientific_name": "Dolichospermum flos-aquae",
+    "rank_note": "Anabaena flos-aquae",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Приподводные и поверхностные скопления зависят от перемешивания и сезонной гидрологии.",
+    "features": "Нити из цепочек клеток с гетероцитами. Учитывать акинеты и геометрию трихомов.",
+    "analyte_to_check": "Для рода описаны MC, ATX и PST у разных линий. Для вида и водоёма выбирать панель по локальным данным.",
+    "source_codes": [
+      "WHO",
+      "ITRC"
+    ],
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK579445/table/ch11.tab1/"
+  },
+  {
+    "taxon_id": "dolichospermum-lemmermannii",
+    "code": "C07",
+    "scientific_name": "Dolichospermum lemmermannii",
+    "rank_note": "Anabaena lemmermannii",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Зарегистрирован и в олиготрофных крупных озёрах. В Верхнем важны прибрежное накопление и изучаемый эффект стока после осадков.",
+    "features": "Нитчатые скопления, иногда у берега после сгона. Для привязки пробы фиксировать ветер и глубину.",
+    "analyte_to_check": "MC подтверждены только у отдельных популяций. Сопутствующие токсины смешанного цветения нельзя автоматически считать продуктами этого вида.",
+    "source_codes": [
+      "SUPERIOR",
+      "D-TOX",
+      "ITRC"
+    ],
+    "source_url": "https://doi.org/10.1002/lno.11569"
+  },
+  {
+    "taxon_id": "aphanizomenon-flos-aquae",
+    "code": "C08",
+    "scientific_name": "Aphanizomenon flos-aquae",
+    "rank_note": "Aphanizomenon spp. в балтийском мониторинге — более широкая категория",
+    "group": "Цианобактерия",
+    "habitat": "Пресная; солоноватая",
+    "season_note": "Фенология различается между пресноводными и балтийскими популяциями. В Балтике род участвует в летних цветениях.",
+    "features": "У типичных морфотипов прямые трихомы собраны в пучки. Отделять от похожих Nostocales.",
+    "analyte_to_check": "PST описаны у части популяций, атрибуция зависит от таксономии и линий. Балтийский родовой результат не устанавливает токсигенность вида.",
+    "source_codes": [
+      "WHO",
+      "ITRC",
+      "HELCOM",
+      "BCO",
+      "K-LONG"
+    ],
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK579445/table/ch11.tab1/"
+  },
+  {
+    "taxon_id": "aphanizomenon-gracile",
+    "code": "C09",
+    "scientific_name": "Aphanizomenon gracile",
+    "rank_note": "В архиве может быть Aphanizomenon spp.",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Может входить в смешанные вспышки в мелких гиперэвтрофных озёрах. Сезон требует местной калибровки.",
+    "features": "Тонкие прямые трихомы. Положение гетероцитов и акинетов помогает отличить от сходных родов.",
+    "analyte_to_check": "Цилиндроспермопсин (CYN) у части популяций. В региональной литературе описаны и PST у отдельных линий рода.",
+    "source_codes": [
+      "VELA",
+      "A-GRAC",
+      "WHO",
+      "ITRC"
+    ],
+    "source_url": "https://www.mdpi.com/2673-9917/1/4/30"
+  },
+  {
+    "taxon_id": "umezakia-ovalisporum",
+    "code": "C10",
+    "scientific_name": "Umezakia ovalisporum",
+    "rank_note": "Aphanizomenon ovalisporum; Chrysosporum ovalisporum",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Лето–осень Кинерета. В местном ряду может быть распределён по эпилимниону, поэтому одной поверхностной оценки мало.",
+    "features": "Одиночные нити с гетероцитами. Форма и положение акинет помогают установить морфовид.",
+    "analyte_to_check": "CYN подтверждён у популяции Кинерета. Содержание в конкретной пробе зависит от события и фракции.",
+    "source_codes": [
+      "K-UME",
+      "K-FIRST",
+      "K-LONG",
+      "EPA-METHOD"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/umezakia-ovalisporum/"
+  },
+  {
+    "taxon_id": "raphidiopsis-raciborskii",
+    "code": "C11",
+    "scientific_name": "Raphidiopsis raciborskii",
+    "rank_note": "Cylindrospermopsis raciborskii",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "В Кинерете входит в летне-осеннее сообщество. В других регионах сезонность меняется. Подповерхностная биомасса возможна.",
+    "features": "Тонкие прямые или изогнутые трихомы. Терминальные гетероциты помогают при наличии.",
+    "analyte_to_check": "CYN или PST документированы для отдельных линий в разных регионах. Статус меняется между популяциями, включая нетоксигенные.",
+    "source_codes": [
+      "WHO",
+      "K-LONG",
+      "A-GRAC",
+      "ITRC"
+    ],
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK579445/table/ch11.tab1/"
+  },
+  {
+    "taxon_id": "sphaerospermopsis-aphanizomenoides",
+    "code": "C12",
+    "scientific_name": "Sphaerospermopsis aphanizomenoides",
+    "rank_note": "Anabaena aphanizomenoides; Aphanizomenon aphanizomenoides",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "В опубликованном примере — тёплая весна и гиперэвтрофный водоём. Переносимость сезонного шаблона ограничена.",
+    "features": "Тонкие нити с гетероцитами и округлыми акинетами. Перепроверять совместно с Aphanizomenon.",
+    "analyte_to_check": "Для конкретной смешанной пробы производителя токсина устанавливают отдельно. Факт совместного присутствия не устанавливает источник.",
+    "source_codes": [
+      "VELA",
+      "ITRC"
+    ],
+    "source_url": "https://www.mdpi.com/2673-9917/1/4/30"
+  },
+  {
+    "taxon_id": "planktothrix-agardhii",
+    "code": "C13",
+    "scientific_name": "Planktothrix agardhii",
+    "rank_note": "Oscillatoria agardhii",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Толерантность к низкой освещённости. Может долго доминировать в перемешанном мутном слое.",
+    "features": "Длинные прямые зелёные трихомы без гетероцитов. При слабых различиях сохранять родовой ранг.",
+    "analyte_to_check": "MC у части генотипов. Запись Planktothrix spp. не доказывает присутствие P. agardhii.",
+    "source_codes": [
+      "WHO",
+      "ITRC",
+      "BCO",
+      "SAND"
+    ],
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK579445/table/ch11.tab1/"
+  },
+  {
+    "taxon_id": "planktothrix-rubescens",
+    "code": "C14",
+    "scientific_name": "Planktothrix rubescens",
+    "rank_note": "Oscillatoria rubescens",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "В стратифицированный период образует максимум в металимнионе. Выход к поверхности возможен при вертикальном перемешивании.",
+    "features": "Красноватые трихомы с фикоэритрином. Верхние слои могут оставаться визуально прозрачными.",
+    "analyte_to_check": "MC у части линий. Поверхностный снимок имеет ограниченную чувствительность к глубинному слою.",
+    "source_codes": [
+      "WHO",
+      "ZURICH",
+      "ITRC"
+    ],
+    "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK579445/table/ch11.tab1/"
+  },
+  {
+    "taxon_id": "nodularia-spumigena",
+    "code": "C15",
+    "scientific_name": "Nodularia spumigena",
+    "rank_note": "Nodularia spp. — родовые наблюдения HELCOM",
+    "group": "Цианобактерия",
+    "habitat": "Солоноватая; прибрежное море",
+    "season_note": "Балтийские события типичны летом. При слабом перемешивании концентрируется у поверхности и переносится ветром к берегу.",
+    "features": "Трихомы с гетероцитами, клетки часто уплощены. Визуально возможна желтовато-зелёная поверхностная масса.",
+    "analyte_to_check": "Нодулярины (NOD), в Балтике подтверждены химически. Полевой родовой подсчёт и концентрация NOD — разные записи.",
+    "source_codes": [
+      "HELCOM",
+      "NOD-GD",
+      "WHO",
+      "ITRC"
+    ],
+    "source_url": "https://helcom.fi/wp-content/uploads/2024/12/BSEFS-cyanobacterial-biomass-2000-2022.pdf"
+  },
+  {
+    "taxon_id": "gloeotrichia-echinulata",
+    "code": "C16",
+    "scientific_name": "Gloeotrichia echinulata",
+    "rank_note": "Gloeotrichia spp. в грубых записях",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Пелагические колонии могут появляться после придонной стадии и вторичного перераспределения. Следить за прибрежными зонами.",
+    "features": "Сферические лучистые колонии с радиально направленными трихомами.",
+    "analyte_to_check": "MC-LR сообщался в изученном материале. Для независимой пробы требуется отдельное измерение и проверка смешанной популяции.",
+    "source_codes": [
+      "GLOE",
+      "GLOE-MC",
+      "ITRC"
+    ],
+    "source_url": "https://carey.biol.vt.edu/wp-content/uploads/2013/09/Carey_2012_Aquat-Ecol.pdf"
+  },
+  {
+    "taxon_id": "microcoleus-autumnalis",
+    "code": "C17",
+    "scientific_name": "Microcoleus autumnalis",
+    "rank_note": "Phormidium autumnale s.l. в старых записях, сопоставлять с оговоркой",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Маты могут разрастаться на камнях и отделяться. Степень покрытия и масса вынесенных фрагментов меняются независимо от планктона.",
+    "features": "Связные тёмные маты, отделяющиеся фрагменты у берега. Внутри возможна смесь таксонов.",
+    "analyte_to_check": "Анатоксин-а и его аналоги в части матов. Концентрация мата и воды различается.",
+    "source_codes": [
+      "NZ-MATS",
+      "ITRC",
+      "WHO"
+    ],
+    "source_url": "https://environment.govt.nz/assets/publications/Cyanobacteria-Guidelines_ME1851.pdf"
+  },
+  {
+    "taxon_id": "tychonema-bourrellyi",
+    "code": "C18",
+    "scientific_name": "Tychonema bourrellyi",
+    "rank_note": "Tychonema spp. при ограниченной морфологии",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Нужны пробы толщи. Наличие в поверхностной пробе зависит от глубинной структуры и переноса материала.",
+    "features": "Нитчатые формы похожи на Planktothrix и другие осциллаториальные цианобактерии.",
+    "analyte_to_check": "ATX подтверждён для части европейских популяций. Токсигенность у вида варьирует.",
+    "source_codes": [
+      "TYCH",
+      "TYCH-ATX",
+      "WHO"
+    ],
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/27402712/"
+  },
+  {
+    "taxon_id": "trichodesmium-erythraeum",
+    "code": "C19",
+    "scientific_name": "Trichodesmium erythraeum",
+    "rank_note": "В старых наблюдениях Trichodesmium spp., «sea sawdust»",
+    "group": "Цианобактерия",
+    "habitat": "Морская",
+    "season_note": "Тёплые моря, часто в открытых водах. Наличие в местном ряду варьирует по сезону и глубине.",
+    "features": "Пучки трихомов, поверхность может окрашиваться от коричневатой до розоватой. Форма колоний имеет ограниченную специфичность.",
+    "analyte_to_check": "Стандартную панель цианотоксинов не выводят из цвета или названия рода.",
+    "source_codes": [
+      "TRI-ARAB",
+      "AQABA",
+      "TRI-DEEP"
+    ],
+    "source_url": "https://www.cmlre.gov.in/repository/publication/blooms-trichodesmium-erythraeum-south-eastern-arabian-sea-during-onset-2009"
+  },
+  {
+    "taxon_id": "trichodesmium-thiebautii",
+    "code": "C20",
+    "scientific_name": "Trichodesmium thiebautii",
+    "rank_note": "Trichodesmium spp. в части исторических рядов",
+    "group": "Цианобактерия",
+    "habitat": "Морская",
+    "season_note": "Может быть выражен глубже поверхности. В одном исследовании Аравийского моря зарегистрирован на 60–70 м.",
+    "features": "Радиальные скопления нитей встречаются часто, но видовая диагностика по единственной форме колонии ненадёжна.",
+    "analyte_to_check": "Окраска и биомасса не показывают токсикологический риск.",
+    "source_codes": [
+      "AQABA",
+      "TRI-DEEP"
+    ],
+    "source_url": "https://doi.org/10.3389/fmicb.2022.879970"
+  },
+  {
+    "taxon_id": "woronichinia-naegeliana",
+    "code": "C21",
+    "scientific_name": "Woronichinia naegeliana",
+    "rank_note": "Woronichinia spp. при неполном разрешении",
+    "group": "Цианобактерия",
+    "habitat": "Пресная",
+    "season_note": "Сезонные смешанные события. При выборке на MC-положительном участке высока вероятность найти рядом другой потенциальный источник.",
+    "features": "Колонии клеток с радиальной структурой, при сомнении сверять морфологию и молекулярное определение.",
+    "analyte_to_check": "Исследованный геном не дал подтверждения биосинтеза известных цианотоксинов. Присутствие в смешанной MC-положительной пробе не устанавливает причинность.",
+    "source_codes": [
+      "WORON",
+      "ITRC"
+    ],
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/37220973/"
+  },
+  {
+    "taxon_id": "peridinium-gatunense",
+    "code": "F01",
+    "scientific_name": "Peridinium gatunense",
+    "rank_note": "В старых данных Кинерета встречается P. cinctum f. westii",
+    "group": "Динофлагеллята",
+    "habitat": "Пресная",
+    "season_note": "В Кинерете крупные эпизоды развивались в холодный сезон и обычно спадали к поздней весне. Частота изменилась в длительном ряду.",
+    "features": "Округлые крупные панцирные клетки. «Красная вода» при очень высокой численности.",
+    "analyte_to_check": "Для этой задачи главный риск — биомасса и химия воды. Анализ токсина выбирают при независимом указании.",
+    "source_codes": [
+      "K-PERI",
+      "K-LONG"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/peridinium-gatunense/"
+  },
+  {
+    "taxon_id": "peridinium-bipes",
+    "code": "F02",
+    "scientific_name": "Peridinium bipes",
+    "rank_note": "P. bipes f. occultatum в исследовании Shorenji",
+    "group": "Динофлагеллята",
+    "habitat": "Пресная",
+    "season_note": "Скопления у верховья запруды, где влияют приток, стратификация и локальный перенос. Фенология зависит от объекта.",
+    "features": "Панцирные клетки. При похожих Peridinium проверять рисунок пластинок.",
+    "analyte_to_check": "Название события не означает наличие морских биотоксинов.",
+    "source_codes": [
+      "P-BIPES"
+    ],
+    "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0273122398000262"
+  },
+  {
+    "taxon_id": "ceratium-hirundinella",
+    "code": "F03",
+    "scientific_name": "Ceratium hirundinella",
+    "rank_note": "Пресноводный Ceratium. Морские записи Ceratium/Tripos проверять отдельно.",
+    "group": "Динофлагеллята",
+    "habitat": "Пресная",
+    "season_note": "Крупноклеточная форма, способна к вертикальному перемещению. Сезон и место накопления меняются между озёрами.",
+    "features": "Длинный апикальный «рог», выраженные задние отростки. Сходен с C. furcoides.",
+    "analyte_to_check": "Токсиновый профиль не выводят из плотности. Операционно важны биомасса и состояние сырой воды.",
+    "source_codes": [
+      "C-HIR",
+      "K-ATLAS"
+    ],
+    "source_url": "https://scielo.org.za/pdf/wsa/v35n4/a11v35n4.pdf"
+  },
+  {
+    "taxon_id": "ceratium-furcoides",
+    "code": "F04",
+    "scientific_name": "Ceratium furcoides",
+    "rank_note": "Историческое сочетание Ceratium hirundinella var. furcoides",
+    "group": "Динофлагеллята",
+    "habitat": "Пресная",
+    "season_note": "Перенос и состав притока помогают описать распространение между участками. Параметры зависят от водохранилища.",
+    "features": "Панцирная «рогатая» клетка, вид требует диагностики апикальных пластинок.",
+    "analyte_to_check": "В карточке основной показатель — биомасса. Связь с токсинами проверяют напрямую, если есть основания.",
+    "source_codes": [
+      "C-FUR",
+      "K-ATLAS"
+    ],
+    "source_url": "https://www.biotaneotropica.org.br/BN/article/view/937"
+  },
+  {
+    "taxon_id": "peridiniopsis-borgei",
+    "code": "F05",
+    "scientific_name": "Peridiniopsis borgei",
+    "rank_note": "В атласе Кинерета — Peridiniopsis borgei",
+    "group": "Динофлагеллята",
+    "habitat": "Пресная",
+    "season_note": "В Кинерете обычен весной, максимум численности в мае–июне. Возможна регистрация до осени.",
+    "features": "Округлая панцирная клетка с заметной бороздой и иногда коротким выступом у основания.",
+    "analyte_to_check": "Специфический токсикологический сигнал по этим данным не установлен.",
+    "source_codes": [
+      "K-BORGEI"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/peridiniopsis-borgei/"
+  },
+  {
+    "taxon_id": "gonyostomum-semen",
+    "code": "F06",
+    "scientific_name": "Gonyostomum semen",
+    "rank_note": "Gonyostomum spp. если определён только род",
+    "group": "Рафидофит",
+    "habitat": "Пресная",
+    "season_note": "В шведском полевом ряду высокая численность ассоциировалась с Fe. Важны окраска воды и локальная стратификация.",
+    "features": "Крупные нежные жгутиковые клетки с выбрасывающими слизь трихоцистами, возможна суточная вертикальная миграция.",
+    "analyte_to_check": "Типичных цианотоксинов карточка не предполагает.",
+    "source_codes": [
+      "GONYOS",
+      "GONYOS-ECO"
+    ],
+    "source_url": "https://doi.org/10.1038/s41598-018-31892-7"
+  },
+  {
+    "taxon_id": "aulacoseira-granulata",
+    "code": "F07",
+    "scientific_name": "Aulacoseira granulata",
+    "rank_note": "Melosira granulata",
+    "group": "Диатомея",
+    "habitat": "Пресная",
+    "season_note": "В Кинерете — полное зимнее перемешивание, которое поддерживает тяжёлые цепочки во взвеси.",
+    "features": "Прямые цепочки цилиндрических кремнезёмных клеток. Фиксировать размер и единицу счёта.",
+    "analyte_to_check": "Для этой карточки информативны биомасса и показатели водозабора.",
+    "source_codes": [
+      "K-AULA"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/aulacoseira-granulata/"
+  },
+  {
+    "taxon_id": "pantocsekiella-polymorpha",
+    "code": "F08",
+    "scientific_name": "Pantocsekiella polymorpha",
+    "rank_note": "Cyclotella polymorpha",
+    "group": "Диатомея",
+    "habitat": "Пресная",
+    "season_note": "В Кинерете летний максимум относится к конкретному виду. Мелкие клетки могут дать высокую численность при умеренной биомассе.",
+    "features": "Мелкая дисковидная створка, структурные признаки нужно отличать от сходных центрических диатомей.",
+    "analyte_to_check": "Биомасса и водоподготовка важнее в рамках собранных данных.",
+    "source_codes": [
+      "K-PANTO"
+    ],
+    "source_url": "https://kinneret-algae-atlas.org/algae/pantocsekiella-polymorpha/"
+  },
+  {
+    "taxon_id": "asterionella-formosa",
+    "code": "F09",
+    "scientific_name": "Asterionella formosa",
+    "rank_note": "Asterionella spp. в грубой разметке",
+    "group": "Диатомея",
+    "habitat": "Пресная",
+    "season_note": "Часто в начале сезонной сукцессии умеренных озёр. В Тайху исследовали роль пищевой сети, местный сезон проверяют по ряду.",
+    "features": "Звёздчатые колонии из длинных узких клеток, соединённых концами.",
+    "analyte_to_check": "Карточка характеризует биомассу и сукцессию водоёма.",
+    "source_codes": [
+      "ASTER",
+      "ASTER-ERKEN"
+    ],
+    "source_url": "https://doi.org/10.1111/fwb.13986"
+  },
+  {
+    "taxon_id": "stephanodiscus-hantzschii",
+    "code": "F10",
+    "scientific_name": "Stephanodiscus hantzschii",
+    "rank_note": "Stephanodiscus spp. при неразрешённых створках",
+    "group": "Диатомея",
+    "habitat": "Пресная",
+    "season_note": "В Хане описана зимняя вспышка. Для интерпретации важны перемешивание и силикат, а не только фосфор и азот.",
+    "features": "Мелкие центрические диатомеи. Детали створок помогают отделить виды Stephanodiscus.",
+    "analyte_to_check": "Основной маркер — биоволюм диатомей. Хлорофилл связан с общей биомассой.",
+    "source_codes": [
+      "STEPH",
+      "STEPH-KR"
+    ],
+    "source_url": "https://sciwatch.kiost.ac.kr/handle/2020.kiost/28482"
+  },
+  {
+    "taxon_id": "uroglena-americana",
+    "code": "F11",
+    "scientific_name": "Uroglena americana",
+    "rank_note": "Uroglena spp. при родовом результате",
+    "group": "Золотистая водоросль",
+    "habitat": "Пресная",
+    "season_note": "Сезонное развитие крупных колоний в разных районах Бивы. Отбор по районам помогает различить пятнистое распределение.",
+    "features": "Светло-бурые сферические колонии из наружных жгутиковых клеток. Мягкие колонии легко распадаются.",
+    "analyte_to_check": "Запах относится к отдельному показателю качества воды. Цвет не указывает на цианотоксины.",
+    "source_codes": [
+      "BIWA",
+      "CHRYSO"
+    ],
+    "source_url": "https://www.kkr.mlit.go.jp/biwako/aquabiwa/aqua/env-plant.html"
+  },
+  {
+    "taxon_id": "synura-uvella",
+    "code": "F12",
+    "scientific_name": "Synura uvella",
+    "rank_note": "Synura spp., отличать от комплекса S. petersenii",
+    "group": "Золотистая водоросль",
+    "habitat": "Пресная",
+    "season_note": "Сезонность зависит от водоёма. Пигментные данные лучше сопоставлять с пробами в зоне жалоб на запах.",
+    "features": "Радиальные колонии жгутиковых. Клетки покрыты диагностическими кремнезёмными чешуйками.",
+    "analyte_to_check": "Органолептическая сигнатура может быть общей у нескольких таксонов.",
+    "source_codes": [
+      "CHRYSO"
+    ],
+    "source_url": "https://doi.org/10.1007/s10750-022-05075-5"
+  },
+  {
+    "taxon_id": "euglena-sanguinea",
+    "code": "F13",
+    "scientific_name": "Euglena sanguinea",
+    "rank_note": "Euglena spp. при родовом определении",
+    "group": "Эвгленовая",
+    "habitat": "Пресная",
+    "season_note": "В мелком водоёме поверхностные скопления перераспределяются по времени суток и ветром. Профиль DO нужен даже при яркой окраске.",
+    "features": "Подвижные крупные клетки. Поверхностный налёт бывает красным, иногда зелёным. Цвет неспецифичен.",
+    "analyte_to_check": "Эвгленофицин выявлен у некоторых эвгленовых, включая отдельные популяции E. sanguinea.",
+    "source_codes": [
+      "EUGL",
+      "EUGL-FIELD"
+    ],
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S004101010900364X"
+  },
+  {
+    "taxon_id": "botryococcus-braunii",
+    "code": "F14",
+    "scientific_name": "Botryococcus braunii",
+    "rank_note": "Морфологический комплекс. Таксономическое разрешение фиксировать отдельно.",
+    "group": "Зелёная водоросль",
+    "habitat": "Пресная",
+    "season_note": "В отдельных водоёмах формирует стойкие плавучие колонии. Экстраполяция механизма гибели из одного случая ограничена.",
+    "features": "Маслянистые зелёные или желтоватые колонии. Диагностика по клеткам и матриксу.",
+    "analyte_to_check": "В указанном событии сообщается ассоциация с гибелью, без переноса химического риска на весь комплекс.",
+    "source_codes": [
+      "BOTRYO"
+    ],
+    "source_url": "https://www.jstage.jst.go.jp/article/pbr/16/1/16_P160107/_article"
+  },
+  {
+    "taxon_id": "closterium-aciculare",
+    "code": "F15",
+    "scientific_name": "Closterium aciculare",
+    "rank_note": "В источниках Кинерета также C. acutum var. variabile — отдельный таксон",
+    "group": "Десмидиевая водоросль",
+    "habitat": "Пресная",
+    "season_note": "Буферную вероятность события оценивать по местным наблюдениям. Сигнал от вытянутых клеток может быть важен для фильтров.",
+    "features": "Одиночные узкие, почти прямые клетки со суженными концами.",
+    "analyte_to_check": "Операционный маркер — численность и потенциальная нагрузка на фильтры.",
+    "source_codes": [
+      "BIWA-CASE",
+      "K-ATLAS"
+    ],
+    "source_url": "https://ilec.or.jp/cms/wp-content/uploads/pub/05_Lake_Biwa_27February2006.pdf"
+  },
+  {
+    "taxon_id": "prymnesium-parvum",
+    "code": "F16",
+    "scientific_name": "Prymnesium parvum",
+    "rank_note": "«Golden alga». Исторические подписи P. parvum s.l. могут охватывать разные линии.",
+    "group": "Гаптофит",
+    "habitat": "Солоноватая; минерализованная внутренняя вода; прибрежная",
+    "season_note": "Во внутренних водах полезны электропроводность и солевой режим, малый расход и история объекта. Хлорофилл вид не определяет.",
+    "features": "Мелкие жгутиковые клетки. Золотистая окраска может отсутствовать либо иметь иные причины.",
+    "analyte_to_check": "Примнезины в части популяций. В Одере подтверждение таксона сочеталось с химическим обнаружением токсинов.",
+    "source_codes": [
+      "ODER",
+      "ODER-N",
+      "ISSHA-PRYM",
+      "TX-PRYM"
+    ],
+    "source_url": "https://www.igb-berlin.de/en/news/suspicion-confirmed-algal-toxin-produced-brackish-water-species-detected-oder-water"
+  },
+  {
+    "taxon_id": "karenia-brevis",
+    "code": "M01",
+    "scientific_name": "Karenia brevis",
+    "rank_note": "Gymnodinium breve; Ptychodiscus brevis",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Возможен старт на шельфе с последующим переносом к берегу. Поверхностный ветер и течения меняют береговое воздействие.",
+    "features": "Мелкая уплощённая беспанцирная динофлагеллята. Пятно может иметь красно-бурый оттенок.",
+    "analyte_to_check": "Бреветоксины (BTX), нейротоксическое отравление моллюсками (NSP). Разные матрицы и пути экспозиции.",
+    "source_codes": [
+      "FWC",
+      "NOAA-HABSOS",
+      "SARASOTA",
+      "WHO-MAR",
+      "IOC"
+    ],
+    "source_url": "https://myfwc.com/research/redtide/general/about/"
+  },
+  {
+    "taxon_id": "karenia-mikimotoi",
+    "code": "M02",
+    "scientific_name": "Karenia mikimotoi",
+    "rank_note": "Gymnodinium mikimotoi; Gyrodinium aureolum в части старых региональных записей, проверять идентичность",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Шельф и прибрежные воды, слои повышенной концентрации могут быть глубже поверхности. Перемешивание и перенос измеряют локально.",
+    "features": "Беспанцирная уплощённая клетка. Фиксация искажает признаки, для рода нужна свежая проба.",
+    "analyte_to_check": "Ихтиотоксичность зависит от популяции и события. Приравнивать к BTX-продуцирующей K. brevis нельзя.",
+    "source_codes": [
+      "NORDIC",
+      "FISH",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "karenia-selliformis",
+    "code": "M03",
+    "scientific_name": "Karenia selliformis",
+    "rank_note": "Karenia spp. в ранних полевых сообщениях с Хоккайдо",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Событие может быть холодноводным. Температурный шаблон K. brevis здесь не годится. Течения и происхождение водной массы важны.",
+    "features": "Невооружённые клетки рода Karenia. Морфологическая изменчивость усложняет идентификацию при совместном присутствии нескольких видов.",
+    "analyte_to_check": "Гимнодимины известны у некоторых линий. Для отдельного события механизм ущерба и токсиновый профиль подтверждают независимо.",
+    "source_codes": [
+      "K-SELL",
+      "K-HOK",
+      "FISH",
+      "IOC"
+    ],
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S1568988322000336"
+  },
+  {
+    "taxon_id": "alexandrium-catenella",
+    "code": "M04",
+    "scientific_name": "Alexandrium catenella",
+    "rank_note": "A. fundyense, группа I комплекса A. tamarense. Старое A. catenella может относиться к группе IV.",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Покоящиеся цисты, сезонный старт и перенос определяют динамику в регионах с мониторингом. Риск моллюскам возможен без яркой окраски.",
+    "features": "Панцирные клетки. Цепочки могут встречаться и у близких видов. Морфология часто разрешает только комплекс.",
+    "analyte_to_check": "Сакситоксины и аналоги. Вода для счёта и ткань моллюсков для санитарного риска имеют разные единицы.",
+    "source_codes": [
+      "ALEX-GUIDE",
+      "ALEX-REV",
+      "US-MAR",
+      "WHO-MAR"
+    ],
+    "source_url": "https://www2.whoi.edu/site/brosnahanlab/wp-content/uploads/sites/22/2019/02/2018-11-02_Litakeretal.HAN_61article.pdf"
+  },
+  {
+    "taxon_id": "alexandrium-pacificum",
+    "code": "M05",
+    "scientific_name": "Alexandrium pacificum",
+    "rank_note": "Группа IV комплекса A. tamarense; старое A. catenella в части азиатских/австралийских рядов",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Сезонность и значимость цист зависят от района. Пороги из других программ требуют проверки.",
+    "features": "Панцирные клетки комплекса A. tamarense. Цепочки и форма клетки не обеспечивают однозначный вид.",
+    "analyte_to_check": "Профиль PST зависит от популяции. Для старых наблюдений использовать подтверждённую молекулярную группу.",
+    "source_codes": [
+      "ALEX-GUIDE",
+      "ALEX-REV",
+      "IOC"
+    ],
+    "source_url": "https://www2.whoi.edu/site/brosnahanlab/wp-content/uploads/sites/22/2019/02/2018-11-02_Litakeretal.HAN_61article.pdf"
+  },
+  {
+    "taxon_id": "alexandrium-minutum",
+    "code": "M06",
+    "scientific_name": "Alexandrium minutum",
+    "rank_note": "A. minutum complex там, где разрешение ограничено",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Мелкомасштабные события в полузакрытых системах. Локальные истории и карты цист полезнее глобального календаря.",
+    "features": "Небольшие панцирные Alexandrium с диагностическими порами и пластинками.",
+    "analyte_to_check": "Сакситоксиновые аналоги у некоторых линий. Низкий Chl-a совместим с токсинным событием.",
+    "source_codes": [
+      "MED",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://www.mdpi.com/1424-2818/13/8/396"
+  },
+  {
+    "taxon_id": "alexandrium-ostenfeldii",
+    "code": "M07",
+    "scientific_name": "Alexandrium ostenfeldii",
+    "rank_note": "A. peruvianum в части литературы о комплексе, сверять постановку исследования",
+    "group": "Динофлагеллята",
+    "habitat": "Солоноватая; морская",
+    "season_note": "Местные мелкие заливы и лагуны. Возможна биолюминесценция, ценность которой для идентификации ограничена.",
+    "features": "Панцирные клетки, родовые признаки плюс морфология вентральной поры. При спорных образцах нужен молекулярный результат.",
+    "analyte_to_check": "Циклические имины — спиролиды или гимнодимины. У части популяций описаны PST. Набор аналитических мишеней региональный.",
+    "source_codes": [
+      "NORDIC",
+      "ALEX-EC",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "alexandrium-monilatum",
+    "code": "M08",
+    "scientific_name": "Alexandrium monilatum",
+    "rank_note": "Gonyaulax monilata",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Локальные популяции и перенос по заливам. Наблюдаемые цепочки могут образовывать плотные скопления.",
+    "features": "Длинные цепочки из панцирных клеток типичны, проверять рисунок пластинок.",
+    "analyte_to_check": "Гониодомин A описан. Это отдельная мишень от стандартной панели PST.",
+    "source_codes": [
+      "US-MAR",
+      "ALEX-EC",
+      "IOC"
+    ],
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058451/"
+  },
+  {
+    "taxon_id": "alexandrium-pseudogonyaulax",
+    "code": "M09",
+    "scientific_name": "Alexandrium pseudogonyaulax",
+    "rank_note": "Gonyaulax pseudogonyaulax",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; солоноватая",
+    "season_note": "Местные эпизоды в прибрежном планктоне. Сопутствующие виды могут вносить вклад в общее воздействие.",
+    "features": "Панцирные клетки и специфические признаки пластинок. Морфология сходна с другими Alexandrium.",
+    "analyte_to_check": "Гониодомин A описан у ряда популяций. Уровень риска не выводится из родового подсчёта.",
+    "source_codes": [
+      "NORDIC",
+      "ALEX-EC",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "gymnodinium-catenatum",
+    "code": "M10",
+    "scientific_name": "Gymnodinium catenatum",
+    "rank_note": "Gymnodinium spp. в обзорных станционных подсчётах",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Цепочечные события в шельфовых и прибрежных водах, динамика течений и цист региональна.",
+    "features": "Беспанцирные клетки в цепочках. Свежая микроскопия и правильная геометрия апикальной борозды полезны.",
+    "analyte_to_check": "Сакситоксины и аналоги, включая профиль, отличающийся от Alexandrium в ряде регионов.",
+    "source_codes": [
+      "IOC",
+      "SM-DINO",
+      "WHO-MAR"
+    ],
+    "source_url": "https://www.marinespecies.org/hab/"
+  },
+  {
+    "taxon_id": "pyrodinium-bahamense",
+    "code": "M11",
+    "scientific_name": "Pyrodinium bahamense",
+    "rank_note": "P. bahamense var. compressum и var. bahamense в исторических работах",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Тропические и субтропические заливы и лагуны. Крупные события чередуются с фоновым присутствием.",
+    "features": "Панцирные угловатые клетки. Возможны цепочки и биолюминесценция.",
+    "analyte_to_check": "Сакситоксины у части популяций. Историческая разновидность сама по себе не устанавливает токсигенность.",
+    "source_codes": [
+      "IOC",
+      "FWC-TOX",
+      "US-MAR"
+    ],
+    "source_url": "https://www.marinespecies.org/hab/"
+  },
+  {
+    "taxon_id": "dinophysis-acuminata",
+    "code": "M12",
+    "scientific_name": "Dinophysis acuminata",
+    "rank_note": "Комплекс D. acuminata, близок к D. ovum и D. sacculus",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Может образовывать узкие слои. Небольшое число клеток способно сопровождать ситуацию с высокими уровнями токсинов в моллюсках.",
+    "features": "Сжатые с боков клетки с боковыми и передними ребристыми выступами. Видовая идентификация сложна в комплексе.",
+    "analyte_to_check": "Окадаиковая кислота (OA) и динoфизистоксины (DTX) у отдельных популяций. PTX учитывают отдельно по программе.",
+    "source_codes": [
+      "DINO-TOX",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.3390/md12010394"
+  },
+  {
+    "taxon_id": "dinophysis-acuta",
+    "code": "M13",
+    "scientific_name": "Dinophysis acuta",
+    "rank_note": "Dinophysis spp. в родовом мониторинге",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Сезон и положение тонкого слоя зависят от циркуляции и кормовой сети. Локальные летне-осенние эпизоды известны.",
+    "features": "Сравнительно крупная вытянутая клетка с отличающимся задним контуром и боковой каймой.",
+    "analyte_to_check": "OA/DTX у токсигенных популяций. PTX возможны, сами по себе не заменяют анализ OA/DTX.",
+    "source_codes": [
+      "DINO-TOX",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.3390/md12010394"
+  },
+  {
+    "taxon_id": "dinophysis-caudata",
+    "code": "M14",
+    "scientific_name": "Dinophysis caudata",
+    "rank_note": "Dinophysis spp. в программах с родовым разрешением",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Пик может быть локальным и глубинным. Наблюдение одной поверхностной пробы ограничивает интерпретацию.",
+    "features": "Характерный удлинённый задний отросток, вид уточняют по морфометрии.",
+    "analyte_to_check": "OA/DTX и/или PTX у некоторых популяций. Состав не следует из одного названия вида.",
+    "source_codes": [
+      "DINO-TOX",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.3390/md12010394"
+  },
+  {
+    "taxon_id": "dinophysis-fortii",
+    "code": "M15",
+    "scientific_name": "Dinophysis fortii",
+    "rank_note": "Dinophysis spp. при низком разрешении",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Заливы и шельф. Риск в моллюсках может сохраняться после спада клеток в воде.",
+    "features": "Крупная панцирная клетка с формой эпитеки и боковой каймы, полезной для микроскопии.",
+    "analyte_to_check": "DTX и OA у части популяций, отдельно возможны PTX. Панель зависит от региона.",
+    "source_codes": [
+      "DINO-TOX",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.3390/md12010394"
+  },
+  {
+    "taxon_id": "dinophysis-ovum",
+    "code": "M16",
+    "scientific_name": "Dinophysis ovum",
+    "rank_note": "Морфологически близок к D. acuminata. Исторические серии требуют проверки.",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Локальное прибрежное событие. Устойчивость сезонной закономерности оценивают по местному ряду.",
+    "features": "Мелкие овальные клетки комплекса. Нужна осторожность с видовой классификацией из счётных данных.",
+    "analyte_to_check": "OA подтверждена для техасского события. Станционные данные по роду не устанавливают D. ovum.",
+    "source_codes": [
+      "D-OVUM",
+      "DINO-TOX",
+      "IOC"
+    ],
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S1568988309001097"
+  },
+  {
+    "taxon_id": "dinophysis-sacculus",
+    "code": "M17",
+    "scientific_name": "Dinophysis sacculus",
+    "rank_note": "Часть морфологического комплекса D. acuminata",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Распределение часто связано с локальной циркуляцией лагун. Высокий оптический сигнал для риска необязателен.",
+    "features": "Удлинённый профиль клетки. Сходство с D. acuminata требует осторожности.",
+    "analyte_to_check": "OA/DTX сообщались для отдельных событий/популяций. PTX возможны как отдельная группа соединений.",
+    "source_codes": [
+      "MED",
+      "DINO-TOX",
+      "IOC"
+    ],
+    "source_url": "https://www.mdpi.com/1424-2818/13/8/396"
+  },
+  {
+    "taxon_id": "lingulodinium-polyedra",
+    "code": "M18",
+    "scientific_name": "Lingulodinium polyedra",
+    "rank_note": "Gonyaulax polyedra; в части работ Lingulodinium polyedrum",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Скопления в прибрежном слое, возможна суточная вертикальная миграция. Признаки переноса и роста разделять.",
+    "features": "Красно-бурое окрашивание при высокой плотности, сильная ночная биолюминесценция, панцирная клетка.",
+    "analyte_to_check": "Йессотоксины (YTX) у некоторых популяций. Наличие цветения не устанавливает YTX в пробе.",
+    "source_codes": [
+      "SCRIPPS-B",
+      "SCRIPPS-S",
+      "NORDIC",
+      "MED",
+      "IOC"
+    ],
+    "source_url": "https://sccoos.org/california-hab-bulletin/red-tide/"
+  },
+  {
+    "taxon_id": "protoceratium-reticulatum",
+    "code": "M19",
+    "scientific_name": "Protoceratium reticulatum",
+    "rank_note": "Gonyaulax grindleyi в старых записях",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Цисты и местная циркуляция важны для региональной фенологии. Допустимы небольшие видовые подсчёты при наличии эффекта.",
+    "features": "Округлая панцирная клетка с сетчатой поверхностью. Морфология цист задаёт другое измерение.",
+    "analyte_to_check": "YTX. Отдельная группа токсинов, не путать с OA/DTX из-за сходства операционных панелей.",
+    "source_codes": [
+      "NORDIC",
+      "MED",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "gonyaulax-spinifera",
+    "code": "M20",
+    "scientific_name": "Gonyaulax spinifera",
+    "rank_note": "Gonyaulax spinifera complex; Spiniferites — названия ряда цист",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Зоны циркуляции и цистовые банки важны при интерпретации сезонности. Видовая история зависит от протокола определения.",
+    "features": "Панцирные клетки, морфокомплекс. Не преобразовывать все цисты Spiniferites в один вид.",
+    "analyte_to_check": "YTX документированы у отдельных популяций. Обратная атрибуция по одному YTX ненадёжна.",
+    "source_codes": [
+      "NORDIC",
+      "MED",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "prorocentrum-cordatum",
+    "code": "M21",
+    "scientific_name": "Prorocentrum cordatum",
+    "rank_note": "Prorocentrum minimum",
+    "group": "Динофлагеллята",
+    "habitat": "Солоноватая; морская",
+    "season_note": "Локальные плотные вспышки в удерживающих воду системах, возможное влияние речного притока и солёности.",
+    "features": "Небольшая уплощённая двустворчатая клетка. Родовой счёт Prorocentrum может включать другие виды.",
+    "analyte_to_check": "Сообщения о токсичности неоднородны. Панель OA для бентосных Prorocentrum к нему автоматически не переносится.",
+    "source_codes": [
+      "NORDIC",
+      "MED",
+      "WORMS-PR",
+      "US-MAR"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "prorocentrum-donghaiense",
+    "code": "M22",
+    "scientific_name": "Prorocentrum donghaiense",
+    "rank_note": "Название события в китайской литературе. Сопоставлять с P. shikokuense/P. obtusidens только по конкретной ревизии.",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Во многих китайских рядах эпизоды весной. Важны прибрежное течение, фронты и исходная водная масса.",
+    "features": "Небольшие вытянутые клетки, трудно отличимые от близких видов при рутинной микроскопии.",
+    "analyte_to_check": "Токсиновый профиль не выводят из названия архивного таксона. В этом примере первична биомасса.",
+    "source_codes": [
+      "P-DONG",
+      "WORMS-PR"
+    ],
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/35550289/"
+  },
+  {
+    "taxon_id": "akashiwo-sanguinea",
+    "code": "M23",
+    "scientific_name": "Akashiwo sanguinea",
+    "rank_note": "Gymnodinium sanguineum; G. splendens в старой литературе",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "У берегов может накапливаться и формировать пену при волнении. Пена и плотность клеток оцениваются раздельно.",
+    "features": "Крупная беспанцирная клетка, часто бурое пятно. У плёнки или пены возможен иной состав, чем в объёмной воде.",
+    "analyte_to_check": "Эффект пены документирован отдельно от классических регулируемых морских биотоксинов.",
+    "source_codes": [
+      "AKASHI",
+      "CAL-BO",
+      "US-MAR",
+      "IOLR-LIST"
+    ],
+    "source_url": "https://doi.org/10.1371/journal.pone.0004550"
+  },
+  {
+    "taxon_id": "noctiluca-scintillans",
+    "code": "M24",
+    "scientific_name": "Noctiluca scintillans",
+    "rank_note": "Noctiluca miliaris; зелёные и красные формы",
+    "group": "Динофлагеллята, гетеротроф с возможными фотосимбионтами",
+    "habitat": "Морская",
+    "season_note": "В Аравийском море изучали крупные зимние зелёные вспышки. Видовая карта в иных регионах опирается на локальную историю.",
+    "features": "Крупные пузыревидные клетки. Красные или зелёные пятна зависят от формы и симбионтов.",
+    "analyte_to_check": "Пигмент может происходить от симбионтов. Стандартный профиль морских токсинов из цвета не следует.",
+    "source_codes": [
+      "NOCT",
+      "MED",
+      "NORDIC"
+    ],
+    "source_url": "https://doi.org/10.1038/ncomms5862"
+  },
+  {
+    "taxon_id": "margalefidinium-polykrikoides",
+    "code": "M25",
+    "scientific_name": "Margalefidinium polykrikoides",
+    "rank_note": "Cochlodinium polykrikoides",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; эстуарная",
+    "season_note": "В стратифицированных/прибрежных водах развивается пятнами. Течения могут быстро менять экспозицию рыбоводных участков.",
+    "features": "Беспанцирные цепочки, спиральная борозда. Совместное появление с близкими видами усложняет морфодиагностику.",
+    "analyte_to_check": "Возможны реактивные соединения и иные механизмы вреда. Для мониторинга важны вид, плотность и состояние рыбы.",
+    "source_codes": [
+      "MARG",
+      "US-MAR",
+      "FISH",
+      "IOC"
+    ],
+    "source_url": "https://northeasthab.whoi.edu/habs/by-species/margalefidinium-polykrikoides/"
+  },
+  {
+    "taxon_id": "margalefidinium-fulvescens",
+    "code": "M26",
+    "scientific_name": "Margalefidinium fulvescens",
+    "rank_note": "Cochlodinium fulvescens",
+    "group": "Динофлагеллята",
+    "habitat": "Морская",
+    "season_note": "Калифорнийские события локальны. Для слияния рядов сверять историю разделения двух видов Margalefidinium.",
+    "features": "Беспанцирные клетки и цепочки, близкие к M. polykrikoides.",
+    "analyte_to_check": "Наборы токсинов M. polykrikoides не переносятся автоматически на M. fulvescens.",
+    "source_codes": [
+      "US-MAR",
+      "IOC"
+    ],
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058451/"
+  },
+  {
+    "taxon_id": "karlodinium-veneficum",
+    "code": "M27",
+    "scientific_name": "Karlodinium veneficum",
+    "rank_note": "Karlodinium micrum; Gyrodinium galatheanum в части старых рядов",
+    "group": "Динофлагеллята",
+    "habitat": "Солоноватая; морская",
+    "season_note": "Миксотрофный прибрежный вид. Структура водной массы и плотность добычи влияют на интерпретацию развития.",
+    "features": "Мелкие беспанцирные клетки, трудно идентифицируемые по одному снимку или цвету воды.",
+    "analyte_to_check": "Карлотоксины у некоторых популяций. Токсическая активность и состав соединений изменчивы.",
+    "source_codes": [
+      "K-VENE",
+      "FISH",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S1568988311001491"
+  },
+  {
+    "taxon_id": "karlodinium-armiger",
+    "code": "M28",
+    "scientific_name": "Karlodinium armiger",
+    "rank_note": "Karlodinium spp. в грубой разметке",
+    "group": "Динофлагеллята",
+    "habitat": "Морская; солоноватая",
+    "season_note": "Локальные прибрежные события. По региону нужно подтверждать, какой вид Karlodinium доминирует.",
+    "features": "Мелкие беспанцирные клетки и сходство с K. veneficum. Вид лучше подтверждать молекулярно.",
+    "analyte_to_check": "Кармитоксин описан для части материала, аналитическая доступность зависит от лаборатории.",
+    "source_codes": [
+      "FISH",
+      "MED",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-australis",
+    "code": "M29",
+    "scientific_name": "Pseudo-nitzschia australis",
+    "rank_note": "Pseudo-nitzschia seriata size-class — размерная группа, в которую могут включать этот вид",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Для 2015 года отмечены тёплая аномалия и перенос, затем условия для развития у берега. Другие события зависят от местных факторов.",
+    "features": "Удлинённые клетки в перекрывающихся цепочках. Световая микроскопия обычно разрешает род и размерную группу.",
+    "analyte_to_check": "Домоевая кислота (DA), амнестическое отравление моллюсками (ASP). Клетки, DA в воде и DA в ткани — отдельные ряды.",
+    "source_codes": [
+      "PNA-2015",
+      "PN-CAL",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1002/2016GL070023"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-multiseries",
+    "code": "M30",
+    "scientific_name": "Pseudo-nitzschia multiseries",
+    "rank_note": "Nitzschia pungens f. multiseries в части старых работ",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "В прибрежье возможны продолжительные события, периоды токсичности и биомассы могут смещаться относительно друг друга.",
+    "features": "Узкие клетки, формирующие цепочки. Видовой признак — строение створки, включая ряды пор.",
+    "analyte_to_check": "DA документирована. При родовой численности измерение токсина всё равно требуется.",
+    "source_codes": [
+      "US-MAR",
+      "NORDIC",
+      "PN-CAL",
+      "IOC"
+    ],
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8058451/"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-seriata",
+    "code": "M31",
+    "scientific_name": "Pseudo-nitzschia seriata",
+    "rank_note": "Seriata size-class — группа крупных форм, шире вида",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "В холодных и умеренных водах сезон варьирует. Океанографические условия и разрешение имени влияют на сопоставимость.",
+    "features": "Относительно широкие вытянутые створки. Название размерной группы может появляться в базе без определения вида.",
+    "analyte_to_check": "DA у части популяций. Калифорнийская размерная категория не является видовым измерением P. seriata.",
+    "source_codes": [
+      "NORDIC",
+      "IOC",
+      "CAL-BO"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-pungens",
+    "code": "M32",
+    "scientific_name": "Pseudo-nitzschia pungens",
+    "rank_note": "Nitzschia pungens; комплекс линий P. pungens",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Частая часть диатомовых вспышек. Смешанные серии группируются по сезону и бассейну.",
+    "features": "Ланцетные створки, перекрывающиеся цепочки. Для вида и разновидностей нужна детальная структура створки или генетика.",
+    "analyte_to_check": "DA описана у отдельных линий. Присутствие вместе с другими Pseudo-nitzschia не устанавливает источник DA.",
+    "source_codes": [
+      "NORDIC",
+      "PN-CAL",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-fraudulenta",
+    "code": "M33",
+    "scientific_name": "Pseudo-nitzschia fraudulenta",
+    "rank_note": "В размерном ряду может маскироваться под группу крупных Pseudo-nitzschia",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Прибрежные диатомовые события часто включают несколько видов, меняющихся в пределах сезона.",
+    "features": "Для диагностики важны асимметрия и тонкая структура кремнезёмной створки. Рутинная микроскопия часто даёт только группу.",
+    "analyte_to_check": "DA описана для отдельных популяций. Связь с отдельной полевой пробой требует вида и химии.",
+    "source_codes": [
+      "NORDIC",
+      "PN-CAL",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-cuspidata",
+    "code": "M34",
+    "scientific_name": "Pseudo-nitzschia cuspidata",
+    "rank_note": "Прежде Nitzschia pseudodelicatissima f. cuspidata",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Мелкие виды в смешанных популяциях. Прибрежная циркуляция и региональный календарь улучшают интерпретацию.",
+    "features": "Тонкие клетки. Запись delicatissima size-class шире этого вида.",
+    "analyte_to_check": "DA подтверждена у отдельных популяций. Размерный класс сам по себе её не предсказывает.",
+    "source_codes": [
+      "NORDIC",
+      "PN-CAL",
+      "US-MAR",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "pseudo-nitzschia-calliantha",
+    "code": "M35",
+    "scientific_name": "Pseudo-nitzschia calliantha",
+    "rank_note": "Исторически могла входить в P. pseudodelicatissima s.l.",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Положение в сукцессии зависит от бассейна. Архивы со старой идентификацией требуют сопоставления методик.",
+    "features": "Тонкие створки с диагностическим рисунком пор, различимым при электронной микроскопии.",
+    "analyte_to_check": "DA известна для отдельных линий. Бытовая категория «тонких Pseudo-nitzschia» не определяет токсигенность.",
+    "source_codes": [
+      "NORDIC",
+      "MED",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "chaetoceros-convolutus",
+    "code": "M36",
+    "scientific_name": "Chaetoceros convolutus",
+    "rank_note": "Chaetoceros spp. без видового разрешения в мониторинге",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Цепочечные диатомеи шельфа. Приоритетен прогноз пересечения активной зоны морской фермы.",
+    "features": "Клетки в цепочках с длинными жёсткими щетинками, видовая диагностика связана с их строением.",
+    "analyte_to_check": "Риск связан со строением клеток и контактом с жабрами. Отдельный токсин здесь не основной маркер.",
+    "source_codes": [
+      "FISH",
+      "US-MAR",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "chaetoceros-concavicornis",
+    "code": "M37",
+    "scientific_name": "Chaetoceros concavicornis",
+    "rank_note": "Chaetoceros spp. при родовой идентификации",
+    "group": "Диатомея",
+    "habitat": "Морская",
+    "season_note": "Проникновение цепочек в объём садков зависит от переноса и глубины. Общая высокая Chl-a может не отражать этот риск.",
+    "features": "Цепочки с кремнезёмными щетинками. Отделять опасные виды от многочисленных Chaetoceros в пробе.",
+    "analyte_to_check": "Клеточная морфология и концентрация информативнее универсального измерения биотоксинов.",
+    "source_codes": [
+      "FISH",
+      "US-MAR",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "heterosigma-akashiwo",
+    "code": "M38",
+    "scientific_name": "Heterosigma akashiwo",
+    "rank_note": "Olisthodiscus luteus в некоторых старых записях, проверять историческую трактовку",
+    "group": "Рафидофит",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Часто описываются события в прибрежных водах с градиентами солёности. Суточное перемещение влияет на время отбора.",
+    "features": "Мелкие подвижные беспанцирные клетки. Их легко деформировать фиксацией.",
+    "analyte_to_check": "Универсальный однозначный химический маркер для мониторинга водозабора не установлен.",
+    "source_codes": [
+      "FISH",
+      "NORDIC",
+      "US-MAR",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "chattonella-marina",
+    "code": "M39",
+    "scientific_name": "Chattonella marina",
+    "rank_note": "Включает именованные разновидности. Chattonella antiqua и C. ovata трактуются как var. antiqua и var. ovata в WoRMS.",
+    "group": "Рафидофит",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Прибрежные стратифицированные эпизоды, изменчивость вертикального распределения. Срок оценивают по локальным пробам.",
+    "features": "Крупные беспанцирные грушевидные/овальные клетки, легко деформируются. Считать в свежем материале.",
+    "analyte_to_check": "Реактивные формы кислорода и контактные эффекты обсуждаются. Единую концентрацию «токсина Chattonella» не подставляют.",
+    "source_codes": [
+      "FISH",
+      "CHAT-NAMES",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "chattonella-subsalsa",
+    "code": "M40",
+    "scientific_name": "Chattonella subsalsa",
+    "rank_note": "Chattonella spp. в мониторинге с родовым рангом",
+    "group": "Рафидофит",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Прибрежные полузакрытые и солоноватые системы. Связь эпизодов с водообменом проверяют локально.",
+    "features": "Хрупкие подвижные клетки. При смешанных рафидофитах сохранение свежего материала особенно важно.",
+    "analyte_to_check": "Сила ихтиотоксичности зависит от популяции и условий. Связь с конкретным токсином не предполагают по виду.",
+    "source_codes": [
+      "MD-RAPH",
+      "FISH",
+      "IOC"
+    ],
+    "source_url": "https://dnr.maryland.gov/waters/bay/pages/algal_blooms/raphophodites.aspx"
+  },
+  {
+    "taxon_id": "fibrocapsa-japonica",
+    "code": "M41",
+    "scientific_name": "Fibrocapsa japonica",
+    "rank_note": "Fibrocapsa spp. в записях с ограниченным разрешением",
+    "group": "Рафидофит",
+    "habitat": "Морская; эстуарная",
+    "season_note": "Развитие в прибрежных водах связано с местной сезонностью. В рутинных программах обнаружение зависит от качества пробы.",
+    "features": "Подвижная рафидофитовая клетка с характерными выделительными структурами, определять свежей.",
+    "analyte_to_check": "Биоактивность штаммов описана. Стандартную панель для морских моллюсков не переносят автоматически.",
+    "source_codes": [
+      "FISH",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "pseudochattonella-verruculosa",
+    "code": "M42",
+    "scientific_name": "Pseudochattonella verruculosa",
+    "rank_note": "Chattonella verruculosa; Verrucophora verruculosa",
+    "group": "Диктиохофит",
+    "habitat": "Морская",
+    "season_note": "Подповерхностные слои и водные массы важны для экспозиции. Молодые клетки морфологически сходны с другими жгутиковыми.",
+    "features": "Хрупкие мелкие клетки. Одной световой микроскопии бывает недостаточно для уверенного вида.",
+    "analyte_to_check": "Сложный механизм воздействия. Таксон и численность важны при отсутствии универсального химического маркера.",
+    "source_codes": [
+      "FISH",
+      "NORDIC",
+      "IOC"
+    ],
+    "source_url": "https://repository.library.noaa.gov/view/noaa/71988/noaa_71988_DS1.pdf"
+  },
+  {
+    "taxon_id": "pseudochattonella-farcimen",
+    "code": "M43",
+    "scientific_name": "Pseudochattonella farcimen",
+    "rank_note": "Ранние записи Pseudochattonella spp. не разрешают вид",
+    "group": "Диктиохофит",
+    "habitat": "Морская; солоноватая",
+    "season_note": "Весенний сигнал характерен для изученного региона. На глубине садков концентрация может отличаться от поверхностного слоя.",
+    "features": "Хрупкие жгутиковые. От P. verruculosa надёжнее отличать молекулярно.",
+    "analyte_to_check": "Универсальная концентрация регулируемого токсина для этой карточки не используется.",
+    "source_codes": [
+      "NORDIC",
+      "FISH",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "prymnesium-polylepis",
+    "code": "M44",
+    "scientific_name": "Prymnesium polylepis",
+    "rank_note": "Chrysochromulina polylepis",
+    "group": "Гаптофит",
+    "habitat": "Морская; солоноватая",
+    "season_note": "Привязанность к фронтам и слоям воды подчёркивает значение проб разной глубины. Историческая фенология локальна.",
+    "features": "Очень мелкие жгутиковые с гаптонемой. Рутинный родовой счёт плохо разрешает близкие виды.",
+    "analyte_to_check": "Токсикологический механизм уточняют по исследованию. Профиль P. parvum не переносится на P. polylepis.",
+    "source_codes": [
+      "NORDIC",
+      "FISH",
+      "IOC"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "chrysochromulina-leadbeateri",
+    "code": "M45",
+    "scientific_name": "Chrysochromulina leadbeateri",
+    "rank_note": "Chrysochromulina spp. в ранней идентификации",
+    "group": "Гаптофит",
+    "habitat": "Морская",
+    "season_note": "В фьордах критичны пространственная структура цветения и глубина аквакультурной экспозиции.",
+    "features": "Мелкие жгутиковые клетки с чешуйками. Световая микроскопия часто ограничена уровнем группы.",
+    "analyte_to_check": "Рутинной универсальной концентрации токсина для прогноза нет. Наличие, плотность и эффект на рыбу ведут параллельно.",
+    "source_codes": [
+      "NORDIC",
+      "LEAD",
+      "FISH"
+    ],
+    "source_url": "https://doi.org/10.1016/j.hal.2021.101989"
+  },
+  {
+    "taxon_id": "phaeocystis-globosa",
+    "code": "M46",
+    "scientific_name": "Phaeocystis globosa",
+    "rank_note": "Phaeocystis spp. в OSPAR при родовом агрегировании",
+    "group": "Гаптофит",
+    "habitat": "Морская",
+    "season_note": "Чередует одиночную и колониальную формы. Береговая пена часто возникает при распаде колоний и волнении.",
+    "features": "Крупные прозрачные слизистые колонии, отдельные клетки мелкие. Пена неспецифична.",
+    "analyte_to_check": "Операционные измерения: биомасса, частицы, растворённая органика и DO, по риску станции.",
+    "source_codes": [
+      "PHAEO",
+      "OSPAR",
+      "NORDIC",
+      "UNESCO-RO"
+    ],
+    "source_url": "https://issha.org/publications-resources/harmful-algae-info/phaeocystis/"
+  },
+  {
+    "taxon_id": "phaeocystis-pouchetii",
+    "code": "M47",
+    "scientific_name": "Phaeocystis pouchetii",
+    "rank_note": "Phaeocystis spp. при неразрешённой записи",
+    "group": "Гаптофит",
+    "habitat": "Морская",
+    "season_note": "Холодные моря, локальная весенне-летняя фенология. Пятно может переходить в пену после накопления органики.",
+    "features": "Слизистые колонии характерной структуры, мелкие одиночные клетки требуют подтверждения.",
+    "analyte_to_check": "Токсикологический статус не следует из рода. Закрепить морфологию колоний и локальные эффекты.",
+    "source_codes": [
+      "PHAEO",
+      "PHAEO-COL",
+      "NORDIC"
+    ],
+    "source_url": "https://issha.org/publications-resources/harmful-algae-info/phaeocystis/"
+  },
+  {
+    "taxon_id": "phaeocystis-antarctica",
+    "code": "M48",
+    "scientific_name": "Phaeocystis antarctica",
+    "rank_note": "Phaeocystis spp. в неразрешённых спутниковых и станционных рядах",
+    "group": "Гаптофит",
+    "habitat": "Морская",
+    "season_note": "Полярная сезонность, температурный режим и свет. Пример массового цветения без обязательного локального ущерба.",
+    "features": "Колониальная слизь, отдельные клетки малы. Оптика может отражать всю смесь фитопланктона.",
+    "analyte_to_check": "В карточке показатель интенсивности — биомасса или Chl-a, с полевой верификацией состава.",
+    "source_codes": [
+      "PHAEO",
+      "PHAEO-COL"
+    ],
+    "source_url": "https://issha.org/publications-resources/harmful-algae-info/phaeocystis/"
+  },
+  {
+    "taxon_id": "gephyrocapsa-huxleyi",
+    "code": "M49",
+    "scientific_name": "Gephyrocapsa huxleyi",
+    "rank_note": "Emiliania huxleyi; Coccolithus huxleyi",
+    "group": "Гаптофит, кокколитофорида",
+    "habitat": "Морская",
+    "season_note": "Оптический эффект могут поддерживать свободные кокколиты. Бирюзовое пятно и срок существования живых клеток могут расходиться.",
+    "features": "Мелкие клетки с известковыми пластинками. Светлое пятно создаёт сильное рассеяние.",
+    "analyte_to_check": "Карбонатные частицы, а не токсин, определяют характерный оптический эффект.",
+    "source_codes": [
+      "HUX-TAX",
+      "HUX-GEN",
+      "HUX-NASA"
+    ],
+    "source_url": "https://www.marinespecies.org/aphia.php?p=taxlist&pid=146200&rComp=%3E%3D&tRank=220"
+  },
+  {
+    "taxon_id": "aureococcus-anophagefferens",
+    "code": "M50",
+    "scientific_name": "Aureococcus anophagefferens",
+    "rank_note": "Одна из причин brown tide, отличать от Aureoumbra",
+    "group": "Пелагофит",
+    "habitat": "Морская; солоноватая",
+    "season_note": "Мелкие мелководные заливы с ограниченным обменом. Вклад растворённой органики и трофики зависит от объекта.",
+    "features": "Пикопланктонные клетки слишком мелкие для уверенного определения вида по обычному счёту. Вода может выглядеть коричневой.",
+    "analyte_to_check": "Для оценки риска важны вид, плотность и продолжительность, а также воздействие на фильтраторов.",
+    "source_codes": [
+      "BROWN",
+      "US-MAR",
+      "WHOI-ECO"
+    ],
+    "source_url": "https://www.sciencedirect.com/science/article/pii/S1568988311001417"
+  },
+  {
+    "taxon_id": "aureoumbra-lagunensis",
+    "code": "M51",
+    "scientific_name": "Aureoumbra lagunensis",
+    "rank_note": "Texas brown tide; отделять от A. anophagefferens",
+    "group": "Пелагофит",
+    "habitat": "Солоноватая; морская; гиперсолёные лагуны",
+    "season_note": "Длительные события в мелких лагунах. Солевой режим, время обмена и распределение по заливу учитывают локально.",
+    "features": "Микроскопические клетки размером в несколько микрометров. Бурое окрашивание при очень высокой плотности.",
+    "analyte_to_check": "Цвет и Chl-a неспецифичны. Основной результат — плотность подтверждённого вида, длительность и световой режим.",
+    "source_codes": [
+      "TX-BROWN",
+      "LAGUNA",
+      "BROWN",
+      "AUREO-COUNT"
+    ],
+    "source_url": "https://tpwd.texas.gov/landwater/water/environconcerns/hab/brown_tide/"
+  },
+  {
+    "taxon_id": "ostreopsis-cf-ovata",
+    "code": "M52",
+    "scientific_name": "Ostreopsis cf. ovata",
+    "rank_note": "Ostreopsis ovata в части старых отчётов, «cf.» сохранять при неполной идентификации",
+    "group": "Динофлагеллята",
+    "habitat": "Морская, литораль и субстрат",
+    "season_note": "Рост на макроводорослях и твёрдом субстрате. Волнение может переносить клетки в толщу и повышать аэрозольную экспозицию.",
+    "features": "Крупные уплощённые клетки с каплевидным контуром. Разделение близких видов требует дополнительной диагностики.",
+    "analyte_to_check": "Оватоксины и другие палитоксиноподобные соединения в отдельных популяциях.",
+    "source_codes": [
+      "OSTR-GEN",
+      "OSTR-ISP",
+      "MED",
+      "IOC"
+    ],
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/18381216/"
+  }
+]

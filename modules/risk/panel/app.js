@@ -61,6 +61,13 @@ function renderChecks(checks){
   const lines=[];
   if(x.lab)lines.push([x.lab.qualifier,x.lab.method,x.lab.lod!=null?'Предел обнаружения '+x.lab.lod+' '+(x.lab.unit||''):''].filter(Boolean).join(' · '));
   if(x.reference){
+   const ref=x.reference;
+   if(ref.code){
+    lines.push('Справочник · '+ref.code+' · '+ref.scientific_name);
+    if(ref.group)lines.push(ref.group+' · '+(ref.habitat||''));
+    if(ref.season_note)lines.push(ref.season_note);
+    if(ref.analyte_to_check)lines.push('Справочно, без результата анализа · '+ref.analyte_to_check);
+   }
    const fields={cell_diameter_um:'Клетка',colony_diameter_um:'Колония',filament_width_um:'Ширина нити',filament_length_um:'Длина нити'};
    for(const [k,label] of Object.entries(fields))if(x.reference[k])lines.push(label+' · '+x.reference[k]+' мкм (справочно)');
    if(x.reference.source_url)lines.push(x.reference.source_url);
@@ -148,5 +155,5 @@ $('download').onclick=()=>{
 fetch('/catalog').then(r=>r.json()).then(data=>{
  items=data;
  const demos=items.filter(x=>x.group==='operator');
- choose(demos[Number(location.hash.slice(1))-1]||demos[3]||items[0]);
+ choose(demos[Number(location.hash.slice(1))-1]||demos.find(x=>x.scenario.startsWith('C01'))||demos[3]||items[0]);
 }).catch(e=>{$('error').hidden=false;$('error').textContent=e.message});
