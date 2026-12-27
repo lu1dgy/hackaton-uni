@@ -26,9 +26,10 @@ def process(path, output):
                                   archive=True, settings=cfg)
         except (KeyError, ValueError, TypeError, AttributeError, OverflowError) as exc:
             raise ValueError(f"{path.name}, запись {index}: {exc}") from exc
-        results.append({"request": request, "risk": risk})
+        results.append({"request": request, "risk": risk, "data_quality": audit["data_quality"]})
         details.append({"request": request, "diagnostics": audit})
-        print(request["reservoir_id"], risk["mode"], risk["status"], risk["action_id"])
+        print(request["reservoir_id"], risk["mode"], risk["status"], risk["action_id"],
+              "quality=" + audit["data_quality"]["level"])
     output.mkdir(parents=True, exist_ok=True)
     (output / f"{path.stem}_report.html").write_text(render(results, details, cfg), encoding="utf-8")
     for suffix, content in (("results", results), ("diagnostics", details)):

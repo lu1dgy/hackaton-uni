@@ -4,6 +4,7 @@ from .schemas import Risk
 from .validation import validate_request, weather_summary, water_summary
 from .explanations import DEMO
 from .model import classify, validity
+from .quality import assess_quality
 
 
 def load_settings():
@@ -49,7 +50,8 @@ def analyze(request, weather, water, *, archive=False, settings=None):
         "action_id": cfg["actions"][status],
     }
     signal = None if status == "unknown" else status in ("watch", "priority")
-    return risk, {"weather": forecast, "water": samples, "review_needed": signal,
+    quality = assess_quality(forecast, samples, issues, cfg, mode)
+    return risk, {"data_quality": quality, "weather": forecast, "water": samples, "review_needed": signal,
                   "evidence": evidence, "model": "demo" if mode == "simulation" else "ndci-screen-v1"}
 
 
