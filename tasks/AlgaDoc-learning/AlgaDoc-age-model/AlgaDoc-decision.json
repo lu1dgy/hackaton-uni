@@ -1,0 +1,49 @@
+{
+ "development_rows": 0,
+ "enabled": false,
+ "event": "Local daily P80 2002-2016 exceeded by median of observed target-week daily means",
+ "gap": 1458,
+ "outcome": [
+  {
+   "enabled": false,
+   "lead": 14,
+   "reasons": [
+    "time_all_brier",
+    "time_all_one_or_more_brier",
+    "time_issue_decjan_brier",
+    "time_issue_decjan_one_or_more_brier",
+    "time_issue_phase28_brier",
+    "time_issue_phase28_one_or_more_brier",
+    "time_year2022_brier",
+    "geo_gain_brier_lo",
+    "geo_equal_tile_gain_lo"
+   ],
+   "retrospective_pass": false,
+   "unavailable": [
+    "independent_development_before_2021",
+    "prospective_outcomes_after_product_release"
+   ]
+  },
+  {
+   "enabled": false,
+   "lead": 30,
+   "reasons": [
+    "time_year2022_brier",
+    "geo_gain_brier_lo",
+    "geo_equal_tile_gain_lo"
+   ],
+   "retrospective_pass": false,
+   "unavailable": [
+    "independent_development_before_2021",
+    "prospective_outcomes_after_product_release"
+   ]
+  }
+ ],
+ "product": "Lakes_cci",
+ "protocol": "a8f1543acf69412e853c23ed66aae757a394b7b32867cc5a811ce505249dac6b",
+ "training_rows": 0,
+ "years": [
+  2021,
+  2022
+ ]
+}

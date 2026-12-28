@@ -1,0 +1,25 @@
+{
+ "commitments": {
+  "code": {
+   "candidate.py": "cc0d4e32560a1e6dd2731198971a906a4121716d2e2a9f811fdd529b3662f47e",
+   "data.py": "8b05fb07cd3c46b3810b227cc1abf5b99ddd3d6da82cbf453ad4a89edebe59cf",
+   "design.json": "5746b1f21673060b3214cfc38c53a9c9d601843133abb6a0b773c1bceec4392a",
+   "design.py": "fbf8a77eed9e95cfb90dac4f7ab9cc6762a2871233028f2e069a7e3eef91f791",
+   "predict.py": "a2a68c5ade3ff4ca295ccf115690813b75d00d33be77e988ccc910e2ff93eb18",
+   "protocol.md": "c2dc7f7cf67c792c4cd6ff333c5008731f772a89a657642b0301d46418784dc4",
+   "score.py": "a1f09e35039489aab0b50d38a94d0e5cb1d9398f17c62385efef2b62bb6fcabd",
+   "seal.py": "ba72180bdb62cb9d8f0b7a1cc7f6ebf1d99a9342b7c4e07496930b0eca4fcf73"
+  },
+  "previous": {
+   "calendar": "2f1f08f6c5f255e8f92dc707a37ca547a6ddd60aea8cc2806ff459ed9ecbf63c",
+   "current": "3be7dd018489c63711bb0fed74797ca1fb4d4683976dca0242a8a474c7ba6798"
+  },
+  "source": {
+   "code/features.py": "978047cc5abd5be70cf4948442809a9d33b9be7507da8fdd2d8cd434068fe414",
+   "code/prepare.py": "20e87382a5da03e4d6b7cfa5cb1990086860dd9b29be5993f583fea74b9c63dd",
+   "lakes.json": "f33d1e479fb39bd45b53bfb94fd233c28a922048f326b9caa6aaacb387bbbbf3",
+   "water.zip": "48a5d7852424006450991d74d12db8fd990ac313a42b4d5ce9d5be6bf054e032"
+  }
+ },
+ "created_utc": "2026-12-28T01:43:41.538407+00:00"
+}

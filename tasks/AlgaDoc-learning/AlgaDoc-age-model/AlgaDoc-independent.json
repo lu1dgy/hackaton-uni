@@ -1,0 +1,37 @@
+{
+ "audit": [
+  {
+   "all_singleton_candidate": 160251,
+   "all_singleton_control": 160251,
+   "all_weekly": 159413,
+   "alternative_formula": 320502,
+   "anniversary": 838,
+   "canonical_labels_checked": 571753,
+   "ids": 5551,
+   "ids_with_forecast": 2101,
+   "lead": 14,
+   "weekly_seen": 129317,
+   "weekly_single": 23998,
+   "weekly_strict": 105319
+  },
+  {
+   "all_singleton_candidate": 157649,
+   "all_singleton_control": 157649,
+   "all_weekly": 156809,
+   "alternative_formula": 315298,
+   "anniversary": 840,
+   "canonical_labels_checked": 555100,
+   "ids": 5551,
+   "ids_with_forecast": 2101,
+   "lead": 30,
+   "weekly_seen": 127104,
+   "weekly_single": 23339,
+   "weekly_strict": 103765
+  }
+ ],
+ "forecasts": "514c92d609e85b0ee6b555962c57a1bf7a9f14e8fdda2a64deda69eed3b58b07",
+ "half_steps_on_verified": 0,
+ "method": "059ba6aa0e2a0c64dd61fe50faf40674cc1acd408e427b380e1587bd548fdeeb",
+ "rounded_half_steps": 1,
+ "seal": "a8f1543acf69412e853c23ed66aae757a394b7b32867cc5a811ce505249dac6b"
+}

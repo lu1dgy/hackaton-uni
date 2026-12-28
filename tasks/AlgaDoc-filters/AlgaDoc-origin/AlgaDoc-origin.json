@@ -1,0 +1,121 @@
+{
+  "ambient_observations_added": 0,
+  "ambient_search": {
+    "end": "2026-12-27",
+    "pre_2023_control": {
+      "rows": 1568,
+      "sites": {
+        "NALMS-F1152569": {
+          "first": "1995-07-09",
+          "last": "2018-10-02",
+          "rows": 44
+        },
+        "OREGONDEQ-13893-ORDEQ": {
+          "first": "1990-01-17",
+          "last": "2017-08-10",
+          "rows": 1320
+        },
+        "OREGONDEQ-13908-ORDEQ": {
+          "first": "1990-04-30",
+          "last": "1993-09-09",
+          "rows": 159
+        },
+        "OREGONDEQ-34391-ORDEQ": {
+          "first": "2007-05-12",
+          "last": "2007-05-12",
+          "rows": 14
+        },
+        "OREGONDEQ-34395-ORDEQ": {
+          "first": "2007-05-12",
+          "last": "2007-05-12",
+          "rows": 31
+        }
+      }
+    },
+    "selected_results": {
+      "rows": 0,
+      "sites": {
+        "NALMS-F1152569": {
+          "first": null,
+          "last": null,
+          "rows": 0
+        },
+        "OREGONDEQ-13893-ORDEQ": {
+          "first": null,
+          "last": null,
+          "rows": 0
+        },
+        "OREGONDEQ-13908-ORDEQ": {
+          "first": null,
+          "last": null,
+          "rows": 0
+        },
+        "OREGONDEQ-34391-ORDEQ": {
+          "first": null,
+          "last": null,
+          "rows": 0
+        },
+        "OREGONDEQ-34395-ORDEQ": {
+          "first": null,
+          "last": null,
+          "rows": 0
+        }
+      }
+    },
+    "start": "2023-01-01"
+  },
+  "catalogue_contains_source": false,
+  "evidence_urls": {
+    "Oregon-waterways.pdf": "https://www.oregon.gov/dsl/waterways/Documents/OregonOwnedWaterwaysListWebsite.pdf",
+    "extent.json": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?f=json&outSR=4326&geometry=-124.15%2C43.87%2C-124.04%2C43.96&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area%2CLake_type&returnGeometry=true",
+    "lake-control.zip": "https://www.waterqualitydata.us/data/Result/search?siteid=NALMS-F1152569%3BOREGONDEQ-13893-ORDEQ%3BOREGONDEQ-34391-ORDEQ%3BOREGONDEQ-34395-ORDEQ%3BOREGONDEQ-13908-ORDEQ&mimeType=csv&zip=yes&startDateHi=12-31-2022",
+    "lake-results.zip": "https://www.waterqualitydata.us/data/Result/search?siteid=NALMS-F1152569%3BOREGONDEQ-13893-ORDEQ%3BOREGONDEQ-34391-ORDEQ%3BOREGONDEQ-34395-ORDEQ%3BOREGONDEQ-13908-ORDEQ&mimeType=csv&zip=yes&startDateLo=01-01-2023&startDateHi=12-27-2026",
+    "name.json": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?f=json&outSR=4326&where=UPPER%28Lake_name%29+LIKE+%27%25WOAHINK%25%27&returnGeometry=false&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area%2CLake_type",
+    "nhd.json": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/12/query?f=json&outSR=4326&where=GNIS_NAME%3D%27Woahink+Lake%27&returnGeometry=true&outFields=PERMANENT_IDENTIFIER%2CGNIS_ID%2CGNIS_NAME%2CAREASQKM%2CFTYPE",
+    "point.json": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?f=json&outSR=4326&geometry=-124.100384%2C43.915365&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area%2CLake_type&returnGeometry=true"
+  },
+  "filter_import_sha256": "45ab0b148d6c457ab5c1b2deb9ecc35bb1e52eca8c79d045f3cfe6e2280564a5",
+  "filter_rows": 913,
+  "geometry": {
+    "area_method": "Local spherical Lambert azimuthal equal-area, R=6371008.8 m",
+    "candidate_overlaps": {
+      "1047170": {
+        "contains_lake_reference": false,
+        "share_of_hydrolakes": 0.0,
+        "share_of_named_lake": 0.0
+      },
+      "110704": {
+        "contains_lake_reference": true,
+        "share_of_hydrolakes": 0.986041,
+        "share_of_named_lake": 0.800076
+      },
+      "9034": {
+        "contains_lake_reference": false,
+        "share_of_hydrolakes": 0.0,
+        "share_of_named_lake": 0.0
+      }
+    },
+    "country": "USA",
+    "county": "Lane",
+    "hydrolakes_area_km2": 2.57,
+    "hydrolakes_name": null,
+    "national_name_hits": 1,
+    "official_name": "Woahink Lake",
+    "point_hits": 1,
+    "state": "Oregon",
+    "usgs_area_km2": 3.17403309,
+    "usgs_gnis_id": "01152569",
+    "usgs_nhd_id": "124284152"
+  },
+  "geometry_attribution": "HydroLAKES, Messager et al. (2016), CC BY 4.0. USGS NHD. Oregon Department of State Lands.",
+  "inventory": "https://yourwater.oregon.gov/inventory.php?pwsno=00304",
+  "issued": "2026-12-28",
+  "matched_raw_filter_pairs": 0,
+  "metric": 13,
+  "outlet_observations_are_ambient": false,
+  "relation": "source_waterbody_only",
+  "schema": "AlgaDoc-origin/1",
+  "source_hydrolakes_id": "110704",
+  "source_name": "Woahink Lake",
+  "system_id": "00304"
+}

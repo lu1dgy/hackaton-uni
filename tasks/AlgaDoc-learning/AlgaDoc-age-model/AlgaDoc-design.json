@@ -1,0 +1,96 @@
+{
+ "14": {
+  "development": {
+   "after_lag_dates": 0,
+   "before_lag_dates": 49,
+   "earliest_possible_outcome": "2021-01-17",
+   "eligible_lakes": 0
+  },
+  "train": {
+   "after_lag_dates": 0,
+   "before_lag_dates": 154,
+   "earliest_possible_outcome": "2021-01-17",
+   "eligible_lakes": 0
+  }
+ },
+ "30": {
+  "development": {
+   "after_lag_dates": 0,
+   "before_lag_dates": 47,
+   "earliest_possible_outcome": "2021-02-02",
+   "eligible_lakes": 0
+  },
+  "train": {
+   "after_lag_dates": 0,
+   "before_lag_dates": 152,
+   "earliest_possible_outcome": "2021-02-02",
+   "eligible_lakes": 0
+  }
+ },
+ "eligible_asof_labeled_train": 0,
+ "first_possible": "2020-12-28",
+ "first_sunday": "2021-01-03",
+ "nonheld_reference_ids": 1739,
+ "period": {
+  "2002": {
+   "days": 22079,
+   "ids": 1658
+  },
+  "2003": {
+   "days": 48420,
+   "ids": 1714
+  },
+  "2004": {
+   "days": 47204,
+   "ids": 1712
+  },
+  "2005": {
+   "days": 49019,
+   "ids": 1707
+  },
+  "2006": {
+   "days": 49653,
+   "ids": 1718
+  },
+  "2007": {
+   "days": 70105,
+   "ids": 1727
+  },
+  "2008": {
+   "days": 68501,
+   "ids": 1731
+  },
+  "2009": {
+   "days": 65373,
+   "ids": 1725
+  },
+  "2010": {
+   "days": 62254,
+   "ids": 1734
+  },
+  "2011": {
+   "days": 65949,
+   "ids": 1732
+  },
+  "2012": {
+   "days": 11443,
+   "ids": 883
+  },
+  "2013": {
+   "days": 6939,
+   "ids": 50
+  },
+  "2014": {
+   "days": 6643,
+   "ids": 51
+  },
+  "2015": {
+   "days": 6801,
+   "ids": 51
+  },
+  "2016": {
+   "days": 91360,
+   "ids": 1723
+  }
+ }
+}

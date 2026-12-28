@@ -1,0 +1,43 @@
+{
+ "checks": [
+  {
+   "lead": 14,
+   "metric_pairs": 54,
+   "weighted_auc_checks": 20,
+   "within_lake_auc_checks": 3732
+  },
+  {
+   "lead": 30,
+   "metric_pairs": 54,
+   "weighted_auc_checks": 20,
+   "within_lake_auc_checks": 3702
+  }
+ ],
+ "numpy": "2.4.6",
+ "prior_slices": 132,
+ "python": "3.11.2",
+ "sha256": {
+  "AlgaDoc-calibration.csv": "66886f1451c6b63eb94737dbece0af4fadab695488f16f13e80b8adc6503a37c",
+  "AlgaDoc-candidate.py": "cc0d4e32560a1e6dd2731198971a906a4121716d2e2a9f811fdd529b3662f47e",
+  "AlgaDoc-data.py": "8b05fb07cd3c46b3810b227cc1abf5b99ddd3d6da82cbf453ad4a89edebe59cf",
+  "AlgaDoc-decision.json": "36406fc9a94987299992d1cdd5c4e09fc5c35c717b0dd1ab402feda17bc642ad",
+  "AlgaDoc-design.json": "5746b1f21673060b3214cfc38c53a9c9d601843133abb6a0b773c1bceec4392a",
+  "AlgaDoc-design.py": "fbf8a77eed9e95cfb90dac4f7ab9cc6762a2871233028f2e069a7e3eef91f791",
+  "AlgaDoc-independent.json": "65f63ab33e412abb6e0022480663468144d2ce9d8824d61305d8f515497dda66",
+  "AlgaDoc-independent.py": "059ba6aa0e2a0c64dd61fe50faf40674cc1acd408e427b380e1587bd548fdeeb",
+  "AlgaDoc-metrics.csv": "9199cc28fbfdfa7dd55a6d94407d783d4422a61e1ebb1d3641c381768ae8af96",
+  "AlgaDoc-predict.py": "a2a68c5ade3ff4ca295ccf115690813b75d00d33be77e988ccc910e2ff93eb18",
+  "AlgaDoc-prediction-manifest.json": "da2b35802db1151357a6c2c3dbafb451466ada517840a3f3e3139924ed73f4b4",
+  "AlgaDoc-predictions.npz": "514c92d609e85b0ee6b555962c57a1bf7a9f14e8fdda2a64deda69eed3b58b07",
+  "AlgaDoc-protocol.md": "c2dc7f7cf67c792c4cd6ff333c5008731f772a89a657642b0301d46418784dc4",
+  "AlgaDoc-rounding.csv": "673331e3b3bf08d7f0f42cc72dec50ae83c57bfd4c600ef7fe87654a6453c54c",
+  "AlgaDoc-run.sh": "692a30bd50a4a2d4c3c6aa0f0bca26b0268f053841e5b79baa87630c5b9b4936",
+  "AlgaDoc-score.py": "a1f09e35039489aab0b50d38a94d0e5cb1d9398f17c62385efef2b62bb6fcabd",
+  "AlgaDoc-seal.json": "a8f1543acf69412e853c23ed66aae757a394b7b32867cc5a811ce505249dac6b",
+  "AlgaDoc-seal.py": "ba72180bdb62cb9d8f0b7a1cc7f6ebf1d99a9342b7c4e07496930b0eca4fcf73",
+  "AlgaDoc-summary.json": "db7e36cae9d2f1b5cac6808f5a16567547991f5a4df49c98133a98a5cee4f90e",
+  "AlgaDoc-support.csv": "e027b070f96f0923f9ab7cece182dd904e2913702d82dbb68fabe34f109ccfc4",
+  "AlgaDoc-verify.py": "97defe48fd398dc0f92ad23c0d9c052ebd95301e2ca443bec3058ad57e2d6b33"
+ },
+ "sklearn": "1.7.2"
+}

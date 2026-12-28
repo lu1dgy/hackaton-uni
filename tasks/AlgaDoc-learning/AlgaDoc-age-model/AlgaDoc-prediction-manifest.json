@@ -1,0 +1,30 @@
+{
+ "forecasts": {
+  "d1458_14": {
+   "anniversary": 838,
+   "cutoff": "2018-12-14",
+   "expected": 566202,
+   "n": 159413
+  },
+  "d1458_30": {
+   "anniversary": 840,
+   "cutoff": "2018-11-23",
+   "expected": 549549,
+   "n": 156809
+  },
+  "fixed_14": {
+   "anniversary": 838,
+   "cutoff": "2018-12-31",
+   "expected": 566202,
+   "n": 159413
+  },
+  "fixed_30": {
+   "anniversary": 840,
+   "cutoff": "2018-12-31",
+   "expected": 549549,
+   "n": 156809
+  }
+ },
+ "seal": "a8f1543acf69412e853c23ed66aae757a394b7b32867cc5a811ce505249dac6b",
+ "sha256": "514c92d609e85b0ee6b555962c57a1bf7a9f14e8fdda2a64deda69eed3b58b07"
+}

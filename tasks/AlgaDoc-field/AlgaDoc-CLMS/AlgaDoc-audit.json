@@ -1,0 +1,471 @@
+{
+  "anonymous_access": [
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:50:21+00:00",
+      "key": "CLMS-sample-300-chlamean.tiff",
+      "modified": "",
+      "size": 0,
+      "status": 401,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(1f7cfd5f-1425-4444-9a29-3bd217105304)/Nodes(c_gls_LWQ300_202609010000_GLOBE_OLCI_V2.1.1_cog)/Nodes(c_gls_LWQ300-CHLAMEAN_202609010000_GLOBE_OLCI_V2.1.1.tiff)/$value"
+    },
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:50:23+00:00",
+      "key": "CLMS-sample-300-tmean.tiff",
+      "modified": "",
+      "size": 0,
+      "status": 401,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(1f7cfd5f-1425-4444-9a29-3bd217105304)/Nodes(c_gls_LWQ300_202609010000_GLOBE_OLCI_V2.1.1_cog)/Nodes(c_gls_LWQ300-TMEAN_202609010000_GLOBE_OLCI_V2.1.1.tiff)/$value"
+    },
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:50:30+00:00",
+      "key": "CLMS-sample-100-chlamean.tiff",
+      "modified": "",
+      "size": 0,
+      "status": 401,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(9ae1c40f-801f-4c45-8530-369f797e4691)/Nodes(c_gls_LWQ100_202609010000_GLOBAL_MSI_V2.2.2_cog)/Nodes(c_gls_LWQ100-CHLAMEAN_202609010000_GLOBAL_MSI_V2.2.2.tiff)/$value"
+    },
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:50:32+00:00",
+      "key": "CLMS-sample-100-tmean.tiff",
+      "modified": "",
+      "size": 0,
+      "status": 401,
+      "url": "https://download.dataspace.copernicus.eu/odata/v1/Products(9ae1c40f-801f-4c45-8530-369f797e4691)/Nodes(c_gls_LWQ100_202609010000_GLOBAL_MSI_V2.2.2_cog)/Nodes(c_gls_LWQ100-TMEAN_202609010000_GLOBAL_MSI_V2.2.2.tiff)/$value"
+    }
+  ],
+  "asset_counts": {
+    "chlamean": 166,
+    "chlaunc": 83,
+    "fobs": 301,
+    "lobs": 301,
+    "nobs": 301,
+    "qflag": 166,
+    "tmean": 301,
+    "tnobs": 66
+  },
+  "attribution": "Generated using European Union's Copernicus Land Monitoring Service information. AlgaDoc extracted and normalized catalogue metadata.",
+  "confirmed_lake_ids": [],
+  "kind": "metadata_only",
+  "measured_rows": 0,
+  "policy": "https://land.copernicus.eu/en/data-policy",
+  "products": 603,
+  "sha256": {
+    "AlgaDoc-assets.csv": "443639c489eb4f5893f3baa3081bbc25bd8acac453f22a7c66f8e594f33c1d6d",
+    "AlgaDoc-products.csv": "edb8ee9222f7cff55e38ff7c27af8201c4f375022b53b7a263d5862550601ded"
+  },
+  "snapshot": "2026-12-28",
+  "sources": {
+    "CLMS-100-all.txt": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:49:27+00:00",
+      "key": "CLMS-100-all.txt",
+      "modified": "",
+      "sha256": "a6ba14e88a21d8f7c8d492a219d70c86e8572d3668408c6a4caec4f840ea3ec8",
+      "size": 626396,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name%20eq%20%27CLMS%27%20and%20Attributes/OData.CSC.StringAttribute/any(att:att/Name%20eq%20%27datasetIdentifier%27%20and%20att/OData.CSC.StringAttribute/Value%20eq%20%27lwq-nrt_global_100m_10daily_v2%27)&$count=true&$expand=Attributes&$orderby=ContentDate/Start%20desc&$top=1000"
+    },
+    "CLMS-100-cog.txt": {
+      "ctype": "text/csv; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:49:28+00:00",
+      "key": "CLMS-100-cog.txt",
+      "modified": "Sun, 27 Dec 2026 03:27:40 GMT",
+      "sha256": "a343c238fba595c68c4ffee92717cb5a9c95935ffc1bf3724447dd5ec03b045d",
+      "size": 33156,
+      "status": 200,
+      "url": "https://s3.waw3-1.cloudferro.com/swift/v1/CatalogueCSV/bio-geophysical/lake_water_quality/lwq-nrt_global_100m_10daily_v2/lwq-nrt_global_100m_10daily_v2_cog.csv"
+    },
+    "CLMS-100-nc.txt": {
+      "ctype": "text/csv; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:49:30+00:00",
+      "key": "CLMS-100-nc.txt",
+      "modified": "Sun, 27 Dec 2026 03:27:40 GMT",
+      "sha256": "4c89cbd44661456daff8f78a56a0a7915677c87a49def97c9737ed2bf08fa055",
+      "size": 33403,
+      "status": 200,
+      "url": "https://s3.waw3-1.cloudferro.com/swift/v1/CatalogueCSV/bio-geophysical/lake_water_quality/lwq-nrt_global_100m_10daily_v2/lwq-nrt_global_100m_10daily_v2_nc.csv"
+    },
+    "CLMS-100-nodes.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:51:06+00:00",
+      "key": "CLMS-100-nodes.json",
+      "modified": "",
+      "sha256": "17a48adb0fe52549fea7df2f33bd61d0799fc52e7ac3c7174940ffecf7755037",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(326a527d-d7fd-4385-837d-d94064ed3d60)/Nodes(c_gls_LWQ100_202612110000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "CLMS-100-v1-all.txt": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:51:40+00:00",
+      "key": "CLMS-100-v1-all.txt",
+      "modified": "",
+      "sha256": "001b566b9d667a84fb627540a9dad308449759fc640edf3cf6004bf5afe2e313",
+      "size": 496194,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name%20eq%20%27CLMS%27%20and%20Attributes/OData.CSC.StringAttribute/any(att:att/Name%20eq%20%27datasetIdentifier%27%20and%20att/OData.CSC.StringAttribute/Value%20eq%20%27lwq-nrt_global_100m_10daily_v1%27)%20and%20ContentDate/Start%20ge%202023-01-01T00:00:00.000Z&$count=true&$expand=Attributes&$orderby=ContentDate/Start%20desc&$top=1000"
+    },
+    "CLMS-100-v1.html": {
+      "ctype": "text/html; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:52:48+00:00",
+      "key": "CLMS-100-v1.html",
+      "modified": "",
+      "sha256": "7b08aa8ebb97d327ed125df5195a6528a22aa58d56ddfe374888df0ace0eb88f",
+      "size": 1139927,
+      "status": 200,
+      "url": "https://land.copernicus.eu/en/products/water-bodies/lake-water-quality-v1-0-100m"
+    },
+    "CLMS-100.html": {
+      "ctype": "text/html; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:48:16+00:00",
+      "key": "CLMS-100.html",
+      "modified": "",
+      "sha256": "caef55587d0de0b51a621f1148a323f23aba0c808448f8fdb679da83bddf48f8",
+      "size": 1137392,
+      "status": 200,
+      "url": "https://land.copernicus.eu/en/products/water-bodies/lake-water-quality-v2-2-100m"
+    },
+    "CLMS-300-all.txt": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:49:14+00:00",
+      "key": "CLMS-300-all.txt",
+      "modified": "",
+      "sha256": "f91ba80bc6027ae99c016f851c3a7e0fd11fbe103e45536a044545e22cd7f3ec",
+      "size": 611961,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name%20eq%20%27CLMS%27%20and%20Attributes/OData.CSC.StringAttribute/any(att:att/Name%20eq%20%27datasetIdentifier%27%20and%20att/OData.CSC.StringAttribute/Value%20eq%20%27lwq-nrt_global_300m_10daily_v2%27)&$count=true&$expand=Attributes&$orderby=ContentDate/Start%20desc&$top=1000"
+    },
+    "CLMS-300-cog.txt": {
+      "ctype": "text/csv; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:49:16+00:00",
+      "key": "CLMS-300-cog.txt",
+      "modified": "Sun, 27 Dec 2026 03:27:42 GMT",
+      "sha256": "30810890dbc5be424ce5807aefef84037a0dcf9031baab143e1c8ad76cf8ea8c",
+      "size": 33156,
+      "status": 200,
+      "url": "https://s3.waw3-1.cloudferro.com/swift/v1/CatalogueCSV/bio-geophysical/lake_water_quality/lwq-nrt_global_300m_10daily_v2/lwq-nrt_global_300m_10daily_v2_cog.csv"
+    },
+    "CLMS-300-nc.txt": {
+      "ctype": "text/csv; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:49:17+00:00",
+      "key": "CLMS-300-nc.txt",
+      "modified": "Sun, 27 Dec 2026 03:27:42 GMT",
+      "sha256": "72783d91fb4bb944b5fe66cf119e1e4c347d698de5da69d812885bafdf47b425",
+      "size": 33008,
+      "status": 200,
+      "url": "https://s3.waw3-1.cloudferro.com/swift/v1/CatalogueCSV/bio-geophysical/lake_water_quality/lwq-nrt_global_300m_10daily_v2/lwq-nrt_global_300m_10daily_v2_nc.csv"
+    },
+    "CLMS-300-nodes.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:51:04+00:00",
+      "key": "CLMS-300-nodes.json",
+      "modified": "",
+      "sha256": "934d696db79790dd265a15c20034fbe37b6d86b6e2dcda0de7b910f21948ba07",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(7ccb444c-5dd5-4c37-922c-c3836ba416f7)/Nodes(c_gls_LWQ300_202612110000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "CLMS-300-v1-all.txt": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:51:31+00:00",
+      "key": "CLMS-300-v1-all.txt",
+      "modified": "",
+      "sha256": "8a6d395a146c71ee21c5669400f69a21fc0dca439d48b57c615d71951e5d495b",
+      "size": 474028,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name%20eq%20%27CLMS%27%20and%20Attributes/OData.CSC.StringAttribute/any(att:att/Name%20eq%20%27datasetIdentifier%27%20and%20att/OData.CSC.StringAttribute/Value%20eq%20%27lwq-nrt_global_300m_10daily_v1%27)%20and%20ContentDate/Start%20ge%202023-01-01T00:00:00.000Z&$count=true&$expand=Attributes&$orderby=ContentDate/Start%20desc&$top=1000"
+    },
+    "CLMS-300-v1.html": {
+      "ctype": "text/html; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:52:47+00:00",
+      "key": "CLMS-300-v1.html",
+      "modified": "",
+      "sha256": "8739186525c5e11633e205f2e63626a23712b3542f7aaf9965b7f104f4cbf064",
+      "size": 1143328,
+      "status": 200,
+      "url": "https://land.copernicus.eu/en/products/water-bodies/lake-water-quality-near-real-time-v1-0-300m"
+    },
+    "CLMS-300.html": {
+      "ctype": "text/html; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:48:14+00:00",
+      "key": "CLMS-300.html",
+      "modified": "",
+      "sha256": "28236cd89ba80089f364453ffcefcae233001522701bb037dd429c7e0d9ab55c",
+      "size": 1143009,
+      "status": 200,
+      "url": "https://land.copernicus.eu/en/products/water-bodies/lake-water-quality-near-real-time-v2-1-300m"
+    },
+    "c_gls_LWQ100_202609110000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:45+00:00",
+      "key": "c_gls_LWQ100_202609110000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "5368f719e8fff703f00270258e35d960adc5ec58a499c23cf4eab7856dedf488",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(379573b3-3ce9-4c32-b3d8-f325e3a1c4e2)/Nodes(c_gls_LWQ100_202609110000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202609210000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:42+00:00",
+      "key": "c_gls_LWQ100_202609210000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "bff63d97a1a78756f10251b0dad798f8141f2d25ca891fed7901d82ff0536f70",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(362a12c3-0543-4802-8c64-510c7ebb23e2)/Nodes(c_gls_LWQ100_202609210000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202610010000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:41+00:00",
+      "key": "c_gls_LWQ100_202610010000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "3ccf96d3db86e27082accf96329afceb2d11279d0f2a6b9fec6639116471b97d",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(81a121e1-177d-4e5b-9e27-4649ddbcb915)/Nodes(c_gls_LWQ100_202610010000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202610110000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:39+00:00",
+      "key": "c_gls_LWQ100_202610110000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "ca80cf856f7b1c0aec0fbcece2b3e0fc8b35c11f320326a6aa1044e4077c262d",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(2d9060d2-adf1-4b5b-95d8-c6625b77c4af)/Nodes(c_gls_LWQ100_202610110000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202610210000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:37+00:00",
+      "key": "c_gls_LWQ100_202610210000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "d3de027cb5db1e4e304fc66b3ca2491b4f4cfe07c060179257ba31d2f199b060",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(be34792c-8acb-48ce-9172-1a749fc21702)/Nodes(c_gls_LWQ100_202610210000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202611010000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:35+00:00",
+      "key": "c_gls_LWQ100_202611010000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "2529cb3536ff171c4ced9616eb0f2c93fd6759c0bec990a9dc89901155d43c27",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(7e4bf9f0-d9f1-4ffd-a809-a6a4b06ff54d)/Nodes(c_gls_LWQ100_202611010000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202611110000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:33+00:00",
+      "key": "c_gls_LWQ100_202611110000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "089b8b0af71f7a00f6dcb2d8ceba015132489ae091c2d56d7b86f6edd0c90030",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(02a9b85b-5b16-42ca-8d1b-95288448b5af)/Nodes(c_gls_LWQ100_202611110000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202611210000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:31+00:00",
+      "key": "c_gls_LWQ100_202611210000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "2fc5ceedbc51934a85c3b2b3367bb828eb27961ddc6697972fedb3b582e6d504",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(5b5db27b-411d-46d6-9d18-612f01fec415)/Nodes(c_gls_LWQ100_202611210000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ100_202612010000_GLOBAL_MSI_V2.2.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:29+00:00",
+      "key": "c_gls_LWQ100_202612010000_GLOBAL_MSI_V2.2.1_cog.json",
+      "modified": "",
+      "sha256": "e9c977b0cc07a5b5c6f28c8afac755e94c176526f14101d8add8003adf63a073",
+      "size": 9477,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(22293e97-1fdb-43d3-8fb4-52ce61d2b8c4)/Nodes(c_gls_LWQ100_202612010000_GLOBAL_MSI_V2.2.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202609110000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:26+00:00",
+      "key": "c_gls_LWQ300_202609110000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "7e25b910d94022d6824645f05c10aa9c9836df47704760255daa98c9da4097a7",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(e4cb08e1-a89f-4fee-8907-890304406549)/Nodes(c_gls_LWQ300_202609110000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202609210000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:23+00:00",
+      "key": "c_gls_LWQ300_202609210000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "36ee7bdacd5d2789669e45f2f55177f446b6d7243e558a9658954275901cf427",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(78e615e3-7fd8-4552-a6a3-2258d2ec09d1)/Nodes(c_gls_LWQ300_202609210000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202610010000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:21+00:00",
+      "key": "c_gls_LWQ300_202610010000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "89b84497aac88473e5110ace9cb86feb322d9e866b9ac6d0b3867c394c478a06",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(6c1b42c7-83d3-476f-afb8-9490b23228d8)/Nodes(c_gls_LWQ300_202610010000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202610110000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:19+00:00",
+      "key": "c_gls_LWQ300_202610110000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "ce1130f5590dc58ebaf41fb1ca18ac3f4ac32a7221cff7d9de7126076642a25f",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(4c9ac1af-0f76-4898-9ebb-ed79af2639cc)/Nodes(c_gls_LWQ300_202610110000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202610210000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:12+00:00",
+      "key": "c_gls_LWQ300_202610210000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "b7da252ef70f6d4f3ca607a7c90aa8103e532144fb1c3a9be4438ac44bb4bbcd",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(965960a7-af0e-48c6-99ea-8c40e1a98a21)/Nodes(c_gls_LWQ300_202610210000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202611010000_GLOBE_OLCI_V2.1.2_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:11+00:00",
+      "key": "c_gls_LWQ300_202611010000_GLOBE_OLCI_V2.1.2_cog.json",
+      "modified": "",
+      "sha256": "1328774f1a03f36bc916f03823b0d3f3febe28dc94c81ae1f2b384a33510a604",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(0a0a0e3f-2648-4d33-aaf6-8dc999b210f5)/Nodes(c_gls_LWQ300_202611010000_GLOBE_OLCI_V2.1.2_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202611110000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:08+00:00",
+      "key": "c_gls_LWQ300_202611110000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "23bd4d9e7d26266245886b49f7e57bcfa87b6102f07c15f32f5aff6de8afb22c",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(d4fae900-600f-4dad-ada7-143154ebbad9)/Nodes(c_gls_LWQ300_202611110000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202611210000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:06+00:00",
+      "key": "c_gls_LWQ300_202611210000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "98ee3165035b1f63e00e6bf9c85e37036a4cb5390c213155c74fd842747ebc88",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(4a271e31-524d-46ab-9fb7-56ac9fd73912)/Nodes(c_gls_LWQ300_202611210000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "c_gls_LWQ300_202612010000_GLOBE_OLCI_V2.1.1_cog.json": {
+      "ctype": "application/json",
+      "fetched_utc": "2026-12-28T01:52:03+00:00",
+      "key": "c_gls_LWQ300_202612010000_GLOBE_OLCI_V2.1.1_cog.json",
+      "modified": "",
+      "sha256": "61598d0fd58952dcae9b1692a0b79fb7c3c4e272ccfa153f29dbe175cb3b16bc",
+      "size": 12344,
+      "status": 200,
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products(d62216b0-b1b4-4ade-860d-c9fbdb10ca3a)/Nodes(c_gls_LWQ300_202612010000_GLOBE_OLCI_V2.1.1_cog)/Nodes"
+    },
+    "clms_lwq-nrt_global_100m_10daily_v1_cog-all.json": {
+      "ctype": "application/geo+json",
+      "fetched_utc": "2026-12-28T01:51:32+00:00",
+      "key": "clms_lwq-nrt_global_100m_10daily_v1_cog-all.json",
+      "modified": "",
+      "sha256": "c0dddbae18ec662a826cb5c010f75fa3b20b9ea766044b2420156a4a0e1b559e",
+      "size": 1951443,
+      "status": 200,
+      "url": "https://stac.dataspace.copernicus.eu/v1/collections/clms_lwq-nrt_global_100m_10daily_v1_cog/items?datetime=2023-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=100"
+    },
+    "clms_lwq-nrt_global_100m_10daily_v2_cog-all.json": {
+      "ctype": "application/geo+json",
+      "fetched_utc": "2026-12-28T01:50:29+00:00",
+      "key": "clms_lwq-nrt_global_100m_10daily_v2_cog-all.json",
+      "modified": "",
+      "sha256": "005395253c42b23ff0bf79d9fc8393dc9350ef35be1a6db3ec037da9efa8b132",
+      "size": 2435248,
+      "status": 200,
+      "url": "https://stac.dataspace.copernicus.eu/v1/collections/clms_lwq-nrt_global_100m_10daily_v2_cog/items?limit=100"
+    },
+    "clms_lwq-nrt_global_300m_10daily_v1_cog-all.json": {
+      "ctype": "application/geo+json",
+      "fetched_utc": "2026-12-28T01:51:10+00:00",
+      "key": "clms_lwq-nrt_global_300m_10daily_v1_cog-all.json",
+      "modified": "",
+      "sha256": "42445282950c24cb5f68146142c0bdc4ea9d40b0372009e97bb6663d40d2ac44",
+      "size": 3041613,
+      "status": 200,
+      "url": "https://stac.dataspace.copernicus.eu/v1/collections/clms_lwq-nrt_global_300m_10daily_v1_cog/items?datetime=2023-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=100"
+    },
+    "clms_lwq-nrt_global_300m_10daily_v2_cog-all.json": {
+      "ctype": "application/geo+json",
+      "fetched_utc": "2026-12-28T01:50:20+00:00",
+      "key": "clms_lwq-nrt_global_300m_10daily_v2_cog-all.json",
+      "modified": "",
+      "sha256": "3d5f4aa5195a2828e499581a6a5da471ec4a34d7ab25915dfa26bc8f56470910",
+      "size": 3205302,
+      "status": 200,
+      "url": "https://stac.dataspace.copernicus.eu/v1/collections/clms_lwq-nrt_global_300m_10daily_v2_cog/items?limit=100"
+    }
+  },
+  "summary": {
+    "lwq-nrt_global_100m_10daily_v1": {
+      "by_year": {
+        "2023": 36,
+        "2024": 33
+      },
+      "dekads": 69,
+      "doi": "https://doi.org/10.2909/e15ffbfd-644c-48e8-8c2c-5a14e0f523c1",
+      "first": "2023-01-01T00:00:00.000000Z",
+      "last": "2024-11-30T23:59:59.999999Z",
+      "products": 138
+    },
+    "lwq-nrt_global_100m_10daily_v2": {
+      "by_year": {
+        "2024": 12,
+        "2025": 36,
+        "2026": 35
+      },
+      "dekads": 83,
+      "doi": "https://doi.org/10.2909/deae3db1-a214-4375-8d1a-63c42498050e",
+      "first": "2024-09-01T00:00:00.000000Z",
+      "last": "2026-12-20T23:59:59.999999Z",
+      "products": 167
+    },
+    "lwq-nrt_global_300m_10daily_v1": {
+      "by_year": {
+        "2023": 36,
+        "2024": 30
+      },
+      "dekads": 66,
+      "doi": "https://doi.org/10.2909/b8e48c8d-f44e-40eb-9583-4a3254c2bbb3",
+      "first": "2023-01-01T00:00:00.000000Z",
+      "last": "2024-10-31T23:59:59.999999Z",
+      "products": 132
+    },
+    "lwq-nrt_global_300m_10daily_v2": {
+      "by_year": {
+        "2024": 12,
+        "2025": 36,
+        "2026": 35
+      },
+      "dekads": 83,
+      "doi": "https://doi.org/10.2909/801137b8-9575-43ef-a073-140b663cc61c",
+      "first": "2024-09-01T00:00:00.000000Z",
+      "last": "2026-12-20T23:59:59.999999Z",
+      "products": 166
+    }
+  }
+}
