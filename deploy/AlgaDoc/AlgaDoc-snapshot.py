@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -95,6 +96,18 @@ def verify(folder, dest):
         if Path(name).name != name or not name.startswith("AlgaDoc-"):
             raise ValueError(name)
         path = folder / name
+        oid = info["sha256"]
+        if not re.fullmatch(r"[a-f0-9]{64}", oid):
+            raise ValueError("Invalid archive digest")
+        if path.stat().st_size < 256 and path.read_bytes().startswith(b"version https://git-lfs.github.com/spec/v1"):
+            pointer = f"version https://git-lfs.github.com/spec/v1\noid sha256:{oid}\nsize {info['bytes']}\n"
+            if path.read_text() != pointer:
+                raise ValueError(f"LFS pointer differs from manifest: {name}")
+            # An optional archive may be available locally without a second working-tree copy.
+            store = subprocess.check_output(["git", "rev-parse", "--git-common-dir"], cwd=ROOT, text=True).strip()
+            path = ROOT / store / "lfs/objects" / oid[:2] / oid[2:4] / oid
+            if not path.is_file():
+                raise FileNotFoundError(f"Fetch AlgaDoc-archive through Git LFS before restoring {name}")
         if path.stat().st_size != info["bytes"] or digest(path) != info["sha256"]:
             raise ValueError(f"Missing LFS data or corrupted file: {name}")
         if name.endswith(".tar.zst"):

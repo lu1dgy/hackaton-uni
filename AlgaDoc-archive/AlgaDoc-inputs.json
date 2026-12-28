@@ -1,0 +1,57 @@
+{
+  "AlgaDoc-0001401-0001500.tar.zst": {
+    "bytes": 1855563787,
+    "files": 1,
+    "sha256": "9888f2685b122e11096f81827526b3f882607ca258d15e203df62441e6b5b8e1"
+  },
+  "AlgaDoc-0001701-0001800.tar.zst": {
+    "bytes": 142788143,
+    "files": 1,
+    "sha256": "ee550a1458fe28786ad4ab783e33da7556a1332b27daee0e59406c4af0c11b42"
+  },
+  "AlgaDoc-0001801-0001900.tar.zst": {
+    "bytes": 28490631,
+    "files": 1,
+    "sha256": "a249dc47a59426d7b5202d9583bed8d286b3e9ebee697dfcdf3dee622d13d2b4"
+  },
+  "AlgaDoc-0001901-0002000.tar.zst": {
+    "bytes": 38859417,
+    "files": 1,
+    "sha256": "9f3b25830b1e6c072370b3788b9eeb948c1f568b429d80c5c7e385ebade53219"
+  },
+  "AlgaDoc-monitoring.tar.gz": {
+    "bytes": 9815310,
+    "files": 40,
+    "sha256": "1c6c6edd803bd429dc03dc7e935823dd82c83cacdce636cfa18cd158ae05cf0b"
+  },
+  "AlgaDoc-observations.tar.gz": {
+    "bytes": 44905728,
+    "files": 6766,
+    "sha256": "3fa454f1c713573c75d2fbd97a8fb8eaaa3328129ffd9f42fd913432878c0eb5"
+  },
+  "AlgaDoc-parallel.tar.gz": {
+    "bytes": 151120787,
+    "files": 849,
+    "sha256": "6754dfd837105f221a0270d95b52bc1451d90f58f2809bda9261dc51953a8484"
+  },
+  "AlgaDoc-reference.tar.gz": {
+    "bytes": 285467386,
+    "files": 12,
+    "sha256": "e3bf2ca7e5796b980761f534aa09e7a6c9ee9b24e6803c05ce0afbd35121da82"
+  },
+  "AlgaDoc-stations.tar.gz": {
+    "bytes": 175817232,
+    "files": 48,
+    "sha256": "f6dcc1978332d4fea71a6388d1b3f873151a953832f735ad147aba6997f4ea20"
+  },
+  "AlgaDoc-training.tar.gz": {
+    "bytes": 98040298,
+    "files": 1070,
+    "sha256": "3368e1ef2a8f1e6cb7e3fe7abb8b9b2152369eea19e2c3aac3f0bc7ead9c8371"
+  },
+  "AlgaDoc-weather.tar.gz": {
+    "bytes": 151445485,
+    "files": 2421,
+    "sha256": "2f94db485713d32c4f0a0d77b1c4644f54d00156c94e64326a59288ee3284bc9"
+  }
+}
