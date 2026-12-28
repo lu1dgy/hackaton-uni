@@ -13,6 +13,17 @@ from modules.outlook import modelfeatures,updated
 import outlook
 
 class TestAlgaDoc(unittest.TestCase):
+    def test_refresh_aqua_preserves_water_series(self):
+        issued=str(utc())
+        update={'power':{'issued':issued,'aqua':{str(h):{'air':{}} for h in (14,30)}}}
+        for lake in (1414,78):
+            with self.subTest(lake=lake):
+                expected=evaluate(lake,issued)
+                actual=evaluate(lake,issued,update=update)
+                self.assertEqual(actual['windows'],expected['windows'])
+                self.assertEqual(actual.get('history_days'),expected.get('history_days'))
+                self.assertEqual(actual['aqua_outlook'],expected['aqua_outlook'])
+
     def test_ensemble_wind_components(self):
         start=day('2026-10-01')
         time=[iso(start+j)for j in range(37)]

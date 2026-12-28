@@ -164,8 +164,8 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
             reports=read('aqua-trial')
             wx={}
             for h,v in live_power['aqua'].items():
-                history=reports[h].get('eligible_history',{}).get(str(i),0)
-                if history>=3:wx[h]=dict(v,history=history)
+                aqua_history_count=reports[h].get('eligible_history',{}).get(str(i),0)
+                if aqua_history_count>=3:wx[h]=dict(v,history=aqua_history_count)
             newer=estimate_aqua(reports,wx,result['water_since_2023'],date,None)
             if newer:result['aqua_outlook']=newer
         profiles=read('contrasts').get(str(i))
