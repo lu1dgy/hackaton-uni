@@ -47,7 +47,7 @@ The **28 December 2026** release indexes **8,895 lakes and reservoirs**. A likel
 
 ## Run and verify
 
-For the **offline demo**, extract the full download and open [design/AlgaDoc.html](design/AlgaDoc.html) in a browser with WebGL 2. Keep the two adjacent HTML files in the same folder. **Archive** shows historical, dated checks. The [station explorer](design/AlgaDoc-bloom.html) also works offline.
+For the **offline demo**, extract the full download and open [AlgaDoc-Start.html](AlgaDoc-Start.html) in a browser with WebGL 2. Keep the folder structure intact so the [globe](design/AlgaDoc.html) and its linked pages work together. **Archive** shows historical, dated checks. The [station explorer](design/AlgaDoc-bloom.html) also works offline.
 
 From the repository root, Python 3.11+ can check the reported results with the standard library. With Node.js 20+ available, the second command checks the forecast cards against the underlying catalogue.
 

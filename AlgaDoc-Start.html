@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgaDoc · Review the forecasts</title>
+<link rel="stylesheet" href="design/globe/fonts/latin.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe4;color:#113c31;font:16px/1.5 "DM Sans",sans-serif}
+main{width:min(1140px,90vw);margin:0 auto 42px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid #113c3140}
+header img{width:183px;display:block}small,.label{font:12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:.92fr 1.08fr;gap:5%;align-items:center;padding:42px 0}
+h1,h2,p{margin:0}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.042em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(39px,4vw,62px)}h2{font-size:32px}p{color:#37564c;margin:14px 0 18px;max-width:62ch}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:#a2380c}a:focus-visible{outline:3px solid #df5d22;outline-offset:5px}
+strong{font-weight:600}
+.launch{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.primary{display:inline-block;background:#113c31;color:#fffaf0;text-decoration:none;padding:13px 18px;border-radius:6px;font-weight:600}
+.primary:hover{background:#205745;color:#fff}
+figure{margin:0}figure img{display:block;width:100%;border-radius:9px}
+figcaption{font-size:13px;color:#4e675e;margin-top:9px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+article{display:flex;flex-direction:column;align-items:flex-start;border-top:1px solid #113c3140;padding-top:20px}article p{font-size:15px}article a{font-weight:600;margin-top:auto}
+.label{display:block;color:#8f390e;margin-bottom:14px}footer{margin-top:36px;border-top:1px solid #113c3140;border-bottom:0;font-size:14px}
+@media(max-width:850px){.hero,nav{grid-template-columns:1fr;gap:28px}.hero{padding:28px 0}header{gap:11px;padding:18px 0}header img{width:152px}small{font-size:11px}h2{font-size:29px}}
+</style>
+</head>
+<body><main>
+<header><img src="design/AlgaDoc-logo/AlgaDoc-logo.svg" alt="AlgaDoc"><small>BGU Climate Hackathon &nbsp; / &nbsp; Water 2.1 &nbsp; / &nbsp; 28 Dec 2026</small></header>
+<section class="hero">
+<div><h1>Should the next intake sample come sooner?</h1>
+<p>Algae can clog filters at water treatment plants. Explore a lake or a coastal station, check what AlgaDoc predicted and compare the result with the next water sample.</p>
+<div class="launch"><a class="primary" href="design/AlgaDoc.html">Open offline globe &nbsp; →</a><a href="docs/AlgaDoc-Pitch.pdf">Pitch slides</a><a href="docs/AlgaDoc-Jury.pdf">One-page brief</a></div>
+</div>
+<figure><a href="design/AlgaDoc.html"><img src="docs/images/AlgaDoc-Globe-1440.png" alt="Globe with five assessed lakes, including Lake Baikal and Lake Malawi"></a>
+<figcaption>Archived station checks from 27 December 2026. The globe requires WebGL 2.</figcaption></figure>
+</section>
+<nav aria-label="Review examples">
+<article><span class="label">01 &nbsp; / &nbsp; Marine forecast</span><h2>Scripps Pier</h2>
+<p>Read the 14-day and 30-day estimates. Check which algae were recorded in comparable high samples at this California station.</p>
+<a href="design/AlgaDoc-bloom.html?site=ca-scrippspier">Explore the station →</a></article>
+<article><span class="label">02 &nbsp; / &nbsp; Historical replay</span><h2>Sainte-Flavie</h2>
+<p>In August 2012, the forecast gave a 75% chance of a high cell count. Select <strong>Reveal sample</strong> to see which species the model missed.</p>
+<a href="design/AlgaDoc-bloom.html?site=hamp10&amp;archive=1&amp;lead=14&amp;issue=2012-08-06">Reveal the outcome →</a></article>
+<article><span class="label">03 &nbsp; / &nbsp; Evaluation</span><h2>14 of 18 stations</h2>
+<p>At 14 days, the local model beat the seasonal baseline at 14 stations. At 30 days it beat the baseline at nine. Lower Brier scores mean smaller probability errors.</p>
+<a href="docs/evidence/AlgaDoc-Station-tests.csv">Inspect the scores ↓</a></article>
+</nav>
+<footer><a href="docs/AlgaDoc-evidence.md">Methods and limitations</a><a href="docs/evidence/AlgaDoc-Sources.txt">Sources and credits</a><a href="docs/evidence/AlgaDoc-89-taxa.csv">89-taxon reference</a><a href="https://algadoc.vercel.app/">Online atlas ↗</a></footer>
+</main></body></html>
