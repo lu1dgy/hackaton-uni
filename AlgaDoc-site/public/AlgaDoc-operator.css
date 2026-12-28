@@ -165,6 +165,31 @@ footer .brand{font-size:29px}
 #deadlineStudy .filters label {max-width:380px}
 #deadlineStudy .table {max-height:320px}
 #deadlineStudy th {background:var(--paper);position:sticky;top:0}
+#startStudy{margin:2px 0 19px}
+.startKey{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:12px}
+.startKey b{margin-right:auto}
+.startKey span{font-size:14px;display:flex;align-items:center;gap:7px}
+.startKey strong{font-variant-numeric:tabular-nums}
+.startKey span:before{content:"";width:11px;height:11px;background:#11775c;border-radius:2px}
+.startKey span:last-child:before{background:#a25420}
+#startChart{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin:0 0 8px}
+#startChart button{border:1px solid transparent;padding:5px 0 4px;font:500 12px/1.3 var(--mono)}
+#startChart button[aria-pressed="true"]{background:#d9e7db;border-color:var(--ink);font-weight:700}
+#startChart button:focus-visible{position:relative;z-index:1}
+#startChart .bars{display:flex;align-items:end;justify-content:center;height:72px;border-bottom:1px solid #839f90;gap:2px;margin-bottom:5px;background:linear-gradient(to top,transparent 49%,#113c311e 49%,#113c311e 50%,transparent 50%)}
+#startChart i{width:30%;max-width:14px;background:#11775c;border-radius:2px 2px 0 0}
+#startChart i+i{background:#a25420}
+@media(max-width:840px){
+  #startChart{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #startChart .bars{height:52px}
+  .startKey b{width:100%}
+}
+@media(max-width:480px){
+  .startKey{gap:4px 14px}
+  .startKey span{font-size:13px}
+  #startChart{gap:3px 1px}
+}
+@media(max-width:350px){#startChart{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media print {#additionalStations,#weeklyComparison {display:none}}
 
 #pilot #operatingLog {margin:14px 0;border-bottom:1px solid var(--rule);padding:14px 0}

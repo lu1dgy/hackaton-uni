@@ -133,6 +133,15 @@
       <label>Hypothetical daily start<select id="deadlineHour"></select></label>
       <label>Check duration in minutes<input type="number" id="deadlineMinutes" min="1" max="1440" step="1" value="120" inputmode="numeric"></label>
     </div>
+    <div id="startStudy" hidden>
+      <div class="startKey">
+        <b id="startTitle">Checks finished on time</b>
+        <span>With request <strong id="requestTotal"></strong></span>
+        <span>Routine review <strong id="routineTotal"></strong></span>
+      </div>
+      <div id="startChart" role="group" aria-labelledby="startTitle" aria-describedby="startHelp"></div>
+      <small id="startHelp">Select an irrigation hour to compare both schedules on the same events. Each full bar represents all paired events.</small>
+    </div>
     <div id="deadlineResults" aria-live="polite"></div>
     <details><summary>See all 24 possible irrigation times</summary>
       <p>The deadline is the first scheduled start at or after the first high reading becomes available. Neither path gets to choose a later deadline. A result at the start counts as on time, with no margin.</p>

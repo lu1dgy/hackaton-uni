@@ -489,6 +489,31 @@ footer .brand{font-size:29px}
 #deadlineStudy .filters label {max-width:380px}
 #deadlineStudy .table {max-height:320px}
 #deadlineStudy th {background:var(--paper);position:sticky;top:0}
+#startStudy{margin:2px 0 19px}
+.startKey{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;margin-bottom:12px}
+.startKey b{margin-right:auto}
+.startKey span{font-size:14px;display:flex;align-items:center;gap:7px}
+.startKey strong{font-variant-numeric:tabular-nums}
+.startKey span:before{content:"";width:11px;height:11px;background:#11775c;border-radius:2px}
+.startKey span:last-child:before{background:#a25420}
+#startChart{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin:0 0 8px}
+#startChart button{border:1px solid transparent;padding:5px 0 4px;font:500 12px/1.3 var(--mono)}
+#startChart button[aria-pressed="true"]{background:#d9e7db;border-color:var(--ink);font-weight:700}
+#startChart button:focus-visible{position:relative;z-index:1}
+#startChart .bars{display:flex;align-items:end;justify-content:center;height:72px;border-bottom:1px solid #839f90;gap:2px;margin-bottom:5px;background:linear-gradient(to top,transparent 49%,#113c311e 49%,#113c311e 50%,transparent 50%)}
+#startChart i{width:30%;max-width:14px;background:#11775c;border-radius:2px 2px 0 0}
+#startChart i+i{background:#a25420}
+@media(max-width:840px){
+  #startChart{grid-template-columns:repeat(12,minmax(0,1fr))}
+  #startChart .bars{height:52px}
+  .startKey b{width:100%}
+}
+@media(max-width:480px){
+  .startKey{gap:4px 14px}
+  .startKey span{font-size:13px}
+  #startChart{gap:3px 1px}
+}
+@media(max-width:350px){#startChart{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media print {#additionalStations,#weeklyComparison {display:none}}
 
 #pilot #operatingLog {margin:14px 0;border-bottom:1px solid var(--rule);padding:14px 0}
@@ -645,6 +670,15 @@ footer .brand{font-size:29px}
     <div class="filters">
       <label>Hypothetical daily start<select id="deadlineHour"></select></label>
       <label>Check duration in minutes<input type="number" id="deadlineMinutes" min="1" max="1440" step="1" value="120" inputmode="numeric"></label>
+    </div>
+    <div id="startStudy" hidden>
+      <div class="startKey">
+        <b id="startTitle">Checks finished on time</b>
+        <span>With request <strong id="requestTotal"></strong></span>
+        <span>Routine review <strong id="routineTotal"></strong></span>
+      </div>
+      <div id="startChart" role="group" aria-labelledby="startTitle" aria-describedby="startHelp"></div>
+      <small id="startHelp">Select an irrigation hour to compare both schedules on the same events. Each full bar represents all paired events.</small>
     </div>
     <div id="deadlineResults" aria-live="polite"></div>
     <details><summary>See all 24 possible irrigation times</summary>
@@ -1174,15 +1208,58 @@ footer .brand{font-size:29px}
  for(const id of ['reviewHour','deadlineHour'])html(id,timesOfDay);
  $('reviewHour').value='7';
  $('deadlineHour').value='8';
+ // Both bars use the same set of paired events. Keep the selected hour in sync
+ // with the native select, including when the routine or duration changes.
+ function startChart(all,hour,pairs){
+   if(!pairs)return;
+   $('startStudy').hidden=false;
+   const [both,a,b]=all[hour];
+   set('startTitle','On time by '+pad(hour)+':00');
+   set('requestTotal',(both+a)+' / '+pairs);
+   set('routineTotal',(both+b)+' / '+pairs);
+   const chart=$('startChart');
+   all.forEach(([both,request,routine],h)=>{
+     let btn=chart.children[h];
+     if(!btn){
+       btn=document.createElement('button');
+       btn.type='button';
+       btn.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i></span>'+pad(h);
+       btn.onclick=()=>{
+         $('deadlineHour').value=String(h);
+         $('deadlineHour').dispatchEvent(new Event('change'));
+       };
+       btn.onkeydown=e=>{
+         const delta={ArrowLeft:-1,ArrowRight:1,Home:-h,End:23-h}[e.key];
+         if(!Number.isInteger(delta))return;
+         e.preventDefault();
+         const target=chart.children[(h+delta+24)%24];
+         target.click();target.focus({preventScroll:true});
+       };
+       chart.append(btn);
+     }
+     btn.tabIndex=h===hour?0:-1;
+     btn.setAttribute('aria-pressed',String(h===hour));
+     btn.title=pad(h)+':00 · '+(both+request)+' of '+pairs+' on time with a request, '+(both+routine)+' of '+pairs+' with routine review';
+     btn.setAttribute('aria-label',btn.title);
+     const bars=btn.firstElementChild.children;
+     bars[0].style.height=(100*(both+request)/pairs)+'%';
+     bars[1].style.height=(100*(both+routine)/pairs)+'%';
+   });
+ }
  function deadlines(item,schedule,lag,slot,r,clock){
    const panel=$('deadlineStudy');
-   panel.hidden=true;
-   if(!schedule||schedule.series!==item.series||!schedule.simulated)return;
+   if(!schedule||schedule.series!==item.series||!schedule.simulated){
+     panel.hidden=$('episodeLog').hidden=true;return;
+   }
    const group=schedule.cases[String(lag)][slot];
-   if(!group||group.pairs.length!==r.pairs)return;
+   if(!group||group.pairs.length!==r.pairs){
+     panel.hidden=$('episodeLog').hidden=true;return;
+   }
    const minutes=Number($('deadlineMinutes').value),hour=Number($('deadlineHour').value);
    panel.hidden=false;
+   $('startStudy').hidden=!r.pairs;
    if(!Number.isInteger(minutes)||minutes<1||minutes>1440){
+     $('startStudy').hidden=true;
      set('deadlineResults','Enter a whole number from 1 to 1,440 minutes.');set('allDeadlines','');
      $('episodeLog').hidden=true;return;
    }
@@ -1195,6 +1272,7 @@ footer .brand{font-size:29px}
      return totals;
    };
    const all=Array.from({length:24},(_,h)=>count(h));
+   startChart(all,hour,r.pairs);
    const [both,early,regular,neither]=all[hour];
    const gain=all.map(([,a,b])=>a-b);
    const more=gain.filter(d=>d>0).length,less=gain.filter(d=>d<0).length;

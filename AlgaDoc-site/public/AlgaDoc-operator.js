@@ -431,15 +431,58 @@
  for(const id of ['reviewHour','deadlineHour'])html(id,timesOfDay);
  $('reviewHour').value='7';
  $('deadlineHour').value='8';
+ // Both bars use the same set of paired events. Keep the selected hour in sync
+ // with the native select, including when the routine or duration changes.
+ function startChart(all,hour,pairs){
+   if(!pairs)return;
+   $('startStudy').hidden=false;
+   const [both,a,b]=all[hour];
+   set('startTitle','On time by '+pad(hour)+':00');
+   set('requestTotal',(both+a)+' / '+pairs);
+   set('routineTotal',(both+b)+' / '+pairs);
+   const chart=$('startChart');
+   all.forEach(([both,request,routine],h)=>{
+     let btn=chart.children[h];
+     if(!btn){
+       btn=document.createElement('button');
+       btn.type='button';
+       btn.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i></span>'+pad(h);
+       btn.onclick=()=>{
+         $('deadlineHour').value=String(h);
+         $('deadlineHour').dispatchEvent(new Event('change'));
+       };
+       btn.onkeydown=e=>{
+         const delta={ArrowLeft:-1,ArrowRight:1,Home:-h,End:23-h}[e.key];
+         if(!Number.isInteger(delta))return;
+         e.preventDefault();
+         const target=chart.children[(h+delta+24)%24];
+         target.click();target.focus({preventScroll:true});
+       };
+       chart.append(btn);
+     }
+     btn.tabIndex=h===hour?0:-1;
+     btn.setAttribute('aria-pressed',String(h===hour));
+     btn.title=pad(h)+':00 · '+(both+request)+' of '+pairs+' on time with a request, '+(both+routine)+' of '+pairs+' with routine review';
+     btn.setAttribute('aria-label',btn.title);
+     const bars=btn.firstElementChild.children;
+     bars[0].style.height=(100*(both+request)/pairs)+'%';
+     bars[1].style.height=(100*(both+routine)/pairs)+'%';
+   });
+ }
  function deadlines(item,schedule,lag,slot,r,clock){
    const panel=$('deadlineStudy');
-   panel.hidden=true;
-   if(!schedule||schedule.series!==item.series||!schedule.simulated)return;
+   if(!schedule||schedule.series!==item.series||!schedule.simulated){
+     panel.hidden=$('episodeLog').hidden=true;return;
+   }
    const group=schedule.cases[String(lag)][slot];
-   if(!group||group.pairs.length!==r.pairs)return;
+   if(!group||group.pairs.length!==r.pairs){
+     panel.hidden=$('episodeLog').hidden=true;return;
+   }
    const minutes=Number($('deadlineMinutes').value),hour=Number($('deadlineHour').value);
    panel.hidden=false;
+   $('startStudy').hidden=!r.pairs;
    if(!Number.isInteger(minutes)||minutes<1||minutes>1440){
+     $('startStudy').hidden=true;
      set('deadlineResults','Enter a whole number from 1 to 1,440 minutes.');set('allDeadlines','');
      $('episodeLog').hidden=true;return;
    }
@@ -452,6 +495,7 @@
      return totals;
    };
    const all=Array.from({length:24},(_,h)=>count(h));
+   startChart(all,hour,r.pairs);
    const [both,early,regular,neither]=all[hour];
    const gain=all.map(([,a,b])=>a-b);
    const more=gain.filter(d=>d>0).length,less=gain.filter(d=>d<0).length;
