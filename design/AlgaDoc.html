@@ -3990,9 +3990,11 @@ const streams=(()=>{
    if(!records.has(id)){
      const record=archive.get(point(s.x,s.y)),last=state.saved[id];
      const r={busy:{},failed:{},problem:{},water:record?.water||null,weather:record?.weather||null,past:[]};
-     if(location.protocol==='file:'&&record?.assessment?.mode==='archive'){
-       r.archiveRisk=record.assessment;
-     }else if(last){
+     if(record?.assessment?.mode==='archive'&&record.water?.mode==='archive'&&
+        record.request.as_of===record.assessment.as_of&&record.request.lat===s.y&&record.request.lon===s.x){
+       r.archiveRisk=record.assessment;r.archiveWater=record.water;
+     }
+     if(last&&location.protocol!=='file:'){
        for(const type of ['water','weather'])if(last[type]?.available_at)r[type]={...last[type],mode:'archive',checked:0};
        r.past=last.past||[];r.lastStatus=last.lastStatus;
      }
@@ -4294,7 +4296,8 @@ const streams=(()=>{
  async function init(rows){
    for(const r of rows)archive.set(point(r.request.lon,r.request.lat),r);
    await workspace.init(state,restore);await checkServer();loaded=true;
-   await connect();
+   if(window.AlgaDocHosted)connect().then(()=>monitor.resync());
+   else await connect();
    window.addEventListener('online',async()=>{
      for(const r of records.values())r.failed={};
      await checkServer();await connect();monitor.resync();
@@ -5725,11 +5728,15 @@ const monitor=(()=>{
  };
  let clock=1,view='overview',mine=false,selectedDate=null,hour=0,toastTimer;
  let followedPins=[],pendingOpen=null,preview=[];
+ function displayRisk(s){
+   const live=streams.currentRisk(s);
+   return live&&live.status!=='unknown'?live:streams.get(s).archiveRisk||live;
+ }
  const simulated=s=>state.demo&&!s.custom&&!!demo[s.id];
  function assessment(s,i=clock){
    if(!simulated(s)){
      const r=streams.get(s),sample=r.water?.observations[0];
-     const risk=streams.currentRisk(s)||r.archiveRisk;
+     const risk=displayRisk(s);
      if(risk){
        const action={monitor:'Continue routine checks.',review_observation:'Review the latest images.',priority_review:'Prioritize a field check.',refresh_data:'Check again after the next satellite pass.'};
        return {status:risk.status,reason:risk.summary||risk.reasons[0],action:action[risk.action_id]||'Review the observations.',
@@ -5795,14 +5802,14 @@ const monitor=(()=>{
  }
  function badge(s){
    const a=assessment(s);
-   if(simulated(s)||a.live||a.archived)return '<span class="badge" data-state="'+a.status+'">'+glyph(a.status)+kinds[a.status].label+'</span>';
+   if(simulated(s)||a.live||a.archived)return '<span class="badge" data-state="'+a.status+'">'+glyph(a.status)+kinds[a.status].label+(a.archived&&window.AlgaDocHosted?' · '+day(a.asOf):'')+'</span>';
    const date=streams.samples(s)[0]?.observed_at;
    if(!date)return '<span class="badge plain">No sample</span>';
    const title='Last sample · '+esc(stamp(date))+' UTC';
    return '<time class="badge plain" datetime="'+esc(date)+'" title="'+title+'" aria-label="'+title+'">'+day(date)+'</time>';
  }
  function colourPin(pin,s,a){
-   const status=label(s,a);
+   const status=label(s,a)+(a.archived?' · '+day(a.asOf):'');
    pin.dataset.state=a.status;
    pin.style.setProperty('--tone',kinds[a.status].ink);
    pin.setAttribute('aria-description',status);
@@ -5816,24 +5823,27 @@ const monitor=(()=>{
    $('explore').setAttribute('aria-pressed',!mine);$('mine').setAttribute('aria-pressed',mine);
    $('following').hidden=!mine;$('list').hidden=mine||!!$('query').value.trim();
    $('matches').hidden=mine||!$('query').value.trim();
-   // Only the file edition has dated, precomputed archive results.
-   // On the website check live evidence again at each expiry.
+   // A dated archive may fill a gap on the map, never a live notification.
    const eligible=new Map();
    for(const s of exploreSites){
-     const r=streams.get(s),risk=streams.currentRisk(s)||r.archiveRisk;
-     if(!risk||risk.status==='unknown'||r.water?.mode!==risk.mode)continue;
-     if(r.water.observations.some(o=>Number.isFinite(o.value)&&Date.parse(o.observed_at)<=Date.parse(risk.as_of)))
+     const r=streams.get(s),risk=displayRisk(s);
+     const water=risk?.mode==='archive'?r.archiveWater:r.water;
+     if(!risk||risk.status==='unknown'||water?.mode!==risk.mode)continue;
+     if(water.observations.some(o=>Number.isFinite(o.value)&&Date.parse(o.observed_at)<=Date.parse(risk.as_of)))
        eligible.set(s,kinds[risk.status].number);
    }
    // Give alerts a slot first, retaining the order of the visible rows.
-   const ranked=[...eligible.keys()].sort((a,b)=>eligible.get(b)-eligible.get(a));
+   const featured=['kinneret','baikal','malawi','tahoe','titicaca'];
+   const weight=s=>featured.includes(s.id)?100-featured.indexOf(s.id):eligible.get(s);
+   const ranked=[...eligible.keys()].sort((a,b)=>weight(b)-weight(a));
    const top=new Set(ranked.slice(0,5));
-   preview=exploreSites.filter(s=>top.has(s));
+   preview=ranked.slice(0,5);
    const list=$('list'),note=$('exploreNote');
-   const archiveDate=preview.length&&streams.get(preview[0]).archiveRisk?.as_of;
+   const archived=preview.filter(s=>displayRisk(s)?.mode==='archive');
+   const archiveDate=archived.length&&displayRisk(archived[0]).as_of;
    note.hidden=preview.length>0&&!archiveDate;
    note.classList.toggle('archive-date',!!archiveDate);
-   const message=archiveDate?'Archived checks · '+day(archiveDate)+' '+archiveDate.slice(0,4):streams.checkingExplore?'Checking satellite observations…':'No current assessments. Search for a lake to see its records.';
+   const message=archiveDate?(archived.length===preview.length?'Archived checks · '+day(archiveDate)+' '+archiveDate.slice(0,4):'Dated statuses are archived'):streams.checkingExplore?'Checking satellite observations…':'No current assessments. Search for a lake to see its records.';
    if(note.textContent!==message)note.textContent=message;
    $('compareBtn').hidden=mine?state.following.length<2:preview.length<2;
    $('compareBtn').title=mine?'Compare followed lakes':'Compare listed lakes';

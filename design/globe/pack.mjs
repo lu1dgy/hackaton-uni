@@ -14,7 +14,7 @@ const readCSS=file=>read(file).replace(/url\("(\.\.\/AlgaDoc-logo\/AlgaDoc-logo(
 const data={};
 function readAsset(file){
  // The portable demo replays the model at each original observation cutoff.
- // It cannot create a current alert, and the hosted build never loads these results.
+ // Archive results cannot create live alerts.
  if(file==='assets/observations.json'){
    const script=`import json,sys
 from modules.risk.provider import risk

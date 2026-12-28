@@ -63,9 +63,11 @@ const streams=(()=>{
    if(!records.has(id)){
      const record=archive.get(point(s.x,s.y)),last=state.saved[id];
      const r={busy:{},failed:{},problem:{},water:record?.water||null,weather:record?.weather||null,past:[]};
-     if(location.protocol==='file:'&&record?.assessment?.mode==='archive'){
-       r.archiveRisk=record.assessment;
-     }else if(last){
+     if(record?.assessment?.mode==='archive'&&record.water?.mode==='archive'&&
+        record.request.as_of===record.assessment.as_of&&record.request.lat===s.y&&record.request.lon===s.x){
+       r.archiveRisk=record.assessment;r.archiveWater=record.water;
+     }
+     if(last&&location.protocol!=='file:'){
        for(const type of ['water','weather'])if(last[type]?.available_at)r[type]={...last[type],mode:'archive',checked:0};
        r.past=last.past||[];r.lastStatus=last.lastStatus;
      }
@@ -367,7 +369,8 @@ const streams=(()=>{
  async function init(rows){
    for(const r of rows)archive.set(point(r.request.lon,r.request.lat),r);
    await workspace.init(state,restore);await checkServer();loaded=true;
-   await connect();
+   if(window.AlgaDocHosted)connect().then(()=>monitor.resync());
+   else await connect();
    window.addEventListener('online',async()=>{
      for(const r of records.values())r.failed={};
      await checkServer();await connect();monitor.resync();
