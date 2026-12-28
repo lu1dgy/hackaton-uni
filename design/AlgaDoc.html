@@ -5255,11 +5255,17 @@ const lakeOutlook=(()=>{
      (book.growth?'<a class="ol-action" href="/AlgaDoc-periods.csv" download>Observation periods (CSV)</a><a class="ol-action" href="/AlgaDoc-growth.json" download>Coverage changes (JSON)</a>':'')+'</div>';
    return info('Data coverage and sources',text);
  }
+ function probabilityLabel(p){
+   if(!Number.isFinite(p))return '—';
+   if(p<.01)return '&lt;1%';
+   if(p>.99)return '&gt;99%';
+   return pct(p);
+ }
  function lakeRows(entries,showId=false){
    const header='<div class="ol-columns"><span>Lake</span><span>14 days</span><span>30 days</span></div>';
    const rows=entries.map(([id,r])=>{
      const name=esc(r[0]||'Lake '+id),region=[esc(r[1]),showId?'#'+id:''].filter(Boolean).join(' · ');
-     const chance=(p,lead)=>'<span class="ol-rate" aria-label="'+lead+' days, '+(p==null?'no forecast':pct(p))+'">'+pct(p)+'</span>';
+     const chance=(p,lead)=>'<span class="ol-rate" aria-label="'+lead+' days, '+(p==null?'no forecast':probabilityLabel(p))+'">'+probabilityLabel(p)+'</span>';
      return '<button data-lake="'+id+'"><span>'+name+'<small>'+region+'</small></span>'+chance(r[7],14)+chance(r[8],30)+'</button>';
    }).join('');
    return header+(showId?'':header)+rows;
@@ -5285,7 +5291,9 @@ const lakeOutlook=(()=>{
  function card(w,showThreshold){
    const range=dates.formatRange(day(w.start),day(w.end));
    return '<article><h3>In '+w.lead+' days</h3><time>'+range+'</time>'+
-    (w.status==='ok'?'<span class="ol-num">'+pct(w.probability)+'</span><div class="ol-track"><i style="width:'+pct(w.probability,2)+'"></i></div>'+
+    (w.status==='ok'?'<span class="ol-num">'+probabilityLabel(w.probability)+'</span><div class="ol-track"><i style="width:'+pct(w.probability,2)+'"></i></div>'+
+      (w.probability===0&&w.mode==='season'?'<small>No exceedance in the seasonal sample. Risk remains possible.</small>':'')+
+      (w.probability===1&&w.mode==='season'?'<small>Every seasonal sample exceeded the threshold. The outcome is still uncertain.</small>':'')+
       (showThreshold?'<small>'+esc(w.product||'Lakes_cci')+' · above '+fmt(w.p80,2)+' mg/m³</small>':'')+
       (w.observed?'<small class="ol-key">Observed '+fmt(w.observed.median,2)+' mg/m³ · '+w.observed.days+' days · '+(w.observed.exceeded?'above':'at or below')+' threshold</small>':''):
       '<span class="ol-num">—</span><small>'+esc(reason[w.status]||'No forecast available.')+'</small>')+'</article>';

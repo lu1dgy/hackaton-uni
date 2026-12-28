@@ -1,6 +1,6 @@
 # AlgaDoc · A water check before irrigation
 
-**4 минуты, 438 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
+**4 минуты, 441 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
 
 Откройте [Afek](https://algadoc.vercel.app/AlgaDoc-operator.html?site=afek) и [сравнение расписаний](https://algadoc.vercel.app/AlgaDoc-operator.html#timing) в отдельных вкладках. Резерв без интернета — [AlgaDoc-operator.html](../../design/AlgaDoc-operator.html). Выберите Afek, 120 минут и **6 h drill**. Во время пятого слайда переключите на **1 h drill**, затем вернитесь к презентации. Если экран недоступен, оба исхода есть на слайде. Даты и часы в работающем примере зависят от компьютера. [Регламент по ссылкам организаторов](AlgaDoc-rules.md).
 
@@ -18,7 +18,7 @@ Super El Niño can shift heat and rainfall. Runoff can carry nutrients into a re
 
 ## 01:25–01:58 · Forecast evidence
 
-Our global atlas separates lakes we can map from lakes we can forecast. We tested whether recent satellite observations improve the probability of high chlorophyll in the week starting fourteen days ahead. On six hundred weekly comparisons across 127 lakes in regions outside training, the model cut probability error by 3.2 percent. This historical test guided model selection. We kept the thirty-day forecast seasonal.
+Our atlas estimates the chance of high chlorophyll in a particular week. In regions outside training, we compared satellite forecasts with each lake’s seasonal history. For weeks starting fourteen days ahead, the model reduced probability error by four percent. At thirty days, the reduction was similar. We used these 2022 tests to choose the model. A test on a different satellite product in 2023 and 2024 failed.
 
 ## 01:58–02:36 · Afek, live or offline
 
@@ -42,7 +42,7 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 
 **Can you predict a bloom tomorrow?** We do not issue that claim. In a separate hourly phycocyanin experiment, one 24-hour model detected 17 of 27 events but generated 348 false alerts and five we could not verify. We kept it out of operations. The timing comparison detects a change that has already begun.
 
-**Does 3.2% mean accuracy?** It is the relative reduction in the average squared error of a probability. We subtracted the model’s Brier score from the seasonal score and divided by the seasonal score. The comparison used 2022 satellite data in regions outside training, and informed our choice of model. We still need an independent prospective test. The outcome is high chlorophyll over a week, not toxins.
+**What do the 4.0% and 4.2% measure?** They measure the relative reduction in the average squared error of a probability at two lead times. We subtracted the model’s Brier score from the seasonal score and divided by the seasonal score. The comparison used 2022 satellite data in regions outside training, and informed our choice of model. We still need an independent prospective test. The outcome is high chlorophyll over a week. A toxin result requires a separate assay.
 
 **What is new for operators?** Water and weather dashboards show observations. AlgaDoc connects each dated result to the next irrigation deadline, checks whether the site has enough time for a sample and records the outcome for comparison with routine review.
 
@@ -69,7 +69,9 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 
 ## Как читать новые результаты
 
-Таблица на слайде 4 зафиксирована для версии 6de2c24. Откройте [исходные сравнения](https://algadoc.vercel.app/assets/AlgaDoc-checks.json) или блок **Did satellite readings improve the weekly forecast?** внизу [рабочей страницы](https://algadoc.vercel.app/AlgaDoc-operator.html#weeklyComparison). Нельзя переносить эти 3,2% на все водоёмы. Пересчёт в версии 7452cd2 на тех же 600 неделях дал 0,16615 против 0,17242. Это повторная оценка на той же выборке.
+Слайд 4 зафиксирован для версии `457f0c8`. Откройте [сводку с точными значениями](https://algadoc.vercel.app/assets/AlgaDoc-checks.json) или [сравнение продуктов](https://algadoc.vercel.app/AlgaDoc-operator.html#weeklyComparison). На 14 дней в 127 водоёмах сравнили 600 недель, на 30 дней в 110 водоёмах сравнили 480 недель. В обоих случаях сезонный архив отставал на 1 458 дней. Модель видела только снимки возрастом 3–30 дней. Прогноз относится к превышению местного порога медианой доступных наблюдений за целевую неделю.
+
+На тех же 600 неделях в версии `6de2c24` выигрыш составлял 3,2%. Серия пересчётов повлияла на выбор версии. В проверке с равным весом каждого из 29 географических блоков выигрыш устойчив для обоих горизонтов. При равном весе каждого озера 95%-й интервал на 14 дней включает ноль. Нельзя обещать такой выигрыш на отдельном водозаборе.
 
 **Why mention Super El Niño?** We tested a historical warm episode, without assuming how severe a future event might be. The daily model used no climate labels as predictors. We matched dates after scoring using NOAA’s [Relative Oceanic Niño Index](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/). During the warm period, we identified 322 of 1,378 crossings, with 928 false alerts. Only 8,940 pairs had verified outcomes on both dates, and only 4,739 pairs had scores on both dates. These are separate from the weekly satellite comparison on the next slide. [Reproduce the comparison](https://algadoc.vercel.app/AlgaDoc-operator.html#enso).
 
@@ -81,4 +83,4 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 
 - [Задача 2.4](https://directrains.com/hackathon/workshop/en/water), [критерии](https://directrains.com/media/hackathon/opening/opening-ceremony.pdf#page=27), [климатический сценарий](https://directrains.com/hackathon/en/el-nino), [условия цветения по EPA](https://www.epa.gov/habs/what-causes-habs).
 - [Отчёты Maagrey Asher](https://maagreyasher.co.il/דוחות-איכות-קולחים/), [измерения USGS](https://waterdata.usgs.gov/monitoring-location/USGS-072632996/), [протокол до расчёта](../AlgaDoc-alerts/AlgaDoc-intake-protocol.md), [проверяемые исходы](../../design/globe/assets/AlgaDoc-intake.json).
-- [Контрольная версия модели](https://github.com/lu1dgy/hackaton-uni/blob/6de2c24/AlgaDoc-results-2026-12-28.md). Перед защитой сверьте с [текущей сборкой](https://algadoc.vercel.app/api/health) и [сводкой экспериментов](https://algadoc.vercel.app/AlgaDoc-benchmarks.json).
+- [Контрольная версия модели](https://github.com/lu1dgy/hackaton-uni/blob/457f0c8/AlgaDoc-results-2026-12-28.md). Перед защитой сверьте с [текущей сборкой](https://algadoc.vercel.app/api/health) и [сводкой экспериментов](https://algadoc.vercel.app/AlgaDoc-benchmarks.json).

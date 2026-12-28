@@ -184,12 +184,16 @@ async function test(browser,width){
    assert.match(await val('extraText').innerText(),/Winona Dam/);
    await val('weeklyComparison').locator('summary').click();
    assert.match(await val('weeklyData').innerText(),/0.16691/);
+   assert.match(await val('weeklyData').innerText(),/0\.16549/);
+   assert.match(await val('weeklyData').innerText(),/0\.16172/);
    assert.match(await val('weeklyData').innerText(),/0.19245/);
    const dataFile=p.waitForEvent('download');
    await val('weeklyData').locator('a[download]').click();
    const saved=await dataFile;
    const proof=JSON.parse(fs.readFileSync(await saved.path(),'utf8'));
    assert.equal(proof.external.eligible_new_lakes,2146);
+   assert.deepEqual(proof.reference.map(r=>[r.lead,r.lakes,r.n,r.version]),[[14,127,600,'457f0c8'],[30,110,480,'457f0c8']]);
+   for(const r of proof.reference)assert.ok(Math.abs(r.skill_fraction-(1-r.brier/r.season_brier))<1e-12);
    await val('group').selectOption('geography');
    assert.match(await val('trialData').innerText(),/753 onsets/);
    await val('delivery').selectOption('0');
@@ -207,6 +211,19 @@ async function test(browser,width){
    assert.match(await val('phaseResults').innerText(),/8,926/);
    await val('phaseResults').locator('summary').click();
    assert.match(await val('phaseResults').innerText(),/0.09935/);
+   for(const id of [805,1414]){
+     await p.goto(url+'?lake='+id,{waitUntil:'domcontentloaded'});
+     await p.waitForFunction(()=>document.getElementById('reservoir')?.value==='atlas');
+     const evidence=await val('summary').innerText();
+     assert.match(evidence,/\+14 days/);
+     assert.match(evidence,/\+30 days/);
+     if(id===805){
+       assert.match(evidence,/GLCD250-MOD/);
+       assert.match(evidence,/Risk remains possible/);
+       assert.match(evidence,/<1%/);
+     }else assert.match(evidence,/Sentinel-3 observation/);
+     await checkWidth();
+   }
    await checkWidth();
    assert.deepEqual(errors,[]);
    console.log('PASS',width,totals);

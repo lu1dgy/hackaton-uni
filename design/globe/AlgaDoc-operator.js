@@ -39,13 +39,22 @@
    const map=location.protocol==='file:'?(window.AlgaDocAtlasFile||'AlgaDoc.html'):'./';
    let note='<p><a href="'+map+'#outlook/'+lake+'">Return to this water body ↗</a></p>';
    const row=atlas.row;
-   if(row[9]==='ok'){
-     note+='<p><b>'+pct(row[7])+'</b> probability of elevated weekly chlorophyll a, for the week starting '+
-       new Date(Date.parse(atlas.issued+'T00:00:00Z')+14*86400000).toISOString().slice(0,10)+'.</p>'+
-       '<p>Atlas snapshot issued '+escape(atlas.issued)+' · '+escape(row[16])+'. '+(row[12]==='olci'?'Sentinel-3 observation '+escape(row[13])+'.':
-        ['power','atmosphere'].includes(row[12])?'Seasonal history and NASA POWER weather through '+escape(row[13])+'. No recent water reading entered this estimate.':'Seasonal estimate.')+
-       ' This is a lake-wide estimate. It cannot establish a bloom or present conditions at your intake.</p>';
-   }else note+='<p>No 14-day chlorophyll estimate in this snapshot. No local intake result is linked.</p>';
+   note+='<p>Atlas snapshot issued '+escape(atlas.issued)+'. Each probability refers to a week of elevated chlorophyll a across the lake.</p>';
+   for(const [j,lead] of [14,30].entries()){
+     const p=row[7+j],mode=row[12+2*j],observed=escape(row[13+2*j]);
+     if(row[9+j]!=='ok'||!Number.isFinite(p)){
+       note+='<p>No '+lead+'-day chlorophyll estimate in this snapshot.</p>';
+       continue;
+     }
+     const start=new Date(Date.parse(atlas.issued+'T00:00:00Z')+lead*86400000).toISOString().slice(0,10);
+     const source=mode==='olci'?'Sentinel-3 observation '+observed+'.':
+       ['power','atmosphere'].includes(mode)?'Seasonal history and NASA POWER weather through '+observed+'. No recent water reading entered this estimate.':'Seasonal estimate.';
+     const value=p<.01?'&lt;1%':p>.99?'&gt;99%':pct(p);
+     note+='<p><b>+'+lead+' days · '+value+'</b> for the week starting '+start+'<br>'+escape(row[16+j])+' · '+source+
+       (p===0&&mode==='season'?' No exceedance in the seasonal sample. Risk remains possible.':'')+
+       (p===1&&mode==='season'?' Every seasonal sample exceeded the threshold. The outcome is still uncertain.':'')+'</p>';
+   }
+   note+='<p>No local intake result is linked. A lake estimate cannot establish a bloom or present conditions at your intake.</p>';
    html('summary',note+'<p>Use the site procedure to plan a local check. The schedule above is independent of the probability.</p>');
  }
  function drill(hours){
@@ -461,15 +470,16 @@
      (site?'<p>'+link(site.url,site.name)+' had '+site.requests+' requests, '+site.confirmed+' sustained changes and '+site.false_requests+' false requests. With a one-hour delay, '+one.returned_below+' changes ended before daily review and '+one.unknown+' lacked follow-up.</p>'+
        '<div class="table">'+grid(['Daily reviews','Pairs','Earlier','Tied','Later','Median gain'],[one,four].map((c,i)=>[i?4:1,c.pairs,c.earlier,c.tied,c.later,c.median_minutes==null?'Unknown':c.median_minutes+' min']))+'</div>':'')+
      '<p>These are simulated shifts. With so few pairs, the comparison cannot establish a typical benefit for another intake.</p>');
-   const cci=checks.cci[0];
+   const cci=checks.cci[0],reference=checks.reference||[cci];
    const rows=checks.glcd_olci.runs.map(r=>{
       const g=r.subsets.geographic;
       return ['GLCD · 2023–24',r.lead+' days',g.lakes,fmt(g.n),g.season.brier.toFixed(5),g.water.brier.toFixed(5)];
    });
-   rows.unshift(['Lakes_cci · '+cci.year,cci.lead+' days',cci.lakes,fmt(cci.n),cci.season_brier.toFixed(5),cci.brier.toFixed(5)]);
+   rows.unshift(...reference.map(r=>['Lakes_cci · '+r.year,r.lead+' days',r.lakes,fmt(r.n),r.season_brier.toFixed(5),r.brier.toFixed(5)]));
    html('weeklyData','<p>Each row compares two forecasts of the same week in regions outside training. A smaller Brier score means the probabilities were closer to what happened. Compare scores within each row.</p>'+
      '<div class="table">'+grid(['Target','Lead','Lakes','Weeks','Season','With OLCI'],rows)+'</div>'+
-     '<p>For Lakes_cci, adding Sentinel-3 OLCI reduced the probability error by '+pct(cci.skill_fraction)+' in version '+escape(cci.version)+'. This historical test used a 1,458-day gap in the seasonal archive and helped select the model.</p>'+
+     '<p>In version '+escape(reference[0].version)+', the Sentinel-3 OLCI model reduced Brier error against the local seasonal estimate by '+reference.map(r=>pct(r.skill_fraction)+' at '+r.lead+' days').join(' and ')+'. The target was a week of elevated chlorophyll. We simulated a 1,458-day gap in the Lakes_cci archive.</p>'+
+     '<p>We used these 2022 weeks to select models. The earlier 14-day version '+escape(cci.version)+' scored '+cci.brier.toFixed(5)+' on the same weeks. Repeating the test adds no independent evidence. Individual lakes can perform worse.</p>'+
      '<p>For GLCD, adding OLCI increased error in both tests. AlgaDoc keeps this candidate out of the forecast. The products have different scales and reference periods for the available observations.</p>'+
      '<p>'+download('checks','Save evaluation results')+'</p>');
    $('weeklyComparison').hidden=false;
