@@ -63,3 +63,21 @@ test('an independent note preserves its date without borrowing the current asses
   assert.match(log, /Recorded a note.*2026-12-27 19:10 UTC.*Pending visit/s);
   assert.doesNotMatch(log, /Routine|Status ·|Assessed|Unavailable/);
 });
+
+test('legacy provider notes print in English and operator text stays intact', async () => {
+  const {weather,water} = JSON.parse(readFileSync(join(__dirname, '../tasks/real.json'),'utf8'))[0];
+  weather.limitation = 'Прогноз Open-Meteo недоступен (Offline). Получено 23 из 24 часов прогноза. ' +
+    'Отсутствуют значения (2); пропуски оставлены null.';
+  water.limitation = 'NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов.';
+  const html = await report({water,weather});
+  assert.doesNotMatch(html, /\p{Script=Cyrillic}/u);
+  assert.match(html, /23 of 24 forecast hours/);
+  assert.match(html, /Open-Meteo was unavailable/);
+  assert.equal(html.match(/100 × 100 m/g).length, 1);
+  const archived = await report({
+    water:{...water,observations:[],limitation:'За 45 дней не найден пригодный участок воды в доступных снимках.'},
+    actions:[{action:'Recorded a note',note:'Проба <А>',at:'2026-12-27T09:17:42Z'}]
+  });
+  assert.match(archived, /45 days/);
+  assert.match(archived, /Проба &lt;А&gt;/);
+});

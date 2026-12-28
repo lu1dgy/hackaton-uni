@@ -3,6 +3,9 @@
 const taxonReference=(()=>{
   const file='assets/AlgaDoc-taxa.json';
   const dims={cell_diameter:'Cell diameter',cell_length:'Cell length',cell_width:'Cell width',filament_width:'Filament width',filament_length:'Filament length',colony_diameter:'Colony diameter'};
+  const habitats={fresh:'Freshwater',brackish:'Brackish water',marine:'Marine',hypersaline:'Hypersaline water',inland_mineralized:'Mineralized inland waters'};
+  const regionalLabels={regional_series:'Regional time series',dated_event:'Dated observation',continuous_event:'Continuous event',no_season:'Seasonality unknown'};
+  const habitat=r=>r.habitat.split(',').map(v=>habitats[v.trim()]||v.trim().replaceAll('_',' ')).join(' · ');
   const text=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let rows,selected='',opening='',lake=null,needle='';
   async function catalogue(){
@@ -34,7 +37,7 @@ const taxonReference=(()=>{
       if(!view.isConnected)return;
       view.innerHTML='<label>Filter opening (µm) <input type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 20"></label>'+
         '<div aria-live="polite"></div><p>These sizes are reference ranges. They do not measure this sample or predict clogging.</p>'+
-        '<p lang="ru">'+text(r.filter)+'</p><p lang="ru">'+text(r.analyte)+'</p>'+
+        '<p>'+text(r.filter)+'</p><p>'+text(r.analyte)+'</p>'+
         '<p>'+Object.entries(r.sources).filter(([k,u])=>/^https?:\/\//i.test(u)).map(([k,u])=>'<a target="_blank" rel="noopener" href="'+text(u)+'">'+text(k)+' ↗</a>').join(' · ')+'</p>';
       const input=view.querySelector('input'),result=view.querySelector('[aria-live]');
       input.oninput=()=>{
@@ -69,18 +72,17 @@ const taxonReference=(()=>{
           if(!r){detail.textContent='No matching taxa.';return}
           const pore=size.valueAsNumber;
           const links=Object.entries(r.sources).filter(([k,u])=>/^https?:\/\//i.test(u)).map(([k,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+text(u)+'">'+text(k)+' ↗</a>').join(' ');
-          const habitat=r.habitat.split(',').map(v=>v.trim()).join(' · ');
-          detail.innerHTML='<h3><i>'+text(r.name)+'</i></h3><small>'+text(habitat)+'</small><p lang="ru">'+text(r.group)+' · '+text(r.shape)+'</p>'+
+          detail.innerHTML='<h3><i>'+text(r.name)+'</i></h3><small>'+text(habitat(r))+'</small><p>'+text(r.group)+' · '+text(r.shape)+'</p>'+
             dimensions(r,pore)+
             '<p>Size alone cannot predict blockage. Shape, orientation, clumping and filter operation affect retention.</p>'+
-            '<div class="ol-label">'+(r.evidence==='field_case'?'Documented filter impact':'Inferred from morphology')+'</div><p lang="ru">'+text(r.filter)+'</p>'+
-            '<div class="ol-label">Laboratory tests</div><p lang="ru">'+text(r.analyte)+'</p>'+
-            '<div class="ol-label">Regional evidence · '+text(r.season_status.replaceAll('_',' '))+'</div><p lang="ru">'+text(r.regional)+'</p>'+
-            (r.rank?'<small lang="ru">'+text(r.rank)+'</small>':'')+'<p class="ol-links">'+links+'</p>';
+            '<div class="ol-label">'+(r.evidence==='field_case'?'Documented filter impact':'Inferred from morphology')+'</div><p>'+text(r.filter)+'</p>'+
+            '<div class="ol-label">Laboratory tests</div><p>'+text(r.analyte)+'</p>'+
+            '<div class="ol-label">'+text(regionalLabels[r.season_status]||'Regional evidence')+'</div><p>'+text(r.regional)+'</p>'+
+            (r.rank?'<small>'+text(r.rank)+'</small>':'')+'<p class="ol-links">'+links+'</p>';
         };
         const match=()=>{
           const q=needle.trim().toLowerCase();
-          const list=all.filter(([k,r])=>[k,r.name,r.group,r.habitat].join(' ').toLowerCase().includes(q));
+          const list=all.filter(([k,r])=>[k,r.name,r.group,habitat(r)].join(' ').toLowerCase().includes(q));
           select.innerHTML=list.map(([k,r])=>'<option value="'+text(k)+'">'+text(k+' · '+r.name)+'</option>').join('');
           if(list.some(([k])=>k===selected))select.value=selected;
           selected=select.value;render();

@@ -623,6 +623,23 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']) canvas.ad
 canvas.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){probe=null;showDepthReading()}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();clearTimeout(tapTimer);magnify(exp(clamp(-e.deltaY*(e.deltaMode?.06:e.ctrlKey?.015:.002),-.45,.45)),e.clientX,e.clientY)},{passive:false});
 canvas.addEventListener('dblclick',e=>{if(fieldTools.active)return;clearTimeout(tapTimer);magnify(2.8,e.clientX,e.clientY)});
+// Native validation messages follow the browser locale even on an English page.
+document.addEventListener('invalid',event=>{
+ const field=event.target,v=field.validity;
+ if(!v||v.customError)return;
+ const required={pointName:'Enter a name.',actionKind:'Select an action.',actionNote:'Enter a note.'};
+ let message;
+ if(field.type==='date'){
+   message=v.rangeUnderflow?'Choose a date on or after '+field.min+'.':
+     v.rangeOverflow?'Choose a date on or before '+field.max+'.':'Enter a valid date.';
+ }else if(field.type==='number'){
+   message=v.rangeUnderflow?'Enter a value of at least '+field.min+'.':'Enter a valid number.';
+ }else if(v.valueMissing)message=required[field.id]||'Complete this field.';
+ if(!message)return;
+ field.setCustomValidity(message);
+ // A different field in the same form can change the date range or required fields.
+ (field.form||field).addEventListener('input',()=>field.setCustomValidity(''),{once:true});
+},true);
 window.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||e.target.type==='range'&&e.key!=='Escape'||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.target===$('query')){

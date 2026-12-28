@@ -80,6 +80,33 @@ class ObservationTests(unittest.TestCase):
         self.assertTrue((api.STORE.path.parent / "weather").is_dir())
         self.assertEqual(satellite.cache_path().parent, api.STORE.path.parent)
 
+    def test_english_notes_from_legacy_sources_and_cache(self):
+        old = "Получено 23 из 24 часов прогноза. Отсутствуют значения (2); пропуски оставлены null."
+        self.override["weather"] = {"limitation": old}
+        self.override["water"] = {"limitation": self.data["water"]["limitation"]}
+        for _ in range(2):
+            _, forecast = api.lookup("weather", self.query)
+            self.assertIn("23 of 24", forecast["limitation"])
+            self.assertIn("values · 2", forecast["limitation"])
+            _, sample = api.lookup("water", self.query)
+            self.assertIn("100 × 100 m", sample["limitation"])
+            self.assertNotRegex(forecast["limitation"] + sample["limitation"], "[А-Яа-яЁё]")
+            self.assertEqual(forecast["available_at"], STAMP)
+            api.CACHE.clear()
+        self.forecast.assert_called_once()
+        self.search.assert_called_once()
+
+    def test_legacy_read_failure_survives_translation(self):
+        self.override["water"] = dict(observations=[], empty_reason="filtered_out",
+            limitation="За 45 дней не найден пригодный участок воды в доступных снимках. "
+                       "Не удалось прочитать часть данных (2, OSError).")
+        code, result = api.lookup("water", self.query)
+        self.assertEqual(code, 502)
+        self.assertTrue(result["source_unavailable"])
+        self.assertIn("45 days", result["limitation"])
+        self.assertIn("2 (OSError)", result["limitation"])
+        self.assertNotRegex(result["limitation"], "[А-Яа-яЁё]")
+
     def test_unknown_recheck_is_separate_from_expiry(self):
         self.search.return_value = []
         code, card = api.lookup("risk", self.query)
@@ -151,6 +178,10 @@ class ObservationTests(unittest.TestCase):
         self.assertEqual(card["input_times"]["weather"], self.data["weather"]["available_at"])
         self.assertEqual((card["mode"], card["status"]), ("live", "routine"))
         self.assertEqual(card["data_quality"]["weather_coverage"], 0)
+        self.assertNotRegex(json.dumps(card, ensure_ascii=False), "[А-Яа-яЁё]")
+        _, forecast = api.lookup("weather", self.query)
+        self.assertIn("unavailable", forecast["limitation"])
+        self.assertNotRegex(forecast["limitation"], "[А-Яа-яЁё]")
 
     def test_reject_expired_assessment_and_wrong_location(self):
         for change in ({"valid_until": self.data["request"]["as_of"]},

@@ -1,6 +1,7 @@
 """Smoke tests against the isolated Vercel build, with no remote dependencies."""
 from pathlib import Path
-import sys,importlib.util,json
+import sys,importlib.util,json,re
+CYRILLIC = re.compile(r'[\u0400-\u052f]')
 stage=Path(sys.argv[1]).resolve()
 assert (stage/'.algadoc-stage').exists()
 spec=importlib.util.spec_from_file_location('AlgaDoc',stage/'api/index.py')
@@ -9,7 +10,7 @@ spec.loader.exec_module(api)
 def run(query,expected=200):
     code,body=api.route(query)
     assert code==expected,(query,code,str(body)[:200])
-    json.dumps(body,allow_nan=False)
+    assert not CYRILLIC.search(json.dumps(body,allow_nan=False,ensure_ascii=False)),query
     return body
 s=run('/api/health')
 assert s['reference_taxa']>=89 and s['outlook']
@@ -23,6 +24,14 @@ assert run('/api/outlook?lake_id=66')['toxin_monitoring']['country']=='Canada'
 assert run('/api/outlook?lake_id=1355737')['station_archive']['country']=='France'
 assert 'MIT License' in run('/api/outlook?lake_id=1261&series=1')['license_notice']
 assert run('/api/outlook?lake_id=1414&date=2022-06-05')['replay']
-assert (stage/'public/assets/AlgaDoc-taxa.json').exists()
+assets = stage/'public/assets'
+assert len(json.loads((assets/'AlgaDoc-taxa.json').read_bytes())) == s['reference_taxa']
+for path in assets.rglob('*.json'):
+    data = json.loads(path.read_bytes())
+    if path == assets/'world.json':
+        # Aliases support multilingual input. Results use the English name.
+        for lake in data:
+            lake.pop('aliases',None)
+    assert not CYRILLIC.search(json.dumps(data,ensure_ascii=False)),path
 assert not (stage/'public/modules').exists()
 print(s['version'],s['server_date'],s['reference_taxa'],s['archive']['counts'])

@@ -1,0 +1,803 @@
+{
+  "C01": {
+    "name": "Microcystis aeruginosa",
+    "group": "Cyanobacterium",
+    "shape": "Spherical cells in an irregular mucilaginous colony",
+    "regional": "Field observations at Lake Taihu, China, in 2010–2011 showed shifts in dominance involving M. aeruginosa from July to September. At Lake Kinneret, winter and spring events were reported for the genus Microcystis, including one in February 2016.",
+    "rank": "Older records of M. aeruginosa s.l. and Microcystis spp. may combine several morphotypes.",
+    "analyte": "Some lineages produce microcystins (MC). Species identity, cell concentration and the proportion of toxin-producing lineages provide different information.",
+    "filter": "Mucilaginous colonies and their fragments may be trapped in flocs and on the filter bed. Individual cells and organic matter may behave differently."
+  },
+  "C02": {
+    "name": "Microcystis flos-aquae",
+    "group": "Cyanobacterium",
+    "shape": "Spherical cells in a dense mucilaginous colony",
+    "regional": "At Lake Kinneret, Israel, this morphospecies occurs in winter and spring. A bloom was recorded in 1964. At Lake Taihu, China, it appeared early in a long-term observation series.",
+    "rank": "A Microcystis morphospecies distinct from Dolichospermum flos-aquae.",
+    "analyte": "Microscopy alone cannot identify which morphospecies produced microcystins (MC) in a mixed sample.",
+    "filter": "Mucilaginous colonies and their fragments may be trapped in flocs and on the filter bed. Individual cells and organic matter may behave differently."
+  },
+  "C03": {
+    "name": "Microcystis wesenbergii",
+    "group": "Cyanobacterium",
+    "shape": "Spherical cells in a lobed mucilaginous colony",
+    "regional": "The 2010–2011 series at Lake Taihu, China, showed shifts in dominance from July to September. The species occurs in Lake Kinneret. A bloom was recorded at Agmon Hula in summer 2020.",
+    "rank": "Microcystis morphospecies.",
+    "analyte": "Verify the toxin source in mixed samples. Flag MC as a potential risk in samples containing Microcystis.",
+    "filter": "Mucilaginous colonies and their fragments may be trapped in flocs and on the filter bed. Individual cells and organic matter may behave differently."
+  },
+  "C04": {
+    "name": "Microcystis ichthyoblabe",
+    "group": "Cyanobacterium",
+    "shape": "Spherical cells in a colony composed of smaller colonies",
+    "regional": "At Lake Taihu, China, this morphospecies appeared early and dominated part of the small-colony fraction. Timing varied by bay and year.",
+    "rank": "Microcystis morphospecies.",
+    "analyte": "MC concentrations are measured in water. In a mixed sample, it can be difficult to attribute MC to a particular morphotype.",
+    "filter": "Mucilaginous colonies and their fragments may be trapped in flocs and on the filter bed. Individual cells and organic matter may behave differently."
+  },
+  "C05": {
+    "name": "Dolichospermum circinale",
+    "group": "Cyanobacterium",
+    "shape": "Spherical or barrel-shaped cells in a coiled trichome",
+    "regional": "An event occurred during low flow in the Barwon and Darling rivers, Australia, in November–December 1991.",
+    "rank": "Anabaena circinalis",
+    "analyte": "Some populations, including Australian populations, produce saxitoxins (PST). The specific toxins vary by strain.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C06": {
+    "name": "Dolichospermum flos-aquae",
+    "group": "Cyanobacterium",
+    "shape": "Rounded cells in coiled or intertwined trichomes",
+    "regional": "The Brazilian atlas confirms the taxon’s presence. Available records do not establish a recurring bloom season for this species in Brazil.",
+    "rank": "Anabaena flos-aquae",
+    "analyte": "Different lineages of this genus have been associated with MC, ATX and PST. Select the test panel for each species and water body using local data.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C07": {
+    "name": "Dolichospermum lemmermannii",
+    "group": "Cyanobacterium",
+    "shape": "Spherical or oval cells in intertwined trichomes",
+    "regional": "Summer events occurred in Lake Superior, USA and Canada, in 2012 and 2018. Observations of subalpine lake populations show no common seasonal pattern.",
+    "rank": "Anabaena lemmermannii",
+    "analyte": "MC have been confirmed only in certain populations. Other toxins in a mixed bloom cannot automatically be attributed to this species.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C08": {
+    "name": "Aphanizomenon flos-aquae",
+    "group": "Cyanobacterium",
+    "shape": "Cylindrical cells in parallel trichomes",
+    "regional": "The species dominated the June 2016 survey of the Baltic Sea. Freshwater records from Sandusky Bay form a separate series under different conditions.",
+    "rank": "Baltic monitoring uses the broader category Aphanizomenon spp.",
+    "analyte": "PST have been reported in some populations. Attribution depends on taxonomy and lineage. Genus-level findings from the Baltic Sea do not establish whether this species produces toxins.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C09": {
+    "name": "Aphanizomenon gracile",
+    "group": "Cyanobacterium",
+    "shape": "Cylindrical cells in a solitary trichome",
+    "regional": "The species was part of a mixed spring bloom in Lake Vela, Portugal. Polish studies covered freshwater lakes and individual populations.",
+    "rank": "Archives may list it as Aphanizomenon spp.",
+    "analyte": "Some populations produce cylindrospermopsin (CYN). Regional studies also report PST in certain lineages of the genus.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C10": {
+    "name": "Umezakia ovalisporum",
+    "group": "Cyanobacterium",
+    "shape": "Cylindrical cells in a straight or curved trichome",
+    "regional": "The first major event reported at Lake Kinneret occurred in September–October 1994. Most later local records are from summer and autumn.",
+    "rank": "Aphanizomenon ovalisporum, Chrysosporum ovalisporum",
+    "analyte": "CYN has been confirmed in the Lake Kinneret population. The amount in a sample depends on the event and the fraction analysed.",
+    "filter": "A granular filter bed may retain trichomes and flocs if the layer of peak abundance at depth reaches the intake."
+  },
+  "C11": {
+    "name": "Raphidiopsis raciborskii",
+    "group": "Cyanobacterium",
+    "shape": "Short cylindrical cells in free trichomes",
+    "regional": "The species is part of the summer and autumn community at Lake Kinneret. It also occurs in fresh waters in Australia and Brazil. Local timing and toxin profiles require separate time series.",
+    "rank": "Cylindrospermopsis raciborskii",
+    "analyte": "CYN or PST have been documented in certain lineages in different regions. Toxin production varies among populations, some of which produce no toxins.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C12": {
+    "name": "Sphaerospermopsis aphanizomenoides",
+    "group": "Cyanobacterium",
+    "shape": "Short cylindrical or barrel-shaped cells",
+    "regional": "The species was co-dominant in spring at Lake Vela, Portugal. Published records also describe trichomes sampled in the Ponjavica River, Serbia, in 2008.",
+    "rank": "Anabaena aphanizomenoides, Aphanizomenon aphanizomenoides",
+    "analyte": "Co-occurrence in a mixed sample cannot identify the toxin producer. Verify the source independently for each sample.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C13": {
+    "name": "Planktothrix agardhii",
+    "group": "Cyanobacterium",
+    "shape": "Short cylindrical cells in a straight trichome",
+    "regional": "In Sandusky Bay, Lake Erie, a regime shift followed a long period of Planktothrix dominance. Species identifications come from field research. ERDDAP records identify only the genus.",
+    "rank": "Oscillatoria agardhii",
+    "analyte": "Some genotypes produce MC. A record of Planktothrix spp. does not confirm the presence of P. agardhii.",
+    "filter": "Pretreatment or a granular filter bed may retain trichomes, fragments and associated flocs. Trichomes change shape and size when they break up."
+  },
+  "C14": {
+    "name": "Planktothrix rubescens",
+    "group": "Cyanobacterium",
+    "shape": "Short cells in a straight trichome",
+    "regional": "In Lake Zurich, Switzerland, abundance repeatedly peaked in the metalimnion during stratification. Local distribution shifted as the lake mixed.",
+    "rank": "Oscillatoria rubescens",
+    "analyte": "Some lineages produce MC. Surface imagery has limited sensitivity to deeper layers.",
+    "filter": "A granular filter bed may retain trichomes and flocs if the layer of peak abundance at depth reaches the intake."
+  },
+  "C15": {
+    "name": "Nodularia spumigena",
+    "group": "Cyanobacterium",
+    "shape": "Disc-shaped or short barrel-shaped cells in a trichome",
+    "regional": "Surface blooms occurred in the Baltic Sea in July–September 2016, with this species dominant from July. A separate event occurred in Lake Carbrook, Queensland, in September–October 2008.",
+    "rank": "HELCOM records Nodularia spp. at genus level.",
+    "analyte": "Nodularins (NOD) have been chemically confirmed in the Baltic Sea. Field counts at genus level and NOD concentrations are recorded separately.",
+    "filter": "Pretreatment may retain bundles of trichomes and fragments of aggregates. Cell breakdown can add a separate load of dissolved organic matter."
+  },
+  "C16": {
+    "name": "Gloeotrichia echinulata",
+    "group": "Cyanobacterium",
+    "shape": "Barrel-shaped and cylindrical cells in radial colonies",
+    "regional": "Local monitoring at Lake Sunapee, USA, found an increase in late summer and autumn. Other lakes in the northeastern USA also have records of this species.",
+    "rank": "Less detailed records use Gloeotrichia spp.",
+    "analyte": "MC-LR was reported in the material studied. A new sample requires a separate measurement and a check for a mixed population.",
+    "filter": "Mucilaginous colonies and their fragments may be trapped in flocs and on the filter bed. Individual cells and organic matter may behave differently."
+  },
+  "C17": {
+    "name": "Microcoleus autumnalis",
+    "group": "Cyanobacterium",
+    "shape": "Cylindrical cells in trichomes that form benthic mats",
+    "regional": "In New Zealand rivers, guidelines recommend monitoring mats from spring through autumn. Summer events vary by river and flow rate.",
+    "rank": "Compare older records of Phormidium autumnale s.l. with caution.",
+    "analyte": "Anatoxin-a and its analogues occur in some mats. Concentrations differ between the mat and the water.",
+    "filter": "Grates or screens may retain detached mat fragments and associated particles. Fine material may reach pretreatment."
+  },
+  "C18": {
+    "name": "Tychonema bourrellyi",
+    "group": "Cyanobacterium",
+    "shape": "Cylindrical cells in straight or curved trichomes",
+    "regional": "A published profile for Lake Garda, Italy, covers April–November 2015. This series alone cannot support national or global forecasts.",
+    "rank": "Records may use Tychonema spp. when morphology alone is inconclusive.",
+    "analyte": "ATX has been confirmed in some European populations. Toxin production varies within the species.",
+    "filter": "A granular filter bed may retain trichomes and flocs if the layer of peak abundance at depth reaches the intake."
+  },
+  "C19": {
+    "name": "Trichodesmium erythraeum",
+    "group": "Cyanobacterium",
+    "shape": "Short cells in bundles of cylindrical trichomes",
+    "regional": "The species was recorded in the southeastern Arabian Sea at the onset of the 2009 summer monsoon. Molecular analysis identified it in colonies in the Gulf of Aqaba in November 2020.",
+    "rank": "Older records use Trichodesmium spp. or “sea sawdust”.",
+    "analyte": "Colour and genus name alone cannot determine which cyanotoxins to test for.",
+    "filter": "Trichome bundles and aggregates may collect on coarse screens, depending on mesh size and the condition of the aggregates. Fragments pass to later stages."
+  },
+  "C20": {
+    "name": "Trichodesmium thiebautii",
+    "group": "Cyanobacterium",
+    "shape": "Elongated cells in straight or radial bundles",
+    "regional": "A molecular record from the Gulf of Aqaba dates to November 2020. A separate study reported a subsurface observation in the Arabian Sea.",
+    "rank": "Some historical series use Trichodesmium spp.",
+    "analyte": "Colour and biomass do not indicate toxicological risk.",
+    "filter": "Trichome bundles and aggregates may collect on coarse screens, depending on mesh size and the condition of the aggregates. Fragments pass to later stages."
+  },
+  "C21": {
+    "name": "Woronichinia naegeliana",
+    "group": "Cyanobacterium",
+    "shape": "Oval cells around the edge of a mucilaginous colony",
+    "regional": "The species was identified in a mixed sample from the northwestern USA and reported in Iowa. Establishing its seasonal pattern requires a time series.",
+    "rank": "Records without species identification use Woronichinia spp.",
+    "analyte": "Analysis of the genome studied did not confirm the ability to produce known cyanotoxins. Finding this species in a mixed sample that tests positive for MC does not establish causation.",
+    "filter": "Mucilaginous colonies and their fragments may be trapped in flocs and on the filter bed. Individual cells and organic matter may behave differently."
+  },
+  "F01": {
+    "name": "Peridinium gatunense",
+    "group": "Dinoflagellate",
+    "shape": "Nearly spherical armored cell",
+    "regional": "Winter and spring blooms were recorded historically in Lake Kinneret, Israel. A taxonomic record from Argentina gives no evidence of bloom timing.",
+    "rank": "Older Lake Kinneret records include P. cinctum f. westii.",
+    "analyte": "The main concerns here are biomass and water chemistry. Choose a toxin test only when independent evidence warrants it.",
+    "filter": "With suitable pretreatment, a granular filter bed may retain large cells, cell coverings and flocs."
+  },
+  "F02": {
+    "name": "Peridinium bipes",
+    "group": "Dinoflagellate",
+    "shape": "Oval armored cell with two projections",
+    "regional": "Field researchers observed a local accumulation of P. bipes f. occultatum in Shorenji Reservoir, Japan. The available records lack comparable seasonal data across reservoirs.",
+    "rank": "The Shorenji study used P. bipes f. occultatum.",
+    "analyte": "The name of the event does not imply that marine biotoxins are present.",
+    "filter": "With suitable pretreatment, a granular filter bed may retain large cells, cell coverings and flocs."
+  },
+  "F03": {
+    "name": "Ceratium hirundinella",
+    "group": "Dinoflagellate",
+    "shape": "Elongated solitary cell with horns",
+    "regional": "At Albert Falls, South Africa, researchers reported a peak in early winter and growth in late spring or early summer. Historical peaks in Lake Kinneret occurred mainly in spring.",
+    "rank": "Freshwater Ceratium. Check marine Ceratium/Tripos records separately.",
+    "analyte": "Cell density alone cannot establish the toxin profile. Biomass and raw water quality matter for operations.",
+    "filter": "With suitable pretreatment, a granular filter bed may retain large cells, cell coverings and flocs."
+  },
+  "F04": {
+    "name": "Ceratium furcoides",
+    "group": "Dinoflagellate",
+    "shape": "Elongated solitary cell with horns",
+    "regional": "Measurements at Marrecas, Brazil, peaked in October 2014. Furnas and Billings have separate regional observations. The species was also recorded in Lake Kinneret.",
+    "rank": "Formerly Ceratium hirundinella var. furcoides.",
+    "analyte": "Biomass is the main indicator here. Test directly for a link to toxins when there is reason to suspect one.",
+    "filter": "With suitable pretreatment, a granular filter bed may retain large cells, cell coverings and flocs."
+  },
+  "F05": {
+    "name": "Peridiniopsis borgei",
+    "group": "Dinoflagellate",
+    "shape": "Nearly spherical armored cell",
+    "regional": "In the 1978–2020 series for Lake Kinneret, abundance usually peaked in May–June. This pattern applies to that lake.",
+    "rank": "The Lake Kinneret atlas lists Peridiniopsis borgei.",
+    "analyte": "These data do not establish a specific toxicological risk.",
+    "filter": "With suitable pretreatment, a granular filter bed may retain large cells, cell coverings and flocs."
+  },
+  "F06": {
+    "name": "Gonyostomum semen",
+    "group": "Raphidophyte",
+    "shape": "Flexible pear-shaped cell",
+    "regional": "Abundance increased in late August in Lake Stora Hålsjön, Sweden. Other lakes in the same field study showed different patterns.",
+    "rank": "Genus-level records use Gonyostomum spp.",
+    "analyte": "This assessment makes no assumption that common cyanotoxins are present.",
+    "filter": "Cells, mucilage and organic particles can place different loads on filters."
+  },
+  "F07": {
+    "name": "Aulacoseira granulata",
+    "group": "Diatom",
+    "shape": "Cylindrical cells with silica walls, arranged in chains",
+    "regional": "At Lake Kinneret, the species occurs during winter mixing in January–February. Major blooms occurred in 1988, 1999 and 2001. Rivers and reservoirs in other regions require their own time series.",
+    "rank": "Melosira granulata",
+    "analyte": "Biomass and conditions at the water intake are useful indicators here.",
+    "filter": "Diatom chains, valves and flocs containing diatoms may accumulate in the filter bed. Fragments behave like smaller particles."
+  },
+  "F08": {
+    "name": "Pantocsekiella polymorpha",
+    "group": "Diatom",
+    "shape": "Disc-shaped cell with a silica wall",
+    "regional": "Long-term records from Lake Kinneret show summer peaks. Comparable seasonal data for other water bodies are unavailable in this collection.",
+    "rank": "Cyclotella polymorpha",
+    "analyte": "The available data are most relevant to biomass and water treatment.",
+    "filter": "Retention of small valves, cells in flocs and short chains can vary with the treatment process."
+  },
+  "F09": {
+    "name": "Asterionella formosa",
+    "group": "Diatom",
+    "shape": "Narrow valves with cells joined in star-shaped clusters",
+    "regional": "The species was recorded in a spring diatom bloom at Lake Erken, Sweden. Separate studies at Lake Taihu, China, cover different hydrological conditions.",
+    "rank": "Less detailed records use Asterionella spp.",
+    "analyte": "The focus is on biomass and ecological succession in the water body.",
+    "filter": "Diatom chains, valves and flocs containing diatoms may accumulate in the filter bed. Fragments behave like smaller particles."
+  },
+  "F10": {
+    "name": "Stephanodiscus hantzschii",
+    "group": "Diatom",
+    "shape": "Circular silica valve",
+    "regional": "A field study documented winter blooms in the lower Han River, South Korea. Distinguishing similar small forms depends on microscope resolution.",
+    "rank": "Records use Stephanodiscus spp. when valve details are unclear.",
+    "analyte": "Diatom biovolume is the main indicator. Chlorophyll is associated with total biomass.",
+    "filter": "Retention of small valves, cells in flocs and short chains can vary with the treatment process."
+  },
+  "F11": {
+    "name": "Uroglena americana",
+    "group": "Golden alga",
+    "shape": "Oval flagellated cells in a hollow spherical colony",
+    "regional": "The historical series for Lake Biwa, Japan, shows recurring events from April to June after 1977.",
+    "rank": "Genus-level records use Uroglena spp.",
+    "analyte": "Odour is a separate water quality indicator. Colour does not indicate the presence of cyanotoxins.",
+    "filter": "Suspended solids removal may capture gelatinous colonies and colony fragments. Assess odour risk separately."
+  },
+  "F12": {
+    "name": "Synura uvella",
+    "group": "Golden alga",
+    "shape": "Pear-shaped cells with silica scales, arranged in colonies",
+    "regional": "Colonies and odour have been reported in temperate fresh waters. The available records lack a comparable, dated series of blooms for this species.",
+    "rank": "Distinguish Synura spp. records from the S. petersenii complex.",
+    "analyte": "Several taxa can produce the same taste or odour.",
+    "filter": "Suspended solids removal may capture gelatinous colonies and colony fragments. Assess odour risk separately."
+  },
+  "F13": {
+    "name": "Euglena sanguinea",
+    "group": "Euglenoid",
+    "shape": "Solitary spindle-shaped cell",
+    "regional": "Reports from the USA describe intense water discolouration and fish kills. Available records show no common seasonal pattern for this species.",
+    "rank": "Genus-level records use Euglena spp.",
+    "analyte": "Euglenophycin has been detected in some euglenoids, including certain populations of E. sanguinea.",
+    "filter": "Cells, mucilage and organic particles can place different loads on filters."
+  },
+  "F14": {
+    "name": "Botryococcus braunii",
+    "group": "Green alga",
+    "shape": "Obovoid cells in an irregular mucilaginous colony",
+    "regional": "A single event with a fish kill was documented in an artificial lake in Sarawak, Malaysia. Seasonal recurrence remains unknown.",
+    "rank": "A morphological complex. Record the level of taxonomic identification separately.",
+    "analyte": "The event was associated with fish mortality. This finding does not establish a chemical risk for the entire species complex.",
+    "filter": "Colonies with a mucilaginous matrix and their fragments may become trapped in flocs and be retained by granular filters."
+  },
+  "F15": {
+    "name": "Closterium aciculare",
+    "group": "Desmid",
+    "shape": "Slightly curved, needle-shaped cell",
+    "regional": "Reports cover Lake Biwa and water treatment in Kyoto, Japan. The species was also recorded in Lake Kinneret. These sources cannot establish a seasonal pattern of treatment loads across sites.",
+    "rank": "Lake Kinneret sources also list C. acutum var. variabile, a separate taxon.",
+    "analyte": "Track cell abundance and the potential load on filters.",
+    "filter": "A published case in Kyoto linked Closterium aciculare to sand filter clogging. At other intakes, elongated cells may be retained in the filter bed or in flocs."
+  },
+  "F16": {
+    "name": "Prymnesium parvum",
+    "group": "Haptophyte",
+    "shape": "Oval or elongated flagellated cell",
+    "regional": "A bloom occurred in the mineral-rich Oder River in August 2022. Events in the inland waters of Texas vary by water body and season.",
+    "rank": "“Golden alga”. Older records of P. parvum s.l. may include several lineages.",
+    "analyte": "Prymnesins occur in some populations. In the Oder River, researchers confirmed the taxon and detected the toxins by chemical analysis.",
+    "filter": "Retention differs between small individual cells and their associated flocs. Fine material may reach the next treatment stage."
+  },
+  "M01": {
+    "name": "Karenia brevis",
+    "group": "Dinoflagellate",
+    "shape": "Rounded, flattened cell with a notch",
+    "regional": "In western Florida and the Gulf of Mexico, many events begin in late summer or autumn, though they can occur in other seasons. A separate survey took place in Sarasota in 2018.",
+    "rank": "Gymnodinium breve, Ptychodiscus brevis",
+    "analyte": "Brevetoxins (BTX) are associated with neurotoxic shellfish poisoning (NSP). Sample types and exposure routes differ.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M02": {
+    "name": "Karenia mikimotoi",
+    "group": "Dinoflagellate",
+    "shape": "Oval, flattened cell",
+    "regional": "In northern and western Ireland, the event began in late May or early June 2005 and developed over roughly two months in summer. Timing varies elsewhere in Europe and East Asia.",
+    "rank": "Gymnodinium mikimotoi. Some older regional records use Gyrodinium aureolum. Verify the identification.",
+    "analyte": "Toxicity to fish varies by population and event. This species cannot be equated with the BTX producer K. brevis.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M03": {
+    "name": "Karenia selliformis",
+    "group": "Dinoflagellate",
+    "shape": "Oval, flattened cell",
+    "regional": "The species was confirmed during an event in eastern Hokkaido in autumn 2021. Counts from harbour samples were reported as Karenia spp.",
+    "rank": "Early field reports from Hokkaido used Karenia spp.",
+    "analyte": "Gymnodimines have been reported in some lineages. For each event, verify the mechanism of harm and the toxin profile independently.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M04": {
+    "name": "Alexandrium catenella",
+    "group": "Dinoflagellate",
+    "shape": "Spherical or oval armored cells, solitary or in chains",
+    "regional": "In the western Gulf of Maine, records begin in late April and peak in spring or summer. In the east, peaks may occur in July–August. Argentine records cover individual isolates.",
+    "rank": "A. fundyense belongs to Group I of the A. tamarense complex. Older A. catenella records may refer to Group IV.",
+    "analyte": "Saxitoxins and their analogues are relevant here. Cell counts in water and toxin measurements in shellfish tissue for public health assessment use different units.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M05": {
+    "name": "Alexandrium pacificum",
+    "group": "Dinoflagellate",
+    "shape": "Rounded armored cells, solitary or in chains",
+    "regional": "The species is documented in the Gulf of Annaba, Algeria, and in the western Pacific. Check its seasonal pattern against records that distinguish Groups I and IV.",
+    "rank": "Group IV of the A. tamarense complex. Some older Asian and Australian series use A. catenella.",
+    "analyte": "The PST profile varies by population. Use the molecularly confirmed group for historical records.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M06": {
+    "name": "Alexandrium minutum",
+    "group": "Dinoflagellate",
+    "shape": "Rounded armored cell",
+    "regional": "Studies in the Bay of Brest, France, documented seasonal patterns year by year in 2012–2014. Mediterranean lagoons have separate local time series.",
+    "rank": "Records with limited taxonomic detail use the A. minutum complex.",
+    "analyte": "Some lineages produce saxitoxin analogues. A toxin event can occur even at low Chl-a levels.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M07": {
+    "name": "Alexandrium ostenfeldii",
+    "group": "Dinoflagellate",
+    "shape": "Large, rounded armored cell",
+    "regional": "The species occurs in low-salinity bays of the Baltic Sea. Records near the Åland Islands span May–September in 2009–2010. Summer patterns vary by area.",
+    "rank": "Some studies of this complex use A. peruvianum. Check how each study defines the taxon.",
+    "analyte": "The cyclic imines involved are spirolides or gymnodimines. Some populations have also been linked to PST. Test panels vary by region.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M08": {
+    "name": "Alexandrium monilatum",
+    "group": "Dinoflagellate",
+    "shape": "Flattened armored cells in chains",
+    "regional": "In some years, events occurred in late July and August in the lower York River, Chesapeake Bay, USA. Timing outside the bay requires separate data.",
+    "rank": "Gonyaulax monilata",
+    "analyte": "Goniodomin A has been reported. It is a separate target outside the standard PST panel.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M09": {
+    "name": "Alexandrium pseudogonyaulax",
+    "group": "Dinoflagellate",
+    "shape": "Rounded armored cell with dorsoventral flattening",
+    "regional": "Coastal records in northern Europe identify the species. The available data lack a consistent seasonal series for any one station.",
+    "rank": "Gonyaulax pseudogonyaulax",
+    "analyte": "Goniodomin A has been reported in several populations. Genus-level counts cannot establish the level of risk.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M10": {
+    "name": "Gymnodinium catenatum",
+    "group": "Dinoflagellate",
+    "shape": "Elongated unarmored cells, often in chains",
+    "regional": "A review of Tasmanian records in Australia describes local events from December to June. Timing along the Iberian coast must be established from local data.",
+    "rank": "General station counts use Gymnodinium spp.",
+    "analyte": "Saxitoxins and their analogues occur in this species. In some regions the toxin profile differs from that of Alexandrium.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M11": {
+    "name": "Pyrodinium bahamense",
+    "group": "Dinoflagellate",
+    "shape": "Spherical armored cells, sometimes in chains",
+    "regional": "In northern Tampa Bay, Florida, blooms recur in summer, with peaks in July and August in some years. Tropical Indo-Pacific populations require separate assessment.",
+    "rank": "Historical studies use P. bahamense var. compressum and var. bahamense.",
+    "analyte": "Some populations produce saxitoxins. A historical variety name alone cannot establish whether a population produces toxins.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M12": {
+    "name": "Dinophysis acuminata",
+    "group": "Dinoflagellate",
+    "shape": "Oval, flattened armored cell",
+    "regional": "In the Galician rías, Spain, the species often appears in March, peaks by late May and may persist until the autumn transition. This pattern is local.",
+    "rank": "Part of the D. acuminata complex. Closely related to D. ovum and D. sacculus.",
+    "analyte": "Okadaic acid (OA) and dinophysistoxins (DTX) occur in certain populations. Monitoring programmes track PTX separately where applicable.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M13": {
+    "name": "Dinophysis acuta",
+    "group": "Dinoflagellate",
+    "shape": "Large, asymmetric flattened cell",
+    "regional": "In northwestern Iberia, the species occurs mainly in late summer and early autumn. It may appear earlier in Portugal than farther north.",
+    "rank": "Genus-level monitoring uses Dinophysis spp.",
+    "analyte": "Toxin-producing populations can contain OA/DTX. PTX may also be present. Testing for PTX alone cannot replace OA/DTX analysis.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M14": {
+    "name": "Dinophysis caudata",
+    "group": "Dinoflagellate",
+    "shape": "Elongated, flattened cell with a posterior projection",
+    "regional": "The species occurs in temperate and warm coastal waters, including the Atlantic and East Asia. Available records do not establish its seasonal pattern in these areas.",
+    "rank": "Programmes that identify only the genus use Dinophysis spp.",
+    "analyte": "Some populations contain OA/DTX, PTX or both. Species name alone cannot establish the toxin profile.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M15": {
+    "name": "Dinophysis fortii",
+    "group": "Dinoflagellate",
+    "shape": "Asymmetric, flattened armored cell with a convex margin",
+    "regional": "Species records and DSP events are documented in Japan and northern Europe. The available data do not establish a local seasonal pattern from counts.",
+    "rank": "Less detailed records use Dinophysis spp.",
+    "analyte": "Some populations contain DTX and OA. PTX may also occur as a separate toxin group. The test panel depends on the region.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M16": {
+    "name": "Dinophysis ovum",
+    "group": "Dinoflagellate",
+    "shape": "Oval, flattened armored cell",
+    "regional": "Automated monitoring detected the species at Port Aransas, Texas, in early February 2008. Toxins in oysters were documented independently.",
+    "rank": "Morphologically similar to D. acuminata. Historical series need verification.",
+    "analyte": "OA was confirmed in the Texas event. Genus-level station records do not confirm the presence of D. ovum.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M17": {
+    "name": "Dinophysis sacculus",
+    "group": "Dinoflagellate",
+    "shape": "Elongated oval cell with a flattened profile",
+    "regional": "A Mediterranean series from March 1997 to February 1998 showed increases in late June and November. Other lagoons require separate seasonal records.",
+    "rank": "Part of the D. acuminata morphological complex.",
+    "analyte": "OA/DTX have been reported in certain events or populations. PTX may occur as a separate group of compounds.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M18": {
+    "name": "Lingulodinium polyedra",
+    "group": "Dinoflagellate",
+    "shape": "Many-sided armored cell",
+    "regional": "An event occurred in southern California in spring 2020. Records from the Mediterranean and northern Europe confirm the species’ presence there. The Californian timing applies locally.",
+    "rank": "Gonyaulax polyedra. Some studies use Lingulodinium polyedrum.",
+    "analyte": "Yessotoxins (YTX) occur in some populations. A bloom alone does not establish that YTX are present in a sample.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M19": {
+    "name": "Protoceratium reticulatum",
+    "group": "Dinoflagellate",
+    "shape": "Rounded armored cell with a net-like surface pattern",
+    "regional": "Records cover the northeastern Atlantic, the Mediterranean and Argentina’s Atlantic coast. The combined observations show no common season.",
+    "rank": "Older records use Gonyaulax grindleyi.",
+    "analyte": "YTX form a distinct toxin group. Similarities between routine test panels can lead to confusion with OA/DTX.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M20": {
+    "name": "Gonyaulax spinifera",
+    "group": "Dinoflagellate",
+    "shape": "Rounded armored cell with short projections",
+    "regional": "The complex occurs in northern Europe and the Mediterranean. To identify months of occurrence for G. spinifera, use station records that distinguish this species.",
+    "rank": "Gonyaulax spinifera complex. Several cyst forms are named Spiniferites.",
+    "analyte": "YTX have been documented in certain populations. The presence of YTX alone cannot reliably identify the source.",
+    "filter": "Pretreatment media may retain cells and agglomerates. Cell breakdown changes the relative proportions of particles and organic matter."
+  },
+  "M21": {
+    "name": "Prorocentrum cordatum",
+    "group": "Dinoflagellate",
+    "shape": "Small oval or heart-shaped cell with two valves",
+    "regional": "In Chesapeake Bay, blooms recorded as P. minimum occur most often in April–May. The Baltic and Mediterranean seas have their own local time series.",
+    "rank": "Prorocentrum minimum",
+    "analyte": "Reports of toxicity vary. The OA panel for benthic Prorocentrum does not automatically apply to this species.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M22": {
+    "name": "Prorocentrum donghaiense",
+    "group": "Dinoflagellate",
+    "shape": "Elongated cell with two valves",
+    "regional": "Spring events recur in the East China Sea, including near coastal fronts. This timing applies to that basin.",
+    "rank": "Chinese studies use this name for bloom events. Link it to P. shikokuense/P. obtusidens only where a specific taxonomic revision supports the match.",
+    "analyte": "The archived taxon name cannot establish the toxin profile. Biomass is the main indicator in this example.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M23": {
+    "name": "Akashiwo sanguinea",
+    "group": "Dinoflagellate",
+    "shape": "Large, flattened unarmored cell",
+    "regional": "An event with foam occurred in Monterey Bay, USA, in autumn 2007. CalHABMAP monitors the area. Measurements of an isolate from the Chinese coast come from a separate sample.",
+    "rank": "Older literature uses Gymnodinium sanguineum and G. splendens.",
+    "analyte": "The effects of foam have been documented separately from those of conventional regulated marine biotoxins.",
+    "filter": "Mucilage, foam or aggregates can change the load on pretreatment, even after some cells have broken down."
+  },
+  "M24": {
+    "name": "Noctiluca scintillans",
+    "group": "Heterotrophic dinoflagellate that may host photosynthetic symbionts",
+    "shape": "Large spherical cell",
+    "regional": "Large winter blooms of the green form occur in the Arabian Sea. The red form follows local seasonal patterns on other coasts.",
+    "rank": "Noctiluca miliaris. Green and red forms occur.",
+    "analyte": "The pigment may come from symbionts. Colour alone cannot establish a standard marine toxin profile.",
+    "filter": "Coarse screens may retain large, soft cells and aggregates, depending on mesh size. Broken cells form fine particles."
+  },
+  "M25": {
+    "name": "Margalefidinium polykrikoides",
+    "group": "Dinoflagellate",
+    "shape": "Elongated cells with a spiral groove, often in chains",
+    "regional": "Long-term summer observations in southern Korea show peaks from mid-July to late August. The species is also recorded on the Atlantic coast of the USA.",
+    "rank": "Cochlodinium polykrikoides",
+    "analyte": "Reactive compounds and other mechanisms of harm may be involved. Monitor species identity, cell density and fish condition.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M26": {
+    "name": "Margalefidinium fulvescens",
+    "group": "Dinoflagellate",
+    "shape": "Spherical or ellipsoidal cells, solitary or in chains",
+    "regional": "Records cover Californian waters and Jiaozhou Bay, China. Chain measurements from the Chinese sample describe morphology. Local timing requires a time series.",
+    "rank": "Cochlodinium fulvescens",
+    "analyte": "The toxin profiles of M. polykrikoides do not automatically apply to M. fulvescens.",
+    "filter": "Pretreatment may retain chains, individual cells and fragments to different degrees."
+  },
+  "M27": {
+    "name": "Karlodinium veneficum",
+    "group": "Dinoflagellate",
+    "shape": "Small oval unarmored cell",
+    "regional": "In Chesapeake Bay, studies describe its seasonal pattern separately from the spring peak of P. cordatum. European estuaries have their own time series.",
+    "rank": "Karlodinium micrum. Some older series use Gyrodinium galatheanum.",
+    "analyte": "Karlotoxins occur in some populations. Toxic activity and the mix of compounds vary.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M28": {
+    "name": "Karlodinium armiger",
+    "group": "Dinoflagellate",
+    "shape": "Oval, flagellated unarmored cell",
+    "regional": "The species was confirmed during events that harmed fish in Catalan bays. Available records do not establish a seasonal pattern for individual Karlodinium species.",
+    "rank": "Less detailed records use Karlodinium spp.",
+    "analyte": "Karmitoxin has been reported in some of the material studied. Testing availability varies by laboratory.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M29": {
+    "name": "Pseudo-nitzschia australis",
+    "group": "Diatom",
+    "shape": "Lance-shaped valves with cells in staggered chains",
+    "regional": "In spring and summer 2015, the species spread along western North America after April upwelling, peaking in May and June. The event was linked to unusually warm regional waters.",
+    "rank": "The Pseudo-nitzschia seriata size-class may include this species.",
+    "analyte": "Domoic acid (DA) is associated with amnesic shellfish poisoning (ASP). Cell counts, DA in water and DA in tissue are separate data series.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M30": {
+    "name": "Pseudo-nitzschia multiseries",
+    "group": "Diatom",
+    "shape": "Linear or lance-shaped valves with cells in staggered chains",
+    "regional": "An event occurred off Prince Edward Island, Canada, in 1987. A mixed event involving P. multiseries lasted from mid-October to mid-December 1994 in Hood Canal, USA.",
+    "rank": "Some older studies use Nitzschia pungens f. multiseries.",
+    "analyte": "DA has been documented. Toxin measurement is still necessary when counts are available only at genus level.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M31": {
+    "name": "Pseudo-nitzschia seriata",
+    "group": "Diatom",
+    "shape": "Asymmetric lance-shaped valves with cells in chains",
+    "regional": "Records cover the North Atlantic and northern Europe. Seasonal patterns for the pooled “seriata” size class cannot establish the season for P. seriata itself.",
+    "rank": "The Seriata size-class includes several large forms and extends beyond this species.",
+    "analyte": "DA occurs in some populations. The California size category does not provide a species-specific measurement of P. seriata.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M32": {
+    "name": "Pseudo-nitzschia pungens",
+    "group": "Diatom",
+    "shape": "Linear to lance-shaped valves with cells in chains",
+    "regional": "A mixed bloom involving P. pungens lasted from mid-October to mid-December 1994 in Hood Canal, USA. Separate records come from northern Europe.",
+    "rank": "Nitzschia pungens. P. pungens comprises a complex of lineages.",
+    "analyte": "DA has been reported in certain lineages. Co-occurrence with other Pseudo-nitzschia species cannot establish the source of DA.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M33": {
+    "name": "Pseudo-nitzschia fraudulenta",
+    "group": "Diatom",
+    "shape": "Lance-shaped valves with cells in staggered chains",
+    "regional": "Records cover the northern European coast and the northeastern Pacific. Confirm the species’ season using a time series with electron microscopy.",
+    "rank": "Size-based records may group it with other large Pseudo-nitzschia.",
+    "analyte": "DA has been reported in certain populations. Linking DA to this species in a field sample requires species identification and chemical analysis.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M34": {
+    "name": "Pseudo-nitzschia cuspidata",
+    "group": "Diatom",
+    "shape": "Slender lance-shaped valves with cells in staggered chains",
+    "regional": "Records cover the western USA and the northeastern Atlantic. Morphometric tables describe the species, but these records show no common bloom season.",
+    "rank": "Formerly Nitzschia pseudodelicatissima f. cuspidata.",
+    "analyte": "DA has been confirmed in certain populations. Size class alone cannot predict its presence.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M35": {
+    "name": "Pseudo-nitzschia calliantha",
+    "group": "Diatom",
+    "shape": "Very narrow linear valves with cells in staggered chains",
+    "regional": "Electron microscopy identified the species in spring and autumn on the northeastern Black Sea shelf. Other basins require their own seasonal records.",
+    "rank": "Older records may include it under P. pseudodelicatissima s.l.",
+    "analyte": "DA has been reported in certain lineages. The informal label “thin Pseudo-nitzschia” does not establish whether a population produces toxins.",
+    "filter": "Pretreatment may retain diatom chains, individual valves and organic aggregates. Valve length alone says little about whether a valve can pass through at another angle."
+  },
+  "M36": {
+    "name": "Chaetoceros convolutus",
+    "group": "Diatom",
+    "shape": "Centric diatom forming chains with bristles",
+    "regional": "Reports from Canada’s Pacific coast describe late spring and autumn events involving bristled Chaetoceros. Species identification needs verification in mixed events.",
+    "rank": "Monitoring records without species identification use Chaetoceros spp.",
+    "analyte": "Risk depends on cell structure and contact with fish gills. No specific toxin serves as the main indicator here.",
+    "filter": "Pretreatment may retain chains bearing setae and broken valves. Seta length and chain length differ from the size of the cell body."
+  },
+  "M37": {
+    "name": "Chaetoceros concavicornis",
+    "group": "Diatom",
+    "shape": "Centric diatom forming chains with bristles",
+    "regional": "A regional review for the northeastern Pacific describes late spring and autumn events involving bristled Chaetoceros. Keep species records separate from group observations.",
+    "rank": "Genus-level records use Chaetoceros spp.",
+    "analyte": "Cell morphology and concentration are more informative than a general biotoxin measurement.",
+    "filter": "Pretreatment may retain chains bearing setae and broken valves. Seta length and chain length differ from the size of the cell body."
+  },
+  "M38": {
+    "name": "Heterosigma akashiwo",
+    "group": "Raphidophyte",
+    "shape": "Flexible oval or rounded flagellated cell",
+    "regional": "Events in the Strait of Georgia, Canada, were reported from late spring to early autumn. Samples from tropical Mexico come from a different ecological setting.",
+    "rank": "Some older records use Olisthodiscus luteus. Check how each source applied the name.",
+    "analyte": "No single, unambiguous chemical marker has been established for routine water intake monitoring.",
+    "filter": "Intact fragile cells and organic particles can both contribute to filter loading. Material from broken cells may no longer reflect the original species count."
+  },
+  "M39": {
+    "name": "Chattonella marina",
+    "group": "Raphidophyte",
+    "shape": "Teardrop-shaped flagellated cell with a posterior projection",
+    "regional": "In Japan’s Seto Inland Sea, the combined peak for C. antiqua + C. marina shifted to early or mid-July after 1997. Counts cover both forms.",
+    "rank": "Includes named varieties. WoRMS treats Chattonella antiqua and C. ovata as var. antiqua and var. ovata.",
+    "analyte": "Reactive oxygen species and contact effects have been proposed. No single “Chattonella toxin” concentration applies.",
+    "filter": "Intact fragile cells and organic particles can both contribute to filter loading. Material from broken cells may no longer reflect the original species count."
+  },
+  "M40": {
+    "name": "Chattonella subsalsa",
+    "group": "Raphidophyte",
+    "shape": "Oval or teardrop-shaped flagellated cell",
+    "regional": "Events recurred in mid- to late summer after 2000 in the Delaware Inland Bays, USA. Timing varies among Mid-Atlantic bays.",
+    "rank": "Genus-level monitoring uses Chattonella spp.",
+    "analyte": "Toxicity to fish varies with the population and conditions. Species identity alone cannot establish a link to a specific toxin.",
+    "filter": "Intact fragile cells and organic particles can both contribute to filter loading. Material from broken cells may no longer reflect the original species count."
+  },
+  "M41": {
+    "name": "Fibrocapsa japonica",
+    "group": "Raphidophyte",
+    "shape": "Oval cell with posterior mucocysts",
+    "regional": "Coastal observations in Japan, northern Europe and Argentina do not establish a common global season.",
+    "rank": "Records with limited taxonomic detail use Fibrocapsa spp.",
+    "analyte": "Bioactivity has been reported in some strains. The standard marine shellfish test panel does not automatically apply.",
+    "filter": "Intact fragile cells and organic particles can both contribute to filter loading. Material from broken cells may no longer reflect the original species count."
+  },
+  "M42": {
+    "name": "Pseudochattonella verruculosa",
+    "group": "Dictyochophyte",
+    "shape": "Flagellated cell that varies from rounded to elongated",
+    "regional": "An event in southern Chile in February–March 2016 damaged aquaculture operations. Patagonian sources distinguish records at species and genus level.",
+    "rank": "Chattonella verruculosa, Verrucophora verruculosa",
+    "analyte": "The mechanism of harm is complex. Taxon identity and abundance matter in the absence of a universal chemical marker.",
+    "filter": "Intact fragile cells and organic particles can both contribute to filter loading. Material from broken cells may no longer reflect the original species count."
+  },
+  "M43": {
+    "name": "Pseudochattonella farcimen",
+    "group": "Dictyochophyte",
+    "shape": "Elongated or pear-shaped flagellated cell",
+    "regional": "An event occurred in March–April in the Skagerrak and along Sweden’s west coast. These dates apply to that event only. Check other years separately.",
+    "rank": "Early records of Pseudochattonella spp. identify only the genus.",
+    "analyte": "This assessment does not use a universal concentration for a regulated toxin.",
+    "filter": "Intact fragile cells and organic particles can both contribute to filter loading. Material from broken cells may no longer reflect the original species count."
+  },
+  "M44": {
+    "name": "Prymnesium polylepis",
+    "group": "Haptophyte",
+    "shape": "Small cell shaped like a flattened ellipsoid",
+    "regional": "A bloom in the Skagerrak and Kattegat in May 1988 followed the usual spring succession of diatoms. It was recorded as Chrysochromulina polylepis.",
+    "rank": "Chrysochromulina polylepis",
+    "analyte": "Refer to each study for the mechanism of toxicity. The toxin profile of P. parvum cannot be assumed for P. polylepis.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M45": {
+    "name": "Chrysochromulina leadbeateri",
+    "group": "Haptophyte",
+    "shape": "Rounded cell with flagella and a haptonema",
+    "regional": "A bloom was documented near salmon farms in northern Norway in May–June 2019. A separate event was reported in 1991.",
+    "rank": "Early identifications used Chrysochromulina spp.",
+    "analyte": "No universal toxin concentration is available for routine forecasting. Track presence, cell density and effects on fish in parallel.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M46": {
+    "name": "Phaeocystis globosa",
+    "group": "Haptophyte",
+    "shape": "Small solitary cells or colonies embedded in a gelatinous sphere",
+    "regional": "In the southern North Sea and the Wadden Sea, the genus often peaked in April–May in the 1990–2014 series. Verify identifications in species-level series for P. globosa and in records from the Chinese coast.",
+    "rank": "OSPAR uses Phaeocystis spp. for counts grouped by genus.",
+    "analyte": "Depending on risks at the station, monitor biomass, particles, dissolved organic matter and dissolved oxygen (DO).",
+    "filter": "Mucilaginous colonies, fragments and transparent exopolymer particles (TEP) can increase the load on pretreatment. Assess the contribution of small individual cells separately."
+  },
+  "M47": {
+    "name": "Phaeocystis pouchetii",
+    "group": "Haptophyte",
+    "shape": "Small rounded or irregular cells in a gelatinous colony",
+    "regional": "Near the ice edge in the southern Barents Sea, growth began in spring, often in April. Timing in the North Atlantic varies with latitude and circulation.",
+    "rank": "Records without species identification use Phaeocystis spp.",
+    "analyte": "The genus alone cannot establish toxicity. Record colony morphology and local effects.",
+    "filter": "Mucilaginous colonies, fragments and transparent exopolymer particles (TEP) can increase the load on pretreatment. Assess the contribution of small individual cells separately."
+  },
+  "M48": {
+    "name": "Phaeocystis antarctica",
+    "group": "Haptophyte",
+    "shape": "Rounded colonies and solitary flagellated cells of variable shape",
+    "regional": "Published observations from the Ross Sea place the early bloom phase in late October to early November. Species succession varies by polynya and year.",
+    "rank": "Satellite and station series without species identification use Phaeocystis spp.",
+    "analyte": "Biomass or Chl-a indicates bloom intensity. Verify species composition in the field.",
+    "filter": "Mucilaginous colonies, fragments and transparent exopolymer particles (TEP) can increase the load on pretreatment. Assess the contribution of small individual cells separately."
+  },
+  "M49": {
+    "name": "Gephyrocapsa huxleyi",
+    "group": "Haptophyte (coccolithophore)",
+    "shape": "Rounded cell, usually enclosed in a coccosphere",
+    "regional": "In the Barents Sea, coccolithophore blooms were observed in the upper mixed layer in July–August. Attribution to G. huxleyi requires examination of cells or coccoliths.",
+    "rank": "Emiliania huxleyi, Coccolithus huxleyi",
+    "analyte": "Carbonate particles cause the characteristic optical effect. It is not a toxin effect.",
+    "filter": "Intact cells, free coccoliths and their aggregates differ in size and may reach different treatment stages."
+  },
+  "M50": {
+    "name": "Aureococcus anophagefferens",
+    "group": "Pelagophyte",
+    "shape": "Solitary spherical cell",
+    "regional": "The first major event at Long Island, USA, occurred in June–July 1985. For other bays, use local time series of species counts.",
+    "rank": "One cause of brown tide. Distinguish it from Aureoumbra.",
+    "analyte": "Risk assessment depends on species identity, cell density, duration and effects on filter feeders.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M51": {
+    "name": "Aureoumbra lagunensis",
+    "group": "Pelagophyte",
+    "shape": "Solitary, nearly spherical cell",
+    "regional": "A continuous event lasted from January 1990 to October 1997 in Laguna Madre, Texas. These dates describe its duration. No seasonal peak was assigned.",
+    "rank": "Texas brown tide. Distinguish it from A. anophagefferens.",
+    "analyte": "Colour and Chl-a are nonspecific. Report the density of the confirmed species, event duration and light conditions.",
+    "filter": "Small individual cells can pass through coarse screens. Cells, agglomerates and organic matter may add to the load on finer filters."
+  },
+  "M52": {
+    "name": "Ostreopsis cf. ovata",
+    "group": "Dinoflagellate",
+    "shape": "Flattened, teardrop-shaped armored cell attached to a surface",
+    "regional": "A record from the coast of Genoa dates to July 2005. Separate field samples were studied in Brazil. The identification remains Ostreopsis cf. ovata.",
+    "rank": "Some older reports use Ostreopsis ovata. Retain “cf.” when identification is uncertain.",
+    "analyte": "Ovatoxins and other palytoxin-like compounds occur in certain populations.",
+    "filter": "Grates or pretreatment may retain dislodged substrate fragments and cell aggregates. Wave action affects the dilute suspension."
+  }
+}

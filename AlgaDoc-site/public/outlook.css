@@ -131,7 +131,7 @@ body[data-theme=paper] #outlook{
 #outlook .ol-taxa select{width:100%;margin-bottom:8px}
 #outlook .ol-taxa .ol-links{display:flex;flex-wrap:wrap;gap:5px 15px}
 #outlook .ol-taxa .ol-links a{font:12px var(--mono);padding:6px 0}
-#outlook .ol-taxa [lang=ru]{line-height:1.55}
+#outlook .ol-profile :is(p,small){line-height:1.55}
 #outlook .ol-series-table .ol-table{max-height:360px}
 #outlook .ol-series-table table{min-width:452px}
 #outlook .ol-series-table th{position:sticky;top:0;background:var(--surface);z-index:1}

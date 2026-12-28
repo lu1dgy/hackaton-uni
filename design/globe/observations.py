@@ -3,6 +3,7 @@ import importlib
 import inspect
 import json
 import os
+import re
 import runpy
 import subprocess
 import sys
@@ -371,6 +372,64 @@ def _assess(req):
         return 502, dict(error="Risk provider unavailable or invalid output.")
 
 
+def _source_note(note):
+    """Localize provider and legacy cache messages after checking for source failures."""
+    translations = {
+        "Прогноз погоды; наблюдений метеостанций нет. Не измерение качества воды или токсинов.":
+            "Model forecast. No station readings or water quality measurements.",
+        "Прогноз Open-Meteo недоступен": "Open-Meteo forecast unavailable",
+        "Часть значений отсутствует.": "Some forecast values are missing.",
+        "Не удалось прочитать кэш.": "Could not read the forecast cache.",
+        "Сохранение кэша не удалось.": "Could not save the forecast.",
+        "Сохранённый снимок от": "Forecast saved at",
+        "Нет снимка, доступного на момент as_of.": "No forecast was available at the requested time.",
+        "Не удалось прочитать историю снимков.": "Could not read the forecast archive.",
+        "NDCI, медиана на участке 100 × 100 м у точки. Не характеризует весь водоём и не подтверждает цветение.":
+            "NDCI is the median for a 100 × 100 m area at this point. It cannot describe the entire lake or confirm a bloom.",
+        "NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов.":
+            "NDCI covers a 100 × 100 m patch. It cannot confirm a bloom or the presence of toxins.",
+        "Доступно только одно наблюдение.": "Only one observation is available.",
+        "Нет пригодных наблюдений на момент оценки.": "No usable samples at the assessment time.",
+        "За 45 дней не найден пригодный участок воды в доступных снимках.": "No usable samples in the last 45 days.",
+        "Нет пригодных наблюдений за 45 дней.": "No usable samples in the last 45 days.",
+    }
+    for old, new in translations.items():
+        note = note.replace(old, new)
+    note = re.sub(r"Не удалось прочитать часть данных \((\d+), ([^)]*)\)\.", r"Unreadable records · \1 (\2).", note)
+    note = re.sub(r"Получено (\d+) из (\d+) часов прогноза\.", r"Forecast available for \1 of \2 hours.", note)
+    note = re.sub(r"Отсутствуют значения \((\d+)\); пропуски оставлены null\.", r"Missing forecast values · \1.", note)
+    note = re.sub(r"Свежий кэш, возраст (\d+) с\.", r"Cached forecast, \1 seconds old.", note)
+    note = re.sub(r"Последний сохранённый прогноз: возраст (\d+) с\.", r"Saved forecast, \1 seconds old.", note)
+    return re.sub(r"Последний сохранённый снимок: возраст (\d+) с; не пригоден для текущего горизонта\.",
+                  r"The saved forecast is \1 seconds old and cannot cover this period.", note)
+
+
+def _quality_notes(card, quality):
+    """Use the model's English findings for the same check, without recomputing risk."""
+    messages = []
+    for note in quality["limitations"]:
+        if note == "Прогноз недоступен на момент оценки.":
+            messages.append("No forecast at the assessment time.")
+        elif note == "Прогноз устарел.":
+            messages.append("The forecast is out of date.")
+        elif note.startswith("Полные погодные данные за "):
+            messages.append(re.sub(r"Полные погодные данные за (\d+) из (\d+) ч\.",
+                                   r"Complete weather data for \1 of \2 hours.", note))
+        elif note.startswith("Пропуски по часам"):
+            names = {"air_temp_c": "air temperature", "wind_m_s": "wind",
+                     "precip_mm": "precipitation", "shortwave_w_m2": "solar radiation"}
+            messages.append("Missing hours · " + ", ".join(
+                f"{names.get(k, k)} ({v})" for k, v in quality["missing_hours"].items()) + ".")
+        elif note.startswith("Последнее наблюдение старше "):
+            messages.append(re.sub(r"Последнее наблюдение старше ([\d.]+) ч\.",
+                                   r"The latest observation is over \1 h old.", note))
+        elif re.search("[А-Яа-яЁё]", note):
+            messages.extend(card["reasons"])
+        else:
+            messages.append(note)
+    return list(dict.fromkeys(messages))
+
+
 def lookup(kind, query):
     try:
         req = point(query, require_id=kind == "risk")
@@ -379,8 +438,13 @@ def lookup(kind, query):
     if kind == "history":
         return 200, dict(observations=STORE.history(req["lat"], req["lon"]) if STORE else [])
     if kind == "risk":
-        return assessment(req)
-    return input_block(kind, req)
+        code, result = assessment(req)
+        quality = result.get("data_quality")
+        if isinstance(quality, dict) and quality.get("limitations"):
+            result = dict(result, data_quality=dict(quality, limitations=_quality_notes(result, quality)))
+        return code, result
+    code, result = input_block(kind, req)
+    return code, dict(result, limitation=_source_note(result["limitation"]))
 
 
 if __name__ == "__main__":

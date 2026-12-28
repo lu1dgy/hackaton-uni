@@ -6,6 +6,7 @@ root=here.parents[1]
 app=root/'design/globe'
 out=Path(sys.argv[1]).resolve()
 if out==root or out in root.parents or root in out.parents:raise ValueError('Use a separate staging directory')
+subprocess.run([sys.executable, '-B', str(root/'modules/outlook/taxa.py'), '--check'], check=True)
 out.mkdir(exist_ok=True,parents=True)
 stamp=out/'.algadoc-stage'
 if not stamp.exists() and any(out.iterdir()):raise ValueError('Stage must be empty on first build')

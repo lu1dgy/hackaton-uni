@@ -19,18 +19,32 @@
     } catch { /* A data provider may supply a label instead of a URL. */ }
     return esc(label || '—');
   }
-  function limitation(note) {
-    // Existing input snapshots use Russian source messages.
-    return esc(String(note || '').trim()
-      .replace('NDCI, медиана на участке 100 × 100 м у точки. Не характеризует весь водоём и не подтверждает цветение.', '')
-      .replace('За 45 дней не найден пригодный участок воды в доступных снимках.', 'No usable water pixels were found in the available scenes over 45 days.')
-      .replace(/Не удалось прочитать часть данных \((\d+), [^)]*\)\./, '$1 input records could not be read.')
-      .replace(/Получено (\d+) из (\d+) часов прогноза\./, '$1 of $2 forecast hours were available.')
-      .replace('Прогноз погоды; наблюдений метеостанций нет. Не измерение качества воды или токсинов.', 'Model forecast. No station readings or water quality measurements.')
-      .replace(/Свежий кэш, возраст (\d+) с\./, 'Cached forecast, $1 seconds old.')
-      .replace(/Последний сохранённый прогноз: возраст (\d+) с\./, 'Archived forecast, $1 seconds old at retrieval.')
-      .replace('Часть значений отсутствует.', 'Some forecast values are missing.')
-      .replace(/Прогноз Open-Meteo недоступен \([^)]+\)\./, 'The Open-Meteo forecast was unavailable.'));
+  // Older browser snapshots predate English provider messages. Recover their
+  // coverage from the saved records without changing names or operator notes.
+  const legacy = text => /\p{Script=Cyrillic}/u.test(text);
+  function waterNote(water, count) {
+    const note = String(water?.limitation || '').trim();
+    if (!legacy(note)) return esc(note
+      .replace('NDCI covers a 100 × 100 m patch. It cannot confirm a bloom or the presence of toxins.', '')
+      .replace('NDCI is the median for a 100 × 100 m area at this point. It cannot describe the entire lake or confirm a bloom.', '')
+      .trim());
+    const failed = note.match(/\((\d+), [^)]+\)/)?.[1];
+    const notes = [];
+    if (!count) notes.push(/\b45\b/.test(note)
+      ? 'No usable samples in the last 45 days.' : 'No usable sample at the assessment time.');
+    if (count === 1) notes.push('Only one observation is available.');
+    if (failed) notes.push('Unreadable records · ' + failed);
+    return notes.join(' ');
+  }
+  function weatherNote(weather, count) {
+    const note = String(weather?.limitation || '').trim();
+    if (!legacy(note)) return esc(note);
+    if (!count) return 'No hourly forecast is available.';
+    const notes = ['Model forecast. No station readings or water quality measurements.'];
+    const coverage = note.match(/(\d+)\s+\p{Script=Cyrillic}+\s+(\d+)\s+\p{Script=Cyrillic}+/u);
+    if (coverage) notes.push(coverage[1] + ' of ' + coverage[2] + ' forecast hours were available.');
+    if (note.includes('Open-Meteo')) notes.push('Open-Meteo was unavailable.');
+    return notes.join(' ');
   }
   function source(block) {
     const mode = block?.mode === 'archive' ? 'Archive' : block?.mode === 'live' ? 'Live at retrieval' : 'Snapshot';
@@ -75,7 +89,7 @@
 
   function waterSection(water) {
     const obs = [...(water?.observations || [])].sort((a,b) => (time(b.observed_at)||0)-(time(a.observed_at)||0));
-    if (!obs.length) return `<p>${limitation(water?.limitation) || 'No usable observation is available for this point.'}</p>${water ? source(water) : ''}`;
+    if (!obs.length) return `<p>${waterNote(water, 0) || 'No usable observation is available for this point.'}</p>${water ? source(water) : ''}`;
     const ndci = obs.every(o=>o.metric === 'ndci');
     const rows = obs.map(o => {
       const pixels = numeric(o.valid_pixels) ? o.valid_pixels + (numeric(o.total_pixels) ? ' / ' + o.total_pixels : '') : '—';
@@ -86,8 +100,8 @@
     }).join('');
     return `<table><thead><tr><th>Observed · UTC</th><th>${ndci ? 'NDCI' : 'Reading'}</th>
       <th>Valid pixels</th><th>Scene</th></tr></thead><tbody>${rows}</tbody></table>
-      ${ndci ? '<p class="fine">NDCI is a unitless optical index. The median covers a 100 × 100 m patch at this point. It cannot confirm a bloom or the presence of toxins.</p>' : ''}
-      ${source(water)}<p class="fine">${limitation(water.limitation)}</p>`;
+      ${ndci ? '<p class="fine">NDCI is a unitless optical index. The median covers a 100 × 100 m patch at this point. It cannot describe the entire lake or confirm a bloom or toxins.</p>' : ''}
+      ${source(water)}<p class="fine">${waterNote(water, obs.length)}</p>`;
   }
 
   const metrics = [
@@ -127,7 +141,7 @@
   function weatherSection(weather) {
     const rows = (weather?.forecast||[]).filter(r=>numeric(time(r.for_time))).sort((a,b)=>time(a.for_time)-time(b.for_time));
     const chart = metrics.find(([key])=>rows.some(r=>numeric(r[key])));
-    if (!chart) return `<p>${limitation(weather?.limitation) || 'No hourly forecast is available.'}</p>${weather ? source(weather) : ''}`;
+    if (!chart) return `<p>${weatherNote(weather, 0) || 'No hourly forecast is available.'}</p>${weather ? source(weather) : ''}`;
     const stats = metrics.map(([key,label,unit])=>{
       const vals=rows.map(r=>r[key]).filter(numeric);
       const a=number(Math.min(...vals),2), b=number(Math.max(...vals),2);
@@ -138,7 +152,7 @@
       rows.some((r,i)=>i && time(r.for_time)-time(rows[i-1].for_time)>3600000);
     return `<p class="period">${utc(rows[0].for_time)} — ${utc(rows.at(-1).for_time)}</p>
       ${forecastPlot(rows, chart)}<dl>${stats}</dl>
-      <p class="fine">Ranges cover available hourly values.${missing ? ' The forecast is incomplete. Dashes indicate missing data.' : ''} ${limitation(weather.limitation)}</p>
+      <p class="fine">Ranges cover available hourly values.${missing ? ' The forecast is incomplete. Dashes indicate missing data.' : ''} ${weatherNote(weather, rows.length)}</p>
       ${source(weather)}`;
   }
 
