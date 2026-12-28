@@ -25,7 +25,17 @@ def data():
               for r in csv.DictReader(f) if r['split']=='historical_test']
     if len(rows)!=108 or choice!='lagged_biology_experimental' or min(scores,key=lambda k:scores[k]['mae'])!='season':
         raise ValueError('Review narrative for a new model release')
-    return dict(rows=rows,scores=[[label,scores[k]['mae']] for k,label in labels.items()])
+    warning=json.loads((HERE/'warning.json').read_text())
+    with (HERE/'warning.csv').open(newline='') as f:
+        signals=list(csv.DictReader(f))
+    if [(r['cutoff'],r['target'],float(r['actual'])) for r in signals]!=[(r[0],r[1],r[3]) for r in rows]:
+        raise ValueError('Different historical dates or targets')
+    if warning['selected']!='month':
+        raise ValueError('Review presentation for new rule')
+    flags=[[r['alert']=='True',r['high']=='True',r['simulated_ndci_day'],
+            float(r['simulated_ndci_delta']) if r['simulated_ndci_delta'] else None] for r in signals]
+    return dict(rows=rows,flags=flags,snapshot=warning['snapshot'],
+                results=warning['models']['month']['historical_test'],scores=[[label,scores[k]['mae']] for k,label in labels.items()])
 
 
 def patch(js):
@@ -61,7 +71,7 @@ def build(root,out):
 </style><body><button id="openForecasts" hidden>Open Kinneret study</button><button hidden id="openOutlook"></button>
 <noscript><div style="margin:5vw;line-height:1.6;max-width:680px">
 <h2>Kinneret · Historical test</h2>
-<p>Microcystis flos-aquae · Station A · 108 weeks in 2017–2020. Historical research only.</p>
+<p>Microcystis flos-aquae · Station A · 108 weeks in 2017–2020. Historical research only.</p><p>Seasonal screen detected 4 of 7 high samples with 17 false alerts. No live species forecast.</p>
 <p>Mean absolute error on the normalized scale</p>
 <p>Seasonal median 0.01030<br>Weather and past biomass 0.01090<br>Weather alone 0.01171</p>
 <p>Open in a browser with JavaScript to explore each date.</p></div></noscript>

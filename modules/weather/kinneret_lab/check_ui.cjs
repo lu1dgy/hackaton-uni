@@ -38,12 +38,21 @@ setImmediate(()=>{
  assert.equal(panel.querySelector('.kl-target').textContent,'Target sample · 2020-12-03');
  select.selectedIndex=0;select.onchange();
  assert.equal(panel.querySelector('.kl-target').textContent,'Target sample · 2017-01-12');
- assert.deepEqual(panel.querySelectorAll('.kl-fields span').map(x=>x.textContent),['0.0032','0.0190','0.0060']);
+ assert.deepEqual(panel.querySelectorAll('.kl-predictions span').map(x=>x.textContent),['0.0032','0.0190','0.0060']);
  panel.querySelector('.kl-peak').onclick();
  assert.equal(panel.querySelector('.kl-target').textContent,'Target sample · 2019-10-03');
- assert.deepEqual(panel.querySelectorAll('.kl-fields span').map(x=>x.textContent),['0.0035','0.0910','0.0070']);
+ assert.deepEqual(panel.querySelectorAll('.kl-predictions span').map(x=>x.textContent),['0.0035','0.0910','0.0070']);
+ assert.match(panel.markup,/Review the station sample alongside the lake outlook/);
+ assert.match(panel.markup,/4 \/ 7/);
+ assert.match(panel.querySelector('.kl-verdict').textContent,/missed/);
+ panel.querySelector('.kl-hit').onclick();
+ assert.match(panel.querySelector('.kl-verdict').textContent,/detected/);
+ assert.equal(panel.querySelector('.kl-target').textContent,'Target sample · 2017-02-23');
  const src=scripts[1].split('const mountKinneretStudy = ')[1].split(' const dialog=')[0];
  const mount=vm.runInContext(src,context);
+ const missing=new Element();
+ mount(missing,{lake_id:1414,issued:'2027-01-02'});
+ assert.match(missing.querySelector('.ol-pair').next.markup,/unavailable for this release/);
  for(const record of [{lake_id:9},{lake_id:1414,replay:true}]){
    const other=new Element();mount(other,record);
    assert.equal(other.querySelector('.ol-pair').next,undefined);
