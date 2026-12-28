@@ -1,0 +1,86 @@
+--- a/design/globe/outlook.js
++++ b/design/globe/outlook.js
+@@ -1,5 +1,75 @@
+ 'use strict';
+ const lakeOutlook=(()=>{
++// AlgaDoc station A retrospective. No network, risk or monitoring state.
++const mountKinneretStudy = (() => {
++  const data = {"rows":[["2017-01-05","2017-01-12",0.003233333,0.019,0.006],["2017-01-19","2017-01-26",0.006552083,0.014,0.006],["2017-01-26","2017-02-02",0.020710417,0.032,0.009],["2017-02-09","2017-02-16",0.022014583,0.001,0.009],["2017-02-16","2017-02-23",0.0328375,0.061,0.009],["2017-03-02","2017-03-09",0.010070833,0.078,0.011],["2017-03-09","2017-03-16",0.039920833,0.026,0.011],["2017-03-16","2017-03-23",0.01909375,0.054,0.011],["2017-04-06","2017-04-13",0.038735417,0.015,0.006],["2017-04-13","2017-04-20",0.024629167,0.013,0.006],["2017-04-20","2017-04-27",0.024341667,0.051,0.006],["2017-05-04","2017-05-11",0.009791667,0.012,0.005],["2017-05-18","2017-05-25",0.0178875,0.043,0.005],["2017-05-25","2017-06-01",0.01281875,0.019,0.0085],["2017-06-01","2017-06-08",0.006914583,0.003,0.0085],["2017-06-08","2017-06-15",0.018629167,0.001,0.0085],["2017-06-15","2017-06-22",0.012716667,0.012,0.0085],["2017-06-22","2017-06-29",0.010585417,0.008,0.0085],["2017-07-06","2017-07-13",0.010266667,0.0,0.0075],["2017-07-13","2017-07-20",0.008310417,0.018,0.0075],["2017-07-20","2017-07-27",0.0062875,0.0,0.0075],["2017-08-10","2017-08-17",0.002795833,0.006,0.003],["2017-08-31","2017-09-07",0.00471875,0.001,0.006],["2017-10-05","2017-10-12",0.003689583,0.0,0.007],["2017-10-19","2017-10-26",0.005214583,0.0,0.007],["2017-10-26","2017-11-02",0.003366667,0.024,0.0055],["2017-11-09","2017-11-16",0.002247917,0.001,0.0055],["2017-11-16","2017-11-23",0.015808333,0.001,0.0055],["2017-11-23","2017-11-30",0.010889583,0.02,0.0055],["2017-11-30","2017-12-07",0.007691667,0.005,0.003],["2017-12-14","2017-12-21",0.015091667,0.001,0.003],["2017-12-28","2018-01-04",0.01261875,0.0,0.006],["2018-01-04","2018-01-11",0.006125,0.001,0.006],["2018-01-11","2018-01-18",0.006029167,0.006,0.006],["2018-01-18","2018-01-25",0.0054,0.001,0.006],["2018-02-01","2018-02-08",0.008364583,0.001,0.009],["2018-02-08","2018-02-15",0.004745833,0.022,0.009],["2018-02-15","2018-02-22",0.0050625,0.03,0.009],["2018-02-22","2018-03-01",0.011975,0.001,0.011],["2018-03-08","2018-03-15",0.020197917,0.042,0.011],["2018-03-15","2018-03-22",0.005910417,0.007,0.011],["2018-03-22","2018-03-29",0.011489583,0.059,0.011],["2018-03-29","2018-04-05",0.036195833,0.0,0.006],["2018-04-05","2018-04-12",0.0086875,0.003,0.006],["2018-04-12","2018-04-19",0.028454167,0.014,0.006],["2018-04-19","2018-04-26",0.00611875,0.002,0.006],["2018-05-03","2018-05-10",0.015210417,0.002,0.005],["2018-05-10","2018-05-17",0.0095,0.003,0.005],["2018-05-24","2018-05-31",0.00708125,0.007,0.005],["2018-06-07","2018-06-14",0.0042,0.0,0.0085],["2018-06-14","2018-06-21",0.00686875,0.0,0.0085],["2018-06-21","2018-06-28",0.004658333,0.005,0.0085],["2018-06-28","2018-07-05",0.00383125,0.0,0.0075],["2018-07-05","2018-07-12",0.002954167,0.001,0.0075],["2018-07-19","2018-07-26",0.003152083,0.0,0.0075],["2018-07-26","2018-08-02",0.0064125,0.016,0.003],["2018-08-16","2018-08-23",0.015477083,0.0,0.003],["2018-09-27","2018-10-04",0.003458333,0.0,0.007],["2018-10-04","2018-10-11",0.00676875,0.0,0.007],["2018-10-25","2018-11-01",0.006091667,0.009,0.0055],["2018-11-08","2018-11-15",0.0029625,0.0,0.0055],["2018-11-22","2018-11-29",0.00578125,0.065,0.0055],["2018-11-29","2018-12-06",0.004254167,0.0,0.003],["2018-12-06","2018-12-13",0.004727083,0.0,0.003],["2018-12-20","2018-12-27",0.004766667,0.0,0.003],["2018-12-27","2019-01-03",0.011933333,0.005,0.006],["2019-01-03","2019-01-10",0.0052125,0.007,0.006],["2019-01-17","2019-01-24",0.011185417,0.001,0.006],["2019-01-31","2019-02-07",0.00921875,0.004,0.009],["2019-02-14","2019-02-21",0.006647917,0.036,0.009],["2019-03-14","2019-03-21",0.01151875,0.028,0.011],["2019-03-28","2019-04-04",0.010804167,0.001,0.006],["2019-04-18","2019-04-25",0.007760417,0.017,0.006],["2019-05-16","2019-05-23",0.009770833,0.012,0.005],["2019-06-13","2019-06-20",0.0060125,0.023,0.0085],["2019-06-27","2019-07-04",0.006485417,0.027,0.0075],["2019-07-11","2019-07-18",0.006597917,0.003,0.0075],["2019-08-01","2019-08-08",0.006204167,0.005,0.003],["2019-08-08","2019-08-15",0.003495833,0.002,0.003],["2019-09-05","2019-09-12",0.00306875,0.001,0.006],["2019-09-26","2019-10-03",0.003497917,0.091,0.007],["2019-10-03","2019-10-10",0.003102083,0.001,0.007],["2019-10-17","2019-10-24",0.038354167,0.008,0.007],["2019-11-14","2019-11-21",0.011560417,0.004,0.0055],["2019-11-21","2019-11-28",0.010564583,0.012,0.0055],["2019-11-28","2019-12-05",0.008102083,0.011,0.003],["2019-12-12","2019-12-19",0.017079167,0.002,0.003],["2020-01-16","2020-01-23",0.0036375,0.0,0.006],["2020-02-06","2020-02-13",0.005377083,0.01,0.009],["2020-02-20","2020-02-27",0.005325,0.022,0.009],["2020-02-27","2020-03-05",0.01146875,0.001,0.011],["2020-03-05","2020-03-12",0.008575,0.019,0.011],["2020-03-19","2020-03-26",0.00904375,0.009,0.011],["2020-04-09","2020-04-16",0.011885417,0.001,0.006],["2020-04-23","2020-04-30",0.010097917,0.007,0.006],["2020-05-07","2020-05-14",0.003202083,0.001,0.005],["2020-05-21","2020-05-28",0.013564583,0.002,0.005],["2020-05-28","2020-06-04",0.00495625,0.003,0.0085],["2020-06-04","2020-06-11",0.003835417,0.002,0.0085],["2020-06-18","2020-06-25",0.004410417,0.002,0.0085],["2020-07-16","2020-07-23",0.003366667,0.006,0.0075],["2020-08-13","2020-08-20",0.004566667,0.003,0.003],["2020-08-27","2020-09-03",0.004341667,0.004,0.006],["2020-09-10","2020-09-17",0.00641875,0.011,0.006],["2020-10-15","2020-10-22",0.006977083,0.001,0.007],["2020-10-29","2020-11-05",0.008145833,0.008,0.0055],["2020-11-12","2020-11-19",0.004041667,0.001,0.0055],["2020-11-26","2020-12-03",0.006085417,0.004,0.003]],"scores":[["Seasonal median",0.010296296296296295],["Weather",0.011708757716049378],["Weather + biomass",0.010902989969135798],["All variables",0.010915991512345678],["Last sample",0.012259259259259258]]};
++  let selected = data.rows.length - 1;
++  let expanded = true;
++  return (root, record) => {
++    if (record.lake_id !== 1414 || record.replay || !root.querySelector('.ol-pair')) return;
++    const panel = document.createElement('details');
++    panel.id = 'kinneret-lab';
++    panel.open = expanded;
++    panel.addEventListener('toggle', () => { if (panel.isConnected) expanded = panel.open; });
++    panel.innerHTML = `
++      <style>
++      #outlook #kinneret-lab{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:20px 0;background:color-mix(in srgb,var(--leaf) 4%,transparent)}
++      #outlook #kinneret-lab summary{color:var(--leaf);font-size:16px}
++      #kinneret-lab .kl-fields{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0}
++      #kinneret-lab .kl-fields span{display:block;font:500 clamp(22px,4vw,34px)/1.3 var(--ser);font-variant-numeric:tabular-nums}
++      #kinneret-lab .kl-fields div{font-size:13px;color:var(--dim)}
++      #kinneret-lab .kl-fields div:first-child span{color:var(--leaf)}
++      #kinneret-lab select{font:inherit;max-width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 9px}
++      #kinneret-lab label{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:15px}
++      #outlook #kinneret-lab .kl-review{border-top:1px solid var(--line);margin:16px 0;padding-top:12px}
++      #kinneret-lab .kl-bar{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 65px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
++      #kinneret-lab .kl-bar i{display:block;height:7px;background:var(--dim);border-radius:5px}
++      #kinneret-lab .kl-bar output{text-align:right;font-variant-numeric:tabular-nums}
++      @media(max-width:540px){#outlook #kinneret-lab{padding-inline:12px}#kinneret-lab .kl-fields{gap:5px}#kinneret-lab .kl-fields div{font-size:12px}}
++      </style>
++      <summary>Microcystis · 7-day historical test</summary>
++      <p><b>Station A · Kinneret · 2017–2020</b><br>Normalized biomass of <em>Microcystis flos-aquae</em> on a 0–1 scale. No current estimate. Lab records end in 2020.</p>
++      <label>Forecast date (UTC)<select aria-label="Historical forecast date"></select></label>
++      <div aria-live="polite"><p class="kl-target"></p><div class="kl-fields">
++        <div>Predicted<span></span></div><div>Observed<span></span></div><div>Seasonal<span></span></div>
++      </div></div>
++      <button type="button" class="ol-action kl-peak">Show largest observed peak</button>
++      <p>The model missed the largest peak in this test. Do not use it for alerts.</p>
++      <div class="kl-review"><b>Mean absolute error · ${data.rows.length} weeks</b>
++      <p>Lower is better. The seasonal median had the smallest error.</p>
++      <div class="kl-scores"></div></div>
++      <p>The model uses weather and previous biomass. We assumed lab results arrived seven days after the sample day ended. Historical weather was reconstructed later. No toxin or intake assessment.</p>
++      <small>IOLR / KLL · Tal et al. (2024) · <a href="https://doi.org/10.5281/zenodo.11207098" target="_blank" rel="noopener">Data source</a> · CC BY-SA 4.0 · ERA5 via Open-Meteo</small>`;
++    const select = panel.querySelector('select');
++    data.rows.forEach(([day],i) => select.add(new Option(day,String(i))));
++    select.value = String(selected);
++    function update(){
++      selected = select.selectedIndex;
++      const [,target,...values] = data.rows[selected];
++      panel.querySelector('.kl-target').textContent = 'Target sample · '+target;
++      panel.querySelectorAll('.kl-fields span').forEach((span,i)=>span.textContent=values[i].toFixed(4));
++    }
++    select.onchange = update;
++    panel.querySelector('.kl-peak').onclick = () => {
++      select.selectedIndex = data.rows.reduce((best,row,i)=>row[3]>data.rows[best][3]?i:best,0);
++      update();
++    };
++    update();
++    const max = Math.max(...data.scores.map(pair=>pair[1]));
++    for(const [label,value] of data.scores){
++      const line = document.createElement('div');
++      line.className='kl-bar';
++      line.innerHTML='<span></span><div><i></i></div><output></output>';
++      line.querySelector('span').textContent=label;
++      line.querySelector('i').style.width=(100*value/max)+'%';
++      if(label==='Weather + biomass')line.querySelector('i').style.background='var(--leaf)';
++      line.querySelector('output').textContent=value.toFixed(5);
++      panel.querySelector('.kl-scores').append(line);
++    }
++    root.querySelector('.ol-pair').after(panel);
++  };
++})();
++
+  const dialog=document.createElement('dialog');
+  dialog.id='outlook';
+  dialog.autofocus=true;
+@@ -658,6 +728,7 @@
+     '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
+     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
+    paint(r.spatial);
++   mountKinneretStudy(el('view'), r);
+    const taxonPanel=document.getElementById('taxon-ref');
+    if(keep){
+      taxonPanel.replaceWith(prior);

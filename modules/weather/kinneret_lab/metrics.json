@@ -1,0 +1,197 @@
+{
+  "input_sha256": {
+    "A_weather.csv.gz": "0087cd10d416f947ac0dc5fa611a0d624f5729ff613813a2833eadcd4c98f047",
+    "A_iolr_lags.csv.gz": "07ee149a9a99856da3b056402afc1e624dcf93c203dfd4404bc9bf22067ae862",
+    "targets.csv": "45b30ff2c016efef37206f3b0e605ac9fd090adecb4051500ddbd6b5d52483bb",
+    "feature_allowlists.json": "79b0ab8cb93688854df96dde227ba004039c284231bf8739ec77aadc6f5d0959"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "site": "kinneret-tal-a",
+  "lake_id": 1414,
+  "mode": "retrospective_only",
+  "live_prediction": null,
+  "seed": 1414,
+  "trees": 240,
+  "exploratory_train_p90": 0.049100000000000026,
+  "validation_choice": "lagged_biology_experimental",
+  "validation": {
+    "fit_n": 440,
+    "last_train_target": "2012-12-20",
+    "first_cutoff": "2013-01-03",
+    "n": 109,
+    "scores": {
+      "season": {
+        "mae": 0.033738532110091736,
+        "rmse": 0.11312381582329169
+      },
+      "last_or_season": {
+        "mae": 0.05807798165137615,
+        "rmse": 0.17925555152433514
+      },
+      "weather_only": {
+        "mae": 0.03382909021406728,
+        "rmse": 0.11281833994678342
+      },
+      "lagged_biology_experimental": {
+        "mae": 0.03268662079510703,
+        "rmse": 0.10933234033112743
+      },
+      "all_iolr_experimental": {
+        "mae": 0.03290936544342508,
+        "rmse": 0.10877750452666524
+      }
+    },
+    "persistence_fallback": 3,
+    "exploratory_peaks": {
+      "actual": 17,
+      "flagged": 7,
+      "hits": 4,
+      "misses": 13,
+      "largest_target": "2013-03-28",
+      "observed_max": 1.0,
+      "predicted_at_max": 0.03405416666666665
+    }
+  },
+  "historical_test": {
+    "fit_n": 549,
+    "last_train_target": "2016-12-15",
+    "first_cutoff": "2017-01-05",
+    "n": 108,
+    "scores": {
+      "season": {
+        "mae": 0.010296296296296295,
+        "rmse": 0.017514279888136995
+      },
+      "last_or_season": {
+        "mae": 0.012259259259259258,
+        "rmse": 0.021213639916773323
+      },
+      "weather_only": {
+        "mae": 0.011708757716049378,
+        "rmse": 0.01785433732829682
+      },
+      "lagged_biology_experimental": {
+        "mae": 0.010902989969135798,
+        "rmse": 0.017542613844576744
+      },
+      "all_iolr_experimental": {
+        "mae": 0.010915991512345678,
+        "rmse": 0.017434013754493983
+      }
+    },
+    "persistence_fallback": 0,
+    "exploratory_peaks": {
+      "actual": 7,
+      "flagged": 0,
+      "hits": 0,
+      "misses": 7,
+      "largest_target": "2019-10-03",
+      "observed_max": 0.091,
+      "predicted_at_max": 0.003497916666666668
+    }
+  },
+  "years": {
+    "2017": {
+      "n": 32,
+      "scores": {
+        "season": {
+          "mae": 0.014437499999999999,
+          "rmse": 0.021608736659046033
+        },
+        "last_or_season": {
+          "mae": 0.015375,
+          "rmse": 0.022415117666432182
+        },
+        "weather_only": {
+          "mae": 0.014159830729166666,
+          "rmse": 0.020657311531783056
+        },
+        "lagged_biology_experimental": {
+          "mae": 0.013690039062499996,
+          "rmse": 0.01896338871685436
+        },
+        "all_iolr_experimental": {
+          "mae": 0.0137669921875,
+          "rmse": 0.019372094585724024
+        }
+      }
+    },
+    "2018": {
+      "n": 34,
+      "scores": {
+        "season": {
+          "mae": 0.00951470588235294,
+          "rmse": 0.01576038406519184
+        },
+        "last_or_season": {
+          "mae": 0.010647058823529412,
+          "rmse": 0.01928272619241804
+        },
+        "weather_only": {
+          "mae": 0.012437071078431363,
+          "rmse": 0.01716641076560051
+        },
+        "lagged_biology_experimental": {
+          "mae": 0.01065134803921568,
+          "rmse": 0.01695733236886684
+        },
+        "all_iolr_experimental": {
+          "mae": 0.01065729166666666,
+          "rmse": 0.016550678984619333
+        }
+      }
+    },
+    "2019": {
+      "n": 21,
+      "scores": {
+        "season": {
+          "mae": 0.01107142857142857,
+          "rmse": 0.02082495069450517
+        },
+        "last_or_season": {
+          "mae": 0.016999999999999998,
+          "rmse": 0.029881512041808757
+        },
+        "weather_only": {
+          "mae": 0.012979464285714285,
+          "rmse": 0.021665149762795974
+        },
+        "lagged_biology_experimental": {
+          "mae": 0.013195138888888888,
+          "rmse": 0.022950831734166264
+        },
+        "all_iolr_experimental": {
+          "mae": 0.01234871031746032,
+          "rmse": 0.0224573065839669
+        }
+      }
+    },
+    "2020": {
+      "n": 21,
+      "scores": {
+        "season": {
+          "mae": 0.004476190476190477,
+          "rmse": 0.005496752287877426
+        },
+        "last_or_season": {
+          "mae": 0.005380952380952381,
+          "rmse": 0.007338742593737898
+        },
+        "weather_only": {
+          "mae": 0.005523908730158716,
+          "rmse": 0.006533813197953688
+        },
+        "lagged_biology_experimental": {
+          "mae": 0.0047713293650793595,
+          "rmse": 0.006511749609578358
+        },
+        "all_iolr_experimental": {
+          "mae": 0.005557738095238084,
+          "rmse": 0.006592754115595668
+        }
+      }
+    }
+  }
+}

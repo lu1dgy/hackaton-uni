@@ -1,0 +1,1360 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgaDoc · Kinneret historical test</title>
+<style>*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--ser:'Newsreader',Georgia,serif;--mono:'IBM Plex Mono',monospace;--sans:'DM Sans',sans-serif}
+body{--page:#050b10;--text:#f7f4e9;--sub:#b0bab9;--edge:#deefff2b;--hint:#f2bc6f;--pad:clamp(32px,4.8vw,112px);--panel:clamp(260px,20.8vw,420px);--base:5,11,16;--hover:#ffffff0f}
+body[data-theme=paper]{--page:#f2eee0;--text:#113c31;--sub:#45655c;--edge:#10392930;--hint:#a04416;--base:242,238,224;--hover:#2544280e}
+body,html,#atlas{margin:0;height:100%;overscroll-behavior:none;overflow:hidden}
+body{background:var(--page);color:var(--text);font:16px var(--sans);-webkit-font-smoothing:antialiased}
+#atlas{position:relative;isolation:isolate;user-select:none}
+button,a{color:inherit;cursor:pointer}button{border:none;padding:0;background:none;font:inherit;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #e19338;outline-offset:4px}
+canvas,#pins,#shade{display:block;position:absolute;inset:0;width:100%;height:100%}
+canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}canvas:focus{outline:none}
+#shade,#pins,header,footer{pointer-events:none}header button,footer button,.pin,.themes{pointer-events:auto}
+#shade{background:linear-gradient(to right,rgba(var(--base),.97),rgba(var(--base),.90) 18%,transparent 40%),linear-gradient(0deg,rgba(var(--base),.9),transparent 12%,transparent 88%,rgba(var(--base),.88));opacity:0;transition:opacity .25s}
+.zoomed #shade{opacity:1}
+header,footer,.row,.themes,#layers,#controls,#times{display:flex;align-items:center;justify-content:space-between}
+header,footer{position:absolute;left:var(--pad);right:var(--pad)}
+header{top:clamp(22px,4.9vh,65px)}
+#home{font:500 clamp(42px,3.8vw,78px)/1 var(--ser);letter-spacing:-.056em;margin-left:-.042em;padding-top:.12em}
+/* Day, paper and dusk share the same controls as the terrain layers. */
+.themes,#layers{background:rgba(var(--base),.85);border:1px solid var(--edge);border-radius:12px;padding:4px;gap:2px;backdrop-filter:blur(12px)}
+.themes button,#layers button{display:grid;place-items:center;min-height:34px;color:var(--sub);border-radius:8px;transition:background-color .18s,color .18s}
+.themes button{width:38px}
+.themes button svg{width:19px;height:19px}
+.themes button:hover,#layers button:enabled:hover{background:var(--hover);color:var(--text)}
+.themes button[aria-pressed=true],#layers button[aria-pressed=true]{color:var(--text);background:#e5f6ff21}
+[data-theme=paper] :is(.themes,#layers) button[aria-pressed=true]{background:#113c311a}
+.sr-only{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+aside{position:absolute;left:var(--pad);width:var(--panel);top:50%;transform:translateY(-48%);animation:rise .4s ease}
+@keyframes rise{from{opacity:0;transform:translateY(-45%)}to{opacity:1;transform:translateY(-48%)}}
+.mono{font:400 12px/1.45 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--sub)}
+h1,h2,h3,p{margin:0;font-weight:400}
+.site{position:relative;display:flex;align-items:center;text-align:left;gap:clamp(12px,1.1vw,20px);width:100%;height:var(--item-height);border-bottom:1px solid var(--edge)}
+.site .profile,#following .site>svg{display:block;flex:none;width:clamp(27px,2.2vw,43px);height:50%;color:var(--tint)}
+.site .profile{fill:currentColor}
+.site .copy{display:grid;gap:3px;min-width:0;transition:transform .2s}
+.site .copy>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site b{font-size:clamp(17px,1.25vw,23px);font-weight:500;letter-spacing:-.02em}
+.site small{color:var(--sub);font-size:clamp(13px,.92vw,16px)}
+.site:is(:hover,:focus-visible,.lit) .copy{transform:translateX(4px)}
+.site:is(:hover,:focus-visible,.lit) .profile{color:var(--hint)}
+.site:focus-visible,.tabs button:focus-visible,#detail button:focus-visible{outline-offset:-2px}
+svg:not(.profile){display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pin{position:absolute;width:22px;height:22px;translate:-50% -50%;display:grid;place-items:center;transition:opacity .2s;border-radius:50%;filter:drop-shadow(0 1px 4px #08191266)}
+.pin i{width:12px;height:12px;border-radius:50%;border:2px solid #fffaef;background:#143b36;box-shadow:0 0 0 1px #132f31c2;transition:transform .22s}
+.pin .flag{position:absolute;bottom:calc(50% + var(--dy));left:calc(50% + var(--dx));transform:translateX(-50%);padding:6px 11px;white-space:nowrap;background:#071923ed;color:#faf8ec;font-size:14px;line-height:1.25;font-weight:500;letter-spacing:-.01em;border-radius:7px;border:1px solid #fff4;box-shadow:0 2px 9px #041c2d38}
+.pin .stem{position:absolute;bottom:50%;left:50%;height:var(--length);width:1px;transform-origin:center bottom;transform:rotate(var(--angle));background:#fff7e6;z-index:-1;box-shadow:0 0 2px #07151d55}
+[data-theme=paper] .pin .flag{background:#faf7eaf5;color:#113c31;border-color:#113c312b}
+.pin:is(.lit,:hover,:focus-visible){z-index:4}
+#pins .pin:is(.lit,:hover,:focus-visible) .flag{background:#f4c378;color:#112e29}
+.pin.lit i,.pin:hover i{transform:scale(1.45)}.pin.dot .stem,.pin.dot .flag{display:none}
+#controls{position:absolute;right:var(--pad);bottom:12%;border:1px solid var(--edge);flex-direction:column;border-radius:22px;background:rgba(var(--base),.78);overflow:hidden}
+#controls button{display:grid;place-items:center;width:42px;height:42px}
+#controls button+button{border-top:1px solid var(--edge)}
+#controls button:hover{background:var(--hover)}
+footer{bottom:clamp(20px,4.6vh,65px);color:var(--sub);font-size:13px;letter-spacing:.004em}
+footer span,#credits{font-size:12px}
+#credits{display:flex;align-items:center;gap:7px;min-height:28px}
+#credits svg{width:16px;height:16px}
+#credits:hover{color:var(--text)}
+#hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#back{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+#back{margin-bottom:clamp(30px,6vh,88px);padding:7px 0}
+#place{color:var(--sub);margin-bottom:12px}
+h2{font:400 clamp(39px,3.7vw,80px)/1.01 var(--ser);letter-spacing:-.049em;margin:0 0 8px -.04em}
+#coords{margin-bottom:28px}
+#obs,#model,#height{border-top:1px solid var(--edge)}
+#model,#height{padding:14px 0}
+#obs{padding:18px 0}#status{display:flex;align-items:center;gap:9px;font-weight:600}
+#status:before{content:'';width:10px;height:10px;background:var(--status);border-radius:50%}
+#reason{font-size:15px;line-height:1.42;margin:10px 0;color:var(--sub)}
+#times{font-size:11px;letter-spacing:.01em}#times button{padding:5px 4px;font-size:12px}
+#times button[aria-pressed=true]{box-shadow:0 1px currentColor;color:var(--text)}
+#layers{position:absolute;bottom:8%;left:62%;transform:translateX(-50%)}
+#layers button{font-size:14px;letter-spacing:-.01em;font-weight:500;padding:0 clamp(10px,.84vw,18px)}
+#loading{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);max-width:360px;color:var(--sub);font:italic 26px var(--ser)}
+dialog{width:min(92%,530px);border-radius:14px;padding:30px;max-height:88%;background:#f6f3e8;color:#143628;border:none;box-shadow:0 22px 110px #0004;overflow:auto;user-select:text}
+dialog::backdrop{background:#01070db8;backdrop-filter:blur(5px)}h3{font:400 34px var(--ser);letter-spacing:-.055em}
+h4{margin:20px 0 6px}dialog p{font-size:14px;line-height:1.46;margin-top:7px}dialog button{font-size:28px}
+@media(max-height:760px) and ((min-width:801px) or ((min-width:560px) and (max-height:540px))){
+ header{top:20px}footer{bottom:18px}#back{margin-bottom:18px}#coords{margin-bottom:16px}#obs{padding:10px 0}#model,#height{padding:9px 0}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ body{--pad:21px}header{top:16px}#home{font-size:36px}.themes button{width:32px;min-height:30px}.themes button svg{width:17px;height:17px}.themes{padding:3px;gap:0}
+ aside{width:calc(100% - 2 * var(--pad));top:auto;bottom:47px;transform:none;animation:none;max-height:39%;overflow:auto;scrollbar-width:none}
+ .site{gap:12px}.site b{font-size:15px}.site .copy{gap:0}.site small{font-size:11.5px}.site .profile{width:23px}
+ .mono{font-size:10px}#controls{right:13px;bottom:46%;border-radius:17px}#controls button{width:32px;height:32px}#controls button svg{width:17px}
+ footer{bottom:max(6px,env(safe-area-inset-bottom))}#credits,#byline{font-size:11px}#hint{display:none}
+ #shade{background:linear-gradient(0deg,var(--page) 39%,transparent 57%,transparent 87%,rgba(var(--base),.9))}.pin .flag{font-size:11px;padding:5px 7px}
+ #layers{left:50%;bottom:var(--sheet);gap:0;padding:3px;width:min(97%,490px);justify-content:space-evenly}
+ #layers button{flex:1 0 auto;min-height:32px;font-size:clamp(10px,3.02vw,14px);padding:0 3px;letter-spacing:-.02em}
+ #back{margin:0 0 11px;padding:2px 0;font-size:13px}#place{position:absolute;right:0;top:5px}h2{font-size:35px;margin-bottom:2px}#coords{margin-bottom:10px}#model,#height{padding:7px 0}
+ #obs{padding:7px 0}#reason{margin:5px 0;font-size:13px}#status{font-size:14px}#times button{padding:3px 5px}#loading{left:50%;top:30%}
+}
+@media(max-width:380px){#byline{font-size:10px}#home{font-size:31px}.themes button{width:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#legend{border-top:1px solid var(--edge);padding:12px 0;font-size:11px}
+.ramp{height:5px;margin:9px 0 6px;background:linear-gradient(90deg,#07122a,#591309 33%,#ff5209 65%,#ffc448)}
+.dots .ramp{background:linear-gradient(90deg,#0c54e2,#04ede5 19%,#57ff63 41%,#ffc31d 57%,#fd3a1e 78%,#ff9bd6)}
+#detail{overflow:auto;scrollbar-width:thin}
+#model,#height{padding:10px 0}
+#back{margin-bottom:clamp(12px,3.8vh,55px)}
+#height span:last-child{padding-right:2px}
+@media(max-height:790px) and ((min-width:801px) or ((min-width:560px) and (max-height:540px))){
+ #back{margin-bottom:16px}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #back{margin-bottom:9px}#model,#height{padding:7px 0}
+ #legend{padding:6px 0;font-size:10px}.ramp{margin:5px 0;height:3px}
+}
+#layers{transition:opacity .25s}.flying #layers{opacity:0;pointer-events:none}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-width:1024px){
+ :root body{--pad:3.4vw;--panel:27vw}
+ .site small{font-size:11px}.site b{font-size:16px}.site{gap:9px}
+ #shade{background:linear-gradient(90deg,rgba(var(--base),.97),rgba(var(--base),.94) 22%,transparent 49%)}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #legend{padding:4px 0}
+ #controls{bottom:51%}
+ #atlas:not(.map-only,.readout,[data-tool]):has(#detail:not([hidden])) #controls{bottom:calc(var(--sheet) + 55px)}
+ #atlas:has(#detail:not([hidden])) #notice{bottom:calc(var(--sheet) + 46px)}
+}
+@media(max-width:365px){#controls{right:6px}}
+/* Search results replace the lake list without moving the tabs. */
+#search,#signal,#coverage,#notice{display:flex;align-items:center;gap:11px}
+#search{height:48px;border:1px solid var(--edge);background:var(--hover);border-radius:10px;flex:none;padding:0 14px;color:var(--text);transition:border-color .2s}
+#search svg{width:18px;flex-shrink:0;color:var(--sub)}
+#search button{width:26px;font-size:21px}
+#query{font:15px var(--sans);text-overflow:ellipsis;color:inherit;min-width:0;width:100%;padding:8px 0;background:none;outline:none;border:0}
+#query::-webkit-search-cancel-button{display:none}
+#query::placeholder{color:var(--sub)}
+#search:focus-within{border-color:var(--tint)}
+#index{display:flex;flex-direction:column;--item-height:clamp(55px,8.8vh,104px)}
+#matches,#following,#list{height:calc(5 * var(--item-height));overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;overscroll-behavior:contain;scroll-snap-type:y proximity}
+.site{scroll-snap-align:start}
+#index:has(#matches:not([hidden])) #compareBtn{display:none}
+#matches .site{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:3px}
+#matches b{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+#matches .site:hover b{color:var(--hint)}
+#matches small{font:11px var(--mono)}
+#matches p{padding:20px 0;color:var(--sub);font-size:15px}
+#coverage,#signal{width:100%;border-top:1px solid var(--edge);font-size:14px;padding:10px 0}
+#signal svg{width:18px}
+#signal b,#coverage span:last-child{margin-left:auto;color:var(--sub);font-weight:400}
+#signal:hover,#signal:hover b{color:var(--hint)}
+#signal[aria-pressed=false]{color:var(--sub)}
+#tag,#notice{position:absolute;z-index:3;background:#0c161df5;color:#fbf5e5;border:1px solid #ffffff45;box-shadow:0 2px 15px #0004}
+#tag{font:500 14px/1.2 var(--sans);pointer-events:none;translate:-50% -100%;padding:7px 12px;white-space:nowrap;border:1px solid var(--alert);color:var(--alert);border-radius:7px}
+#tag:after{content:'';position:absolute;height:clamp(18px,3vh,42px);width:1px;background:var(--alert);top:100%;left:50%}
+#tag:before{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:var(--alert);top:calc(100% + clamp(18px,3vh,42px));left:50%;translate:-40% -50%}
+#target{position:absolute;translate:-50% -50%;height:22px;width:22px;border-radius:100%;border:2px solid #fff9dd;box-shadow:0 0 0 1px #0005,0 1px 9px #0008;pointer-events:none}
+#target:after{content:'';position:absolute;inset:6px;border-radius:inherit;background:#fff9dd}
+#notice{bottom:12%;left:62%;translate:-50% 0;max-width:48%;width:max-content;padding:9px 12px 9px 16px;font-size:14px;border-radius:4px}
+#notice.busy:before{content:'';border-radius:100%;width:12px;height:12px;border:2px solid #ffffff4a;border-top-color:#ffcd79;animation:orbit .76s linear infinite}
+@keyframes orbit{to{rotate:360deg}}
+#cancel{font-size:22px;padding:0 4px;line-height:1.2}
+#action{white-space:nowrap;color:#f2bc6f;text-decoration:underline;text-underline-offset:4px}
+#layers button:disabled{cursor:default;opacity:.46}
+h2{overflow-wrap:anywhere}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))){
+ #index{overflow:auto;scrollbar-width:thin}
+ #coords{margin-bottom:20px}
+ #back{margin-bottom:clamp(9px,2vh,36px)}
+ #obs{padding:12px 0}
+}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:790px){
+ #coords{margin-bottom:13px}
+ #obs,#signal,#model,#height,#legend{padding:8px 0}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #notice{bottom:calc(51% + 6px);left:50%;max-width:92%;font-size:12px;gap:8px}
+ #tag{font-size:12px;padding:5px 9px}
+ #search{height:42px;padding:0 12px}#query{font-size:16px}
+ #index{--item-height:clamp(42px,calc(10dvh - 37px - env(safe-area-inset-bottom) / 5),62px)}
+ #matches .site{display:flex;justify-content:space-between;gap:14px}
+ #matches small{flex:none;font-size:10px}
+ #coverage,#signal{font-size:13px;padding:6px 0}
+ #detail:has(#obs:not([hidden])) #signal{padding:4px 0}
+ #detail:has(#obs:not([hidden])) #signal svg{height:16px}
+ #place{max-width:70%;text-align:right}
+}
+#tag:after{height:var(--lead)}
+#tag:before{top:calc(100% + var(--lead))}
+#depth{border-top:1px solid var(--edge);padding:10px 0}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:840px){
+ #depth,#height,#model,#signal{padding:7px 0}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #depth{padding:5px 0}
+ #detail:has(#obs:not([hidden])) #reason{margin:4px 0}
+ #detail:has(#obs:not([hidden])) #coords{margin-bottom:6px}
+}
+.water-depth .ramp{background:linear-gradient(90deg,#4ae8ce,#0a7dc2 48%,#041c51)}
+#depthNote{color:var(--sub);font-size:13px;line-height:1.4;margin:2px 0 12px}
+.readingDepth #model,.readingDepth #height{display:none}
+#sounding{position:absolute;translate:-50% calc(-100% - 16px);background:#09151ff5;border:1px solid #9ce8ff;color:#dcfbff;font:500 13px/1.2 var(--mono);letter-spacing:.02em;white-space:nowrap;pointer-events:none;border-radius:3px;box-shadow:0 2px 14px #01101cb0;padding:7px 10px}
+#sounding:before{content:'';position:absolute;left:50%;top:calc(100% + 16px);translate:-50% -50%;height:5px;width:5px;border-radius:100%;background:white;box-shadow:0 0 0 3px #0b2039aa}
+#sounding:after{content:'';position:absolute;left:50%;top:100%;height:14px;width:1px;background:white}
+#atlas:has(.readingDepth:not([hidden])) canvas{cursor:crosshair}
+#atlas:has(.readingDepth:not([hidden])) canvas:active{cursor:grabbing}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #sounding{font-size:11px;padding:5px 7px}
+ #depthNote{font-size:12px;margin-bottom:6px}
+ .readingDepth #signal{display:none}
+}
+#sources{padding:clamp(20px,5vw,32px);width:min(92%,580px);overscroll-behavior:contain;scrollbar-width:thin}
+#sources .row{margin-bottom:16px}
+#sources details{font-size:14px;border-top:1px solid #113c3130}
+#sources details[open]{padding-bottom:16px}
+#sources summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;font-size:16px;font-weight:550;padding:14px 0}
+#sources summary::-webkit-details-marker{display:none}
+#sources summary:after{content:'+'}
+#sources details[open] summary:after{content:'−'}
+#sources p{color:#395a50;margin:0;line-height:1.55}
+#sources p+p{margin-top:10px}
+#sources a{text-underline-offset:3px}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:820px){
+ #detail:has(#obs:not([hidden])) #obs{padding:5px 0}
+ #detail:has(#obs:not([hidden])) #depthNote{margin:0}
+ #detail:has(#obs:not([hidden])) #back{margin-bottom:3px}
+ #detail:has(#obs:not([hidden])) h2{font-size:31px;margin-bottom:4px}
+ #detail:has(#obs:not([hidden])) #legend{padding-bottom:1px}
+}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-width:1110px){
+ #layers{left:66%}
+ #layers button{padding:0 7px;font-size:12px}
+}
+@media(max-width:365px){
+ #layers button{padding:0 2px}
+}
+
+/* Lake outlook */
+#outlook{
+ --surface:#0c1920;--leaf:#a4dbc4;--dim:#b6c4c5;--line:#d2f3fc2b;--amber:var(--hint);
+ --inset:clamp(18px,4vw,40px);
+ color-scheme:dark;color:var(--text);background:var(--surface);
+ width:min(948px,94vw);max-width:none;max-height:92dvh;margin:auto;padding:0;
+ border:1px solid var(--line);border-radius:12px;overscroll-behavior:contain;
+ scrollbar-width:thin;scroll-padding-top:82px;font:15px/1.45 var(--sans);
+}
+body[data-theme=paper] #outlook{
+ --surface:var(--page);--leaf:#186247;--dim:var(--sub);--line:#10392933;color-scheme:light;
+}
+#outlook:focus{outline:none}
+#outlook :focus-visible{outline:2px solid var(--leaf);outline-offset:2px;border-radius:5px}
+#outlook #ol-search:focus-visible{outline-offset:-2px}
+#outlook #ol-home:focus-visible{outline-offset:3px}
+#outlook::backdrop{background:#01070db8;backdrop-filter:blur(6px)}
+#outlook button{font:inherit}
+#outlook button:disabled{opacity:.55;cursor:wait}
+#outlook :is(input,select){
+ min-width:0;max-width:100%;padding:9px 11px;border:1px solid var(--line);
+ border-radius:6px;background:var(--hover);color:inherit;font:14px var(--sans);
+}
+#outlook input::placeholder{color:var(--dim);opacity:1}
+#outlook .ol-bar{
+ position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:20px;
+ padding:14px var(--inset);background:var(--surface);border-bottom:1px solid var(--line);
+}
+#outlook .ol-bar>button{display:flex;align-items:center;gap:8px;min-height:42px}
+#outlook .ol-bar>button:hover{color:var(--leaf)}
+#outlook .ol-find{position:relative;flex:1;min-width:0}
+#outlook .ol-find svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;color:var(--dim)}
+#outlook #ol-search{display:block;width:100%;padding-left:39px;height:42px}
+#outlook #ol-close{width:42px;justify-content:center;margin-right:-10px}
+#outlook #ol-close:hover{background:var(--hover);border-radius:50%}
+#outlook .ol-content{padding:30px var(--inset)}
+#outlook .ol-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px}
+#outlook h2{margin:0;font:500 clamp(32px,4vw,46px)/1.1 var(--ser);letter-spacing:-.04em;overflow-wrap:anywhere}
+#outlook .ol-title{font-style:italic;font-weight:400}
+#outlook .ol-date{font:12px/1.5 var(--mono);color:var(--dim)}
+#outlook .ol-country{margin-top:2px;color:var(--dim)}
+#outlook h3{margin:16px 0 6px;font:500 16px var(--sans);letter-spacing:-.01em}
+#outlook :is(p,small){display:block;margin:7px 0;color:var(--dim);font-size:14px;line-height:1.55}
+#outlook .ol-intro{margin:12px 0 20px;font-size:15px;text-wrap:pretty}
+#outlook b{color:var(--text);font-weight:600}
+#outlook .ol-label{font:500 13px/1.5 var(--sans);margin-top:14px;color:var(--leaf)}
+#outlook .ol-key,#outlook a{color:var(--leaf)}
+#outlook .ol-warn{color:var(--amber)}
+#outlook .ol-note{margin:0 0 22px;color:var(--dim);font-size:13px;text-wrap:pretty}
+
+/* Keep the same columns and spacing in search results and the catalogue. */
+#ol-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,58px)}
+#outlook .ol-search{
+ position:absolute;left:0;right:0;top:100%;overflow:auto;overscroll-behavior:contain;
+ max-height:52dvh;padding:6px var(--inset) 12px;background:var(--surface);
+ border-block:1px solid var(--line);box-shadow:0 19px 32px #0003;scroll-padding-top:40px;
+}
+#outlook .ol-search:empty{display:none}
+#outlook .ol-bar:has(.ol-search:not(:empty))+.ol-content{opacity:.25}
+#outlook :is(.ol-columns,[data-lake]){
+ display:grid;grid-template-columns:minmax(0,1fr) repeat(2,4.5rem);gap:8px;
+ align-items:center;width:100%;text-align:right;border-bottom:1px solid var(--line);
+}
+#outlook .ol-columns{padding:9px 0;background:var(--surface);color:var(--dim);font-size:13px}
+#outlook .ol-search .ol-columns{position:sticky;top:-6px}
+#outlook [data-lake]{padding:10px 0;font-size:16px}
+#outlook :is([data-lake],.ol-columns) span:first-child{text-align:left;overflow-wrap:anywhere}
+#outlook [data-lake] small{font-size:12px;line-height:1.4;margin:1px 0 0}
+#outlook [data-lake]:hover{background:var(--hover)}
+#outlook .ol-rate{font:14px var(--mono);color:var(--leaf)}
+#outlook .ol-caption{margin:12px 0 22px;font-size:13px}
+#outlook .ol-pair{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--line);
+ padding:19px 0;margin:0 0 12px;
+}
+#outlook article{min-width:0;padding-right:var(--inset)}
+#outlook article+article{padding:0 0 0 var(--inset);border-left:1px solid var(--line)}
+#outlook article h3{display:inline-block;margin:0 12px 0 0;font-size:17px}
+#outlook article time{font:13px var(--mono);color:var(--dim)}
+#outlook .ol-num{display:block;font:500 clamp(40px,5vw,56px)/1 var(--ser);letter-spacing:-.04em;margin:17px 0 4px}
+#outlook .ol-track{height:4px;background:var(--line);border-radius:4px}
+#outlook .ol-track i{display:block;background:var(--leaf);height:100%;border-radius:inherit}
+
+/* Sources, time series and methods */
+#outlook details{border-top:1px solid var(--line)}
+#outlook details[open]{padding-bottom:14px}
+#outlook summary{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:14px 0;font-size:16px;font-weight:500;cursor:pointer;list-style:none;
+}
+#outlook summary:hover{color:var(--leaf)}
+#outlook summary::-webkit-details-marker{display:none}
+#outlook summary:after{
+ content:'';width:7px;height:7px;margin:0 7px 3px 0;flex:none;
+ border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:rotate(45deg);
+}
+#outlook details[open]>summary:after{transform:rotate(225deg);margin-bottom:-3px}
+#outlook details details summary{color:var(--dim);font-size:14px;padding:12px 0}
+#outlook .ol-table{overflow:auto}
+#outlook .ol-period{white-space:nowrap}
+#outlook table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+#outlook :is(th,td){padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;vertical-align:middle}
+#outlook th{padding-top:2px;color:var(--dim);font-size:13px}
+#outlook :is(th,td):first-child{text-align:left;padding-left:0}
+#outlook :is(th,td):last-child{padding-right:0}
+#outlook td small{font-size:12px;margin:1px 0}
+#outlook .ol-map{display:grid;grid-template-columns:minmax(115px,28%) 1fr;gap:20px;align-items:center;margin:16px 0}
+#outlook canvas{position:static;display:block;max-width:100%;max-height:240px;width:auto;height:auto;margin:auto;image-rendering:pixelated;cursor:auto;touch-action:auto}
+#outlook :is(.ol-actions,.ol-replay){display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#outlook .ol-actions{border-top:1px solid var(--line);padding:20px 0 0}
+#outlook .ol-replay{margin-left:auto}
+#outlook .ol-action{
+ display:inline-block;padding:10px 13px;border:1px solid var(--line);border-radius:6px;
+ color:var(--leaf);font:500 14px var(--sans);text-decoration:none;
+}
+#outlook .ol-action:hover{background:var(--hover)}
+#outlook p:empty{margin:0}
+#ol-plot{padding:8px 0}
+#ol-plot select{width:100%}
+#ol-graph svg{display:block;width:100%;height:auto;fill:initial;stroke:none}
+#ol-graph small{margin-bottom:13px}
+#outlook .ol-calendar{padding:8px 0;margin:10px 0}
+#outlook :is(.ol-years,.ol-months){display:flex;align-items:center;gap:2px;color:var(--dim);font:11px var(--mono);padding:3px 0}
+#outlook :is(.ol-years,.ol-months)>span:first-child{width:108px;font:13px var(--sans)}
+#outlook .ol-months i{height:13px;background:var(--line);flex:1;border-radius:1px}
+#outlook .ol-months i.has{background:var(--leaf)}
+#outlook .ol-taxa .ol-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;color:var(--dim)}
+#outlook .ol-taxa .ol-tools input[type=search]{flex:1;min-width:146px}
+#outlook .ol-taxa label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#outlook .ol-taxa input[type=number]{width:108px}
+#outlook .ol-taxa select{width:100%;margin-bottom:8px}
+#outlook .ol-taxa .ol-links{display:flex;flex-wrap:wrap;gap:5px 15px}
+#outlook .ol-taxa .ol-links a{font:12px var(--mono);padding:6px 0}
+#outlook .ol-taxa .ol-local{min-height:40px;cursor:pointer;color:var(--leaf)}
+#outlook .ol-local input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--leaf);cursor:pointer}
+#outlook .ol-occurrence:not(:empty){padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#outlook .ol-occurrence .ol-label{margin:12px 0 8px}
+#outlook .ol-occurrence select{flex-basis:100%;text-overflow:ellipsis}
+#outlook .ol-occurrence small{display:block;line-height:1.55}
+#outlook .ol-profile :is(p,small){line-height:1.55}
+#outlook .ol-series-table .ol-table{max-height:360px}
+#outlook .ol-series-table table{min-width:452px}
+#outlook .ol-series-table th{position:sticky;top:0;background:var(--surface);z-index:1}
+
+@media(max-width:760px){
+ #ol-list .ol-columns:nth-child(2){display:none}
+ #ol-list{grid-template-columns:1fr}
+ #outlook .ol-replay{margin-left:0}
+ #outlook .ol-heading{flex-direction:column}
+ #outlook article time{display:block;margin-top:3px;font-size:12px}
+}
+@media(max-width:600px){
+ #outlook{width:100%;max-height:100dvh;border-radius:0;border:0}
+ #outlook .ol-bar{padding-block:9px;gap:8px}
+ #outlook .ol-bar>button{gap:5px;font-size:14px}
+ #outlook :is(input,select){font-size:16px}
+ #outlook .ol-content{padding-block:22px}
+ #outlook .ol-map{grid-template-columns:1fr}
+ #outlook :is(.ol-columns,[data-lake]){grid-template-columns:minmax(0,1fr) repeat(2,3.5rem)}
+ #outlook :is(th,td){font-size:12px;padding:8px 4px}
+ #outlook .ol-table small{overflow-wrap:break-word}
+ #outlook .ol-layers thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ #outlook .ol-layers :is(table,tbody){display:block}
+ #outlook .ol-layers tr{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(102px,36%);gap:6px 12px;
+  align-items:start;padding:12px 0;border-block-start:1px solid var(--line);
+ }
+ #outlook .ol-layers td{padding:0;border:0;font-size:14px}
+ #outlook .ol-layers td:nth-child(2){grid-row:2;grid-column:1;text-align:left}
+ #outlook .ol-layers td:nth-child(3){grid-row:2;grid-column:2}
+ #outlook .ol-layers td:last-child{grid-row:1;grid-column:2}
+ #outlook .ol-layers td:is(:nth-child(2),:nth-child(3)){font-size:12px;color:var(--dim)}
+ #outlook .ol-layers td:nth-child(2) small{display:inline;margin-left:4px}
+ #outlook .ol-layers td:last-child small{overflow-wrap:anywhere}
+ #outlook .ol-heading>div{max-width:100%}
+ #outlook .ol-intro{margin:10px 0 16px;font-size:14px}
+ #outlook .ol-pair{padding:14px 0}
+ #outlook .ol-num{margin-top:14px}
+ #ol-graph text{font-size:22px}
+ #outlook .ol-date{font-size:11px}
+ #outlook .ol-note{margin-bottom:16px}
+ #outlook .ol-rate{font-size:13px}
+ #outlook :is(.ol-years,.ol-months){gap:1px}
+ #outlook :is(.ol-years,.ol-months)>span:first-child{width:86px;font-size:11px}
+}
+#outlook #ol-water-list {min-width:0;max-width:100%;overflow-wrap:anywhere}
+#outlook #ol-water-key {display:block;box-sizing:border-box;width:100%;margin:8px 0;min-height:40px}
+#outlook #ol-water-body td {white-space:normal;vertical-align:top;overflow-wrap:anywhere;min-width:85px;max-width:190px}
+#outlook #ol-water-body td small {display:block;line-height:1.5;margin-top:4px}
+#outlook #ol-water-body td:last-child {min-width:145px}
+
+#outlook .ol-bar,#ol-view>:not(.ol-heading,.ol-intro,.ol-pair,#kinneret-lab){display:none!important}
+#outlook{max-height:96dvh}#outlook .ol-content{padding-block:20px}
+#outlook .ol-content:before{content:"AlgaDoc   /   Offline snapshot · 28 Dec 2026";display:block;color:var(--leaf);font:12px var(--mono);margin-bottom:14px}
+#openForecasts{display:block;margin:30px auto;padding:15px;border:1px solid var(--edge);border-radius:14px}
+</style><body><button id="openForecasts" hidden>Open Kinneret study</button><button hidden id="openOutlook"></button>
+<noscript><div style="margin:5vw;line-height:1.6;max-width:680px">
+<h2>Kinneret · Historical test</h2>
+<p>Microcystis flos-aquae · Station A · 108 weeks in 2017–2020. Historical research only.</p>
+<p>Mean absolute error on the normalized scale</p>
+<p>Seasonal median 0.01030<br>Weather and past biomass 0.01090<br>Weather alone 0.01171</p>
+<p>Open in a browser with JavaScript to explore each date.</p></div></noscript>
+<script>document.getElementById("openForecasts").hidden=false;window.atlasFiles={'assets/AlgaDoc-outlook.json':{"catalogue":{"1414":["Kinneret / Tiberias","Israel",32.8078,35.5901,1968,1790,9.62,0.31904,0.45592,"ok","ok","2022-12-30","olci","2026-12-21","olci","2026-12-21","Lakes_cci","Lakes_cci",9.62,"Lakes_cci"]},"examples":{"1414":{"lake_id":1414,"issued":"2026-12-28","scope":"lake","windows":[{"lead":14,"start":"2027-01-11","end":"2027-01-17","status":"ok","ensemble":{"temperature_2m_mean":{"n":51,"p10_p50_p90":[7.83,9.4,10.7]},"pressure_msl_mean":{"n":51,"p10_p50_p90":[1017.14,1020.24,1023.13]},"wind_speed_10m_mean":{"n":51,"p10_p50_p90":[1.28,1.69,2.77]},"precipitation_sum":{"n":51,"p10_p50_p90":[1.1,15.8,67.5]},"shortwave_radiation_sum":{"n":51,"p10_p50_p90":[54.52,68.65,79.35]},"wind_direction_10m_dominant":{"n":51,"from_deg":115.0,"coherence":0.545},"weekly_wind_index":{"east_north_ms":[[-0.74458,0.3079],[0.20644,1.41397],[-1.40621,0.02414],[-0.59268,0.52959],[-0.96439,0.48269],[-0.64543,0.14209],[-1.05438,-0.28662],[-1.08239,0.77332],[-0.63001,-0.14856],[-0.78508,1.13027],[0.88701,2.1732],[-1.45798,1.87668],[-0.3906,-0.26255],[-1.19441,0.1559],[-1.04686,0.4806],[-1.13232,0.25891],[-0.86278,0.31164],[-0.87463,-0.61118],[-0.81436,0.81365],[-1.06032,0.07161],[-1.07216,0.38897],[-1.54304,-0.14477],[-1.28344,0.15719],[0.03466,1.36946],[-1.84213,0.02827],[-0.64847,1.07953],[-1.25463,-0.24699],[-0.28848,3.68087],[-1.54049,-0.40183],[-0.36945,0.55477],[-1.32471,1.1336],[-1.06212,0.39044],[-0.23849,-0.14943],[-1.39311,0.17429],[-1.80502,-0.30017],[-0.7374,1.95359],[-0.84875,1.21994],[-0.77301,0.28487],[1.16168,2.40309],[-0.13869,0.82799],[0.72491,2.48739],[-0.77195,0.50905],[-1.05871,0.76199],[-0.78461,1.36913],[-1.30657,0.23886],[-0.93102,-0.02039],[-0.32324,0.7776],[-0.10297,1.22246],[0.03181,0.46397],[-0.29324,0.35443],[-1.54941,-0.18985]],"n":51}},"p80":9.62,"ref_days":89,"mode":"olci","probability":0.31904,"season_baseline":0.20202,"validation":{"n":18762,"lakes":1609,"positives":4770,"rate":0.2542372881355932,"mean_p":0.28039410859610475,"auc":0.8263728719495897,"ap":0.6461235193720674,"brier":0.13774991959920913,"season_brier":0.14039548460932041,"skill":0.018843661656734345,"macro_brier_gain":0.0027174348945329515,"lake_ci95":[0.0016903779869918755,0.0037187140799159035],"reliability":[[0,4456,0.04855224198240527,0.03298922800718133],[10,3808,0.14942996725816782,0.10346638655462184],[20,3186,0.24862431823893189,0.1958568738229755],[30,2379,0.3464172872011828,0.31063472047078605],[40,1800,0.44694479736836595,0.4166666666666667],[50,1314,0.5459810761623116,0.5403348554033486],[60,800,0.646296685826836,0.66875],[70,523,0.7436303895376233,0.8068833652007649],[80,369,0.8471872851347664,0.8834688346883469],[90,127,0.9342081557626369,0.968503937007874]],"control_brier":0.139064458626524,"lake_dates":7428,"input_start":"2021-12-03","input_end":"2022-12-08"},"spatial_holdout":true,"season_chl":7.74,"season_turbidity":1.25,"season_temperature":16.14,"rolling_baseline":0.27011,"benchmark":{"n":18762,"lakes":1609,"positives":4770,"rate":0.2542372881355932,"mean_p":0.28039410859610475,"auc":0.8263728719495897,"ap":0.6461235193720674,"brier":0.13774991959920913,"season_brier":0.14039548460932041,"skill":0.018843661656734345,"macro_brier_gain":0.0027174348945329515,"lake_ci95":[0.0016903779869918755,0.0037187140799159035],"reliability":[[0,4456,0.04855224198240527,0.03298922800718133],[10,3808,0.14942996725816782,0.10346638655462184],[20,3186,0.24862431823893189,0.1958568738229755],[30,2379,0.3464172872011828,0.31063472047078605],[40,1800,0.44694479736836595,0.4166666666666667],[50,1314,0.5459810761623116,0.5403348554033486],[60,800,0.646296685826836,0.66875],[70,523,0.7436303895376233,0.8068833652007649],[80,369,0.8471872851347664,0.8834688346883469],[90,127,0.9342081557626369,0.968503937007874]],"control_brier":0.139064458626524,"lake_dates":7428,"input_start":"2021-12-03","input_end":"2022-12-08"},"local_test":null,"season_model":0.25958,"season_model_test":{"n":100,"positives":22,"brier":0.23393,"rolling":0.23461,"skill":0.00292,"geographic":true},"sensor_checks":{"aqua":"insufficient_validation","olci":"eligible","glcd":"older_than_30_days"},"season_probability":0.27011,"input_date":"2026-12-21","input_age":7,"input_n":143,"input_mean":5.31408,"sensor_test":{"n":18762,"lakes":1609,"positives":4770,"rate":0.2542372881355932,"mean_p":0.28039410859610475,"auc":0.8263728719495897,"ap":0.6461235193720674,"brier":0.13774991959920913,"season_brier":0.14039548460932041,"skill":0.018843661656734345,"macro_brier_gain":0.0027174348945329515,"lake_ci95":[0.0016903779869918755,0.0037187140799159035],"reliability":[[0,4456,0.04855224198240527,0.03298922800718133],[10,3808,0.14942996725816782,0.10346638655462184],[20,3186,0.24862431823893189,0.1958568738229755],[30,2379,0.3464172872011828,0.31063472047078605],[40,1800,0.44694479736836595,0.4166666666666667],[50,1314,0.5459810761623116,0.5403348554033486],[60,800,0.646296685826836,0.66875],[70,523,0.7436303895376233,0.8068833652007649],[80,369,0.8471872851347664,0.8834688346883469],[90,127,0.9342081557626369,0.968503937007874]],"control_brier":0.139064458626524,"lake_dates":7428,"input_start":"2021-12-03","input_end":"2022-12-08"},"control_brier":0.139064458626524,"temperature_reference":{"value":16.556,"unit":"\u00b0C","method":"Lakes_cci seasonal reference","target":"Weekly median of available Lakes_cci daily lake means","checked":"2026-12-28","reason":"seasonal_validation","n":1495,"lakes":159,"gap_days":1458,"seasonal_mae":1.3028638720139614,"weather_mae":1.540921667643617},"weather_experiment":{"probability":0.28215,"validation":{"n":1864,"lakes":21,"auc":0.6847394679925205,"brier":0.16103137662622516,"season_brier":0.17308250069618225,"skill":0.06962647304888925,"ap":0.331554264188687,"rate":0.21190987527370453}}},{"lead":30,"start":"2027-01-27","end":"2027-02-02","status":"ok","ensemble":{"temperature_2m_mean":{"n":51,"p10_p50_p90":[7.37,9.56,11.1]},"pressure_msl_mean":{"n":51,"p10_p50_p90":[1015.41,1019.83,1022.8]},"wind_speed_10m_mean":{"n":51,"p10_p50_p90":[1.29,1.81,2.37]},"precipitation_sum":{"n":51,"p10_p50_p90":[2.1,16.9,57.2]},"shortwave_radiation_sum":{"n":51,"p10_p50_p90":[55.91,79.17,92.15]},"wind_direction_10m_dominant":{"n":51,"from_deg":128.8,"coherence":0.389},"weekly_wind_index":{"east_north_ms":[[0.95884,0.46633],[0.32463,0.70324],[-0.1751,0.34871],[-0.19725,0.28724],[0.43521,1.58359],[-0.60974,0.70841],[0.7284,1.9799],[-0.19617,-0.61076],[0.90572,0.75206],[-1.51832,-0.15838],[-0.82394,0.91795],[0.00192,1.00257],[-0.23592,0.93677],[-1.05381,0.45342],[-0.51116,0.00551],[-0.20248,0.78953],[-0.80599,-0.06714],[0.09944,1.22928],[0.18711,0.64397],[-0.257,0.56865],[0.34789,0.10678],[1.11918,1.25828],[-0.4064,0.44672],[0.96842,0.68405],[-0.97537,0.8755],[-0.68243,0.41704],[-1.17357,0.07953],[-0.43136,0.04043],[-0.69323,0.71479],[-0.32642,1.17054],[0.07611,0.22555],[-0.75227,1.42932],[-1.06062,-0.27782],[-1.15691,-0.06623],[-1.07536,0.97324],[-0.01604,2.44204],[-1.28495,0.61084],[-1.2042,0.17518],[-0.80423,-0.25866],[-0.47372,0.75164],[-0.95338,0.2339],[-0.42426,0.12307],[0.36386,3.71369],[-1.35461,0.15913],[0.14275,-0.131],[0.68322,1.52136],[-0.0073,0.30045],[-0.46477,0.66901],[-0.54835,0.32964],[0.16571,1.66224],[-1.80952,-0.11739]],"n":51}},"p80":9.62,"ref_days":79,"mode":"olci","probability":0.45592,"season_baseline":0.37079,"validation":{"n":16094,"lakes":1576,"positives":4088,"rate":0.25400770473468376,"mean_p":0.28047300853004575,"auc":0.8238269360101423,"ap":0.6438380939764523,"brier":0.1382087696598444,"season_brier":0.13987546627036265,"skill":0.011915575010822188,"macro_brier_gain":0.0015947999394200013,"lake_ci95":[0.000505723771825679,0.0025238082219955302],"reliability":[[0,3695,0.049388052988816086,0.034912043301759135],[10,3333,0.14922056499029562,0.10531053105310531],[20,2804,0.2483911873266875,0.18972895863052783],[30,2125,0.34700255966284443,0.3068235294117647],[40,1498,0.4483498877155026,0.4212283044058745],[50,1109,0.5451621503599052,0.5509467989179441],[60,689,0.6477898147599718,0.6719883889695211],[70,424,0.7428802608607471,0.8066037735849056],[80,306,0.8469584959626392,0.8856209150326797],[90,111,0.9327171400229457,0.954954954954955]],"control_brier":0.1388558545636528,"lake_dates":6200,"input_start":"2021-12-03","input_end":"2022-11-17"},"spatial_holdout":true,"season_chl":12.39,"season_turbidity":1.53,"season_temperature":15.6,"rolling_baseline":0.35848,"benchmark":{"n":16094,"lakes":1576,"positives":4088,"rate":0.25400770473468376,"mean_p":0.28047300853004575,"auc":0.8238269360101423,"ap":0.6438380939764523,"brier":0.1382087696598444,"season_brier":0.13987546627036265,"skill":0.011915575010822188,"macro_brier_gain":0.0015947999394200013,"lake_ci95":[0.000505723771825679,0.0025238082219955302],"reliability":[[0,3695,0.049388052988816086,0.034912043301759135],[10,3333,0.14922056499029562,0.10531053105310531],[20,2804,0.2483911873266875,0.18972895863052783],[30,2125,0.34700255966284443,0.3068235294117647],[40,1498,0.4483498877155026,0.4212283044058745],[50,1109,0.5451621503599052,0.5509467989179441],[60,689,0.6477898147599718,0.6719883889695211],[70,424,0.7428802608607471,0.8066037735849056],[80,306,0.8469584959626392,0.8856209150326797],[90,111,0.9327171400229457,0.954954954954955]],"control_brier":0.1388558545636528,"lake_dates":6200,"input_start":"2021-12-03","input_end":"2022-11-17"},"local_test":null,"season_model":0.46998,"season_model_test":{"n":97,"positives":21,"brier":0.20888,"rolling":0.23212,"skill":0.1001,"geographic":true},"sensor_checks":{"aqua":"insufficient_validation","olci":"eligible","glcd":"older_than_30_days"},"season_probability":0.35848,"input_date":"2026-12-21","input_age":7,"input_n":143,"input_mean":5.31408,"sensor_test":{"n":16094,"lakes":1576,"positives":4088,"rate":0.25400770473468376,"mean_p":0.28047300853004575,"auc":0.8238269360101423,"ap":0.6438380939764523,"brier":0.1382087696598444,"season_brier":0.13987546627036265,"skill":0.011915575010822188,"macro_brier_gain":0.0015947999394200013,"lake_ci95":[0.000505723771825679,0.0025238082219955302],"reliability":[[0,3695,0.049388052988816086,0.034912043301759135],[10,3333,0.14922056499029562,0.10531053105310531],[20,2804,0.2483911873266875,0.18972895863052783],[30,2125,0.34700255966284443,0.3068235294117647],[40,1498,0.4483498877155026,0.4212283044058745],[50,1109,0.5451621503599052,0.5509467989179441],[60,689,0.6477898147599718,0.6719883889695211],[70,424,0.7428802608607471,0.8066037735849056],[80,306,0.8469584959626392,0.8856209150326797],[90,111,0.9327171400229457,0.954954954954955]],"control_brier":0.1388558545636528,"lake_dates":6200,"input_start":"2021-12-03","input_end":"2022-11-17"},"control_brier":0.1388558545636528,"temperature_reference":{"value":15.92,"unit":"\u00b0C","method":"Lakes_cci seasonal reference","target":"Weekly median of available Lakes_cci daily lake means","checked":"2026-12-28","reason":"seasonal_validation","n":1299,"lakes":154,"gap_days":1458,"seasonal_mae":1.2949752316722236,"weather_mae":1.5792800126674853},"weather_experiment":{"probability":0.47365,"validation":{"n":1820,"lakes":21,"auc":0.697647117239814,"brier":0.15787925962878652,"season_brier":0.17516136169433594,"skill":0.09866389424231259,"ap":0.3791705126357813,"rate":0.21758241951465607}}}],"archive":[32.8078,35.5901,"Israel",1968,"Csa",1790,"2002-04-29","2022-12-31"],"weather_status":"ecmwf_ec46","target":"Weekly median satellite chlorophyll-a > local 2002\u20132016 daily P80","latest_water":{"date":"2022-12-30","days_old":1459,"chl":7.3,"temp":18.6,"turbidity":1.3,"sd":[1.6,0.4,0.4],"coverage":[48.0,81.0,48.0]},"history_days":1790,"replay":false,"water_since_2023":{"olci":{"n":53,"prior":71,"start":"2023-01-22","end":"2026-12-22","months":32,"latest":["2026-12-22",25,160.0,5.74729,0.4048,5.7004,8.83886,1.16438,8.61335,"S3B_OL_2_WFR_20261222T071920_20261222T072220_0179_128_163_2340"],"missing_months":["2023-08","2023-12","2024-04","2024-05","2024-10","2024-11","2025-02","2025-03","2025-05","2025-08","2026-01","2026-02","2026-03","2026-05","2026-08","2026-10"],"tail":[["2026-11-26",33,160.0,5.68795,3.28778,3.8254,8.87243,4.76244,7.92383,"S3A_OL_2_WFR_20261126T073148_20261126T073448_0179_146_320_2340"],["2026-12-18",148,160.0,5.19482,0.29217,5.30163,6.94714,1.82564,6.99166,"S3A_OL_2_WFR_20261218T080144_20261218T080444_0180_147_249_2340"],["2026-12-20",68,160.0,4.702,0.7106,4.75516,6.2605,2.61331,6.16915,"S3B_OL_2_WFR_20261220T081142_20261220T081442_0179_128_135_2340"],["2026-12-21",143,160.0,5.31408,0.57209,5.30163,7.39107,1.52504,7.28952,"S3B_OL_2_WFR_20261221T074531_20261221T074831_0179_128_149_2340"],["2026-12-22",25,160.0,5.74729,0.4048,5.7004,8.83886,1.16438,8.61335,"S3B_OL_2_WFR_20261222T071920_20261222T072220_0179_128_163_2340"]]},"aqua":{"n":148,"prior":212,"start":"2023-01-16","end":"2026-12-18","months":44,"latest":["2026-12-18",70,135.0,18.9906,0.4616],"missing_months":["2025-08","2025-09","2025-10","2025-11"],"tail":[["2026-11-24",53,135.0,22.7228,0.1796],["2026-12-02",105,135.0,22.2172,0.3191],["2026-12-18",70,135.0,18.9906,0.4616]]},"glcd":{"n":322,"prior":4210,"start":"2023-01-08","end":"2024-12-25","months":24,"latest":["2024-12-25",1698,1711.5,15.92013,7.63442],"missing_months":["2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10","2026-11","2026-12"],"tail":[]},"olci_examined":212,"aqua_examined":389},"olci_comparison":{"latest_check":"low_coverage","unit":"mg/m\u00b3","product":"Sentinel-3 OLCI CHL_NN","matched_cells":false,"comparison_enters_forecast":false,"screened":{"date":"2026-12-21","valid":143,"total":160.0,"mean":5.31408,"sd":0.57209,"scene":"S3B_OL_2_WFR_20261221T074531_20261221T074831_0179_128_149_2340"},"previous":{"date":"2026-12-20","valid":68,"total":160.0,"mean":4.702,"sd":0.7106,"scene":"S3B_OL_2_WFR_20261220T081142_20261220T081442_0179_128_135_2340"},"elapsed_days":1,"change_per_day":0.61208,"reference":[{"center":"2025-12-21","dates":["2025-12-20"],"median":5.16166},{"center":"2024-12-21","dates":["2024-12-15","2025-01-19"],"median":5.262065},{"center":"2023-12-21","dates":["2023-11-21"],"median":5.43953}],"reference_median":5.262065,"difference":0.052015},"field_since_2023":{},"source_checks":{"olci":{"fit":18,"test":{"n":31,"rho":-0.234,"mae":10.1412,"bias":-9.4895,"start":"2020-03-08","end":"2022-12-30"},"total":49},"aqua":{"fit":83,"test":{"n":125,"rho":0.9839,"mae":0.6854,"bias":0.4881,"start":"2020-01-08","end":"2022-12-26"},"total":208,"shift":-0.6645,"adjusted_mae":0.6757,"median_mae":4.7342,"passed":true},"glcd":{"fit":806,"test":{"n":339,"rho":0.142,"mae":4.5936,"bias":-1.4825,"start":"2020-01-25","end":"2022-12-27"},"total":1145,"shift":-0.094295,"adjusted_mae":4.4729,"median_mae":3.2531,"passed":false}},"field_archive":{"calibration":{"GEISHA":{"n":45,"start":"2002-06-16","end":"2011-12-18","fit":30,"fit_end":"2009-07-06","test_start":"2009-07-19","test":15,"log_shift":0.518568,"raw_mae":3.7782,"adjusted_mae":3.4433,"median_mae":3.5367,"rho":0.3038,"passed":false}}},"weather_grid":[32.740047,35.48077],"era5":{"start":"2026-11-24","end":"2026-12-21","grid":[32.75,35.5],"values":{"t_air_week":14.52,"pressure_week":1020.86,"speed_week":1.688,"rain_week":1.66,"sun_week":9.334,"wind_from_e_week":-0.1757,"wind_from_n_week":-0.4908,"wind_power_proxy_week":5.3079,"t_air_previous3weeks":17.9421,"pressure_previous3weeks":1017.6,"speed_previous3weeks":1.8426,"rain_previous3weeks":5.0211,"sun_previous3weeks":9.0921,"wind_from_e_previous3weeks":0.2273,"wind_from_n_previous3weeks":-0.832,"wind_power_proxy_previous3weeks":7.762}},"gems":{},"aqua_outlook":[{"start":"2027-01-09","end":"2027-01-16","issued":"2026-12-28","input_date":"2026-12-18","input_mean":18.9906,"value":16.46,"interval80":[12.63,20.29],"source":"MYD11A2 + NASA POWER","unit":"\u00b0C","lead":14,"history":119,"season_checked":false},{"start":"2027-01-25","end":"2027-02-01","issued":"2026-12-28","input_date":"2026-12-18","input_mean":18.9906,"value":14.26,"interval80":[10.27,18.25],"source":"MYD11A2 + NASA POWER","unit":"\u00b0C","lead":30,"history":113,"season_checked":false}],"temperature_layers":[],"water_exchange":{"discharge_m3s":16.205,"lake_type":1,"period":"1971\u20132000","records":[],"residence_days":2714.3,"status":"estimated","volume_mcm":3800.27,"volume_source":3},"surveys":{},"optical_history":{"name":"Tiberias","country":"Israel","area_km2":162.06,"bounds":[35.51797,32.70653,35.64888,32.89305],"grid":[200,118],"cells":15067,"geometry_sha256":"c7ea38fda1844f066e2f7481460e3b0342bdbb35ba5ec44783734463a679f60d","grid_sha256":"dadbe96a2229d5fbe50e271d3711a0fb3b4d820f0aa6c846e0e31d09ccc4ba4f","raster_to_polygon_area":1.00188,"hydrolakes":1414,"polygon":"research/p1414","grid_validation":"reconstructed","reflectance_m":null,"days":[{"date":"2023-12-26","scenes":["S2A_T36SYB_20231226T082343_L2A"],"cells":15059,"coverage":0.9994691,"ndci_median":-0.135531,"change_per_day":null,"change_days":null,"season_delta_median":null,"sd":0.07581,"recent_fraction":null,"support":{"change":[0,0.0],"season":[0,0.0],"recent":[0,0.0]},"recent_dates":[],"season_dates":{},"gaps":{"change":"no_previous_45d","season":"under_two_prior_seasons","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_2023","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2023-12-31","scenes":["S2B_T36SYB_20231231T082248_L2A"],"cells":15060,"coverage":0.9995355,"ndci_median":-0.057895,"change_per_day":0.015123,"change_days":5,"season_delta_median":null,"sd":0.04226,"recent_fraction":null,"support":{"change":[15059,0.9994691],"season":[0,0.0],"recent":[0,0.0]},"recent_dates":["2023-12-26"],"season_dates":{},"gaps":{"season":"under_two_prior_seasons","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_2023","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2024-12-25","scenes":["S2B_T36SYB_20241225T082250_L2A"],"cells":15060,"coverage":0.9995355,"ndci_median":-0.090024,"change_per_day":null,"change_days":null,"season_delta_median":null,"sd":0.0478,"recent_fraction":null,"support":{"change":[0,0.0],"season":[0,0.0],"recent":[0,0.0]},"recent_dates":[],"season_dates":{"2023-12-25":["2023-12-26","2023-12-31"]},"gaps":{"change":"no_previous_45d","season":"under_two_prior_seasons","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_2024","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2024-12-30","scenes":["S2A_T36SYB_20241230T082343_L2A"],"cells":1532,"coverage":0.1017411,"ndci_median":0.0,"change_per_day":0.022721,"change_days":5,"season_delta_median":null,"sd":0.06846,"recent_fraction":null,"support":{"change":[1532,0.1017411],"season":[0,0.0],"recent":[0,0.0]},"recent_dates":["2024-12-25"],"season_dates":{"2023-12-30":["2023-12-26","2023-12-31"]},"gaps":{"season":"under_two_prior_seasons","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_2024","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2025-12-27","scenes":["S2A_T36SYB_20251227T082624_L2A"],"cells":1875,"coverage":0.124491,"ndci_median":-0.027205,"change_per_day":null,"change_days":null,"season_delta_median":0.07141,"sd":0.04772,"recent_fraction":null,"support":{"change":[0,0.0],"season":[1875,0.124491],"recent":[0,0.0]},"recent_dates":[],"season_dates":{"2023-12-27":["2023-12-26","2023-12-31"],"2024-12-27":["2024-12-25","2024-12-30"]},"gaps":{"change":"no_previous_45d","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_2025","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2025-12-30","scenes":["S2B_T36SYB_20251230T082845_L2A"],"cells":2053,"coverage":0.1362181,"ndci_median":-0.064884,"change_per_day":null,"change_days":3,"season_delta_median":0.02338,"sd":0.09812,"recent_fraction":null,"support":{"change":[103,0.0068379],"season":[2053,0.1362181],"recent":[0,0.0]},"recent_dates":["2025-12-27"],"season_dates":{"2023-12-30":["2023-12-26","2023-12-31"],"2024-12-30":["2024-12-25","2024-12-30"]},"gaps":{"change":"low_common_area","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_2025","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2026-12-05","scenes":["S2B_T36SYB_20261205T082518_L2A"],"cells":11737,"coverage":0.77884,"ndci_median":-0.122195,"change_per_day":null,"change_days":null,"season_delta_median":-0.03558,"sd":0.0729,"recent_fraction":null,"support":{"change":[0,0.0],"season":[11737,0.77884],"recent":[0,0.0]},"recent_dates":[],"season_dates":{"2023-12-05":["2023-12-26","2023-12-31"],"2024-12-05":["2024-12-25","2024-12-30"],"2025-12-05":["2025-12-27","2025-12-30"]},"gaps":{"change":"no_previous_45d","recent":"under_two_prior_dates_45d"},"source":"research/frame1414_s2","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2026-12-10","scenes":["S2C_T36SYB_20261210T082709_L2A"],"cells":12200,"coverage":0.8097545,"ndci_median":-0.131579,"change_per_day":0.002243,"change_days":5,"season_delta_median":-0.04904,"sd":0.09188,"recent_fraction":null,"support":{"change":[8980,0.5958963],"season":[12200,0.8097545],"recent":[0,0.0]},"recent_dates":["2026-12-05"],"season_dates":{"2023-12-10":["2023-12-26","2023-12-31"],"2024-12-10":["2024-12-25","2024-12-30"],"2025-12-10":["2025-12-27","2025-12-30"]},"gaps":{"recent":"under_two_prior_dates_45d"},"source":"research/frame1414_s2","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2026-12-12","scenes":["S2A_T36SYB_20261212T082742_L2A"],"cells":15024,"coverage":0.9971466,"ndci_median":-0.054217,"change_per_day":0.038081,"change_days":2,"season_delta_median":0.0331,"sd":0.03997,"recent_fraction":0.63674,"support":{"change":[12193,0.80929],"season":[15024,0.9971466],"recent":[8978,0.5957637]},"recent_dates":["2026-12-10","2026-12-05"],"season_dates":{"2023-12-12":["2023-12-26","2023-12-31"],"2024-12-12":["2024-12-25","2024-12-30"],"2025-12-12":["2025-12-27","2025-12-30"]},"gaps":{},"source":"research/frame1414_s2","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2026-12-20","scenes":["S2C_T36SYB_20261220T082817_L2A"],"cells":15021,"coverage":0.9969475,"ndci_median":-0.103774,"change_per_day":-0.006362,"change_days":8,"season_delta_median":-0.01776,"sd":0.06679,"recent_fraction":0.18855,"support":{"change":[15018,0.9967483],"season":[15021,0.9969475],"recent":[14943,0.9917692]},"recent_dates":["2026-12-12","2026-12-10","2026-12-05"],"season_dates":{"2023-12-20":["2023-12-26","2023-12-31"],"2024-12-20":["2024-12-25","2024-12-30"],"2025-12-20":["2025-12-27","2025-12-30"]},"gaps":{},"source":"research/frame1414_s2","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2026-12-22","scenes":["S2A_T36SYB_20261222T082250_L2A"],"cells":15028,"coverage":0.9974122,"ndci_median":-0.054393,"change_per_day":0.025455,"change_days":2,"season_delta_median":0.03361,"sd":0.04821,"recent_fraction":0.47615,"support":{"change":[15021,0.9969475],"season":[15028,0.9974122],"recent":[15025,0.9972129]},"recent_dates":["2026-12-20","2026-12-12","2026-12-10","2026-12-05"],"season_dates":{"2023-12-22":["2023-12-26","2023-12-31"],"2024-12-22":["2024-12-25","2024-12-30"],"2025-12-22":["2025-12-27","2025-12-30"]},"gaps":{},"source":"research/frame1414_s2","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null},{"date":"2026-12-25","scenes":["S2B_T36SYB_20261225T082713_L2A"],"cells":15019,"coverage":0.996815,"ndci_median":-0.051672,"change_per_day":0.001224,"change_days":3,"season_delta_median":0.03671,"sd":0.03898,"recent_fraction":0.38736,"support":{"change":[15018,0.9967486],"season":[15019,0.996815],"recent":[15018,0.9967486]},"recent_dates":["2026-12-22","2026-12-20","2026-12-12","2026-12-10","2026-12-05"],"season_dates":{"2023-12-25":["2023-12-26","2023-12-31"],"2024-12-25":["2024-12-25","2024-12-30"],"2025-12-25":["2025-12-27","2025-12-30"]},"gaps":{},"source":"research/frame1414_s2","max_tile_degraded_pct":null,"catalog_created":null,"comparisons_created":null}],"gaps":[]},"power_history":{"start":"2016-01-01","sources":["GEOSIT","MERRA2","POWER","SYN1DEG"],"through":{"T2M":"2026-12-25","PRECTOTCORR":"2026-12-25","RH2M":"2026-12-25","WS10M":"2026-12-25","WD10M":"2026-12-25","PS":"2026-12-25","ALLSKY_SFC_SW_DWN":"2026-09-30"},"latest_seven":{"T2M":11.966,"PRECTOTCORR":0.0,"RH2M":42.374,"WS10M":4.047,"WD10M":91.657,"PS":96.949,"ALLSKY_SFC_SW_DWN":125.24},"complete_days":1455,"complete_range":["2023-01-01","2026-12-25"]},"glcd_outlook":{"product":"GLCD250-MOD","source_doi":"10.5281/zenodo.22912781","first":"2000-02-26","days":4532,"end":"2024-12-25","windows":[{"lead":14,"mode":"season","product":"GLCD250-MOD","reference_start":2002,"p80":12.46593,"ref_days":261,"season_baseline":0.10332,"rolling_baseline":0.07199,"season_model":0.07165,"spatial_holdout":true,"probability":0.07199,"method":"rolling seasonal frequency","validation":{"n":24951,"lakes":450,"positives":5066,"rate":0.20303794741630554,"mean_p":0.18240352671858867,"auc":null,"ap":null,"brier":0.13282984495162964,"season_brier":0.13282984495162964,"skill":0.0,"macro_brier_gain":0.00023532640766802624,"seasonal_model_brier":0.1329345906147546},"benchmark":{"n":24951,"lakes":450,"positives":5066,"rate":0.20303794741630554,"mean_p":0.18240352671858867,"auc":null,"ap":null,"brier":0.13282984495162964,"season_brier":0.13282984495162964,"skill":0.0,"macro_brier_gain":0.00023532640766802624,"seasonal_model_brier":0.1329345906147546},"power_trial":{"probability":0.07095,"enabled":false},"archive_update":{"since_2023_days":22,"latest":"2024-12-25","season_before_2023":0.05723,"season":0.07199,"p80":12.46593,"last_archive_day":"2024-12-25"},"primary":false},{"lead":30,"mode":"season","product":"GLCD250-MOD","reference_start":2002,"p80":12.46593,"ref_days":264,"season_baseline":0.14964,"rolling_baseline":0.08108,"season_model":0.10232,"spatial_holdout":true,"probability":0.08108,"method":"rolling seasonal frequency","validation":{"n":24660,"lakes":450,"positives":5061,"rate":0.20523114502429962,"mean_p":0.18143318342114773,"auc":null,"ap":null,"brier":0.13449901342391968,"season_brier":0.13449901342391968,"skill":0.0,"macro_brier_gain":-9.747635330107276e-05,"seasonal_model_brier":0.13496490734040376},"benchmark":{"n":24660,"lakes":450,"positives":5061,"rate":0.20523114502429962,"mean_p":0.18143318342114773,"auc":null,"ap":null,"brier":0.13449901342391968,"season_brier":0.13449901342391968,"skill":0.0,"macro_brier_gain":-9.747635330107276e-05,"seasonal_model_brier":0.13496490734040376},"power_trial":{"probability":0.11496,"enabled":false},"archive_update":{"since_2023_days":27,"latest":"2024-02-26","season_before_2023":0.07289,"season":0.08108,"p80":12.46593,"last_archive_day":"2024-12-25"},"primary":false}]},"products":["Lakes_cci"],"station_ndci":{"site":{"site_id":"kinneret-tal-a","lat":"32.82058","lon":"35.58735","reservoir_id":"kinneret"},"days":599,"last":"2026-12-25","last_ndci":-0.0336,"issued":"2026-12-28","weekly":[{"lead":14,"n_train":202,"n_test":131,"mae":0.03540873731529359,"baseline_mae":0.03372507633587786,"p10_p90_residual":[-0.049190677607328634,0.0480555544417733],"intercept":-0.0376725,"coeff":[0.009055621825489895,0.006655785516442889,-0.008366811008299646,-0.002816549022999231,-0.004959670980028068,0.002146743380850059,0.0015480202558972869,0.003330061657063761,0.009430590379703186,0.0017922013735107137,-0.001289269414367189],"center":[-0.021042673267326728,-0.07140586946100505,-0.1048755063369454,0.037498601497627786,0.0032115131995236607,-0.03773306930693068,-0.02830537128712871,0.03958421385529486,0.00011282165252239495,5.707920792079208,6.623762376237623],"scale":[0.02051675390683048,0.7023499449752639,0.7004333549812798,0.71739632861863,0.695647934484968,0.0576439184059621,0.03398911554061731,0.02167471705559686,0.0028974281624199335,3.5667380657078946,1.8447221215975014],"ndci":-0.07054391317719526,"baseline":-0.06081},{"lead":30,"n_train":204,"n_test":131,"mae":0.034921824013442106,"baseline_mae":0.035470954198473285,"p10_p90_residual":[-0.06078729112335646,0.0475414446314548],"intercept":-0.03837549019607842,"coeff":[0.010276977088623077,0.004566104417842457,-0.010661629325917717,-0.002622933027268393,-0.004596327626851418,-0.00015984655606199498,-0.002849771436454464,0.0028648456740983054,0.004137803430575453,0.000630098532224519,-0.0032807578340768636],"center":[-0.020754264705882333,-0.08769069667569795,-0.1055543728264455,0.020301654957667028,0.004708717944415892,-0.03878774509803921,-0.027409142156862732,0.03921879510010467,-0.0001096799253034548,5.794117647058823,6.607843137254902],"scale":[0.02035212211194062,0.6999685583969634,0.7008656314511532,0.711082033665526,0.7028001224952932,0.054716847298147124,0.03266203773037407,0.021761700108801192,0.0022574496349933833,3.6977423830301133,1.8505794680453311],"ndci":-0.06875475916541886,"baseline":-0.04653}]},"spatial":{"sensor":"Sentinel-2 L2A","grid":[200,118],"area_km2":162.06,"optical":[{"date":"2026-12-25","p10_p50_p90":[-0.09756,-0.05167,-0.00746],"sd":0.03898,"aux_median":-0.2975,"coverage":0.9968,"scenes":["S2B_T36SYB_20261225T082713_L2A"]},{"date":"2026-12-22","p10_p50_p90":[-0.11129,-0.05439,0.0],"sd":0.04821,"aux_median":-0.35244,"coverage":0.9974,"scenes":["S2A_T36SYB_20261222T082250_L2A"]},{"date":"2026-12-20","p10_p50_p90":[-0.18343,-0.10377,-0.04215],"sd":0.06679,"aux_median":-0.44382,"coverage":0.9969,"scenes":["S2C_T36SYB_20261220T082817_L2A"]},{"date":"2026-12-12","p10_p50_p90":[-0.10032,-0.05422,-0.01217],"sd":0.03997,"aux_median":-0.29958,"coverage":0.9971,"scenes":["S2A_T36SYB_20261212T082742_L2A"]},{"date":"2026-12-10","p10_p50_p90":[-0.2268,-0.13158,-0.03669],"sd":0.09188,"aux_median":-0.38043,"coverage":0.8098,"scenes":["S2C_T36SYB_20261210T082709_L2A"]},{"date":"2026-12-05","p10_p50_p90":[-0.21918,-0.12219,-0.07278],"sd":0.0729,"aux_median":-0.34884,"coverage":0.7788,"scenes":["S2B_T36SYB_20261205T082518_L2A"]}],"thermal":[{"date":"2026-11-13","p10_p50_p90":[23.29313,23.48796,23.65544],"sd":0.23526,"aux_median":1.97,"coverage":0.2936,"scenes":["LC08_L2SP_174037_20261113_02_T1"]}],"seasonal":[{"date":"2023-12-31","p10_p50_p90":[-0.11401,-0.05789,-0.01081],"sd":0.04226,"aux_median":-0.34404,"coverage":0.9995,"scenes":["S2B_T36SYB_20231231T082248_L2A"]},{"date":"2023-12-26","p10_p50_p90":[-0.22581,-0.13553,-0.04444],"sd":0.07581,"aux_median":-0.45786,"coverage":0.9995,"scenes":["S2A_T36SYB_20231226T082343_L2A"]},{"date":"2024-12-30","p10_p50_p90":[-0.09091,0.0,0.07628],"sd":0.06846,"aux_median":-0.1577,"coverage":0.1017,"scenes":["S2A_T36SYB_20241230T082343_L2A"]},{"date":"2024-12-25","p10_p50_p90":[-0.15152,-0.09002,-0.03529],"sd":0.0478,"aux_median":-0.31579,"coverage":0.9995,"scenes":["S2B_T36SYB_20241225T082250_L2A"]},{"date":"2025-12-30","p10_p50_p90":[-0.18606,-0.06488,0.04414],"sd":0.09812,"aux_median":-0.21219,"coverage":0.1362,"scenes":["S2B_T36SYB_20251230T082845_L2A"]},{"date":"2025-12-27","p10_p50_p90":[-0.06974,-0.02721,0.02649],"sd":0.04772,"aux_median":-0.14463,"coverage":0.1245,"scenes":["S2A_T36SYB_20251227T082624_L2A"]}],"change_per_day":0.001224,"change_days":3,"recent":{"n":15018,"delta_median":0.03732,"threshold":0.05,"coverage":0.99675,"fraction":0.38736,"anomaly_km2":62.571,"whole_lake_bounds":[0.3861,0.38935],"sensitivity":{"0.03":0.56754,"0.05":0.38736,"0.1":0.08238},"map":"00000000000000000000000000000000000000000000000000000000000000000000000000000111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022122110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002333222221100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003333222333323222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222232232323332222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000032223223222232332210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222222332222323222000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222322232323222233222200000000000000000000000000000000000000000000000000000000000000000000000000000000000000002222222223233332232333322333322100000000000000000000000000000000000000000000000000000000000000000000000000000000000000222222222232322333323233323233233200000000000000000000000000000000000000000000000000000000000000000000000000000000000222222323222223332332332322322323222000000000000000000000000000000000000000000000000000000000000000000000000000000002222222222322223232233333322323322222320000000000000000000000000000000000000000000000000000000000000000000000000000000222232222222222332223332222222222322222200000000000000000000000000000000000000000000000000000000000000000000000000002322232322222222233222222332223322223332232000000000000000000000000000000000000000000000000000000000000000000000001322232222223222332222232223333332332232223323321000000000000000000000000000000000000000000000000000000000000000022222223233232223323222222232322222332333333332222322320000000000000000000000000000000000000000000000000000000000000022222222223333322322222222223232333323333322323333223233210000000000000000000000000000000000000000000000000000000000002322232222222232333222222323233233333232233333323332322222100000000000000000000000000000000000000000000000000000000002322222323332223322222323333222233323332333233223332233333332000000000000000000000000000000000000000000000000000000000222322222322223322222322232332222232233232332233233333233233200000000000000000000000000000000000000000000000000000221322222232222322322223322233223232323322323332322322333333233222000000000000000000000000000000000000000000000000002222222222222223223333322222232333323323323332333222233323333322333210000000000000000000000000000000000000000000000022222222232222222222222222222323222232222323323223232332322333332332322100000000000000000000000000000000000000003222222232222222222222222222222222322232232232322232333233322333233332223333310000000000000000000000000000000000002222222222322222222222222222232222223233222323223332232232333332333323223223333232000000000000000000000000000000000002222232222322232322222222222222222322232222333332233333233232333333322332332333233300000000000000000000000000000000002222232222232322222232222232322222222322333332333233322233233323223222333333333322332000000000000000000000000000000002222222222222222222222222222222322223233322233332333323232333322333322333232333333232320000000000000000000000000000003222222222222223222332223222222232232222222223333323333232233332232232323233323322233223200000000000000000000000000001222222223232222222223222222323322222222222222333223333222333323322322333232223322233333332000000000000000000000000000222233222322222222222222322222222222233222233233223222332322223322332233323233223223332322200000000000000000000000000032222222222222222222222222222222232222222232232232232233232333332222232223233233323333233220000000000000000000000000022222233222222222222232222223222222322232222222222233233322333233323223323233233333323333322300000000000000000000000022222222222222222332222222222222222222223223232323233232233333223233322233222333332223333332330000000000000000000000032222223222222222332233222222322222223232232223222323323322332323322323322333332232322323333233000000000000000000000022222223222222222222222222222222232222322222222222233233222322222233323232233232322332333332332310000000000000000000002222232223222222222222222223322232322222223222222332222222232332222322332222323223233233223322323000000000000000000000322322222232222232222222222222222222332332322323232233222222233233333323233223333333333233232323320000000000000000000122222322323222222222323232322222222222222222222333233233332232333333332333223232222322322232322323100000000000000000022332232332222222222222232232222322222222232323222322223322222222332333333322332223333232232233323320000000000000000022232222223232222222222232222322223222222322233233323223322232232332323322232222323332223223332223323100000000000000002222323222322322223222232222222222232322223222232322322233332332332233233222322233333323322323223222230000000000000000222222222322222222222222232222232222222222232323232332222233232332222322333322232233333322322222333322100000000000000222222322232222222223233222222222222222222322332333332223223233232222233322233222333222323232233333232230000000000000022232223223222222323223222222232222222222222222222233223323232222222222332232323223332323232233332223322000000000000022222322222223222222322232222223332222222222232223323322223332223333222223322322222232222222222332222223300000000000012322322222222222223322222322222222222222222222222223233323332223223322223233323232232223223322223332222220000000000022232222222222222223233222222223223232222233222323323332333333333332333222323323322233222332323322222322333000000000003222222222222222222222222223222222323222223222232223232323223322323323222332333322223222323223233322233233220000000002322223222232222222232222222222232232222223322222233233323323333233333232232322323232222322332322332232323222000000002222232222223222322222222222222222323223222232222233232333233333232332232222322333233332222222333222333323333200000000322223233222222332322222222222222222322222332222323223333223222322322332332323223223232322333232322333223332230000000002232232222222222223222222232222222222232222223232223223223323223233222332323333232233333222232223223333333322000000002222222222222322222232323223222322222322222232233222333223222332232232232223332323323232222322332232332223333300000002222322222222222222222222222232332223222322322322322222332223222233232233333323232232333223233322223333332322320000001232322222222322223222222222222222222222322222322232222323232233323323332332323333323323333222332232322332223330000001322222223222223322222222222222222222232232232222222333223322322233222332323322233322223333222233233223333233322000000222323222222222222322222322223222232232222232223222232233333233332333332332223322223322333333323332333322232333000000222222222222222223322222332222322322222223222222222322232322333222223233223232332332322233322232332232223332333000000022222322222222232222223222222222222222222222222222323333222233332223333222233222332223323332232333322222333333000000022222223222222222332222222322222322322332223322222223333323222223333332223322232323222233333232323332232232333000000002222232232222222233222222222222222322323222222222222232333223232232332333233232323323323222322332322322333323000000002223222222222222222222222222322232322332332222222222222333323223322323333223232323223233233223323222223323230000000000232222232223233222222223322222322232232222322233222232323323222232333223323333222223233333223322332223222233000000000022222322222222222222232222222222222322222232232222222233333322222323222323223332222333233222232223222222232310000000012233333333222322222222223222222322222222232223332223322223322332332232323332333332233323323333333322322332223000000001222222232223222222222223222223332222222232232222223233232233222232232332232333223333233223222332232232222322300000000222222232232222222222222222222223222222332322222222223223332233232223222322223323333233232232333332223222322330000000022222222222222223222222223222222222223322222223222222222322322233322222223223333332333233333333223233322333322100000012222222222322222222323222222222223222222222322223233322223232332232222233222323233232322333232333322232323333330000002232222222222222222222222222222222222222232322322222323232223233233232233322223322232332233333232233233332223333200000232223222223232222222223222232222222322232222232222222223232222232222222322232223222233232233323333233333223232220000022232222223222232222222222222222222322222322322222232222223333233223322233332323222223223333223223223323332233223100002323332332222222322322222222222322222222223232222322223322332322323232223332222322322322333323323332323322333232230000222322323232322222222322223222222223332332322233222223223222323332322233332223323222333233322333222332323222333332000022323232332222222222222222222222222322223232232323322222222332233332222333322333222232332222332233222322333232233200000233322222222222222233222222222222222232323222233332232223232322322223233233232322323232333233322223323222233333221000022233323222222222222232222222222222322233323222322222232223222222232332233233332233332333232332332322233223332222000002232332233223222222222233222222233322222222323233222222232323323333233322233323223233232323332232232233323333323200000022233222222322222222222222223223322233222232222222233332222333332232322323233232233223332322333223222232232222230000002222222222223222232222222222222222222232333322322222322232233332323233332332323333323222233233322333233232223232000000033222223222222233223222222222232232222223232222222333322222323223222323322223323333332332323332323333232323333200000002223222322222222222222322222222333222222322222223223332222222233222232332233223232332232323233222233322233222330000000023222222222222232222222222222222332233222222223223232323333322322332222222323333233332322323323223333222322332000000002223222222323222222322222322233332333323232222232233222323223333232322232232322232332233333323322332322323332200000000222322332322223222222222222222233222333233222222232332323222322222233332233332332332223232332332222332222322330000000002222323222222323322223222222222222223332232223222323233332223322232222222233323333232333333332233232322232332000000000022232222223222232223222222232233222333333222223232322222233232332222333323222233322323232233322323233223332200000000000222222222222223222223323222223332222233333332222223232233233223223322322323332333333322233322233223233233300000000000002223222222332322222222222222322223223223222233332222222322333322232333332332323223323333333323222333333330000000000000332232232232232222222222222223222222222222222232233232322323333323323333333333333322233233223223233333230000000000000002322222322222222222232222222232232222223222222222232222232332223333223332223233233222233222332223233322000000000000000232322222223222232222222232323223223222222332223223222223233233323222333323322333332332322333232232333300000000000000022222322232332222323323222223223222222223233333233222322222322232232222233333332323332333332332233233320000000000000000023222233222222233323223232222222222223323232222223223233232233322222223223332232332332332332233222232000000000000000000022222223222322222222222222222222222223233332323322232332232222222232233332232333323333222332323333000000000000000000000232223223232322222232232332222232232232222233222323232233333222222323232233223332332233223332333200000000000000000000002222222323222222222232222233223223222333222333232222232233323322232323333322323332233323333332330000000000000000000000002232323232222322322222232322222222232223223323323322232322222232223333232332333223323332232230000000000000000000000000022333322222323222223222233322222232322323223233322232222223332223332332322232323323223223333000000000000000000000000002322222232323222222233222223332233233223322232223332232323333333333222323322222332323223233000000000000000000000000000003322232222222222222222222223232232232233333223332323233232333233323223223322223233222323300000000000000000000000000000022222222323222232222232232333233233222323332223223322232323222233222233223322222333332232000000000000000000000000000003232222222222222222322222232222232333233332322223323333232222222233223232322222222222232200000000000000000000000000000223222222322223232222222222333232233332323222223323222222232332233232322223322222232232320000000000000000000000000000022222222322322222232223222222233223233232333333223333323323333223323222222222222332222222100000000000000000000000000000322222222222223232332222322322232232233333323322233332332322232232232223222222233222333210000000000000000000000000000022222223222223232322222223323322233233333233333233222332222223323233322223222332333323321000000000000000000000000000000222222222222222232232222323222223323332332233332232223222332232333323223223223332222322000000000000000000000000000000022222222223222323233222223323233233323233322233222332323222222222333232222223322232333200000000000000000000000000000000222222222222232222222322333323333322232232223232222323333222322222222323222322222222200000000000000000000000000000000222222222222222322223232233233332333332333222323332233223233323223222222222222322233200000000000000000000000000000000023222223222222322332323233333333332333232232322222322333322232222333232232222323222200000000000000000000000000000000000233222222222222232233322323222323232233332332223332332333323323233323232223222232200000000000000000000000000000000000022233232222222232332333323323333332333332233332222232333232333222232322222222232330000000000000000000000000000000000002222222233232222222333333323222222333333322332322232333333322223322222222222223222000000000000000000000000000000000000222223322222222223232233332223322323232232333323322333333322223233222222222222322200000000000000000000000000000000000032322222222223223223223333222222233333322333333323333223332222232222322232222222220000000000000000000000000000000000002322222223222222322332223322323222232232332233233333333322232232233222222222222222000000000000000000000000000000000000032323322322222323223232232232322323333233233323333333233222322222222222222223223200000000000000000000000000000000000002222333222322222332232232333332323332233232333323332332323222223222223222222322220000000000000000000000000000000000000232222222223232223222232323322233233323323233333333332333332222222222222222222222000000000000000000000000000000000000032222222222322222222232232333333233233233322332322333322333222332222222222222223200000000000000000000000000000000000002222322332222232222223222223223322233323232232323223322323333222233222222332223332000000000000000000000000000000000000223222322222322322323322233232333333223232232332232333233322322222222222222222222220000000000000000000000000000000000023322222222222223223332223232332233233333322332333332322323222232232332232322222232000000000000000000000000000000000000222222233222223322223322233223222232222333222333232232222222222333222322332223223220000000000000000000000000000000000032322222322222233232222232322332322232332323333233333222222222222222222222222323232000000000000000000000000000000000002233222333222232322332232222232323332222333323232333232322322223232322222232222332300000000000000000000000000000000000032223332233223223323323333222222333222323223333223322323322223322332322233222223220000000000000000000000000000000000002232323332322333323232332233232322222323323332332222323223222232232222232222232222000000000000000000000000000000000000223322233323232333332332222233232223223223333232332223223222222222223222322222322200000000000000000000000000000000000002333322233223323332232323333323322322223222222223322323222222222222222222222222200000000000000000000000000000000000000002222233223232323323333232323322233322332323232223332222222232222222222222222320000000000000000000000000000000000000000222322332322232333333323333332233332223233322322233222222222322222222222223222000000000000000000000000000000000000000002222222232233322222223333333332332222222233333323222222232322222222222322222200000000000000000000000000000000000000000022322222323322332223232322223333322223222322332222322222222222222222232223220000000000000000000000000000000000000000000222222222223233323223233322333333232233232223222223332222222222222222222332000000000000000000000000000000000000000000002222222222222223223332332322232323333322332232223223222222222222232222222100000000000000000000000000000000000000000000023222333222222323233322333333333332222322223223333222322222222222222232200000000000000000000000000000000000000000000000222322332323222223323222233332323333233332323222322222222322222222223220000000000000000000000000000000000000000000000002222233223232323322323223323233223222223222333323223323222222222222332000000000000000000000000000000000000000000000000232332323333223332332222232332333332323233333222223322222222232222222200000000000000000000000000000000000000000000000002233322222222332322322332322233333332322333323232332222222222222222320000000000000000000000000000000000000000000000000033333233222322323222232332322223332232323332322222222222222322222322000000000000000000000000000000000000000000000000000332332333222232223223232222222223223223332223323323222222223322222000000000000000000000000000000000000000000000000000023233332223222232322222322232223232323233223322332223232323232232200000000000000000000000000000000000000000000000000002223322323232222222322232223222333233332322322233222222233222232320000000000000000000000000000000000000000000000000000032322332322332223222223222222332323323233232232222222223222332332000000000000000000000000000000000000000000000000000003222233222323232322322222322232333222332322322222233222222222333200000000000000000000000000000000000000000000000000000032223322332322232232323233232322323322222222323222222223323322320000000000000000000000000000000000000000000000000000002223323322222222232222332322223322223323332222222223222222223231000000000000000000000000000000000000000000000000000000233322322323332222222222222222222322222222222322222232222233332000000000000000000000000000000000000000000000000000000002233223323333232322222223222323232232222322222322232233232332100000000000000000000000000000000000000000000000000000000233223323322233333223223233222222323223233222222222332222333200000000000000000000000000000000000000000000000000000000003322232232222332222233323332232222223332233222323332232222320000000000000000000000000000000000000000000000000000000000033233322233222332222323233222332323322322223322222322222330000000000000000000000000000000000000000000000000000000000003232332222232222332223233222223232222222222222222222222222000000000000000000000000000000000000000000000000000000000000232223332323232322233322223322333223333322222222223222232000000000000000000000000000000000000000000000000000000000000022332233233332332222223332223322323333223223223223323222200000000000000000000000000000000000000000000000000000000000000233333323233322233332322323332333223322222232222223233200000000000000000000000000000000000000000000000000000000000000022323223222223223333332232332232223233233232233233232230000000000000000000000000000000000000000000000000000000000000002332232322322333222323332332222222332322232333222322230000000000000000000000000000000000000000000000000000000000000000233333222232232333232322223333333222222223322223332332000000000000000000000000000000000000000000000000000000000000000023332332223222222222233332233322323232232333332233333000000000000000000000000000000000000000000000000000000000000000003222222322232223232233232333322232332323322323333323200000000000000000000000000000000000000000000000000000000000000000033333332323222223322332322223322332222322232232232200000000000000000000000000000000000000000000000000000000000000000002333332322322323332232222322223233222233333333223300000000000000000000000000000000000000000000000000000000000000000000233333323232233223323322322322223232323332233333220000000000000000000000000000000000000000000000000000000000000000000023333322323322222322222322333222322223223233333330000000000000000000000000000000000000000000000000000000000000000000001323333333333333323232332233323222322223233233220000000000000000000000000000000000000000000000000000000000000000000000123223333323322233322223233322223322222222332320000000000000000000000000000000000000000000000000000000000000000000000013333333333323322333322323232233223223332233323000000000000000000000000000000000000000000000000000000000000000000000001332332333333332333333222323322332322232232333000000000000000000000000000000000000000000000000000000000000000000000000033232222333333333323333222323323222332323333000000000000000000000000000000000000000000000000000000000000000000000000003323222233223233322222332322222222323323333200000000000000000000000000000000000000000000000000000000000000000000000000322222322333233333223323232323323232323323310000000000000000000000000000000000000000000000000000000000000000000000000022223222322232333333222233233222233322233230000000000000000000000000000000000000000000000000000000000000000000000000002232223323222222222222223233223222233323330000000000000000000000000000000000000000000000000000000000000000000000000000233333232323323322233332223233223223333333000000000000000000000000000000000000000000000000000000000000000000000000000023323223322332222222332323332222323323323000000000000000000000000000000000000000000000000000000000000000000000000000002223332233332333222232233233323223332233300000000000000000000000000000000000000000000000000000000000000000000000000000233323223323323333223232333323222233333320000000000000000000000000000000000000000000000000000000000000000000000000000022233232333332232232323222232233233333320000000000000000000000000000000000000000000000000000000000000000000000000000000223332322333332223332333232232232333320000000000000000000000000000000000000000000000000000000000000000000000000000000033233333322232232323233223333223333332000000000000000000000000000000000000000000000000000000000000000000000000000000002323333333233222223333222233233333333000000000000000000000000000000000000000000000000000000000000000000000000000000000033332323333332223333223232333223333000000000000000000000000000000000000000000000000000000000000000000000000000000000002323322323333333323333222233333323000000000000000000000000000000000000000000000000000000000000000000000000000000000000033333332332333323333333333333332000000000000000000000000000000000000000000000000000000000000000000000000000000000000002333333333323333333333333333332000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023333333333233323333333333332000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333333332322333332000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023333333333333333233133332000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000333333333333323223323320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000023233333333333333332200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000223333333333332322200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002233333333333232200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000022222223222220000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002212110000000000000000000000000000000000000000000000000000"},"season":{"n":15019,"delta_median":0.03671,"threshold":0.05,"coverage":0.99681,"fraction":0.38257,"anomaly_km2":61.801,"whole_lake_bounds":[0.38135,0.38453],"sensitivity":{"0.03":0.55954,"0.05":0.38257,"0.1":0.08868}},"retrieved":"2026-12-27"},"evidence":{"icesat2_points":[],"icesat2_count":0,"nla_visits":[],"nla_count":0,"gauge":{"date":"2026-12-27","level":-213.605,"changes":{"7":0.01,"14":0.04,"30":0.14},"n":11430},"field":{"dates":1013,"chl_dates":429,"secchi":817,"comparison":{"n":45,"from_date":"2002-06-16","to_date":"2011-12-18","spearman":0.6470453791669029,"mae":5.053999999933333,"bias_sat_minus_lab":-4.655259259177778}},"station":"GEISHA \u00b7 Station A"}}},"issued":"2026-12-28"}};
+const taxonReference={panel:()=>'<details id="taxon-ref"></details>',connect:()=>{}};
+</script><script>'use strict';
+const lakeOutlook=(()=>{
+// AlgaDoc station A retrospective. No network, risk or monitoring state.
+const mountKinneretStudy = (() => {
+  const data = {"rows":[["2017-01-05","2017-01-12",0.003233333,0.019,0.006],["2017-01-19","2017-01-26",0.006552083,0.014,0.006],["2017-01-26","2017-02-02",0.020710417,0.032,0.009],["2017-02-09","2017-02-16",0.022014583,0.001,0.009],["2017-02-16","2017-02-23",0.0328375,0.061,0.009],["2017-03-02","2017-03-09",0.010070833,0.078,0.011],["2017-03-09","2017-03-16",0.039920833,0.026,0.011],["2017-03-16","2017-03-23",0.01909375,0.054,0.011],["2017-04-06","2017-04-13",0.038735417,0.015,0.006],["2017-04-13","2017-04-20",0.024629167,0.013,0.006],["2017-04-20","2017-04-27",0.024341667,0.051,0.006],["2017-05-04","2017-05-11",0.009791667,0.012,0.005],["2017-05-18","2017-05-25",0.0178875,0.043,0.005],["2017-05-25","2017-06-01",0.01281875,0.019,0.0085],["2017-06-01","2017-06-08",0.006914583,0.003,0.0085],["2017-06-08","2017-06-15",0.018629167,0.001,0.0085],["2017-06-15","2017-06-22",0.012716667,0.012,0.0085],["2017-06-22","2017-06-29",0.010585417,0.008,0.0085],["2017-07-06","2017-07-13",0.010266667,0.0,0.0075],["2017-07-13","2017-07-20",0.008310417,0.018,0.0075],["2017-07-20","2017-07-27",0.0062875,0.0,0.0075],["2017-08-10","2017-08-17",0.002795833,0.006,0.003],["2017-08-31","2017-09-07",0.00471875,0.001,0.006],["2017-10-05","2017-10-12",0.003689583,0.0,0.007],["2017-10-19","2017-10-26",0.005214583,0.0,0.007],["2017-10-26","2017-11-02",0.003366667,0.024,0.0055],["2017-11-09","2017-11-16",0.002247917,0.001,0.0055],["2017-11-16","2017-11-23",0.015808333,0.001,0.0055],["2017-11-23","2017-11-30",0.010889583,0.02,0.0055],["2017-11-30","2017-12-07",0.007691667,0.005,0.003],["2017-12-14","2017-12-21",0.015091667,0.001,0.003],["2017-12-28","2018-01-04",0.01261875,0.0,0.006],["2018-01-04","2018-01-11",0.006125,0.001,0.006],["2018-01-11","2018-01-18",0.006029167,0.006,0.006],["2018-01-18","2018-01-25",0.0054,0.001,0.006],["2018-02-01","2018-02-08",0.008364583,0.001,0.009],["2018-02-08","2018-02-15",0.004745833,0.022,0.009],["2018-02-15","2018-02-22",0.0050625,0.03,0.009],["2018-02-22","2018-03-01",0.011975,0.001,0.011],["2018-03-08","2018-03-15",0.020197917,0.042,0.011],["2018-03-15","2018-03-22",0.005910417,0.007,0.011],["2018-03-22","2018-03-29",0.011489583,0.059,0.011],["2018-03-29","2018-04-05",0.036195833,0.0,0.006],["2018-04-05","2018-04-12",0.0086875,0.003,0.006],["2018-04-12","2018-04-19",0.028454167,0.014,0.006],["2018-04-19","2018-04-26",0.00611875,0.002,0.006],["2018-05-03","2018-05-10",0.015210417,0.002,0.005],["2018-05-10","2018-05-17",0.0095,0.003,0.005],["2018-05-24","2018-05-31",0.00708125,0.007,0.005],["2018-06-07","2018-06-14",0.0042,0.0,0.0085],["2018-06-14","2018-06-21",0.00686875,0.0,0.0085],["2018-06-21","2018-06-28",0.004658333,0.005,0.0085],["2018-06-28","2018-07-05",0.00383125,0.0,0.0075],["2018-07-05","2018-07-12",0.002954167,0.001,0.0075],["2018-07-19","2018-07-26",0.003152083,0.0,0.0075],["2018-07-26","2018-08-02",0.0064125,0.016,0.003],["2018-08-16","2018-08-23",0.015477083,0.0,0.003],["2018-09-27","2018-10-04",0.003458333,0.0,0.007],["2018-10-04","2018-10-11",0.00676875,0.0,0.007],["2018-10-25","2018-11-01",0.006091667,0.009,0.0055],["2018-11-08","2018-11-15",0.0029625,0.0,0.0055],["2018-11-22","2018-11-29",0.00578125,0.065,0.0055],["2018-11-29","2018-12-06",0.004254167,0.0,0.003],["2018-12-06","2018-12-13",0.004727083,0.0,0.003],["2018-12-20","2018-12-27",0.004766667,0.0,0.003],["2018-12-27","2019-01-03",0.011933333,0.005,0.006],["2019-01-03","2019-01-10",0.0052125,0.007,0.006],["2019-01-17","2019-01-24",0.011185417,0.001,0.006],["2019-01-31","2019-02-07",0.00921875,0.004,0.009],["2019-02-14","2019-02-21",0.006647917,0.036,0.009],["2019-03-14","2019-03-21",0.01151875,0.028,0.011],["2019-03-28","2019-04-04",0.010804167,0.001,0.006],["2019-04-18","2019-04-25",0.007760417,0.017,0.006],["2019-05-16","2019-05-23",0.009770833,0.012,0.005],["2019-06-13","2019-06-20",0.0060125,0.023,0.0085],["2019-06-27","2019-07-04",0.006485417,0.027,0.0075],["2019-07-11","2019-07-18",0.006597917,0.003,0.0075],["2019-08-01","2019-08-08",0.006204167,0.005,0.003],["2019-08-08","2019-08-15",0.003495833,0.002,0.003],["2019-09-05","2019-09-12",0.00306875,0.001,0.006],["2019-09-26","2019-10-03",0.003497917,0.091,0.007],["2019-10-03","2019-10-10",0.003102083,0.001,0.007],["2019-10-17","2019-10-24",0.038354167,0.008,0.007],["2019-11-14","2019-11-21",0.011560417,0.004,0.0055],["2019-11-21","2019-11-28",0.010564583,0.012,0.0055],["2019-11-28","2019-12-05",0.008102083,0.011,0.003],["2019-12-12","2019-12-19",0.017079167,0.002,0.003],["2020-01-16","2020-01-23",0.0036375,0.0,0.006],["2020-02-06","2020-02-13",0.005377083,0.01,0.009],["2020-02-20","2020-02-27",0.005325,0.022,0.009],["2020-02-27","2020-03-05",0.01146875,0.001,0.011],["2020-03-05","2020-03-12",0.008575,0.019,0.011],["2020-03-19","2020-03-26",0.00904375,0.009,0.011],["2020-04-09","2020-04-16",0.011885417,0.001,0.006],["2020-04-23","2020-04-30",0.010097917,0.007,0.006],["2020-05-07","2020-05-14",0.003202083,0.001,0.005],["2020-05-21","2020-05-28",0.013564583,0.002,0.005],["2020-05-28","2020-06-04",0.00495625,0.003,0.0085],["2020-06-04","2020-06-11",0.003835417,0.002,0.0085],["2020-06-18","2020-06-25",0.004410417,0.002,0.0085],["2020-07-16","2020-07-23",0.003366667,0.006,0.0075],["2020-08-13","2020-08-20",0.004566667,0.003,0.003],["2020-08-27","2020-09-03",0.004341667,0.004,0.006],["2020-09-10","2020-09-17",0.00641875,0.011,0.006],["2020-10-15","2020-10-22",0.006977083,0.001,0.007],["2020-10-29","2020-11-05",0.008145833,0.008,0.0055],["2020-11-12","2020-11-19",0.004041667,0.001,0.0055],["2020-11-26","2020-12-03",0.006085417,0.004,0.003]],"scores":[["Seasonal median",0.010296296296296295],["Weather",0.011708757716049378],["Weather + biomass",0.010902989969135798],["All variables",0.010915991512345678],["Last sample",0.012259259259259258]]};
+  let selected = data.rows.length - 1;
+  let expanded = true;
+  return (root, record) => {
+    if (record.lake_id !== 1414 || record.replay || !root.querySelector('.ol-pair')) return;
+    const panel = document.createElement('details');
+    panel.id = 'kinneret-lab';
+    panel.open = expanded;
+    panel.addEventListener('toggle', () => { if (panel.isConnected) expanded = panel.open; });
+    panel.innerHTML = `
+      <style>
+      #outlook #kinneret-lab{border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:20px 0;background:color-mix(in srgb,var(--leaf) 4%,transparent)}
+      #outlook #kinneret-lab summary{color:var(--leaf);font-size:16px}
+      #kinneret-lab .kl-fields{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0}
+      #kinneret-lab .kl-fields span{display:block;font:500 clamp(22px,4vw,34px)/1.3 var(--ser);font-variant-numeric:tabular-nums}
+      #kinneret-lab .kl-fields div{font-size:13px;color:var(--dim)}
+      #kinneret-lab .kl-fields div:first-child span{color:var(--leaf)}
+      #kinneret-lab select{font:inherit;max-width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:6px;padding:7px 9px}
+      #kinneret-lab label{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:15px}
+      #outlook #kinneret-lab .kl-review{border-top:1px solid var(--line);margin:16px 0;padding-top:12px}
+      #kinneret-lab .kl-bar{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 65px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+      #kinneret-lab .kl-bar i{display:block;height:7px;background:var(--dim);border-radius:5px}
+      #kinneret-lab .kl-bar output{text-align:right;font-variant-numeric:tabular-nums}
+      @media(max-width:540px){#outlook #kinneret-lab{padding-inline:12px}#kinneret-lab .kl-fields{gap:5px}#kinneret-lab .kl-fields div{font-size:12px}}
+      </style>
+      <summary>Microcystis · 7-day historical test</summary>
+      <p><b>Station A · Kinneret · 2017–2020</b><br>Normalized biomass of <em>Microcystis flos-aquae</em> on a 0–1 scale. No current estimate. Lab records end in 2020.</p>
+      <label>Forecast date (UTC)<select aria-label="Historical forecast date"></select></label>
+      <div aria-live="polite"><p class="kl-target"></p><div class="kl-fields">
+        <div>Predicted<span></span></div><div>Observed<span></span></div><div>Seasonal<span></span></div>
+      </div></div>
+      <button type="button" class="ol-action kl-peak">Show largest observed peak</button>
+      <p>The model missed the largest peak in this test. Do not use it for alerts.</p>
+      <div class="kl-review"><b>Mean absolute error · ${data.rows.length} weeks</b>
+      <p>Lower is better. The seasonal median had the smallest error.</p>
+      <div class="kl-scores"></div></div>
+      <p>The model uses weather and previous biomass. We assumed lab results arrived seven days after the sample day ended. Historical weather was reconstructed later. No toxin or intake assessment.</p>
+      <small>IOLR / KLL · Tal et al. (2024) · <a href="https://doi.org/10.5281/zenodo.11207098" target="_blank" rel="noopener">Data source</a> · CC BY-SA 4.0 · ERA5 via Open-Meteo</small>`;
+    const select = panel.querySelector('select');
+    data.rows.forEach(([day],i) => select.add(new Option(day,String(i))));
+    select.value = String(selected);
+    function update(){
+      selected = select.selectedIndex;
+      const [,target,...values] = data.rows[selected];
+      panel.querySelector('.kl-target').textContent = 'Target sample · '+target;
+      panel.querySelectorAll('.kl-fields span').forEach((span,i)=>span.textContent=values[i].toFixed(4));
+    }
+    select.onchange = update;
+    panel.querySelector('.kl-peak').onclick = () => {
+      select.selectedIndex = data.rows.reduce((best,row,i)=>row[3]>data.rows[best][3]?i:best,0);
+      update();
+    };
+    update();
+    const max = Math.max(...data.scores.map(pair=>pair[1]));
+    for(const [label,value] of data.scores){
+      const line = document.createElement('div');
+      line.className='kl-bar';
+      line.innerHTML='<span></span><div><i></i></div><output></output>';
+      line.querySelector('span').textContent=label;
+      line.querySelector('i').style.width=(100*value/max)+'%';
+      if(label==='Weather + biomass')line.querySelector('i').style.background='var(--leaf)';
+      line.querySelector('output').textContent=value.toFixed(5);
+      panel.querySelector('.kl-scores').append(line);
+    }
+    root.querySelector('.ol-pair').after(panel);
+  };
+})();
+
+ const dialog=document.createElement('dialog');
+ dialog.id='outlook';
+ dialog.autofocus=true;
+ dialog.setAttribute('aria-label','AlgaDoc lake outlook');
+ dialog.innerHTML='<div class="ol-bar"><button id="ol-home" aria-label="Back to lake catalogue" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Lakes</button>'+
+   '<label class="ol-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="ol-search" type="search" autocomplete="off" placeholder="Lake, country or ID" aria-controls="ol-results" aria-label="Search by lake, country or HydroLAKES ID"></label>'+
+   '<button id="ol-close" aria-label="Close outlook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><div class="ol-search" id="ol-results"></div></div><div id="ol-view" class="ol-content"></div>';
+ document.body.appendChild(dialog);
+ const el=id=>document.getElementById('ol-'+id), fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—', pct=(v,d=0)=>Number.isFinite(v)?fmt(v*100,d)+'%':'—';
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const date=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+ const dates=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ const day=s=>new Date(s+'T00:00:00Z');
+ const issued=(s,replay=false)=>'<span class="ol-date">'+(replay?'Historical replay':'Issued')+' '+dates.format(day(s))+' UTC</span>';
+ const count=n=>Number(n||0).toLocaleString('en-US');
+ const server=false, hosted=window.AlgaDocHosted===true;
+ const endpoint='/observations/outlook';
+ let book,serial=0,selection,poll;
+ const button=(id,text)=>'<button class="ol-action" id="ol-'+id+'">'+text+'</button>';
+ const info=(title,body,open=false)=>'<details'+(open?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';
+ const table=(heads,rows)=>'<div class="ol-table"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const sensors={olci:'Sentinel-3',aqua:'Aqua LST',glcd:'GLCD · MODIS',recent:'Lakes_cci',season:'Rolling seasonal frequency',power:'NASA POWER',atmosphere:'Seasonal + NASA POWER departures'};
+ const why={older_than_30_days:'over 30 days old',within_processing_delay:'processing delay',no_observation:'no usable sample',low_coverage:'limited coverage',insufficient_validation:'no consistent gain in validation',insufficient_training:'limited overlap for training',eligible:'eligible',temperature_range:'outside training range',optical_range:'outside training range'};
+ const byMonth=(start,end)=>{
+   const result=[];let d=new Date(start+'-01T00:00:00Z');
+   while(d.toISOString().slice(0,7)<=end&&result.length<240){result.push(d.toISOString().slice(0,7));d.setUTCMonth(d.getUTCMonth()+1)}
+   return result;
+ };
+ const metric=k=>({secchi:'Secchi depth',chlorophyll:'Chlorophyll',temperature:'Temperature',turbidity:'Turbidity',TEMP:'Temperature'}[k]||esc(k));
+ const hasValue=x=>x!=null&&x!=='';
+ const measurement=v=>hasValue(v)&&Number.isFinite(Number(v))?String(Number(Number(v).toPrecision(5))):esc(v);
+ const stamp=d=>'<span class="ol-period">'+esc(d)+'</span>';
+ function depthAt(top,unit,bottom){
+   if(!hasValue(top)&&!hasValue(bottom))return 'Depth unspecified';
+   return measurement(hasValue(top)?top:'?')+(hasValue(bottom)?'–'+measurement(bottom):'')+' '+esc(unit||'(unit unknown)');
+ }
+ const period=r=>'<span class="ol-period">'+esc(r.start)+'<small>to '+esc(r.end)+'</small></span>';
+ function hydrology(v){
+   let body='';
+   if(v.hydrodynamics){
+     const a=v.hydrodynamics;
+     let panels='';
+     for(const [model,q] of Object.entries(a.models)){
+       panels+='<h3>'+esc(model)+'</h3>';
+       if(model==='simstrat'){
+         const last=q.series.at(-1);
+         panels+='<p>Modelled thermocline depth · '+fmt(last[1],2)+' m on '+esc(last[0])+' · '+count(q.series.length)+' daily means.</p>';
+       }else{
+         panels+='<p>Grid cell at '+fmt(q.lat,4)+', '+fmt(q.lon,4)+' · depth '+fmt(q.depth_m,2)+' m. Components and speed in m/s.</p>';
+         if(q.days.length)panels+=table(['Day (UTC)','East','North','Mean speed'],q.days.map(r=>[esc(r.date),fmt(r.mean_east_ms,3),fmt(r.mean_north_ms,3),fmt(r.mean_speed_ms,3)]));
+       }
+     }
+     body+=info('Modelled currents and stratification','<p>'+(a.active?'Model output retrieved ':'Archived model output from ')+esc(a.as_of)+'. Run start time is unknown. These values cannot establish flow at the intake.</p>'+panels+
+        '<small><a target="_blank" rel="noopener noreferrer" href="'+esc(a.source)+'">'+esc(a.credit)+'</a> All time steps are in the JSON download.</small>');
+   }
+   const site=v.station_location;
+   if(site)body+='<p>Station '+esc(site.station)+' · '+esc(site.datum)+' · '+fmt(site.lat,4)+', '+fmt(site.lon,4)+'</p>';
+   const levels=v.level_tracks;
+   if(levels){
+     const views=levels.series.map(s=>{
+       const row=s.rows.at(-1),change=s.latest_change;
+       const difference=change?(change[3]>0?'+':'')+fmt(change[3],2)+' m over '+change[2]+' days'+(s.latest_change_provisional?' · preliminary':''):'No consecutive cycles';
+       return '<h3>'+esc(s.mission)+' · track '+esc(s.pass_no)+' · '+esc(s.version)+'</h3><p>'+row[0]+' · '+fmt(row[3],2)+' m EGM2008'+(row[6]?' · preliminary':'')+'</p><p>'+difference+'</p>'+
+         recordRows(s.rows)+(s.advisories?.length?'<small>'+esc(s.advisories.join(' · '))+'</small>':'');
+     });
+     body+=info('Satellite water level',views.join('')+'<p>Each track has its own reference profile. Error refers to the relative level. Provisional observations can be revised.</p><small>'+esc(levels.credit)+'</small>');
+   }
+   if(v.paired_depths?.length){
+     const rows=v.paired_depths.slice().reverse();
+     const rowsHTML=table(['Date and station','Upper','Lower','Δ °C'],rows.slice(0,12).map(r=>[
+       esc(r.date)+'<br>'+esc(r.station)+' · '+esc(r.source),fmt(r.upper_c,2)+' °C<br>'+fmt(r.upper_m,2)+' m',
+       fmt(r.lower_c,2)+' °C<br>'+fmt(r.lower_m,2)+' m',fmt(r.delta_c,2)]));
+     body+=info('Temperature difference by depth','<p>'+count(rows.length)+' matched profiles. Upper minus lower temperature can indicate stratification. It gives no current speed or direction.</p>'+rowsHTML+'<small>Up to 12 latest profiles. Download JSON for all pairs and source identifiers. VESLA © Syke and ELY Centres, ACT Office of Water and US Water Quality Portal.</small>');
+   }
+   return body;
+ }
+ function recordRows(rows){
+   return table(['Date','Relative level','Error','Status'],rows.slice(-5).reverse().map(r=>[esc(r[0]),fmt(r[4],2)+' m',fmt(r[5],3)+' m',r[6]?'Preliminary':'Standard']));
+ }
+ function temperatureLayers(layers){
+   if(!layers?.length)return '';
+   const rows=layers.map(r=>[
+     esc(r.source)+'<small>'+esc(r.label||r.layer)+'</small>',
+     count(r.n)+'<small>'+esc(r.unit_of_count)+'</small>',
+     period(r),
+     (hasValue(r.value)?measurement(r.value)+' '+esc(r.unit||'(unit unknown)'):'—')+
+       '<small>'+esc(r.depth||'Depth unspecified')+(r.site?' · '+esc(r.site):'')+'</small>'
+   ]);
+   return info('Field temperatures by depth',
+     '<p>Depth and station refer to the last reading in each group. Temperature forecasts use the satellite surface scale.</p>'+
+     '<div class="ol-layers">'+table(['Source and layer','Records','Period','Last reading'],rows)+'</div>');
+ }
+ function waterTimeline(v){
+   if(v.summaryOnly)return '<p id="ol-live" role="status">'+(server?'Loading measurements…':'Measurements unavailable offline for this lake.')+'</p>';
+   const obs=v.water_since_2023||{},fd=v.field_since_2023||{};
+   const list=['olci','aqua','glcd'].filter(k=>obs[k]?.latest),months=byMonth('2023-01',v.issued.slice(0,7));
+   let body='',coverage='<small id="ol-live" role="status">'+liveLabel(obs.refresh)+'</small>';
+   if(list.length){
+     body+=table(['Source','Last sample','Reading','Cells used'],list.map(k=>{
+       const [d,n,limit,x]=obs[k].latest;
+       return [sensors[k]+'<small>'+(k==='aqua'?'Surface temperature':'Chlorophyll-a')+'</small>',dates.format(day(d)),fmt(x,k==='aqua'?1:2)+(k==='aqua'?' °C':' mg/m³'),n+(k==='glcd'?'':' / '+limit)];
+     }));
+     if(obs.olci)coverage+='<p>Suspended matter '+fmt(obs.olci.latest[6],2)+' g/m³ on '+obs.olci.end+'. Turbidity requires a separate measurement.</p>';
+     coverage+='<small>Sentinel-3 and GLCD estimate chlorophyll-a differently. Aqua combines eight days of daytime temperatures from the lake interior. Dates mark the end of each period.</small>';
+     coverage+='<div class="ol-calendar"><div class="ol-years"><span></span>'+[...new Set(months.map(m=>m.slice(0,4)))].map(y=>'<span style="flex:'+months.filter(m=>m.startsWith(y)).length+'">'+y+'</span>').join('')+'</div>';
+     for(const k of list){
+       const part=obs[k],missing=new Set(part.missing_months);
+       coverage+='<div class="ol-months"><span>'+sensors[k]+'</span>'+months.map(m=>{
+         const present=!missing.has(m)&&m<=part.end.slice(0,7)&&m>=part.start.slice(0,7);
+         return '<i class="'+(present?'has':'')+'" title="'+m+' · '+(present?'sampled':'gap')+'"></i>';
+       }).join('')+'</div>';
+     }
+     coverage+='</div><small>Green marks months with samples. Grey marks gaps.</small>';
+     for(const k of list){
+       const s=obs[k],pair=v.source_checks?.[k],check=v.windows.map(w=>w.sensor_checks?.[k]).filter(Boolean);
+       coverage+='<p><b>'+sensors[k]+'</b> · '+s.n+' dates from '+s.start+' to '+s.end+(check.length?' · '+[...new Set(check)].map(code=>why[code]||esc(code)).join(' / '):'')+'.</p>';
+       if(pair?.test?.n>=3)coverage+='<small>CCI overlap since 2020 · '+pair.test.n+' pairs · rank correlation '+fmt(pair.test.rho,2)+' · mean absolute difference '+fmt(pair.test.mae,2)+(k==='aqua'?' °C':' mg/m³')+'.</small>';
+     }
+   }else if(!v.alpine)body+='<p>No satellite samples for this lake since 2023 in the archive.</p>';
+   if(v.alpine){
+     const a=v.alpine,match=a.oc3_vs_nn;
+     body+='<h3>Alplakes satellite estimates</h3>'+
+       table(['Product','Last sample','Mean','Pixels'],Object.values(a.series).map(s=>{
+         const [d,x,n,total]=s.latest;
+         return ['<a target="_blank" rel="noopener noreferrer" href="'+esc(s.source)+'">'+esc(s.name)+'</a><small>'+count(s.n)+' dates since '+esc(s.start)+'</small>',stamp(d),measurement(x)+' '+esc(s.unit),count(n)+' / '+count(total)];
+       }))+
+       '<small>Pixels refer to the image subset. These estimates are separate from the chlorophyll outlook and field samples.</small>'+
+       (match?'<p>OC3 and CHL_NN overlap on '+count(match.n)+' dates. Mean absolute difference '+fmt(match.mae,2)+' mg/m³. Both use Sentinel-3 imagery.</p>':'')+
+       '<small><a target="_blank" rel="noopener noreferrer" href="'+esc(a.license)+'">'+esc(a.credit)+'</a></small>';
+   }
+   if(Object.keys(fd).length){
+     body+='<h3>Field samples · US Water Quality Portal</h3>'+table(['Parameter','Last sample','Reading','Sites'],Object.entries(fd).map(([k,t])=>[metric(k),esc(t.through),fmt(t.latest?.[2],2)+' '+esc(t.latest?.[3])+((k==='temperature'||k==='TEMP')?'<small>'+depthAt(t.latest?.[4],t.latest?.[5])+'</small>':''),t.stations]))+'<small>Each reading covers one station. Depths, methods and units vary.</small>';
+   }
+   if(v.station_archive){
+     const a=v.station_archive;
+     body+='<h3>Regional sampling · '+esc(a.country)+'</h3>'+table(['Metric','Samples','Last date','Reading'],Object.entries(a.metrics).map(([k,r])=>[metric(k),r.n,stamp(r.end),measurement(r.last.value)+' '+esc(r.last.unit)+'<small>'+depthAt(r.last.depth_top_m,'m',r.last.depth_bottom_m)+'</small>']))+
+       [...new Set(Object.values(a.metrics).map(r=>'<small>'+esc(r.last.source)+' · '+esc(r.last.station)+' · '+esc(r.last.license)+'</small>'))].join('');
+     if(a.station_centres){
+       const n=count(a.station_centres),total=a.only_station_centres?'All '+n:n;
+       body+='<p class="ol-warn">'+total+' regional '+(a.station_centres===1?'measurement':'measurements')+' · '+
+         esc(a.location_note||'Only the station centre is known. Exact sampling locations are unavailable.')+'</p>';
+     }
+   }
+   if(v.station_archive?.license_notice)body+=info('LéXPLORE · MIT licence','<small>'+esc(v.station_archive.license_notice)+'</small>');
+   if(v.station_archive?.sources)coverage+='<p>'+v.station_archive.sources.map(([name,url,lic])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a> · '+esc(lic)).join('<br>')+'</p>';
+   if(v.toxin_monitoring){
+     const a=v.toxin_monitoring;
+     if(a.sample_gps===false){
+       body+='<h3>Reported toxin analyses</h3><p>'+count(a.n)+' fields across '+count(a.site_dates)+' site and date combinations · '+esc(a.start)+' to '+esc(a.end)+'. '+count(a.censored)+' fields are below the reporting limit of '+fmt(a.reporting_limit_ug_L,0)+' µg/L. Fractions and analytes are reported separately. These counts do not measure concentration or the number of independent tests.</p>'+
+         '<p>Named sites only. The marker locates the lake. Sample coordinates, sampling depth and current conditions are unknown. Excluded from modelling.</p><small>'+
+         Object.entries(a.reports).map(([year,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">DAERA '+esc(year)+'</a>').join(' · ')+'<br>'+a.credit.map(esc).join(' ')+'</small>';
+     }else body+='<h3>Toxin tests</h3><p>'+count(a.n)+' results from '+a.stations+(a.stations===1?' station':' stations')+' · '+esc(a.start)+' to '+esc(a.end)+'. '+count(a.censored)+' results had reporting bounds. These counts cannot establish current toxin levels or water safety.</p><small><a href="'+esc(a.source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(a.source[0])+'</a> · '+esc(a.source[2])+'</small>';
+   }
+   body+=info(list.length?'Monthly coverage and sources':'Sources and availability',coverage);
+   const surveyed=v.station_archive||[...Object.values(v.gems||{}),...Object.values(v.surveys||{})].some(v=>v.end>='2023-01-01');
+   if(server&&(list.length||Object.keys(fd).length||surveyed||v.alpine))body+='<div id="ol-plot">'+button('series','View time series')+'</div>';
+   return body;
+ }
+ function liveLabel(r){
+   if(!r)return server?'Checking for new images…':'Offline snapshot';
+   const codes={weather_incomplete:'lagged weather incomplete',updated:'new sample',time_limit:'timed out',up_to_date:'up to date',no_new_scene:'no newer scene',no_scene:'no scene',no_new_composite:'no newer composite',no_usable_pixels:'no usable pixels',source_unavailable:'source unavailable',use_bulk_composites:'requires a multi-tile scan',insufficient_interior:'too few interior cells'};
+   return (r.checked_utc?esc(r.checked_utc.slice(0,16).replace('T',' '))+' UTC · ':'')+Object.entries(r.status||{}).map(([k,v])=>esc(sensors[k]||(k.startsWith('Alplakes ')?k:'Check'))+' · '+esc(codes[v]||v)).join(' / ');
+ }
+ async function seriesView(r,g){
+   const panel=el('plot');
+   if(!panel)return;
+   panel.dataset.active='true';
+   panel.textContent='Loading measurements…';
+   try{
+     const res=await fetch(endpoint+'?lake_id='+r.lake_id+'&series=1');
+     if(!res.ok)throw Error();
+     const payload=await res.json();
+     if(g!==serial||!dialog.open)return;
+     const groups=[];
+     for(const [k,rows] of Object.entries(payload.series)){
+       if(sensors[k]){
+         groups.push([sensors[k]+(k==='aqua'?' · °C':' · Chl-a mg/m³'),rows.map(a=>[a[0],a[3]])]);
+         if(k==='olci')groups.push(['Sentinel-3 · suspended matter g/m³',rows.map(a=>[a[0],a[6]])]);
+       }else{
+         const stations=new Map();
+         for(const [d,id,x,u,depth,du,m,,quality,integrated] of rows){
+           const key=[k,id,u,hasValue(depth)?depth+' '+(du||'(unit unknown)'):'depth unspecified',m,quality,integrated].filter(Boolean).join(' · ');
+           if(!stations.has(key))stations.set(key,[]);
+           stations.get(key).push([d,x]);
+         }
+         groups.push(...[...stations.entries()].sort((a,b)=>b[1].length-a[1].length));
+       }
+     }
+     for(const s of Object.values(payload.alpine||{})){
+       if(s.rows.length)groups.push(['Alplakes · '+s.name+' · '+s.unit,s.rows.map(r=>[r[0],r[1]])]);
+     }
+     if(!groups.length)throw Error();
+     panel.innerHTML='<select id="ol-param" aria-label="Measurement, station and units">'+groups.map(([name,a],i)=>'<option value="'+i+'">'+esc(name)+' · '+a.length+'</option>').join('')+'</select><div id="ol-graph"></div><a class="ol-action" href="'+endpoint+'?lake_id='+r.lake_id+'&amp;series=1" download="AlgaDoc-'+r.lake_id+'-observations.json">Download observations</a>';
+     const graph=()=>{
+       const [label,a]=groups[Number(el('param').value)],xs=a.map(x=>Date.parse(x[0])),ys=a.map(x=>x[1]);
+       const mi=Math.min(...ys),ma=Math.max(...ys),lo=Date.parse('2023-01-01'),hi=Date.parse(r.issued);
+       const x=t=>15+640*(t-lo)/Math.max(1,hi-lo),y=t=>112-100*(t-mi)/Math.max(.001,ma-mi);
+       el('graph').innerHTML='<p>'+a.length+' dated values · range '+fmt(mi,2)+' – '+fmt(ma,2)+'</p><svg viewBox="0 0 670 146" role="img" aria-label="'+esc(label)+'">'+[2023,2024,2025,2026,2027,2028].filter(year=>year<=Number(r.issued.slice(0,4))).map(year=>'<g transform="translate('+x(Date.parse(year+'-01-01'))+' 0)"><path stroke="var(--line)" d="M0 5V122"/><text y="141" fill="var(--dim)" font-size="14">'+year+'</text></g>').join('')+a.map(([d,v],j)=>'<circle cx="'+x(xs[j]).toFixed(2)+'" cy="'+y(v).toFixed(2)+'" r="'+(a.length>250?2.3:4)+'" fill="var(--leaf)" opacity=".76"><title>'+d+' · '+fmt(v,3)+'</title></circle>').join('')+'</svg><small>Each point represents one observation.</small>';
+     };
+     el('param').onchange=graph;graph();
+   }catch{panel.textContent='Could not load the time series.'}
+ }
+ function inventory(total){
+   if(!book.coverage)return '';
+   const use=[
+     'Historical predictor. Temperature retrievals use sensor-specific quality checks.',
+     'Paired clear pixels only. This is a change per day between two images.',
+     'Compared with the same time of year in previous years.',
+     'Variation across valid water pixels. Cloud and shore pixels are masked.',
+     'Share of comparable lake area above an optical change threshold. It cannot identify a species.',
+     'Historical weather is tested against seasonality. The ensemble outlook is contextual.',
+     'CCI history contributes to model training. Suspended solids are reported separately.',
+     'Field observations, retained with their original source.',
+     'Gauge and satellite series use different height references. Included as context.',
+     'Measured profiles, temperature contrasts and modeled flow remain distinct. Intake exposure requires local observations.',
+     'The two satellite products have distinct local thresholds. Station corrections are evaluated on later dates.',
+     'Laboratory and surveillance records. Sampling stages differ. No toxin concentration is inferred from satellite images.',
+     'Plant measurements and effluent checks lack matching intake and clogging labels. No operational prediction.'
+   ];
+   const c=book.counts,days=book.growth?.dates?.current?.lake_days;
+   let text='<p>'+count(total-c.unavailable)+' of '+count(total)+' lakes have a forecast for at least one week. '+count(c.both)+' have both. At '+count(c.unavailable)+' lakes there are too few records for a forecast.</p>'+
+     (c.observed_since_2023!=null?'<p>Observations since 2023 cover '+count(c.observed_since_2023)+' lakes'+(days!=null?' and '+count(days)+' lake-days':'')+'.</p>':'')+
+     '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Weekly water forecasts on the Lakes_cci scale cover '+count(c.property_forecasts)+' lakes. Seasonal temperature references are listed separately at '+count(c.temperature_reference_any||0)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
+     (c.glcd_2023_primary_14!=null?'<p>GLCD data from 2023–24 inform '+count(c.glcd_2023_primary_14)+' primary and '+count(c.glcd_2023_additional_14||0)+' additional seasonal estimates at 14 days. At 30 days the counts are '+count(c.glcd_2023_primary_30||0)+' and '+count(c.glcd_2023_additional_30||0)+'.</p>':'')+
+     '<p>Each metric counts lakes with a HydroLAKES ID. Countries may include additional stations.</p>';
+   for(const m of book.coverage.metrics){
+     const layers=m.metric===1&&m.layers?.length;
+     const summary=layers?'Water temperature by layer':esc(m.label)+' · '+count(m.lakes)+' lakes';
+     const coverage=layers?
+       '<p>Forecasts use satellite surface temperatures. A lake can have readings in several depth groups.</p>'+
+       table(['Layer','Lakes','Countries','Period'],m.layers.map(a=>[esc(a.label),count(a.lakes),count(a.countries),period(a)])):
+       '<p>'+esc(m.start)+' – '+esc(m.end)+' · '+m.countries+' countries or territories</p><p>'+use[m.metric-1]+'</p>';
+     const linked=m.linked?(m.linked.lakes?'<p>Matched lakes · '+count(m.linked.lakes)+' in '+m.linked.countries+' countries · '+esc(m.linked.start)+' – '+esc(m.linked.end)+'</p>':'<p>No measurements have been matched to a lake yet.</p>'):'';
+     const pressure=m.pressure_reports;
+     const operation=pressure?'<h3>Reported pressure differences · Oregon</h3><p>'+count(pressure.records)+' station-days with upstream and downstream pressure in psi. Operators submitted daily forms. No confirmed clogging or backwash events.</p>'+
+       table(['System','Days','Last report'],pressure.systems.map(x=>['<a href="'+esc(x.source)+'" target="_blank" rel="noopener noreferrer">'+esc(x.system)+'</a>',count(x.site_days),esc(x.end)]))+
+       (pressure.source_waterbodies||[]).map(a=>'<p>'+esc(a.system)+' draws water from '+esc(a.source_name)+' (HydroLAKES '+esc(a.source_hydrolakes_id)+'). The pressure series belongs to the plant.</p>').join('')+
+       '<small>'+esc(pressure.credit)+' Downstream pressure was reported as zero on '+count(pressure.systems[0].zero_after)+' Alderwood days. Those zeros have no independent confirmation.</small>':'';
+     text+=info(summary,coverage+linked+operation+'<p>'+esc(m.sources.join(' · '))+'</p><small>'+esc(m.country_list.join(', '))+'</small>');
+   }
+   if(book.regional_archives){
+     const a=book.regional_archives;
+     text+='<h3>Long-term regional studies</h3><p>'+a['East Africa'].sites+' East African lakes · 2000–2024 changes in chlorophyll, suspended solids and Secchi depth. '+a.Yangtze.sites.toLocaleString('en-US')+' Yangtze lakes and reservoirs · multi-year chlorophyll averages in 1984–2024. Kept separate from daily observations.</p>';
+   }
+   if(hosted)text+='<div class="ol-actions"><a class="ol-action" href="/AlgaDoc-coverage.csv" download>Country and lake data</a><a class="ol-action" href="/AlgaDoc-history-age.json" download>Tests with archive gaps</a><a class="ol-action" href="/AlgaDoc-chlorophyll.csv" download>Chlorophyll history</a><a class="ol-action" href="/AlgaDoc-GLCD-comparison.csv" download>MODIS comparison</a><a class="ol-action" href="/AlgaDoc-aqua-trial.json" download>Aqua validation</a>'+
+     (book.growth?'<a class="ol-action" href="/AlgaDoc-periods.csv" download>Observation periods (CSV)</a><a class="ol-action" href="/AlgaDoc-growth.json" download>Coverage changes (JSON)</a>':'')+'</div>';
+   return info('Data coverage and sources',text);
+ }
+ function probabilityLabel(p){
+   if(!Number.isFinite(p))return '—';
+   if(p<.01)return '&lt;1%';
+   if(p>.99)return '&gt;99%';
+   return pct(p);
+ }
+ function lakeRows(entries,showId=false){
+   const header='<div class="ol-columns"><span>Lake</span><span>14 days</span><span>30 days</span></div>';
+   const rows=entries.map(([id,r])=>{
+     const name=esc(r[0]||'Lake '+id),region=[esc(r[1]),showId?'#'+id:''].filter(Boolean).join(' · ');
+     const chance=(p,lead)=>'<span class="ol-rate" aria-label="'+lead+' days, '+(p==null?'no forecast':probabilityLabel(p))+'">'+probabilityLabel(p)+'</span>';
+     return '<button data-lake="'+id+'"><span>'+name+'<small>'+region+'</small></span>'+chance(r[7],14)+chance(r[8],30)+'</button>';
+   }).join('');
+   return header+(showId?'':header)+rows;
+ }
+ function selectLake(e){
+   const b=e.target.closest('button[data-lake]');
+   if(b)loadSite({lakeId:Number(b.dataset.lake)});
+ }
+ function overview(){
+   ++serial;clearTimeout(poll);el('search').value='';el('results').replaceChildren();dialog.scrollTop=0;
+   el('home').hidden=true;
+   const total=Object.keys(book.catalogue).length;
+   const lakes=[1414,9,78,16,1261,792,1698,1361,1591,982,759,1282,1301,117,102,870].filter(i=>book.catalogue[i]).map(i=>[i,book.catalogue[i]]);
+   el('view').innerHTML='<div class="ol-heading"><h2 class="ol-title">Chlorophyll outlook</h2>'+issued(book.issued)+'</div>'+
+    '<p class="ol-intro">Chance that weekly chlorophyll-a exceeds the lake’s historical 80th percentile. Each week starts 14 or 30 days after issue.</p>'+
+    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-operator.html">Before irrigation ↗</a> &nbsp; Review reservoir samples and time left for a check.</p>'+
+    '<div id="ol-list">'+lakeRows(lakes)+'</div><small class="ol-caption">— &nbsp; No forecast for that week</small>'+
+    inventory(total)+taxonReference.panel()+(hosted?'<div class="ol-actions"><a href="/AlgaDoc-outlook.csv" download class="ol-action">Download forecasts (CSV)</a></div>':'');
+   taxonReference.connect(null);
+   el('list').onclick=selectLake;
+ }
+ const reason={sparse_season:'Fewer than 12 days of data for this season.',no_history:'Insufficient historical data for a chlorophyll-a forecast.',insufficient_reference:'Too little local data to set a chlorophyll-a threshold.'};
+ function card(w,showThreshold){
+   const range=dates.formatRange(day(w.start),day(w.end));
+   return '<article><h3>In '+w.lead+' days</h3><time>'+range+'</time>'+
+    (w.status==='ok'?'<span class="ol-num">'+probabilityLabel(w.probability)+'</span><div class="ol-track"><i style="width:'+pct(w.probability,2)+'"></i></div>'+
+      (w.probability===0&&w.mode==='season'?'<small>No exceedance in the seasonal sample. Risk remains possible.</small>':'')+
+      (w.probability===1&&w.mode==='season'?'<small>Every seasonal sample exceeded the threshold. The outcome is still uncertain.</small>':'')+
+      (showThreshold?'<small>'+esc(w.product||'Lakes_cci')+' · above '+fmt(w.p80,2)+' mg/m³</small>':'')+
+      (w.observed?'<small class="ol-key">Observed '+fmt(w.observed.median,2)+' mg/m³ · '+w.observed.days+' days · '+(w.observed.exceeded?'above':'at or below')+' threshold</small>':''):
+      '<span class="ol-num">—</span><small>'+esc(reason[w.status]||'No forecast available.')+'</small>')+'</article>';
+ }
+ function method(w){
+   const v=w.local_test,exp=w.weather_experiment;
+   return '<h3>'+w.lead+' days</h3><p>'+esc(w.method||sensors[w.mode]||'Seasonal')+(w.input_date?' · '+w.input_date:'')+
+    ' · '+esc(w.product||'Lakes_cci')+' · threshold '+fmt(w.p80,2)+' mg/m³</p>'+
+    (w.ref_days?'<p>Seasonal estimate '+pct(w.rolling_baseline)+' · original '+pct(w.season_baseline)+' · '+w.ref_days+' reference days</p>':'')+
+    (v?'<p class="'+(v.skill<0?'ol-warn':'')+'">Local test · '+pct(Math.abs(v.skill),1)+(v.skill<0?' more':' less')+' Brier error than updated seasonality ('+v.n+' weeks)</p>':'')+
+    (exp?'<small>Experimental estimate with ERA5 weather data · '+pct(exp.probability)+'</small>':'');
+ }
+ function propertyTable(windows){
+   const rows=[];
+   for(const w of windows)for(const [k,s]of Object.entries(w.water_forecasts||{})){
+     const test=s.geographic_test||s.test;
+     rows.push('<h3>'+esc(k[0].toUpperCase()+k.slice(1))+' · '+w.lead+' days · '+fmt(s.value,2)+' '+esc(s.unit)+'</h3><p>Estimated 80% range '+s.interval80.map(n=>fmt(n,2)).join(' to ')+' '+esc(s.unit)+' · '+esc(sensors[s.source]||s.source)+' through '+esc(s.input_date)+'.</p><small>Mean absolute error '+fmt(test.mae,2)+' '+esc(s.unit)+' on '+test.n.toLocaleString('en-US')+' weeks at '+test.lakes+' lakes. Observed interval coverage '+pct(test.coverage80,1)+'.</small>');
+   }
+   const references=windows.filter(w=>w.temperature_reference).map(w=>{
+     const s=w.temperature_reference;
+     return '<h3>'+w.lead+' days · '+fmt(s.value,2)+' °C</h3><small>Seasonal mean absolute error '+fmt(s.seasonal_mae,2)+' °C · with weather '+fmt(s.weather_mae,2)+' °C. Tested on '+s.n.toLocaleString('en-US')+' weeks across '+s.lakes+' lakes.</small>';
+   });
+   const baseline=references.length?info('Seasonal water temperature · Lakes_cci',
+     '<p>Historical reference for the target week. The weather adjustment did not pass all checks for this season and observation gap. These values are separate from current measurements and Aqua forecasts.</p>'+references.join('')):'';
+   return baseline+(rows.length?info('Forecast water conditions','<p>Weekly lake-wide medians on the historical Lakes_cci scale. Only forecasts that outperformed a seasonal estimate are shown.</p>'+rows.join('')):'');
+ }
+ function aquaTable(items){
+   if(!items?.length)return '';
+   const rows=items.map(t=>[
+     esc(t.lead)+' days<small>'+dates.formatRange(day(t.start),day(t.end))+'</small>',
+     fmt(t.value)+' '+esc(t.unit),t.interval80.map(n=>fmt(n)).join(' to ')+' '+esc(t.unit)
+   ]);
+   const unchecked=items.filter(t=>t.season_checked===false);
+   const months=[...new Set(unchecked.map(t=>day(date(t.start,3)).toLocaleString('en-GB',{month:'long',timeZone:'UTC'})))];
+   return info('Daytime surface temperature · Aqua',
+     '<p>Eight-day estimates for pixels inside the lake. The midpoint of each period falls in the forecast week.</p>'+
+     table(['Period','Estimate','80% range'],rows)+
+     (months.length?'<small class="ol-warn">No independent validation for '+months.join(' or ')+'.</small>':'')+
+     '<small>'+[...new Set(items.map(t=>esc(t.source)+' · '+fmt(t.input_mean)+' '+esc(t.unit)+' on '+esc(t.input_date)))].join('<br>')+'</small>');
+ }
+ function intakeForecast(windows,lake){
+   if(typeof streams==='undefined'||typeof intakeWind==='undefined')return '';
+   const marks=streams.state.marks.filter(m=>m.kind==='point'&&Number(m.site?.lakeId)===Number(lake)&&m.points?.[0]);
+   let body='';
+   for(const m of marks){
+     if(m.station?.role!=='intake'||!m.station.source_id)continue;
+     const ref=marks.find(p=>p.id===m.station.source_id);
+     if(!ref)continue;
+     const estimates=windows.map(w=>intakeWind.outlook(ref.points[0],m.points[0],w.ensemble?.weekly_wind_index?.east_north_ms));
+     if(!estimates.some(Boolean))continue;
+     body+='<h3>'+esc(ref.name)+' → '+esc(m.name)+'</h3>'+table(['Wind alignment','14 days','30 days'],[
+       ['Members toward intake',...estimates.map(a=>a?pct(a.toward_fraction)+' of '+a.n:'—')],
+       ['Component · m/s',...estimates.map(a=>a?fmt(a.p10_p50_p90[1],2)+'<small>'+fmt(a.p10_p50_p90[0],2)+' – '+fmt(a.p10_p50_p90[2],2)+'</small>':'—')]
+     ]);
+   }
+   if(!body)return '<p>To see wind alignment, save two points on this lake. Mark one as an intake and choose the other as its wind reference.</p>';
+   return body+'<p>Positive values point toward the intake. This index combines daily mean speed with dominant wind direction at the lake weather grid. The ensemble fraction does not estimate the probability of algae reaching the intake.</p>';
+ }
+ function wx(windows,source){
+   const fields=[['Air temperature · °C','temperature_2m_mean'],['Pressure · hPa','pressure_msl_mean'],['Wind · m/s','wind_speed_10m_mean'],['Rain · mm/week','precipitation_sum'],['Sun · MJ/m²/week','shortwave_radiation_sum']];
+   if(!windows.some(w=>w.ensemble))return '<p>No weather forecast for these weeks.</p>';
+   const rows=fields.map(([label,key])=>[label,...windows.map(w=>{
+     const o=w.ensemble?.[key];if(!o)return '—';
+     const [a,b,c]=o.p10_p50_p90;return fmt(b)+'<small>'+fmt(a)+' – '+fmt(c)+'</small>';
+   })]);
+   rows.push(['Wind from',...windows.map(w=>{const v=w.ensemble?.wind_direction_10m_dominant;return !v?'—':v.from_deg===null?'Variable':fmt(v.from_deg,0)+'°';})]);
+   const count=windows[0].ensemble?.temperature_2m_mean?.n;
+   return '<p>ECMWF EC46 via Open-Meteo · '+(count?count+' members':'ensemble')+' · weekly median and 10th–90th percentiles. Grid '+(source.weather_grid||[]).map(x=>fmt(x,2)).join(', ')+'.</p>'+
+   table(['Atmosphere','14 days','30 days'],rows)+'<p>Forecast context only. The separate ERA5 experiment uses observations through '+esc(source.era5?.end||'the last available week')+'. Wind does not measure the water current.</p>'+intakeForecast(windows,source.lake_id);
+ }
+ function opticalHistory(lake){
+   const items=lake?.days||[];
+   if(!items.length)return '';
+   const rows=[...items].reverse().map(r=>[
+     esc(r.date)+'<small>'+pct(r.coverage,1)+'</small>',fmt(r.change_per_day,4),fmt(r.season_delta_median,3),fmt(r.sd,3),
+     pct(r.recent_fraction,1)+(r.recent_fraction!=null?'<small>'+pct(r.support.recent[1],1)+' paired</small>':'')
+   ]);
+   return info('Sentinel-2 history · '+items.length+' dates',
+     '<p>Lake-wide sample grid · '+lake.cells.toLocaleString('en-US')+' interior cells. Coverage is shown under each date. The affected share uses paired area only.</p>'+
+     '<div class="ol-series-table">'+table(['Date','Δ/day','Season Δ','SD','Share'],rows)+'</div>'+
+     '<p>Δ/day uses the previous scene within 45 days. Season Δ compares the same cells with at least two prior seasons within 30 days of the anniversary. SD measures spatial variation. Share uses an NDCI rise of at least 0.05 against at least two earlier dates within 45 days. Gaps mean insufficient observations.</p>'+
+     (hosted?'<a class="ol-action" href="/AlgaDoc-optical.csv" download>Download optical history</a>':''));
+ }
+ function optical(s){
+   const r=s?.recent,t=s?.thermal?.[0],a=s?.optical?.[0];
+   let content='';
+   if(r)content='<div class="ol-map"><canvas id="ol-map" aria-label="Lake grid. Amber indicates an NDCI increase of 0.05 or more."></canvas><div><div class="ol-label">Sentinel-2 · '+a.date+'</div><span class="ol-num">'+pct(r.fraction,1)+'</span><h3>of comparable water area</h3>'+
+   '<p><span style="color:#f3c382">Amber</span> · NDCI rise ≥ 0.05 against the median of at least two earlier days within 45 days. Blue · other compared water. Grey · missing.</p>'+
+   '<small>Coverage '+pct(r.coverage,1)+' · about '+fmt(r.anomaly_km2)+' km² flagged · full-lake bounds '+r.whole_lake_bounds.map(v=>pct(v,1)).join(' – ')+' accounting for gaps only.</small>'+
+   '<small>Threshold 0.03 → '+pct(r.sensitivity['0.03'],1)+' · 0.10 → '+pct(r.sensitivity['0.1'],1)+'. Optical change alone cannot establish a bloom.</small></div></div>';
+   if(a)content+='<p>Median NDCI '+fmt(a.p10_p50_p90[1],3)+' on '+a.date+' · spatial SD '+fmt(a.sd,3)+'. '+(s.change_days?'Paired daily change '+fmt(s.change_per_day,5)+' across '+s.change_days+' days. ':'')+'Red–green index '+fmt(a.aux_median,3)+' (relative colour).</p>'+
+   (s.season?'<p>Median difference from prior seasons '+fmt(s.season.delta_median,3)+' · matched area '+pct(s.season.coverage,1)+'.</p>':'');
+   if(t)content+='<p>Landsat · '+t.date+' · surface temperature '+fmt(t.p10_p50_p90[1])+' °C · '+pct(t.coverage,1)+' coverage · median retrieval uncertainty '+fmt(t.aux_median)+' K.</p>';
+   return content||'<p>No processed lake-wide scene is available. Clouds, ice and limited coverage can prevent a comparison.</p>';
+ }
+ function measurements(v){
+   const e=v.evidence||{},l=v.latest_water,g=e.gauge,f=e.field,c=e.flow;
+   let body=l?'<p>Last qualifying Lakes_cci observation · '+l.date+' · '+l.days_old+' days before issue</p>'+table(['Lake mean','Value','Coverage'],[['Chlorophyll-a',fmt(l.chl,2)+' mg/m³',fmt(l.coverage[0],0)+'%'],['Surface temperature',fmt(l.temp)+' °C',fmt(l.coverage[1],0)+'%'],['Turbidity',fmt(l.turbidity)+' NTU',fmt(l.coverage[2],0)+'%']]):'';
+   if(v.glcd_outlook){
+      const z=v.glcd_outlook;
+      body+='<p><a href="https://doi.org/'+esc(z.source_doi||'10.5281/zenodo.22912781')+'" target="_blank" rel="noopener noreferrer">GLCD250-MOD</a> · '+z.days.toLocaleString('en-US')+' qualifying dates · '+z.first+' to '+z.end+'. A separate satellite retrieval with its own threshold.</p>';
+   }
+   if(v.power_history){
+      const z=v.power_history,q=z.latest_seven||{};
+      body+='<p>NASA POWER · '+z.complete_days+' complete days since 2023 for six meteorological variables. Seven days ending '+esc(z.through.T2M)+' · air '+fmt(q.T2M)+' °C · surface pressure '+fmt(q.PS)+' kPa · wind '+fmt(q.WS10M)+' m/s · precipitation '+fmt(q.PRECTOTCORR)+' mm. Solar data through '+esc(z.through.ALLSKY_SFC_SW_DWN||'unavailable')+'.</p>';
+   }
+   const field=v.field_archive||{};
+   if(v.field_campaigns){
+     const a=v.field_campaigns;
+     body+='<p>Lake Victoria · LAVIGAS · '+a.temperature.toLocaleString('en-US')+' temperature readings over '+a.days+' days from '+a.first+' to '+a.last+'. '+a.surface+' surface samples retain their survey period. Individual collection dates were ambiguous.</p>';
+   }
+   const surveys=v.surveys||{};
+   for(const key of ['temperature','secchi']){
+     const a=surveys[key];
+     if(a)body+='<p>'+esc(a.latest[1])+' · '+a.n+' '+key+' readings from '+a.start+' to '+a.end+'. Last value '+fmt(a.latest[2],2)+' '+esc(a.latest[3])+(key==='temperature'?' · '+depthAt(a.latest[4],a.latest[5]):'')+'.</p>';
+   }
+   if(surveys.stratification){
+     const a=surveys.stratification;
+     body+='<p>Temperature difference at 1 and 20 m · '+a.n+' profiles · '+fmt(a.latest[1],2)+' °C on '+a.latest[0]+'.</p>';
+   }
+   const gems=Object.entries(v.gems||{}).filter(([k,v])=>v.latest);
+   if(gems.length){
+     body+='<p>UNEP GEMS/Water · station samples in source units. The latest sample can come from a different depth for each parameter.</p>'+
+        table(['Parameter','Samples','Last date','Reading'],gems.map(([k,a])=>[metric(k),a.n,esc(a.end),esc(a.latest[3])+' '+esc(a.unit)+((k==='temperature'||k==='TEMP')?'<small>'+depthAt(a.latest[2],'m')+'</small>':'')]));
+     for(const [sensor,site,a]of v.gems.calibration||[]){
+       if(!a.test)continue;
+       body+='<p>'+esc(site)+' × '+esc(sensor.toUpperCase())+' · '+a.test+' later dates · absolute error before / after local adjustment '+fmt(a.raw_mae,2)+' / '+fmt(a.adjusted_mae,2)+' mg/m³. '+(a.passed?'Passed for this historical station and product only.':'Correction withheld.')+'</p>';
+     }
+   }
+   if(v.regional_flow){
+     const r=v.regional_flow;
+     body+='<p>Measured currents · '+r.adcp_profiles.toLocaleString('en-US')+' velocity profiles at '+r.bins+' levels · '+r.velocity_range.join(' – ')+'.</p><p>'+r.thermistor_profiles.toLocaleString('en-US')+' temperature profiles · '+r.levels+' levels · '+r.thermal_range.join(' – ')+'. The difference between 1 and 21 m indicates stratification. It does not measure mixing velocity.</p>';
+   }
+   if(field.GLORIA){
+     const units={chl:'Chlorophyll-a · mg/m³',turbidity:'Turbidity · NTU',tss:'Suspended solids · g/m³',secchi:'Secchi · m'};
+     body+='<p>GLORIA · lake field archive</p>'+table(['Parameter','Samples','Last date','Value'],Object.entries(field.GLORIA).map(([k,v])=>[units[k],v.n,v.end,fmt(v.latest,2)]));
+   }
+   if(field.calibration)for(const [source,a]of Object.entries(field.calibration)){
+     body+='<p>'+esc(source)+' · '+a.n+' coincident dates'+(a.test?' · held out '+a.test+' · error before / after local adjustment '+fmt(a.raw_mae,2)+' / '+fmt(a.adjusted_mae,2)+' mg/m³. '+(a.passed?'Passed the retrospective check for this source.':'Correction withheld.'):' · insufficient dates for a local adjustment.')+'</p>';
+   }
+   if(field.nla)body+='<p>US EPA · '+field.nla.length+' in-lake visits retained. Measurements and quality flags belong to their original sampling dates.</p>';
+   if(field.altimetry){
+      const alt=field.altimetry;
+      body+='<p>ICESat-2 · '+alt.length+' matched locations inside the lake. Elevation changes are relative to the first dated value, using a WGS84 reference.</p>'+table(['Location','Overpasses','Last date','Change · m'],alt.slice(0,6).map(a=>[esc(a[1]||a[0]),a[2],a[4],fmt(a[6],2)]));
+   }
+   if(v.station_ndci){
+      const s=v.station_ndci;
+      body+='<p>Station A · 100 × 100 m · last NDCI '+fmt(s.last_ndci,3)+' on '+s.last+'. Separate point experiment, evaluated in 2024–2026.</p>'+table(['NDCI','Estimate','MAE','Season MAE'],s.weekly.map(t=>['+'+t.lead,fmt(t.ndci,3),fmt(t.mae,3),fmt(t.baseline_mae,3)]));
+   }
+   if(g)body+='<p>Water Authority · '+g.date+' · level '+fmt(g.level,3)+' m. '+Object.entries(g.changes).map(([n,x])=>n+' days '+(x>0?'+':'')+fmt(x,2)+' m').join(' · ')+'</p>';
+   if(f)body+='<p>'+esc(e.station)+' · '+f.secchi+' Secchi records. Satellite versus field chlorophyll · '+f.comparison.n+' matched dates, Spearman ρ '+fmt(f.comparison.spearman,2)+', mean absolute difference '+fmt(f.comparison.mae,2)+' mg/m³. Locations and depths differ.</p>';
+   if(c)body+='<p>'+esc(c.source)+' · '+esc(c.type)+' · archive ending '+esc(c.end.slice(0,10))+'.</p>';
+   if(e.icesat2_count)body+='<p>ICESat-2 · '+e.icesat2_count+' archive points inside this polygon. Heights use WGS84. See JSON for dated values.</p>';
+   if(e.nla_count)body+='<p>EPA NLA · '+e.nla_count+' historical visits inside the lake. Laboratory flags are preserved in JSON.</p>';
+   return body+'<p>Intake flow, filter pressure drop and current toxin levels require local measurements.</p>';
+ }
+ const contextName=k=>({pH:'pH',conductivity:'Conductivity',nitrite_plus_nitrate:'Nitrite + nitrate',
+   oxygen_saturation:'Oxygen saturation',phosphate_unspecified:'Phosphate (unspecified)',ammonia_unspecified:'Ammonia (unspecified)',
+   irrigation_withdrawal:'Irrigation canal volume'}[k]||k.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase()));
+ const sourceURL=(url,name)=>/^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+' ↗</a>':esc(name);
+ const contextOrder=rows=>Object.keys(rows).sort((a,b)=>{
+   const priority=['total_phosphorus','total_nitrogen','nitrate','ammonium','dissolved_oxygen','pH','conductivity'];
+   const rank=v=>priority.indexOf(v)<0?100:priority.indexOf(v);
+   return rank(a)-rank(b)||a.localeCompare(b);
+ });
+ function waterContext(r){
+   if(r.replay||r.summaryOnly)return '';
+   const c=r.chemistry,x=r.water_exchange,flow=x?.records||[];
+   if(!c&&!x)return '';
+   let body='';
+   if(c){
+     body+='<p><b>'+count(c.n)+' results</b> from '+count(c.stations)+' stations · '+esc(c.start)+' to '+esc(c.end)+'. '+
+       count(c.bounds)+' are below a reported limit. These are historical station records. Conditions at an intake may differ.</p>'+
+       '<div class="ol-series-table">'+table(['Parameter','Results','Below limit','Latest sample'],contextOrder(c.analytes).map(k=>{
+         const v=c.analytes[k];
+         return [esc(contextName(k)),count(v.n),count(v.bounds),esc(v.end)];
+       }))+'</div><small>'+Object.entries(c.sources).map(([k,v])=>sourceURL(v.url,k.replaceAll('_',' '))+' · '+esc(v.license)).join('<br>')+'</small>';
+   }else body+='<p>No linked station chemistry in this release.</p>';
+   if(flow.length){
+     body+='<p><b>Water movement</b> · Latest dated records</p>'+table(['Series','Date','Value','Method'],flow.map(f=>[
+       esc(contextName(f.kind)),esc(f.latest[0]),measurement(f.latest[1])+' '+(f.unit==='m3'?'m³':'m³/s'),esc(contextName(f.method))]))+
+       '<p>'+flow.map(f=>sourceURL(f.url,f.source)+' · '+esc(contextName(f.scope))+' · '+esc(f.quality)).join('<br>')+'</p>';
+     if(flow.some(q=>q.scope==='one_irrigation_canal'))body+='<p>One irrigation canal only. Total withdrawals are unknown.</p>';
+   }else body+='<p>Daily inflows and withdrawals are unknown here.</p>';
+   if(x){
+     body+='<p><b>Long-term model · '+esc(x.period)+'</b><br>'+
+       (x.status==='estimated'?'Estimated average discharge '+measurement(x.discharge_m3s)+' m³/s. Estimated residence time '+(x.residence_days===0.1?'at the model floor of 0.1':measurement(x.residence_days))+' days.':
+        x.status==='zero_model_discharge'?'The model reports zero discharge. Residence time is undefined.':'Discharge and residence time are unavailable.')+
+       ' These historical estimates cannot describe today’s flow. '+sourceURL('https://doi.org/10.1038/ncomms13603','HydroLAKES · WaterGAP')+' · CC BY 4.0</p>';
+   }
+   body+='<p>These data provide context for a local check. They do not change the chlorophyll probability.</p>';
+   if(server&&(c||flow.length))body+=button('water-records','Inspect results and depths')+'<div id="ol-water-list"></div>';
+   return info('Nutrients and water exchange',body,!!c&&!r.windows.some(w=>w.status==='ok'));
+ }
+ async function waterRecords(r,g){
+   const root=el('water-list');
+   if(!root||root.dataset.active)return;
+   root.dataset.active='true';
+   root.textContent='Loading dated records…';
+   try{
+     const response=await fetch(endpoint+'?lake_id='+r.lake_id+'&series=1');
+     if(!response.ok)throw Error();
+     const payload=await response.json();
+     if(!root.isConnected||serial!==g||!dialog.open)return;
+     if(String(payload.lake_id)!==String(r.lake_id))throw Error();
+     const {columns,observations,flows}=payload.water_context;
+     const rows=observations.map(v=>Object.fromEntries(columns.map((k,i)=>[k,v[i]]))).reverse();
+     if(rows.length!==(r.chemistry?.n||0))throw Error();
+     const keys=contextOrder(r.chemistry?.analytes||{});
+     const options=[...keys.map(k=>contextName(k)),...flows.map(f=>contextName(f.kind)+' · '+contextName(f.scope))];
+     if(!options.length)throw Error();
+     root.innerHTML='<label>Measurement<select id="ol-water-key">'+options.map((k,i)=>'<option value="'+i+'">'+esc(k)+'</option>').join('')+'</select></label>'+
+       '<div id="ol-water-body" aria-live="polite"></div>';
+     const key=el('water-key');
+     let page=0;
+     function drawRecords(){
+       const index=key.selectedIndex;
+       const series=flows[index-keys.length];
+       const list=series?[...series.series].reverse():rows.filter(q=>q.analyte===keys[index]);
+       const slice=list.slice(page*10,page*10+10);
+       const p=el('water-body');
+       const grid=series?table(['Date','Value'],slice.map(([d,x])=>[esc(d),measurement(x)+' '+(series.unit==='m3'?'m³':'m³/s')])):
+         table(['Sample','Result','Station & depth','Source & method'],slice.map(v=>[
+           stamp(v.date)+(v.sample_time?'<small>'+esc(v.sample_time)+' · '+esc(v.time_basis.replaceAll('_',' '))+'</small>':''),
+           (v.qualifier==='lt'?'&lt;':'')+esc(v.value||v.reported_bound)+' '+esc(v.unit),
+           esc(v.station)+'<small>'+depthAt(v.depth_top_m,'m',v.depth_bottom_m)+' · '+esc(v.sample_kind.replaceAll('_',' '))+'</small>',
+           sourceURL(r.chemistry.sources[v.source].url,v.source.replaceAll('_',' '))+'<small>'+
+           [v.method,v.filtration==='unknown'?'Filtration unknown':v.filtration,v.pretreatment,v.ec_temperature_c?v.ec_temperature_c+' °C':'',v.flag].filter(Boolean).map(esc).join(' · ')+'</small>'
+         ]));
+       p.innerHTML='<p>'+count(page*10+1)+'–'+count(page*10+slice.length)+' of '+count(list.length)+'</p><div class="ol-series-table">'+grid+'</div>'+
+         (page?button('water-newer','Newer'):'')+((page+1)*10<list.length?button('water-older','Older'):'')+
+         (series?'':'<p>“&lt;” marks a limit. Compare the same station, depth, units and method. Exact intake coordinates are unknown.</p>');
+       if(el('water-newer'))el('water-newer').onclick=()=>{page--;drawRecords()};
+       if(el('water-older'))el('water-older').onclick=()=>{page++;drawRecords()};
+     }
+     key.onchange=()=>{page=0;drawRecords()};
+     drawRecords();el('water-records').hidden=true;
+   }catch{
+     root.textContent='Could not load this series. Select Inspect to try again.';
+     delete root.dataset.active;
+   }
+ }
+ function recentChlorophyll(r){
+   const row=r.water_since_2023?.olci?.latest;
+   if(!row||!row[2]||r.replay||row[0]<date(r.issued,-30))return '';
+   const [d,n,total,chl]=row,c=r.olci_comparison,s=c?.screened;
+   const used=r.windows.filter(w=>w.mode==='olci');
+   const available=r.windows.some(w=>w.status==='ok');
+   const check={low_coverage:'Too few valid cells for the model.',within_processing_delay:'Inside the three-day processing window.',optical_range:'Outside the model’s chlorophyll range.'};
+   const use=!available?'The archive is too short or sparse for this forecast.':used.length?
+     'Forecast input · '+used.map(w=>'+'+w.lead+' days uses '+dates.format(day(w.input_date))).join(' · ')+'.':
+     'The forecast does not use Sentinel-3 chlorophyll.';
+   const summary='<p class="ol-note"><b>Sentinel-3 · '+dates.format(day(d))+'</b> · chlorophyll-a '+fmt(chl,2)+' mg/m³ across '+n+' of '+total+' interior cells. '+
+     (check[c?.latest_check]?check[c.latest_check]+' ':'')+use+'</p>';
+   if(!s)return summary;
+   const delta=v=>(v>0?'+':'')+fmt(v,3);
+   const sample=(label,v)=>[label+'<small>'+dates.format(day(v.date))+'</small>',fmt(v.mean,2),fmt(v.sd,2),v.valid+' / '+v.total];
+   const samples=[sample('Screened',s)];
+   if(c.previous)samples.push(sample('Earlier',c.previous));
+   const days=c.reference.reduce((sum,a)=>sum+a.dates.length,0);
+   const rate=c.previous?delta(c.change_per_day)+' mg/m³ per day over '+c.elapsed_days+(c.elapsed_days===1?' day.':' days.'):
+     'No earlier qualifying observation in the previous 14 days.';
+   const seasonal=c.reference_median==null?'Seasonal comparison unavailable. It requires four dates across at least two prior seasons.':
+     'Difference from the seasonal median of '+fmt(c.reference_median,2)+' mg/m³ · '+delta(c.difference)+' mg/m³. Each season carries equal weight.';
+   const detail=table(['Observation','Mean','Spatial SD','Cells'],samples)+
+     '<p>Chlorophyll a in mg/m³. '+rate+' '+seasonal+'</p>'+
+     '<small>Earlier seasons · '+days+' qualifying dates within 30 days of each of the last three anniversaries.'+
+     (days?' '+c.reference.map(a=>a.center.slice(0,4)+' · '+a.dates.length).join(' / ')+'.':'')+'</small>'+
+     '<p>We use scenes at least three days old with at least three valid cells and 25% coverage. The sampled cells can change between dates. A difference in means can reflect cloud cover or location.</p>'+
+     '<small>These comparisons use Sentinel-3 OLCI on its own scale. They do not adjust the weekly probability or identify a bloom at the intake.</small>';
+   return summary+info('Compare Sentinel-3 readings',detail);
+ }
+ function glcdHistory(r){
+   const glcd=r.glcd_outlook,windows=glcd?.windows?.filter(w=>w.archive_update);
+   if(!windows?.length)return '';
+   const rows=windows.map(w=>{
+     const a=w.archive_update;
+     return ['+'+w.lead+' days<small>'+(w.primary?'Primary':'Additional')+'</small>',
+       pct(a.season_before_2023,1),pct(a.season,1),count(a.since_2023_days)+(a.latest?'<small>'+esc(a.latest)+'</small>':'')];
+   });
+   const title=windows.some(w=>!w.primary)?'Second chlorophyll estimate · MODIS':'MODIS seasonal history';
+   return info(title,
+     '<p>GLCD250-MOD · weekly chlorophyll above '+fmt(windows[0].p80,2)+' mg/m³. The columns compare the same seasonal calculation with and without observations from 2023 and 2024.</p>'+
+     table(['Lead','To 2022','To 2024','Added days'],rows)+
+     '<p>Added days fall within 28 calendar days of the target week’s midpoint in earlier years. The date is the last of these observations. Estimates use the local GLCD threshold. Keep the two satellite products separate.</p>',
+     windows.some(w=>!w.primary));
+ }
+ function archiveAge(days){
+   const audits=days.filter(w=>w.history_check);
+   if(!audits.length)return '';
+   const grouped=new Map(audits.map(w=>[w.history_check.product,w.history_check]));
+   return '<p class="ol-note">'+[...grouped.values()].map(a=>esc(a.product)+' chlorophyll archive ends '+esc(a.last_archive_day)+' ('+count(a.age_days)+' days ago).').join(' ')+
+     ' Current accuracy is unknown. Historical AUC with a similar gap · '+audits.map(w=>'+'+w.lead+' days '+fmt(w.history_check.auc_gap,3)).join(' · ')+'.</p>';
+ }
+ function checks(v){
+   const days=v.windows.filter(w=>w.validation);
+   if(!days.length)return '<p>Model tests are unavailable for these weeks.</p>';
+   const history=days.filter(w=>w.history_check);
+   const stress=history.length?'<p>Historical seasonal estimates. AUC measures how well forecasts rank weeks. Lower Brier scores mean smaller probability errors. Each comparison uses the same weeks, with at least two target days. Current forecast accuracy is unknown.</p>'+
+    history.map(w=>{
+      const a=w.history_check;
+      return '<h3>'+esc(a.product)+' · +'+w.lead+' days</h3><p>'+esc(a.period)+' · '+count(a.weeks)+' weeks at '+count(a.lakes)+' lakes. The archive was cut off before each historical issue.</p>'+
+        table(['Gap','AUC','Brier'],[['60 days',fmt(a.auc_60,3),fmt(a.brier_60,4)],[count(a.history_gap_days)+' days',fmt(a.auc_gap,3),fmt(a.brier_gap,4)]]);
+    }).join(''):'';
+   if(history.length===days.length)return stress;
+   const rows=days.filter(w=>!w.history_check).map(w=>{const z=w.benchmark||w.validation;return ['+'+w.lead,z.lakes,z.n,fmt(z.auc,3),fmt(z.brier,3),fmt(z.season_brier,3)]});
+   const notes=[];
+   if(days.some(w=>!w.product&&!w.sensor_test))notes.push('Lakes_cci · fit 2017–2019, calibration 2020, spatial holdout in 2021–2022.');
+   if(days.some(w=>w.sensor_test))notes.push('Cross-sensor model · fit through 2020, development 2021 and temporal test 2022. Some regions were also held out.');
+   if(days.some(w=>w.product==='GLCD250-MOD'))notes.push('GLCD250-MOD · separate threshold and spatial holdout in 2023–2024.');
+   if(days.some(w=>w.mode==='atmosphere'))notes.push('Weather update · recent departures from the same season in earlier years. Small historical gains can vary by region.');
+   return stress+'<p>'+notes.join(' ')+' Historical tests assume processing delays. Only observable weeks can be checked.</p>'+
+     table(['Lead','Lakes','Weeks','AUC','Brier','Season'],rows)+'<p>Lower Brier is better. The last column uses updated seasonal frequencies. These are group results. Validation refers to the product, years and group listed here. Weekly satellite values cannot confirm toxicity.</p>'+
+     (days[0].weather_experiment?'<p>The experimental ERA5 model was assessed separately on '+days[0].weather_experiment.validation.lakes+' held-out lakes at D + 14. It uses historic air temperature, pressure, rain, radiation, wind speed and direction. Forecasts from EC46 are shown separately.</p>':'');
+ }
+ function paint(s){
+   if(!el('map'))return;
+   const canvas=el('map'),[h,w]=s.grid;
+   canvas.width=w;canvas.height=h;
+   const ctx=canvas.getContext('2d');
+   [...s.recent.map].forEach((cell,i)=>{if(cell==='0')return;ctx.fillStyle=['','#5c7077','#3383a2','#f3c382'][Number(cell)];ctx.fillRect(i%w,Math.floor(i/w),1,1);});
+ }
+ function fieldContext(r){
+   if(r.replay)return '';
+   const observed=r.taxon_summary,link=r.water_supply_link;
+   let html='';
+   if(observed){
+     const o=observed;
+     const datesText=o.first===o.last?esc(o.first):esc(o.first)+' – '+esc(o.last);
+     html+=info('Algae recorded here','<p><b>'+count(o.taxa)+(o.taxa===1?' taxon':' taxa')+'</b> · '+count(o.records)+(o.records===1?' record':' records')+
+       ' across '+count(o.lake_days)+(o.lake_days===1?' date':' dates')+' · '+datesText+'</p>'+
+       '<p>These records describe past samples. Current presence and toxin levels are unknown.</p>'+button('records','View dated records'),true);
+   }
+   if(link){
+     html+=info('Water supply connection','<p>'+esc(link.system)+' lists this lake as its water source. The map marker identifies the lake. The intake location is unknown.</p>'+
+       '<p>Plant pressure readings are kept separate. There are no paired lake samples and filter measurements here.</p>'+
+       '<a class="ol-action" target="_blank" rel="noopener noreferrer" href="'+esc(link.inventory)+'">Oregon water system inventory</a>',true);
+   }
+   return html;
+ }
+ function draw(r){
+   // A user may start reading the cached taxon list before the full API card arrives.
+   const prior=document.getElementById('taxon-ref');
+   const context=[r.lake_id,r.issued,!!r.replay].join('/');
+   const keep=prior?.open&&prior.dataset.context===context;
+   const anchor=keep?prior.getBoundingClientRect().top:0;
+   const focus=keep&&prior.contains(document.activeElement)?document.activeElement:null;
+   const row=book.catalogue[r.lake_id],name=row?.[0]||selection.name||'Lake '+r.lake_id;
+   const forecasts=r.windows.filter(w=>w.status==='ok');
+   const products=new Set(forecasts.map(w=>w.product||'Lakes_cci'));
+   const sameGap=!forecasts.length&&r.windows.every(w=>w.status===r.windows[0].status);
+   const seasonal=forecasts.length&&forecasts.every(w=>w.mode==='season');
+   const headline=products.size>1?'Chance of high chlorophyll-a. Each satellite product has a different local threshold.':
+     forecasts.length?'Chance of weekly chlorophyll-a above <b>'+fmt(forecasts[0].p80,2)+' mg/m³</b>.'+(seasonal?' Based on seasonal records.':''):
+     sameGap?esc(reason[r.windows[0].status]||'No chlorophyll forecast for these weeks.'):'No chlorophyll forecast for these weeks.';
+   const scope='<p>HydroLAKES ID '+r.lake_id+(row?.[4]?' · '+count(row[5])+' of '+count(row[4])+' days met the data requirements':'')+'</p>';
+   const sources='<small>Shahvaran et al. / ESA Lakes_cci v2.1 · HydroLAKES · Copernicus Sentinel-2 · USGS Landsat · ECMWF via Open-Meteo</small>';
+   const definition='<p>Each week uses the median of available daily satellite estimates. The threshold is the 80th percentile of this lake’s daily chlorophyll-a in 2002–2016.</p>';
+   el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
+    (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
+    '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
+    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
+    recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
+    glcdHistory(r)+fieldContext(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
+    hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
+    (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
+    waterContext(r)+opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
+    (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):'')+taxonReference.panel()+
+    '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
+    '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
+   paint(r.spatial);
+   mountKinneretStudy(el('view'), r);
+   const taxonPanel=document.getElementById('taxon-ref');
+   if(keep){
+     taxonPanel.replaceWith(prior);
+     if(focus)focus.focus({preventScroll:true});
+     dialog.scrollTop+=prior.getBoundingClientRect().top-anchor;
+   }else{
+     taxonPanel.dataset.context=context;
+     taxonReference.connect(r.lake_id);
+   }
+   if(el('records'))el('records').onclick=()=>{
+     const panel=document.getElementById('taxon-ref');
+     if(!panel)return;
+     panel.open=true;
+     panel.scrollIntoView({block:'start'});
+     panel.querySelector('summary')?.focus({preventScroll:true});
+   };
+   if(el('water-records'))el('water-records').onclick=()=>waterRecords(r,serial);
+   if(el('series'))el('series').onclick=()=>seriesView(r,serial);
+   // Carry only the public weekly estimates on the screen, never intake coordinates or user input.
+   // A refreshed card can differ from the last published atlas on the same issue date.
+   if(el('plan')&&server&&!r.summaryOnly&&!r.replay){
+     const href=el('plan').href;
+     el('plan').onclick=e=>{
+       const time=Date.now();
+       try{
+         const windows=r.windows.map(({lead,status,mode,product,input_date,probability,p80})=>
+           ({lead,status,mode,product:product||'Lakes_cci',input_date,probability,p80}));
+         sessionStorage.setItem('AlgaDoc.weekly',JSON.stringify({time,id:String(r.lake_id),issued:r.issued,windows}));
+         e.currentTarget.href=href+'&card='+time;
+       }catch{e.currentTarget.href=href+'&card=unavailable'}
+     };
+   }
+   el('save').onclick=()=>{
+     const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));
+     const a=document.createElement('a');a.href=url;a.download='AlgaDoc-'+r.lake_id+'-'+r.issued+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+   };
+   if(el('refresh'))el('refresh').onclick=()=>loadSite(selection,'refresh');
+   if(el('replay'))el('replay').onclick=()=>{if(el('date').reportValidity()&&el('date').value)loadSite(selection,'date='+el('date').value)};
+   if(el('scan'))el('scan').onclick=()=>scan(r,serial,true);
+ }
+ async function scan(r,g,start){
+   if(!dialog.open||serial!==g)return;
+   el('scan').disabled=true;
+   el('progress').textContent='Checking Landsat and Sentinel-2 scenes. Large lakes may take several minutes.';
+   try{
+     const res=await fetch(endpoint+(start?'':'?map=1&lake_id='+r.lake_id),start?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lake_id:r.lake_id})}:{});
+     const obj=await res.json();
+     if(serial!==g||!dialog.open)return;
+     if(obj.state==='running'){poll=setTimeout(()=>scan(r,g,false),4000);return;}
+     if(obj.state==='ready'){draw({...r,spatial:obj.spatial,evidence:{...r.evidence,...obj.evidence}});return;}
+     throw Error(obj.state==='empty'?'No qualifying image in the search window.':'Imagery service busy or unavailable.');
+   }catch(e){if(serial===g&&el('progress')){el('progress').textContent=e.message;el('scan').disabled=false;}}
+ }
+ function saved(i){
+   if(book.examples[i])return book.examples[i];
+   const row=book.catalogue[i];if(!row)return null;
+   return {lake_id:Number(i),issued:book.issued,scope:'lake',summaryOnly:true,taxon_summary:book.taxon_by_lake?.[i],water_supply_link:book.plant_sources?.[i],windows:[14,30].map((lead,j)=>({lead,status:row[9+j],probability:row[7+j],p80:j?(row[18]??row[6]):row[6],product:row[16+j],start:date(book.issued,lead),end:date(book.issued,lead+6),mode:row[12+j*2]||'season',input_date:row[13+j*2]}))};
+ }
+ async function requestSite(query){
+   const response=await fetch(endpoint+'?'+query);
+   if(!response.ok)throw Error('Forecast unavailable');
+   return response.json();
+ }
+ // The API accepts either flag per request. Only merge the same issue and lake.
+ async function refreshSite(query,cache){
+   const [water,weather]=await Promise.allSettled([
+     requestSite(query+'&refresh=1'),
+     cache?.windows.some(w=>w.ensemble)?cache:requestSite(query+'&conditions=1')
+   ]);
+   const fresh=water.value,wx=weather.value;
+   if(!fresh&&!wx)throw Error('Forecast unavailable');
+   if(!fresh||!wx){
+     const partial=fresh||wx;
+     return {...partial,unavailable:[...partial.unavailable||[],fresh?'Weather update':'Water update']};
+   }
+   if(fresh.lake_id!==wx.lake_id||fresh.issued!==wx.issued)return wx.issued>fresh.issued?wx:fresh;
+   return {...fresh,evidence:{...fresh.evidence,...wx.evidence},era5:wx.era5,
+     weather_status:wx.weather_status,weather_grid:wx.weather_grid,unavailable:wx.unavailable,
+     windows:fresh.windows.map(w=>{
+       const linked=wx.windows.find(v=>v.lead===w.lead);
+       return linked?{...w,ensemble:linked.ensemble,weather_experiment:linked.weather_experiment}:w;
+     })};
+ }
+ async function loadSite(s,extra=''){
+   const g=++serial;selection=s;clearTimeout(poll);
+   el('results').replaceChildren();el('search').value='';
+   el('home').hidden=false;
+   const copy=s.lakeId?saved(s.lakeId):null;
+   const cached=!!(copy&&book.examples[s.lakeId]&&copy.issued===new Date().toISOString().slice(0,10));
+   if(!extra){
+     dialog.scrollTop=0;
+     if(copy)draw(copy);
+     else el('view').textContent=server?'Finding this lake in HydroLAKES…':'No offline forecast for this lake.';
+   }
+   if(!server)return;
+   if(cached&&!extra){autoUpdate(copy,g);return;}
+   if(extra&&el('note'))el('note').textContent='Updating observations…';
+   if(el('refresh'))el('refresh').disabled=true;
+   try{
+     const qs=s.lakeId?'lake_id='+s.lakeId:'lat='+s.y+'&lon='+s.x;
+     const r=extra==='refresh'?await refreshSite(qs):await requestSite(qs+(extra?'&'+extra:''));
+     if(serial!==g||!dialog.open)return;
+     selection={...s,lakeId:r.lake_id};
+     if(!r.replay&&copy?.issued===r.issued&&copy.evidence)r.evidence={...copy.evidence,...r.evidence};
+     draw(r);
+     if(!r.replay&&!extra)autoUpdate(r,g);
+     if(extra)dialog.scrollTop=0;
+   }catch(e){
+     if(serial!==g)return;
+     if(el('refresh'))el('refresh').disabled=false;
+     if(el('note')){
+       if(copy?.summaryOnly&&el('live'))el('live').textContent='Could not load measurements.';
+       el('note').textContent='Update unavailable. Showing the saved forecast.';
+     }
+     else el('view').textContent='No forecast for this location. Try a lake name or HydroLAKES ID.';
+   }
+ }
+ function search(){
+   const q=el('search').value.trim().toLowerCase();
+   el('results').replaceChildren();
+   if(!book||!q)return;
+   const matches=Object.entries(book.catalogue).filter(([i,r])=>i===q||[r[0],r[1]].join(' ').toLowerCase().includes(q)).sort(([a,x],[b,y])=>Number(b===q)-Number(a===q)+Number(y[7]!=null)*.1-Number(x[7]!=null)*.1).slice(0,32);
+   el('results').innerHTML=matches.length?lakeRows(matches,true):'<p>No matching lakes.</p>';
+   el('results').scrollTop=0;
+ }
+ async function autoUpdate(r,g){
+   if(!server)return;
+   if(!r.archive&&!r.additional_site){if(el('live'))el('live').textContent='No satellite updates for this lake.';return;}
+   try{
+     const merged=await refreshSite('lake_id='+r.lake_id,r);
+     if(g!==serial||!dialog.open||merged.issued!==r.issued)return;
+     merged.evidence={...r.evidence,...merged.evidence};
+     if(document.getElementById('taxon-ref')?.open||el('water-list')?.dataset.active||el('plot')?.dataset.active||el('graph')||el('param')||!el('live')||el('date')?.matches(':focus')||el('date')?.value!=='2022-06-05'){
+        if(el('live'))el('live').textContent='Refresh the forecast to load the latest observations.';
+        return;
+     }
+     const sections=()=>[...el('view').querySelectorAll('details')];
+     const opened=new Map(sections().map(n=>[n.querySelector('summary')?.textContent,n.open]));
+     const scroll=dialog.scrollTop;
+     draw(merged);
+     for(const n of sections())n.open=opened.get(n.querySelector('summary')?.textContent)??n.open;
+     dialog.scrollTop=scroll;
+     if(merged.unavailable?.includes('Water update')&&el('live'))el('live').textContent='Water update unavailable. Showing saved observations.';
+   }catch{
+     if(g===serial&&el('live'))el('live').textContent='Showing saved observations.';
+   }
+ }
+ function updatePlaceholder(){
+   el('search').placeholder=innerWidth<380?'Lake or ID':innerWidth<600?'Lake, country or ID':'Search '+count(Object.keys(book.catalogue).length)+' lakes by name, country or ID';
+ }
+ async function open(s){
+   el('home').hidden=!s;
+   el('results').replaceChildren();
+   el('search').value='';
+   if(!dialog.open)dialog.showModal();
+   el('view').textContent='Loading AlgaDoc data…';
+   try{
+     const key='assets/AlgaDoc-outlook.json';
+     book=book||window.atlasFiles?.[key]||await (await fetch(key)).json();
+     if(!dialog.open)return;
+     updatePlaceholder();
+     if(s)loadSite(s);else overview();
+   }catch{el('view').textContent='The outlook archive could not be opened.';}
+ }
+ window.addEventListener('resize',()=>{if(dialog.open&&book)updatePlaceholder()});
+ el('home').onclick=()=>{if(book)overview()};
+ document.getElementById('openForecasts').onclick=()=>open();
+ el('close').onclick=()=>dialog.close();
+ el('search').oninput=search;
+ el('results').onclick=selectLake;
+ dialog.addEventListener('pointerdown',e=>{
+   if(!e.target.closest('.ol-bar')){el('results').replaceChildren();el('search').value=''}
+ });
+ dialog.addEventListener('keydown',e=>{
+   e.stopPropagation();
+   if(!el('results').firstChild)return;
+   if(e.key==='Escape'){
+     e.preventDefault();el('results').replaceChildren();el('search').value='';el('search').focus();
+   }else if(e.target===el('search')&&e.key==='Enter'&&!e.isComposing){
+     el('results').querySelector('button')?.click();
+   }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+     const items=[el('search'),...el('results').querySelectorAll('button')],idx=items.indexOf(e.target);
+     if(idx>=0){e.preventDefault();items[idx+(e.key==='ArrowDown'?1:-1)]?.focus()}
+   }
+ });
+ dialog.addEventListener('close',()=>{++serial;clearTimeout(poll);if(location.hash.startsWith('#outlook'))history.replaceState(null,'',location.pathname+location.search)});
+ document.getElementById('openOutlook').onclick=()=>{if(chosen)open(chosen)};
+ const linked=()=>{if(location.hash==='#outlook')return open();const m=location.hash.match(/^#outlook\/(\d{1,7})$/);if(m)open({lakeId:Number(m[1])})};
+ document.getElementById('openForecasts').onclick=()=>open({lakeId:1414});open({lakeId:1414});
+ return {open};
+})();
+</script></body></html>
