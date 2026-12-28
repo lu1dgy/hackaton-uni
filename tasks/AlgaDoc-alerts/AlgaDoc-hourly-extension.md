@@ -1,0 +1,8 @@
+# AlgaDoc · Longer hourly replay
+
+This is an exploratory follow-up. The 2025 and 2026 test outcomes for the first, shorter study have already been examined. An independent prospective test remains necessary.
+
+- Keep the same USGS series, approved RFU observations on exact UTC hours, event, availability, feature functions, horizon windows, classifiers and training-only 90th percentile alert thresholds as the first study. Add the 2018–2022 portion of each series, without merging depths.
+- Freeze the first calendar year with 720 valid hours across at least three months and P80 above the median, through 2023 inclusive, for each series. Train only on later complete calendar years through 2024. Never use the first year as a training label. Test 2025 and 2026 separately, without refitting. Exclude all series at the test station and water body from training. Show the number of target events at sites excluded for training support, counting them as missed in total reach.
+- Primary analysis uses a 1 h assumed reporting lag. Repeat at 6 h. Issue at 00, 06, 12 and 18 UTC. Predict the first hour of sustained fluorescence elevation in a six-hour window starting at +24, +48 or +72 h. Evaluate each horizon independently. The end of each calendar year is truncated before a target window crosses a year boundary.
+- Compare to calendar-only forecasts on the same examples. Publish misses, false alarms and alarms without follow-up, including negative results. Conditional model scores exclude cases without both usable inputs and a verified target. Lead time is simulated time to a proxy threshold, independent of irrigation schedules, treatment, inspections or operational savings.

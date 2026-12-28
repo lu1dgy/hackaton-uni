@@ -1,0 +1,26 @@
+{
+  "existing_ID_matches": {
+    "GEMS-index": [],
+    "GEMS-recent": [],
+    "GLCD": [],
+    "GLCD-archive": [],
+    "field-index": [],
+    "field-samples": [],
+    "insitu": [],
+    "lakes": [],
+    "measurements": [],
+    "monitoring": [],
+    "more-lakes": [],
+    "optical-sites": [],
+    "stations": [],
+    "surveys": []
+  },
+  "isolated_import": {
+    "accepted": 40015,
+    "added": 1663,
+    "baseline_retained": 38352,
+    "baseline_zip_sha256": "d1ad3e91a1eebfdf2f99479a03b025d364f339dca42dde24e46cf5af154100c1",
+    "skipped": {},
+    "source_sha256": "e5bd136f7ad056175f14adb498c8a69b7a1858baea3a6d102e4c889131ab89c1"
+  }
+}

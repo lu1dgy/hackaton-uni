@@ -1,0 +1,466 @@
+{
+  "attribution": [
+    "Taiwan Ministry of Environment, Environmental Water Quality Information, reservoir monitoring 2025–2026. Feitsui records supplied by Taipei Feitsui Reservoir Administration. CC BY 4.0.",
+    "Taiwan Ministry of Environment 2026, Basic Information of Reservoir Water Quality Monitoring Points WQX_P_08. Taiwan Open Government Data License v1.0.",
+    "HydroLAKES, Messager et al. (2016), https://doi.org/10.1038/ncomms13603, CC BY 4.0. Station joins and unit normalization by AlgaDoc."
+  ],
+  "by_reservoir": {
+    "1386050": {
+      "by_metric": {
+        "chlorophyll": 1,
+        "secchi": 1,
+        "turbidity": 1
+      },
+      "chlorophyll_at_0_5m": 1,
+      "days": 1,
+      "first": "2026-08-19",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2026-08-19",
+      "reservoirs": 1,
+      "rows": 3,
+      "station_days": 1,
+      "stations": 1
+    },
+    "1386282": {
+      "by_metric": {
+        "chlorophyll": 29,
+        "secchi": 21,
+        "turbidity": 26
+      },
+      "chlorophyll_at_0_5m": 21,
+      "days": 7,
+      "first": "2025-02-04",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-21",
+      "reservoirs": 1,
+      "rows": 76,
+      "station_days": 21,
+      "stations": 3
+    },
+    "1386451": {
+      "by_metric": {
+        "chlorophyll": 2,
+        "secchi": 2,
+        "turbidity": 2
+      },
+      "chlorophyll_at_0_5m": 2,
+      "days": 2,
+      "first": "2025-02-18",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2026-07-23",
+      "reservoirs": 1,
+      "rows": 6,
+      "station_days": 2,
+      "stations": 1
+    },
+    "1386508": {
+      "by_metric": {
+        "chlorophyll": 2,
+        "secchi": 2,
+        "turbidity": 2
+      },
+      "chlorophyll_at_0_5m": 2,
+      "days": 2,
+      "first": "2025-02-18",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2026-07-23",
+      "reservoirs": 1,
+      "rows": 6,
+      "station_days": 2,
+      "stations": 1
+    },
+    "1387883": {
+      "by_metric": {
+        "chlorophyll": 29,
+        "secchi": 21,
+        "turbidity": 26
+      },
+      "chlorophyll_at_0_5m": 21,
+      "days": 7,
+      "first": "2025-02-13",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-11",
+      "reservoirs": 1,
+      "rows": 76,
+      "station_days": 21,
+      "stations": 3
+    },
+    "1388086": {
+      "by_metric": {
+        "chlorophyll": 11,
+        "secchi": 11,
+        "turbidity": 10
+      },
+      "chlorophyll_at_0_5m": 11,
+      "days": 7,
+      "first": "2025-02-20",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-05",
+      "reservoirs": 1,
+      "rows": 32,
+      "station_days": 11,
+      "stations": 2
+    },
+    "1389201": {
+      "by_metric": {
+        "chlorophyll": 18,
+        "secchi": 15,
+        "turbidity": 15
+      },
+      "chlorophyll_at_0_5m": 15,
+      "days": 5,
+      "first": "2025-02-26",
+      "lake_days": 5,
+      "lakes": 1,
+      "last": "2026-01-27",
+      "reservoirs": 1,
+      "rows": 48,
+      "station_days": 15,
+      "stations": 3
+    },
+    "1389468": {
+      "by_metric": {
+        "chlorophyll": 36,
+        "secchi": 28,
+        "turbidity": 32
+      },
+      "chlorophyll_at_0_5m": 28,
+      "days": 7,
+      "first": "2025-02-13",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-11",
+      "reservoirs": 1,
+      "rows": 96,
+      "station_days": 28,
+      "stations": 4
+    },
+    "1390042": {
+      "by_metric": {
+        "chlorophyll": 32,
+        "secchi": 20,
+        "turbidity": 30
+      },
+      "chlorophyll_at_0_5m": 20,
+      "days": 7,
+      "first": "2025-02-04",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-20",
+      "reservoirs": 1,
+      "rows": 82,
+      "station_days": 20,
+      "stations": 3
+    },
+    "15546": {
+      "by_metric": {
+        "chlorophyll": 40,
+        "secchi": 40,
+        "turbidity": 34
+      },
+      "chlorophyll_at_0_5m": 40,
+      "days": 7,
+      "first": "2025-02-11",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-20",
+      "reservoirs": 1,
+      "rows": 114,
+      "station_days": 40,
+      "stations": 6
+    },
+    "177138": {
+      "by_metric": {
+        "chlorophyll": 138,
+        "secchi": 138,
+        "turbidity": 138
+      },
+      "chlorophyll_at_0_5m": 138,
+      "days": 23,
+      "first": "2025-01-13",
+      "lake_days": 23,
+      "lakes": 1,
+      "last": "2026-11-02",
+      "reservoirs": 1,
+      "rows": 414,
+      "station_days": 138,
+      "stations": 6
+    },
+    "177169": {
+      "by_metric": {
+        "chlorophyll": 35,
+        "secchi": 35,
+        "turbidity": 30
+      },
+      "chlorophyll_at_0_5m": 35,
+      "days": 7,
+      "first": "2025-02-08",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-03",
+      "reservoirs": 1,
+      "rows": 100,
+      "station_days": 35,
+      "stations": 5
+    },
+    "177306": {
+      "by_metric": {
+        "chlorophyll": 55,
+        "secchi": 27,
+        "turbidity": 51
+      },
+      "chlorophyll_at_0_5m": 27,
+      "days": 7,
+      "first": "2025-02-18",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-18",
+      "reservoirs": 1,
+      "rows": 133,
+      "station_days": 27,
+      "stations": 4
+    },
+    "177353": {
+      "by_metric": {
+        "chlorophyll": 31,
+        "secchi": 18,
+        "turbidity": 28
+      },
+      "chlorophyll_at_0_5m": 18,
+      "days": 7,
+      "first": "2025-02-17",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-19",
+      "reservoirs": 1,
+      "rows": 77,
+      "station_days": 18,
+      "stations": 3
+    },
+    "177367": {
+      "by_metric": {
+        "chlorophyll": 47,
+        "secchi": 35,
+        "turbidity": 42
+      },
+      "chlorophyll_at_0_5m": 35,
+      "days": 7,
+      "first": "2025-02-11",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-09-03",
+      "reservoirs": 1,
+      "rows": 124,
+      "station_days": 35,
+      "stations": 5
+    },
+    "177451": {
+      "by_metric": {
+        "chlorophyll": 32,
+        "secchi": 28,
+        "turbidity": 28
+      },
+      "chlorophyll_at_0_5m": 28,
+      "days": 7,
+      "first": "2025-02-14",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-10",
+      "reservoirs": 1,
+      "rows": 88,
+      "station_days": 28,
+      "stations": 4
+    },
+    "177518": {
+      "by_metric": {
+        "chlorophyll": 49,
+        "secchi": 33,
+        "turbidity": 44
+      },
+      "chlorophyll_at_0_5m": 33,
+      "days": 7,
+      "first": "2025-02-06",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-11",
+      "reservoirs": 1,
+      "rows": 126,
+      "station_days": 33,
+      "stations": 5
+    },
+    "177554": {
+      "by_metric": {
+        "chlorophyll": 24,
+        "secchi": 16,
+        "turbidity": 22
+      },
+      "chlorophyll_at_0_5m": 16,
+      "days": 7,
+      "first": "2025-02-10",
+      "lake_days": 7,
+      "lakes": 1,
+      "last": "2026-08-21",
+      "reservoirs": 1,
+      "rows": 62,
+      "station_days": 16,
+      "stations": 3
+    }
+  },
+  "by_year": {
+    "2025": {
+      "by_metric": {
+        "chlorophyll": 337,
+        "secchi": 278,
+        "turbidity": 287
+      },
+      "chlorophyll_at_0_5m": 278,
+      "days": 48,
+      "first": "2025-01-13",
+      "lake_days": 70,
+      "lakes": 17,
+      "last": "2025-12-16",
+      "reservoirs": 17,
+      "rows": 902,
+      "station_days": 278,
+      "stations": 61
+    },
+    "2026": {
+      "by_metric": {
+        "chlorophyll": 274,
+        "secchi": 213,
+        "turbidity": 274
+      },
+      "chlorophyll_at_0_5m": 213,
+      "days": 35,
+      "first": "2026-01-08",
+      "lake_days": 54,
+      "lakes": 18,
+      "last": "2026-11-02",
+      "reservoirs": 18,
+      "rows": 761,
+      "station_days": 213,
+      "stations": 62
+    }
+  },
+  "comparison_matches": {
+    "chlorophyll": 35,
+    "secchi": 29,
+    "turbidity": 39
+  },
+  "inputs": [
+    {
+      "action": "POST",
+      "ctype": "Application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "fetched_utc": "2026-12-28T02:02:03+00:00",
+      "key": "tw-history-full.ods",
+      "sha256": "7be1a6848009d1fc01bce5efdb05b0c822e4965b7048d23c74d2a867fda69d46",
+      "size": 93200,
+      "status": 200,
+      "url": "https://wq.moenv.gov.tw/EWQP/zh/ConService/DownLoad/HistoryData.aspx"
+    },
+    {
+      "ctype": "text/csv;charset=UTF-8",
+      "fetched_utc": "2026-12-28T02:01:00+00:00",
+      "key": "tw-sites.csv",
+      "modified": "",
+      "sha256": "799541418a62df82e443a4681298353dc58912678541cb549853091dfade4fe9",
+      "size": 18575,
+      "status": 200,
+      "url": "https://data.gov.tw/dataset/6395"
+    },
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T02:02:58+00:00",
+      "key": "tw-geo.json",
+      "modified": "Fri, 05 Sep 2025 15:02:13 GMT",
+      "sha256": "d582866af950a71b87e4dd5118a7d9a78907b7d0c48f6fa4b456244801fb0a9a",
+      "size": 318752,
+      "status": 200,
+      "url": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?geometry=118.12%2C21.7%2C122.2%2C26.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area&returnGeometry=true&outSR=4326&f=json"
+    },
+    {
+      "ctype": "text/html",
+      "fetched_utc": "2026-12-28T02:03:00+00:00",
+      "key": "tw-declare.html",
+      "modified": "Sun, 27 Dec 2026 20:26:06 GMT",
+      "sha256": "d7cd73e5fc22643b04f7d765f223c887a2dea570c00e8b7278b193c9481ec217",
+      "size": 116274,
+      "status": 200,
+      "url": "https://www.moenv.gov.tw/announcement/publicdeclare/913.html"
+    },
+    {
+      "ctype": "text/html;charset=utf-8",
+      "fetched_utc": "2026-12-28T02:03:01+00:00",
+      "key": "tw-license-en.html",
+      "modified": "",
+      "sha256": "28c624273a08cc663f9bb4106c4075463cc996ac1ba194726d3834495b7c7867",
+      "size": 448106,
+      "status": 200,
+      "url": "https://data.gov.tw/en/license"
+    },
+    {
+      "ctype": "text/csv;charset=UTF-8",
+      "fetched_utc": "2026-12-28T01:59:22+00:00",
+      "key": "tw03-current.csv",
+      "modified": "",
+      "sha256": "c8ea25b1852a4a80ec8f184f1c2023def4e73f3919bf44eff0e6547230efa89e",
+      "size": 158139,
+      "status": 200,
+      "url": "https://data.gov.tw/dataset/6345"
+    }
+  ],
+  "linked": {
+    "by_metric": {
+      "chlorophyll": 611,
+      "secchi": 491,
+      "turbidity": 561
+    },
+    "chlorophyll_at_0_5m": 491,
+    "days": 83,
+    "first": "2025-01-13",
+    "lake_days": 124,
+    "lakes": 18,
+    "last": "2026-11-02",
+    "reservoirs": 18,
+    "rows": 1663,
+    "station_days": 491,
+    "stations": 62
+  },
+  "near_shore_rows": 223,
+  "no_sample": {
+    "因故無法採樣": 19,
+    "水庫測點水深不足": 19,
+    "測點淤積或異物堆置無法採樣": 8,
+    "現場環境危及採樣作業人員安全未採樣": 2,
+    "計畫停止採樣": 7
+  },
+  "sha256": {
+    "field.csv.gz": "3a1125e18143070f6b7bd96326f8ec703be962ed8e82d093b1bc20b42c6040d8",
+    "monitoring-delta.zip": "2afe9aa1996d1b0c9e2453c6c416f698aa0646917897ba2939a2f204b7e2423c",
+    "unlinked.csv.gz": "40b199d4bde3bbca3428104c49ed63bd954f364748aec866afb84b7790c1a2db"
+  },
+  "source_rows": 915,
+  "unlinked": {
+    "by_metric": {
+      "chlorophyll": 249,
+      "secchi": 204,
+      "turbidity": 227
+    },
+    "chlorophyll_at_0_5m": 204,
+    "days": 68,
+    "first": "2025-02-04",
+    "lake_days": 0,
+    "lakes": 0,
+    "last": "2026-09-14",
+    "reservoirs": 37,
+    "rows": 680,
+    "station_days": 204,
+    "stations": 49
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "date_range": [
+    "2026-04-12",
+    "2026-11-08"
+  ],
+  "evidence_sha256": "1a5de2c74a0095cdef964d3423137158b936d03f3b7eefb19a80d5df09bdd9df",
+  "explicitly_outside_accreditation": 188,
+  "issued": "2026-12-28",
+  "measurement_counts": {
+    "ammonium_n": 48,
+    "bod5": 33,
+    "chloride": 60,
+    "cod": 33,
+    "conductivity": 48,
+    "kjeldahl_n": 48,
+    "nitrate_n": 42,
+    "ph": 48,
+    "sar": 48,
+    "sodium": 60,
+    "total_p": 48,
+    "tss": 33,
+    "turbidity": 4
+  },
+  "missing_report_dates": 1,
+  "omitted_uncertain_limit": {
+    "nitrate_n": 6
+  },
+  "product_sha256": "4adc273ca403afc7c0b551f428f0115a7bc6cd77562b2b1a1e6d5f4784e9bb38",
+  "reports": 93,
+  "reports_by_panel": {
+    "Chloride and sodium": 12,
+    "Effluent quality": 33,
+    "Irrigation water chemistry": 48
+  },
+  "reservoir_count_by_metric": {
+    "ammonium_n": 13,
+    "bod5": 13,
+    "chloride": 13,
+    "chlorophyll_a": 0,
+    "cod": 13,
+    "conductivity": 13,
+    "dissolved_oxygen": 0,
+    "kjeldahl_n": 13,
+    "nitrate_n": 13,
+    "ph": 13,
+    "sar": 13,
+    "sodium": 13,
+    "total_n": 0,
+    "total_p": 13,
+    "tss": 13,
+    "turbidity": 2
+  },
+  "reservoir_days": 72,
+  "reservoir_summary": {
+    "adamit-aramshe": {
+      "days": 4,
+      "fields": 13,
+      "last": "2026-08-09",
+      "reports": 4
+    },
+    "adamit-shomrat": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 7
+    },
+    "afek": {
+      "days": 5,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 7
+    },
+    "beit-haemek": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 8
+    },
+    "damon": {
+      "days": 6,
+      "fields": 13,
+      "last": "2026-11-08",
+      "reports": 8
+    },
+    "gaaton": {
+      "days": 5,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 7
+    },
+    "hakoren": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 8
+    },
+    "kfar-masaryk": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 8
+    },
+    "lohamei-hagetaot": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 8
+    },
+    "shlomi": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 7
+    },
+    "shomrat": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 7
+    },
+    "usha": {
+      "days": 4,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 6
+    },
+    "yasur": {
+      "days": 6,
+      "fields": 12,
+      "last": "2026-11-08",
+      "reports": 8
+    }
+  },
+  "reservoirs": 13,
+  "unique_dates": 8,
+  "values": 553
+}

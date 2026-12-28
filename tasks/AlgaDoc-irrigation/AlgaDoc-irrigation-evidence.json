@@ -1,0 +1,1764 @@
+{
+ "source_url": "https://maagreyasher.co.il/%D7%93%D7%95%D7%97%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D/",
+ "catalogue": [
+  {
+   "id": "adamit-shomrat",
+   "name": "Adamit–Shomrat",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%A9%D7%9E%D7%A8%D7%AA/"
+  },
+  {
+   "id": "adamit-aramshe",
+   "name": "Adamit–Aramshe",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%A2%D7%A8%D7%9E%D7%A9%D7%94/"
+  },
+  {
+   "id": "usha",
+   "name": "Usha",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%90%D7%95%D7%A9%D7%94-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D/"
+  },
+  {
+   "id": "afek",
+   "name": "Afek",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%90%D7%A4%D7%A7/"
+  },
+  {
+   "id": "beit-haemek",
+   "name": "Beit HaEmek",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7/"
+  },
+  {
+   "id": "gaaton",
+   "name": "Ga’aton",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%92%D7%A2%D7%AA%D7%95%D7%9F/"
+  },
+  {
+   "id": "damon",
+   "name": "Damon",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%93%D7%9E%D7%95%D7%9F/"
+  },
+  {
+   "id": "yasur",
+   "name": "Yasur",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%99%D7%A1%D7%A2%D7%95%D7%A8/"
+  },
+  {
+   "id": "kfar-masaryk",
+   "name": "Kfar Masaryk",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%9B%D7%A4%D7%A8-%D7%9E%D7%A1%D7%A8%D7%99%D7%A7/"
+  },
+  {
+   "id": "lohamei-hagetaot",
+   "name": "Lohamei HaGetaot",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA/"
+  },
+  {
+   "id": "hakoren",
+   "name": "HaKoren",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%94%D7%A7%D7%95%D7%A8%D7%9F/"
+  },
+  {
+   "id": "shlomi",
+   "name": "Shlomi",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%A9%D7%9C%D7%95%D7%9E%D7%99/"
+  },
+  {
+   "id": "shomrat",
+   "name": "Shomrat",
+   "source_url": "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%A9%D7%9E%D7%A8%D7%AA/"
+  }
+ ],
+ "panels": [
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026-2/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026/",
+  "https://maagreyasher.co.il/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026/",
+  "https://maagreyasher.co.il/%D7%9E%D7%90%D7%92%D7%A8-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%A2%D7%A8%D7%9E%D7%A9%D7%94/"
+ ],
+ "analyses": [
+  {
+   "site": "afek",
+   "date": "2026-11-08",
+   "report_date": "2026-11-14",
+   "panel": "q",
+   "code": "225712",
+   "values": {
+    "tss": "18.0",
+    "bod5": "5.4",
+    "cod": "47"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%90%D7%A4%D7%A7-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "usha",
+   "date": "2026-11-08",
+   "report_date": "2026-11-14",
+   "panel": "q",
+   "code": "225713",
+   "values": {
+    "tss": "239.0",
+    "bod5": "3.7",
+    "cod": "38"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%90%D7%95%D7%A9%D7%94-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-11-08",
+   "report_date": "2026-11-14",
+   "panel": "q",
+   "code": "225714",
+   "values": {
+    "tss": "12.0",
+    "bod5": "3.2",
+    "cod": "43"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-11-08",
+   "report_date": "2026-11-14",
+   "panel": "q",
+   "code": "225715",
+   "values": {
+    "tss": "44.0",
+    "bod5": "8.4",
+    "cod": "83"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "damon",
+   "date": "2026-11-08",
+   "report_date": "2026-11-16",
+   "panel": "q",
+   "code": "225716",
+   "values": {
+    "tss": "7.0",
+    "bod5": "1.8",
+    "cod": "23",
+    "turbidity": "4.1"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%93%D7%9E%D7%95%D7%9F-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-11-08",
+   "report_date": "2026-11-16",
+   "panel": "q",
+   "code": "225717",
+   "values": {
+    "tss": "11.0",
+    "bod5": "2.3",
+    "cod": "29"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "yasur",
+   "date": "2026-11-08",
+   "report_date": "2026-11-16",
+   "panel": "q",
+   "code": "225719",
+   "values": {
+    "tss": "16.0",
+    "bod5": "3.5",
+    "cod": "38"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-11-08",
+   "report_date": "2026-11-16",
+   "panel": "q",
+   "code": "225718",
+   "values": {
+    "tss": "10.0",
+    "bod5": "1.9",
+    "cod": "31"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-11-08",
+   "report_date": "2026-11-16",
+   "panel": "q",
+   "code": "225720",
+   "values": {
+    "tss": "17.0",
+    "bod5": "5.1",
+    "cod": "60"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 0
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225412",
+   "values": {
+    "tss": "172.0",
+    "bod5": "23.5",
+    "cod": "191"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "afek",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225402",
+   "values": {
+    "tss": "17.0",
+    "bod5": "6.0",
+    "cod": "54"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%A4%D7%A7-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "usha",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225413",
+   "values": {
+    "tss": "73.0",
+    "bod5": "1.6",
+    "cod": "23"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%95%D7%A9%D7%94-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225403",
+   "values": {
+    "tss": "23.0",
+    "bod5": "4.5",
+    "cod": "46"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225404",
+   "values": {
+    "tss": "42.0",
+    "bod5": "10.6",
+    "cod": "87"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "damon",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225405",
+   "values": {
+    "tss": "17",
+    "bod5": "3.7",
+    "cod": "22",
+    "turbidity": "8.25"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%93%D7%9E%D7%95%D7%9F-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225406",
+   "values": {
+    "tss": "22.0",
+    "bod5": "1.3",
+    "cod": "31"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "yasur",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225408",
+   "values": {
+    "tss": "8.0",
+    "bod5": "2.1",
+    "cod": "32"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225407",
+   "values": {
+    "tss": "30.0",
+    "bod5": "3.9",
+    "cod": "40"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225409",
+   "values": {
+    "tss": "34.0",
+    "bod5": "5.9",
+    "cod": "57"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225410",
+   "values": {
+    "tss": "19.0",
+    "bod5": "4.4",
+    "cod": "36"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-10-04",
+   "report_date": "2026-10-12",
+   "panel": "q",
+   "code": "225411",
+   "values": {
+    "tss": "17.0",
+    "bod5": "2.3",
+    "cod": "33"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9D-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 1
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225186",
+   "values": {
+    "tss": "51.0",
+    "bod5": "5.82",
+    "cod": "77"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "usha",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225187",
+   "values": {
+    "tss": "16.0",
+    "bod5": "5.7",
+    "cod": "22"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%95%D7%A9%D7%94-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225176",
+   "values": {
+    "tss": "47.0",
+    "bod5": "4.68",
+    "cod": "48"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225177",
+   "values": {
+    "tss": "41",
+    "bod5": "10.2",
+    "cod": "85"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "damon",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225178",
+   "values": {
+    "tss": "26",
+    "bod5": "1.2",
+    "cod": "31",
+    "turbidity": "14.1"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%93%D7%9E%D7%95%D7%9F-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225179",
+   "values": {
+    "tss": "55.0",
+    "bod5": "2.76",
+    "cod": "33"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "yasur",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225183",
+   "values": {
+    "tss": "30.0",
+    "bod5": "3.0",
+    "cod": "35.0"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-09-06",
+   "report_date": null,
+   "panel": "q",
+   "code": "225182",
+   "values": {
+    "tss": "11.0",
+    "bod5": "1.36",
+    "cod": "26"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225184",
+   "values": {
+    "tss": "51.0",
+    "bod5": "7.11",
+    "cod": "75"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "225180",
+   "values": {
+    "tss": "308.0",
+    "bod5": "13.95",
+    "cod": "121"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-09-06",
+   "report_date": "2026-09-17",
+   "panel": "q",
+   "code": "221585",
+   "values": {
+    "tss": "14.0",
+    "bod5": "2.32",
+    "cod": "32"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 2
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21345",
+   "values": {
+    "ph": "8.7",
+    "conductivity": "1.47",
+    "ammonium_n": "1.2*",
+    "kjeldahl_n": "6.3*",
+    "total_p": "1.0*",
+    "chloride": "284.8",
+    "sodium": "180.6",
+    "sar": "4.84"
+   },
+   "excluded": [
+    "nitrate_n"
+   ],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "usha",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21346",
+   "values": {
+    "ph": "7.8",
+    "conductivity": "0.96",
+    "nitrate_n": "0.9*",
+    "ammonium_n": "1.1*",
+    "kjeldahl_n": "6.9*",
+    "total_p": "0.6*",
+    "chloride": "189.2",
+    "sodium": "116.6",
+    "sar": "3.66"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%95%D7%A9%D7%94-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "afek",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21335",
+   "values": {
+    "ph": "8.3",
+    "conductivity": "1.38",
+    "nitrate_n": "1.9*",
+    "ammonium_n": "1.7*",
+    "kjeldahl_n": "8.1*",
+    "total_p": "1.6*",
+    "chloride": "249.3",
+    "sodium": "187.2",
+    "sar": "5.02"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%A4%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21336",
+   "values": {
+    "ph": "8.3",
+    "conductivity": "1.71",
+    "nitrate_n": "1.6*",
+    "ammonium_n": "1.6*",
+    "kjeldahl_n": "7.9*",
+    "total_p": "1.6*",
+    "chloride": "289.4",
+    "sodium": "203.3",
+    "sar": "4.19"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21337",
+   "values": {
+    "ph": "7.8",
+    "conductivity": "1.48",
+    "nitrate_n": "5.1*",
+    "ammonium_n": "1.7*",
+    "kjeldahl_n": "8.0*",
+    "total_p": "3.9*",
+    "chloride": "170.4",
+    "sodium": "132.5",
+    "sar": "2.76"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "damon",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21338",
+   "values": {
+    "ph": "7.9",
+    "conductivity": "1.55",
+    "nitrate_n": "8.3*",
+    "ammonium_n": "13.2*",
+    "kjeldahl_n": "18.3*",
+    "total_p": "1.6*",
+    "chloride": "249.5",
+    "sodium": "191.1",
+    "sar": "4.13"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%93%D7%9E%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21339",
+   "values": {
+    "ph": "7.9",
+    "conductivity": "1.52",
+    "nitrate_n": "6.0*",
+    "ammonium_n": "2.3*",
+    "kjeldahl_n": "8.6*",
+    "total_p": "3.4*",
+    "chloride": "205.4",
+    "sodium": "142.8",
+    "sar": "2.85"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "yasur",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21341",
+   "values": {
+    "ph": "8.2",
+    "conductivity": "1.48",
+    "nitrate_n": "6.0*",
+    "ammonium_n": "1.5*",
+    "kjeldahl_n": "7.7*",
+    "total_p": "2.0*",
+    "chloride": "237.1",
+    "sodium": "183.1",
+    "sar": "4.43"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21340",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.46",
+    "nitrate_n": "0.9*",
+    "ammonium_n": "1.7*",
+    "kjeldahl_n": "7.9*",
+    "total_p": "1.3*",
+    "chloride": "253.9",
+    "sodium": "183.1",
+    "sar": "4.12"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21343",
+   "values": {
+    "ph": "8.3",
+    "conductivity": "1.43",
+    "ammonium_n": "1.3*",
+    "kjeldahl_n": "7.0*",
+    "total_p": "0.8*",
+    "chloride": "244.8",
+    "sodium": "175.5",
+    "sar": "4.38"
+   },
+   "excluded": [
+    "nitrate_n"
+   ],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21342",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.75",
+    "nitrate_n": "1.3*",
+    "ammonium_n": "1.2*",
+    "kjeldahl_n": "7.1*",
+    "total_p": "2.3*",
+    "chloride": "303.1",
+    "sodium": "189.8",
+    "sar": "3.96"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-10-04",
+   "report_date": "2026-10-18",
+   "panel": "w",
+   "code": "21344",
+   "values": {
+    "ph": "8.0",
+    "conductivity": "1.77",
+    "nitrate_n": "7.7*",
+    "ammonium_n": "1.4*",
+    "kjeldahl_n": "7.3*",
+    "total_p": "2.1*",
+    "chloride": "298.8",
+    "sodium": "180.6",
+    "sar": "3.60"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%A7%D7%98%D7%95%D7%91%D7%A8-2026.pdf",
+   "index": 3
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21203",
+   "values": {
+    "ph": "8.7",
+    "conductivity": "1.57",
+    "ammonium_n": "1.4*",
+    "kjeldahl_n": "7.4*",
+    "total_p": "1.4*",
+    "chloride": "265.1",
+    "sodium": "208.2",
+    "sar": "4.96"
+   },
+   "excluded": [
+    "nitrate_n"
+   ],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "usha",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21192",
+   "values": {
+    "ph": "8.2",
+    "conductivity": "0.94",
+    "nitrate_n": "2.6*",
+    "ammonium_n": "2.6*",
+    "kjeldahl_n": "9.8*",
+    "total_p": "0.7*",
+    "chloride": "177.1",
+    "sodium": "119.6",
+    "sar": "3.49"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%95%D7%A9%D7%94-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "afek",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21193",
+   "values": {
+    "ph": "9.0",
+    "conductivity": "1.31",
+    "nitrate_n": "1.3*",
+    "ammonium_n": "1.7*",
+    "kjeldahl_n": "8.0*",
+    "total_p": "0.9*",
+    "chloride": "231.6",
+    "sodium": "191.1",
+    "sar": "5.45"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%90%D7%A4%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21194",
+   "values": {
+    "ph": "8.7",
+    "conductivity": "1.58",
+    "nitrate_n": "0.8*",
+    "ammonium_n": "1.8*",
+    "kjeldahl_n": "8.2*",
+    "total_p": "1.6*",
+    "chloride": "272.4",
+    "sodium": "211.6",
+    "sar": "4.96"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21195",
+   "values": {
+    "ph": "7.7",
+    "conductivity": "1.53",
+    "nitrate_n": "0.7*",
+    "ammonium_n": "23.8*",
+    "kjeldahl_n": "38.0*",
+    "total_p": "6.0*",
+    "chloride": "183.6",
+    "sodium": "139.4",
+    "sar": "3.18"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "damon",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21196",
+   "values": {
+    "ph": "8.0",
+    "conductivity": "1.54",
+    "nitrate_n": "30.7*",
+    "ammonium_n": "2.7*",
+    "kjeldahl_n": "10.0*",
+    "total_p": "1.4*",
+    "chloride": "247.9",
+    "sodium": "207.2",
+    "sar": "5.01"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%93%D7%9E%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21197",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.49",
+    "nitrate_n": "37.4*",
+    "ammonium_n": "1.6*",
+    "kjeldahl_n": "7.7*",
+    "total_p": "2.5*",
+    "chloride": "207.9",
+    "sodium": "146.3",
+    "sar": "3.13"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "yasur",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21198",
+   "values": {
+    "ph": "8.4",
+    "conductivity": "1.53",
+    "nitrate_n": "2.6*",
+    "ammonium_n": "1.5*",
+    "kjeldahl_n": "7.3*",
+    "total_p": "0.9*",
+    "chloride": "243.4",
+    "sodium": "207.2",
+    "sar": "4.73"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21199",
+   "values": {
+    "ph": "8.6",
+    "conductivity": "1.54",
+    "nitrate_n": "2.3*",
+    "ammonium_n": "1.3*",
+    "kjeldahl_n": "7.2*",
+    "total_p": "1.3*",
+    "chloride": "259.7",
+    "sodium": "207.2",
+    "sar": "4.73"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21201",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.39",
+    "nitrate_n": "1.9*",
+    "ammonium_n": "1.1*",
+    "kjeldahl_n": "6.8*",
+    "total_p": "0.4*",
+    "chloride": "223.8",
+    "sodium": "179.4",
+    "sar": "4.48"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21200",
+   "values": {
+    "ph": "8.6",
+    "conductivity": "1.68",
+    "nitrate_n": "1.8*",
+    "ammonium_n": "1.3*",
+    "kjeldahl_n": "7.1*",
+    "total_p": "2.2*",
+    "chloride": "276.1",
+    "sodium": "224.3",
+    "sar": "5.04"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-09-14",
+   "report_date": "2026-09-16",
+   "panel": "w",
+   "code": "21202",
+   "values": {
+    "ph": "8.0",
+    "conductivity": "1.80",
+    "nitrate_n": "22.4*",
+    "ammonium_n": "2.0*",
+    "kjeldahl_n": "8.2*",
+    "total_p": "3.2*",
+    "chloride": "268.4",
+    "sodium": "217.4",
+    "sar": "4.76"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/10/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%A1%D7%A4%D7%98%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 4
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21006",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.45",
+    "ammonium_n": "0.8*",
+    "kjeldahl_n": "6.4*",
+    "total_p": "1.8*",
+    "chloride": "232.3",
+    "sodium": "171.8",
+    "sar": "3.92"
+   },
+   "excluded": [
+    "nitrate_n"
+   ],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "adamit-aramshe",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "20995",
+   "values": {
+    "ph": "7.2",
+    "conductivity": "1.37",
+    "ammonium_n": "22.6*",
+    "kjeldahl_n": "28.4*",
+    "total_p": "6.1*",
+    "chloride": "119.2",
+    "sodium": "126.0",
+    "sar": "2.87"
+   },
+   "excluded": [
+    "nitrate_n"
+   ],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%A2%D7%A8%D7%9E%D7%A9%D7%94-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "afek",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "20996",
+   "values": {
+    "ph": "8.9",
+    "conductivity": "1.23",
+    "nitrate_n": "0.5*",
+    "ammonium_n": "3.0*",
+    "kjeldahl_n": "10.1*",
+    "total_p": "1.3*",
+    "chloride": "219.5",
+    "sodium": "164.2",
+    "sar": "3.80"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%90%D7%A4%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "20997",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.48",
+    "nitrate_n": "3.5*",
+    "ammonium_n": "1.5*",
+    "kjeldahl_n": "7.2*",
+    "total_p": "2.2*",
+    "chloride": "235.7",
+    "sodium": "164.2",
+    "sar": "3.85"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "20998",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.28",
+    "ammonium_n": "8.6*",
+    "kjeldahl_n": "18.7*",
+    "total_p": "3.8*",
+    "chloride": "157.8",
+    "sodium": "116.6",
+    "sar": "2.55"
+   },
+   "excluded": [
+    "nitrate_n"
+   ],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "damon",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "20999",
+   "values": {
+    "ph": "8.3",
+    "conductivity": "1.40",
+    "nitrate_n": "2.8*",
+    "ammonium_n": "1.6*",
+    "kjeldahl_n": "7.3*",
+    "total_p": "2.0*",
+    "chloride": "248.4",
+    "sodium": "179.4",
+    "sar": "4.64"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%93%D7%9E%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21000",
+   "values": {
+    "ph": "8.0",
+    "conductivity": "1.47",
+    "nitrate_n": "13.5*",
+    "ammonium_n": "1.3*",
+    "kjeldahl_n": "7.4*",
+    "total_p": "3.5*",
+    "chloride": "205.6",
+    "sodium": "129.3",
+    "sar": "2.67"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "yasur",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21001",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.51",
+    "nitrate_n": "2.8*",
+    "ammonium_n": "0.7*",
+    "kjeldahl_n": "6.5*",
+    "total_p": "2.3*",
+    "chloride": "266.1",
+    "sodium": "175.5",
+    "sar": "4.24"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21002",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.76",
+    "nitrate_n": "1.3*",
+    "ammonium_n": "0.7*",
+    "kjeldahl_n": "6.5*",
+    "total_p": "2.8*",
+    "chloride": "300.4",
+    "sodium": "227.2",
+    "sar": "5.18"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21004",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.42",
+    "nitrate_n": "0.6*",
+    "ammonium_n": "1.7*",
+    "kjeldahl_n": "7.4*",
+    "total_p": "1.2*",
+    "chloride": "219.8",
+    "sodium": "153.2",
+    "sar": "3.31"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21003",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.46",
+    "nitrate_n": "1.8*",
+    "ammonium_n": "0.7*",
+    "kjeldahl_n": "6.4*",
+    "total_p": "1.9*",
+    "chloride": "242.5",
+    "sodium": "175.5",
+    "sar": "4.18"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-08-09",
+   "report_date": "2026-08-12",
+   "panel": "w",
+   "code": "21005",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.70",
+    "nitrate_n": "5.4*",
+    "ammonium_n": "1.5*",
+    "kjeldahl_n": "7.1*",
+    "total_p": "3.0*",
+    "chloride": "267.6",
+    "sodium": "187.2",
+    "sar": "4.33"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/08/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98-2026.pdf",
+   "index": 5
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20820",
+   "values": {
+    "ph": "7.9",
+    "conductivity": "1.53",
+    "nitrate_n": "6.2*",
+    "ammonium_n": "1.6*",
+    "kjeldahl_n": "9.1*",
+    "total_p": "3.4*",
+    "chloride": "215.1",
+    "sodium": "164.2",
+    "sar": "3.51"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "adamit-aramshe",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20812",
+   "values": {
+    "ph": "7.9",
+    "conductivity": "1.41",
+    "nitrate_n": "0.7*",
+    "ammonium_n": "24.1*",
+    "kjeldahl_n": "42.8*",
+    "total_p": "6.1*",
+    "chloride": "133.7",
+    "sodium": "132.5",
+    "sar": "2.98"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%A2%D7%A8%D7%9E%D7%A9%D7%94-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "afek",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20810",
+   "values": {
+    "ph": "8.6",
+    "conductivity": "1.32",
+    "nitrate_n": "3.0*",
+    "ammonium_n": "2.5*",
+    "kjeldahl_n": "9.3*",
+    "total_p": "1.2*",
+    "chloride": "213.2",
+    "sodium": "153.2",
+    "sar": "3.76"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%90%D7%A4%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20811",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.52",
+    "nitrate_n": "5.1*",
+    "ammonium_n": "2.0*",
+    "kjeldahl_n": "9.7*",
+    "total_p": "1.4*",
+    "chloride": "247.6",
+    "sodium": "175.5",
+    "sar": "4.12"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "damon",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20813",
+   "values": {
+    "ph": "8.4",
+    "conductivity": "1.42",
+    "nitrate_n": "3.9*",
+    "ammonium_n": "2.9*",
+    "kjeldahl_n": "10.3*",
+    "total_p": "1.7*",
+    "chloride": "232.9",
+    "sodium": "175.5",
+    "sar": "4.24"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%93%D7%9E%D7%95%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20818",
+   "values": {
+    "ph": "7.9",
+    "conductivity": "1.44",
+    "nitrate_n": "13.9*",
+    "ammonium_n": "1.8*",
+    "kjeldahl_n": "9.2*",
+    "total_p": "2.6*",
+    "chloride": "189.7",
+    "sodium": "126.0",
+    "sar": "2.69"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "yasur",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20814",
+   "values": {
+    "ph": "8.2",
+    "conductivity": "1.33",
+    "nitrate_n": "2.2*",
+    "ammonium_n": "2.5*",
+    "kjeldahl_n": "10.1*",
+    "total_p": "1.6*",
+    "chloride": "192.5",
+    "sodium": "153.2",
+    "sar": "3.83"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20815",
+   "values": {
+    "ph": "8.1",
+    "conductivity": "1.68",
+    "nitrate_n": "1.9*",
+    "ammonium_n": "1.8*",
+    "kjeldahl_n": "9.3*",
+    "total_p": "2.1*",
+    "chloride": "275.6",
+    "sodium": "195.3",
+    "sar": "4.58"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%98%D7%90%D7%95%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20819",
+   "values": {
+    "ph": "7.9",
+    "conductivity": "1.47",
+    "nitrate_n": "4.6*",
+    "ammonium_n": "3.6*",
+    "kjeldahl_n": "15.3*",
+    "total_p": "2.2*",
+    "chloride": "207.8",
+    "sodium": "146.3",
+    "sar": "3.16"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20816",
+   "values": {
+    "ph": "8.5",
+    "conductivity": "1.45",
+    "nitrate_n": "1.0*",
+    "ammonium_n": "1.5*",
+    "kjeldahl_n": "7.2*",
+    "total_p": "1.5*",
+    "chloride": "222.7",
+    "sodium": "171.8",
+    "sar": "3.92"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-07-07",
+   "report_date": "2026-07-15",
+   "panel": "w",
+   "code": "20821",
+   "values": {
+    "ph": "8.0",
+    "conductivity": "1.68",
+    "nitrate_n": "5.9*",
+    "ammonium_n": "2.3*",
+    "kjeldahl_n": "9.4*",
+    "total_p": "3.3*",
+    "chloride": "265.1",
+    "sodium": "195.3",
+    "sar": "4.28"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/07/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%9E%D7%99%D7%9D-%D7%95%D7%AA%D7%9E%D7%99%D7%A1%D7%95%D7%AA-%D7%99%D7%95%D7%9C%D7%99-2026.pdf",
+   "index": 6
+  },
+  {
+   "site": "adamit-shomrat",
+   "date": "2026-11-08",
+   "report_date": "2026-11-25",
+   "panel": "m",
+   "code": "2168719",
+   "values": {
+    "chloride": "284.22",
+    "sodium": "165.290"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "usha",
+   "date": "2026-11-08",
+   "report_date": "2026-11-25",
+   "panel": "m",
+   "code": "2168727",
+   "values": {
+    "chloride": "194.40",
+    "sodium": "95.626"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%90%D7%95%D7%A9%D7%94-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "afek",
+   "date": "2026-11-08",
+   "report_date": "2026-11-24",
+   "panel": "m",
+   "code": "2168726",
+   "values": {
+    "chloride": "269.75",
+    "sodium": "161.186"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%90%D7%A4%D7%A7-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "beit-haemek",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168724",
+   "values": {
+    "chloride": "297.58",
+    "sodium": "154.326"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%91%D7%99%D7%AA-%D7%94%D7%A2%D7%9E%D7%A7-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "gaaton",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168725",
+   "values": {
+    "chloride": "156.06",
+    "sodium": "95.471"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%92%D7%A2%D7%AA%D7%95%D7%9F-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "damon",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168722",
+   "values": {
+    "chloride": "241.86",
+    "sodium": "150.564"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%93%D7%9E%D7%95%D7%9F-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "yasur",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168721",
+   "values": {
+    "chloride": "227.46",
+    "sodium": "144.212"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%99%D7%A1%D7%A2%D7%95%D7%A8-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "kfar-masaryk",
+   "date": "2026-11-08",
+   "report_date": "2026-11-25",
+   "panel": "m",
+   "code": "2168728",
+   "values": {
+    "chloride": "284.45",
+    "sodium": "163.921"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%9E%D7%A1%D7%A8%D7%99%D7%A7-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "lohamei-hagetaot",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168720",
+   "values": {
+    "chloride": "241.21",
+    "sodium": "146.383"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%9C%D7%95%D7%97%D7%9E%D7%99-%D7%94%D7%92%D7%90%D7%98%D7%95%D7%AA-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "shlomi",
+   "date": "2026-11-08",
+   "report_date": "2026-11-25",
+   "panel": "m",
+   "code": "2168718",
+   "values": {
+    "chloride": "240.25",
+    "sodium": "152.428"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "hakoren",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168723",
+   "values": {
+    "chloride": "222.97",
+    "sodium": "131.258"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%94%D7%A7%D7%95%D7%A8%D7%9F-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "shomrat",
+   "date": "2026-11-08",
+   "report_date": "2026-11-23",
+   "panel": "m",
+   "code": "2168717",
+   "values": {
+    "chloride": "286.34",
+    "sodium": "166.858"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/12/%D7%A9%D7%9E%D7%A8%D7%AA-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%A0%D7%95%D7%91%D7%9E%D7%91%D7%A8-2026.pdf",
+   "index": 7
+  },
+  {
+   "site": "adamit-aramshe",
+   "date": "2026-04-12",
+   "report_date": "2026-04-22",
+   "panel": "q",
+   "code": "223687",
+   "values": {
+    "tss": "65.7",
+    "bod5": "19.1",
+    "cod": "64",
+    "turbidity": "11.1"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/05/%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%90%D7%A8%D7%9E%D7%90%D7%A9%D7%94-%D7%90%D7%99%D7%9B%D7%95%D7%AA-%D7%A7%D7%95%D7%9C%D7%97%D7%99%D7%9F-%D7%90%D7%A4%D7%A8%D7%99%D7%9C-2026.pdf",
+   "index": 8
+  },
+  {
+   "site": "adamit-aramshe",
+   "date": "2026-04-19",
+   "report_date": "2026-04-26",
+   "panel": "w",
+   "code": "20329",
+   "values": {
+    "ph": "8.0",
+    "conductivity": "1.26",
+    "nitrate_n": "1.1*",
+    "ammonium_n": "26.4*",
+    "kjeldahl_n": "38.4*",
+    "total_p": "6.0*",
+    "chloride": "108.9",
+    "sodium": "113.4*",
+    "sar": "2.59*"
+   },
+   "excluded": [],
+   "source_url": "https://maagreyasher.co.il/wp-content/uploads/2026/05/%D7%90%D7%93%D7%9E%D7%99%D7%AA-%D7%A2%D7%A8%D7%9E%D7%A9%D7%94-%D7%9E%D7%AA%D7%9B%D7%95%D7%AA-%D7%95%D7%A0%D7%AA%D7%A8%D7%9F-%D7%90%D7%A4%D7%A8%D7%99%D7%9C-2026.pdf",
+   "index": 8
+  }
+ ]
+}

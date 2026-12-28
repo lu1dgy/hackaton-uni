@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "cutoff": "2026-12-26",
+  "n_ids": 8073,
+  "extra_ids": 160,
+  "source_countries": 123,
+  "by_lake_type": {
+    "1": 7609,
+    "2": 403,
+    "3": 61
+  },
+  "by_volume_source": {
+    "1": 249,
+    "3": 7409,
+    "2": 415
+  },
+  "by_status": {
+    "estimated": 7811,
+    "zero_model_discharge": 262
+  },
+  "min_residence_0_1d": 71,
+  "model_period": "1971-2000",
+  "model": "WaterGAP 2.2 naturalized via HydroLAKES 1.0",
+  "n_ids_with_dated_series": 18,
+  "observations_by_method": {
+    "operator_reported": 10080,
+    "operator_computed": 2825,
+    "canal_daily_volume": 612,
+    "gauge_daily": 2906
+  },
+  "series_countries": [
+    "Brazil",
+    "United States of America"
+  ],
+  "n_series": 33,
+  "n_values": 16423,
+  "n_distinct_lake_dates": 10000,
+  "usbr_qa": {
+    "amf": {
+      "id": 775,
+      "source_nonempty": 1451,
+      "missing": 5,
+      "accepted": 1442,
+      "excluded": {
+        "negative": 8,
+        "rounding_disagreement": 1
+      },
+      "disagreement_dates": [
+        "2025-09-23"
+      ]
+    },
+    "csc": {
+      "id": 8978,
+      "source_nonempty": 1454,
+      "missing": 2,
+      "accepted": 1383,
+      "excluded": {
+        "negative": 70,
+        "rounding_disagreement": 1
+      },
+      "disagreement_dates": [
+        "2025-04-09"
+      ]
+    },
+    "csci": {
+      "id": 8978,
+      "source_nonempty": 1454,
+      "missing": 2,
+      "accepted": 1454,
+      "excluded": {},
+      "disagreement_dates": []
+    },
+    "lrs": {
+      "id": 9138,
+      "source_nonempty": 1452,
+      "missing": 4,
+      "accepted": 1452,
+      "excluded": {},
+      "disagreement_dates": []
+    },
+    "acho": {
+      "id": 777,
+      "source_nonempty": 998,
+      "missing": 458,
+      "accepted": 612,
+      "excluded": {
+        "outside_selected_months": 385,
+        "rounding_disagreement": 1
+      },
+      "disagreement_dates": [
+        "2024-04-10"
+      ]
+    }
+  },
+  "coverage": {
+    "75": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "76": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "77": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "80": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "82": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "775": {
+      "inflow": {
+        "n": 1442,
+        "method": "operator_computed",
+        "unit": "m3/s",
+        "first": "2023-01-01",
+        "last": "2026-12-21",
+        "zeros": 0
+      }
+    },
+    "777": {
+      "irrigation_withdrawal": {
+        "n": 612,
+        "method": "canal_daily_volume",
+        "unit": "m3",
+        "first": "2023-05-01",
+        "last": "2026-09-30",
+        "zeros": 0
+      }
+    },
+    "915": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "922": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "928": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "931": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "934": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "942": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "943": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "946": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "953": {
+      "inflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 360,
+        "method": "operator_reported",
+        "unit": "m3/s",
+        "first": "2026-01-01",
+        "last": "2026-12-26",
+        "zeros": 0
+      }
+    },
+    "8978": {
+      "inflow": {
+        "n": 1383,
+        "method": "operator_computed",
+        "unit": "m3/s",
+        "first": "2023-01-01",
+        "last": "2026-12-24",
+        "zeros": 0
+      },
+      "outflow": {
+        "n": 1454,
+        "method": "gauge_daily",
+        "unit": "m3/s",
+        "first": "2023-01-01",
+        "last": "2026-12-24",
+        "zeros": 0
+      }
+    },
+    "9138": {
+      "outflow": {
+        "n": 1452,
+        "method": "gauge_daily",
+        "unit": "m3/s",
+        "first": "2023-01-01",
+        "last": "2026-12-26",
+        "zeros": 862
+      }
+    }
+  },
+  "inputs_sha256": "5fa19c64783e30bbc6528e734637c82b173c141240716deaebff56ddc6f3835a",
+  "json_sha256": "41896b68220f68f0eefdf81c45f1fab93df3f96380ecb4b0b270968501ca46c3"
+}

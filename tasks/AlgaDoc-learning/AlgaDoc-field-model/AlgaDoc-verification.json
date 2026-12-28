@@ -1,0 +1,215 @@
+{
+ "counts": {
+  "14": {
+   "exact": {
+    "age_median": 71.0,
+    "begin": "2026-03-02",
+    "confirmed": 0,
+    "days": 107,
+    "disk": 768,
+    "end": "2026-11-05",
+    "lakes": 205,
+    "pairs": 783,
+    "recent_30": 219,
+    "stations": 371
+   },
+   "lag30": {
+    "age_median": 246.0,
+    "begin": "2026-03-02",
+    "confirmed": 0,
+    "days": 107,
+    "disk": 747,
+    "end": "2026-11-05",
+    "lakes": 195,
+    "pairs": 766,
+    "recent_30": 8,
+    "stations": 357
+   },
+   "next": {
+    "age_median": 76.0,
+    "begin": "2026-03-02",
+    "confirmed": 0,
+    "days": 106,
+    "disk": 738,
+    "end": "2026-11-05",
+    "lakes": 205,
+    "pairs": 753,
+    "recent_30": 205,
+    "stations": 371
+   }
+  },
+  "30": {
+   "exact": {
+    "age_median": 230.0,
+    "begin": "2026-03-02",
+    "confirmed": 0,
+    "days": 107,
+    "disk": 748,
+    "end": "2026-11-05",
+    "lakes": 195,
+    "pairs": 766,
+    "recent_30": 146,
+    "stations": 357
+   },
+   "lag30": {
+    "age_median": 251.0,
+    "begin": "2026-03-02",
+    "confirmed": 0,
+    "days": 107,
+    "disk": 732,
+    "end": "2026-11-05",
+    "lakes": 187,
+    "pairs": 755,
+    "recent_30": 3,
+    "stations": 346
+   },
+   "next": {
+    "age_median": 251.0,
+    "begin": "2026-03-02",
+    "confirmed": 0,
+    "days": 101,
+    "disk": 561,
+    "end": "2026-11-05",
+    "lakes": 193,
+    "pairs": 577,
+    "recent_30": 79,
+    "stations": 355
+   }
+  }
+ },
+ "daily_predictions_including_sensitivity": 525132,
+ "development": 2009,
+ "files": {
+  "AlgaDoc-block.csv": "dc96561638e7bb893cd01460bbba99f12838901c0f144b94ad640d123d172a59",
+  "AlgaDoc-core.py": "f496319b96cc5a1eb36f51cf003c0ce318d174f37200ea40b0e262716f72bb0c",
+  "AlgaDoc-coverage.csv": "539eef0666a5521c789bb9a79928b04c0b2a7d9d74047be082e0572245da1948",
+  "AlgaDoc-decision.json": "9052dab620fca4b94a9fdfe650a2b0790292faf51e9ea570b4255f023cda2eb0",
+  "AlgaDoc-development.csv": "de74bb6a0506afe74799c652aee43027222e2ea98fbc878aedea9b18e5b627f1",
+  "AlgaDoc-development.npz": "9d7b5ed86ee890f322576bf80ede923c081c60135e0af11c082e98ca0c2b9eb1",
+  "AlgaDoc-fit.json": "bfdfabe7159a6e576e3456514db7691af487fb77c9f5b9e0fe60aeedc325b450",
+  "AlgaDoc-forecast.py": "071212c098a7b146d990b19f144527f1d0a989dfb67f8ab5f9eac8eed1acb331",
+  "AlgaDoc-forecasts.npz": "4cdf433cd58e5df15162b029bc6b48331402432e063f91bc49177eed82d7e08d",
+  "AlgaDoc-gains.csv": "bcdbf412b74a36d2b7a11623ecbc18af1ce20a877f08b63602f03f7be426bb89",
+  "AlgaDoc-metrics.csv": "f74634e0e87fa70d6fdec730eeb931c0ac2858815da10c177047e08b416af642",
+  "AlgaDoc-model.py": "a614fedaa52f0c57783245fde7c6851cd46c01ca884ac8839a62fb5099bbcb5b",
+  "AlgaDoc-pairs.npz": "de768c322f03b6e3d4e3f2057ce12202dc801e65d1ef699654b3eade48f4c4ed",
+  "AlgaDoc-predicted.json": "b8f3db6fe0dbc9144088640717d856db38dc6563c32ec73eb7b6afd5d41c78c2",
+  "AlgaDoc-protocol.md": "12044e8cd98f6aa5806724b4158ebeabc8a0950bf52d78bcb6b3d15caf9220fd",
+  "AlgaDoc-run.sh": "9a67c3e0a36263dd01af79a7e652bd1bb184723c6fee4ab19375e15002c4e932",
+  "AlgaDoc-score.py": "733ee6c59cb4d433cc562a063d43845148da6b6f1fe45ae5bbc25587b02f3e6a",
+  "AlgaDoc-scored.json": "05c52b23612e63ec10aecbfa23d0ac3ee3d0ec82d77d3bfaa246219cc301c34a",
+  "AlgaDoc-seal.json": "7d9d01267cc3013252226c7467f469b9c85989a4ef4a1b20a7b650e664001cef",
+  "AlgaDoc-seal.py": "55457b918418c2a95cef09f627e786304a75d316bdf0363e8a77ca27f59e7707",
+  "AlgaDoc-station.csv": "297f79d1ef91e53f41b758f89b76034b8b67f4cb0115d80a1895d1eea74dbcc4",
+  "AlgaDoc-train.py": "654369f6882aaae47cd6a9746aa69a96e5d5890d421095bda641e19bbd2576a8",
+  "AlgaDoc-trials.json": "bafb0b01c0c7b9472dd8cc9262e236335479ddf4e9f7ebbafcdb4a3ffe24d34d",
+  "AlgaDoc-verify.py": "4e5a0ae267a2a693e2a3e9d13ef1e7bc4507c84beac071b12e4105767d3f742c",
+  "AlgaDoc-weights.json": "8f0b45fd4392d83b9b5e5519df0296a7126f130cddb0e638a476fee921173768"
+ },
+ "independent_log_and_weight_checks": true,
+ "max_scalar_difference": 4.405364961712621e-13,
+ "source": {
+  "all_rows": 38352,
+  "archive": "d1ad3e91a1eebfdf2f99479a03b025d364f339dca42dde24e46cf5af154100c1",
+  "broad_series_15": 143,
+  "by_code": {
+   "521": {
+    "days": 400,
+    "end": "2026-11-05",
+    "lakes": 404,
+    "n_repeated_days": 20,
+    "records": 2708,
+    "start": "2023-02-27",
+    "station_days": 2688,
+    "stations": 630
+   },
+   "640": {
+    "days": 407,
+    "end": "2026-10-26",
+    "lakes": 451,
+    "n_repeated_days": 23,
+    "records": 3735,
+    "start": "2023-02-07",
+    "station_days": 3712,
+    "stations": 762
+   }
+  },
+  "chl": 12982,
+  "chl_2026": 2314,
+  "common_stations": 40,
+  "disk": {
+   "days": 731,
+   "end": "2026-12-07",
+   "lakes": 955,
+   "n_repeated_days": 257,
+   "records": 12991,
+   "start": "2023-01-03",
+   "station_days": 12673,
+   "stations": 1640
+  },
+  "epfl": {
+   "counts": [
+    263,
+    248,
+    236
+   ],
+   "days": 325,
+   "depths": 336
+  },
+  "finland_station": 7580,
+  "finland_station_2026": 1432,
+  "numpy": "2.4.6",
+  "published_times": 0,
+  "python": "3.11.2",
+  "sdt": 20755,
+  "seen_range": [
+   "2026-12-27T23:57:06+00:00",
+   "2026-12-28T00:05:24+00:00"
+  ],
+  "short_2026": [
+   {
+    "counts": [
+     1,
+     0,
+     0
+    ],
+    "dates": [
+     "2026-07-06"
+    ],
+    "key": [
+     "1105",
+     "VESLA:4996",
+     "CP;F3E12;SP (640)",
+     "µg/L",
+     "depth_interval",
+     "0.0",
+     "2.0"
+    ]
+   },
+   {
+    "counts": [
+     1,
+     0,
+     0
+    ],
+    "dates": [
+     "2026-07-28"
+    ],
+    "key": [
+     "154992",
+     "VESLA:37",
+     "CP;E12;SP (521)",
+     "µg/L",
+     "depth_interval",
+     "0.0",
+     "2.0"
+    ]
+   }
+  ],
+  "territory_overlap_removed": {
+   "521": 19,
+   "640": 59
+  }
+ },
+ "test_including_sensitivity": 3070
+}

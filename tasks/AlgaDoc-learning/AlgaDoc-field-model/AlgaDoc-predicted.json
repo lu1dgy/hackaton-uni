@@ -1,0 +1,86 @@
+{
+ "daily_coverage": {
+  "521_14_14": {
+   "active_stations": 249,
+   "calendar_days": 348,
+   "eligible_forecasts": 47319,
+   "excluded_overlap": 28,
+   "first": "2026-01-01",
+   "last": "2026-12-14",
+   "max_water_input": "2026-11-05",
+   "roster": 602
+  },
+  "521_14_30": {
+   "active_stations": 249,
+   "calendar_days": 348,
+   "eligible_forecasts": 46839,
+   "excluded_overlap": 28,
+   "first": "2026-01-01",
+   "last": "2026-12-14",
+   "max_water_input": "2026-11-05",
+   "roster": 602
+  },
+  "521_30_14": {
+   "active_stations": 249,
+   "calendar_days": 332,
+   "eligible_forecasts": 46743,
+   "excluded_overlap": 28,
+   "first": "2026-01-01",
+   "last": "2026-11-28",
+   "max_water_input": "2026-11-05",
+   "roster": 602
+  },
+  "521_30_30": {
+   "active_stations": 248,
+   "calendar_days": 332,
+   "eligible_forecasts": 46267,
+   "excluded_overlap": 28,
+   "first": "2026-01-01",
+   "last": "2026-11-28",
+   "max_water_input": "2026-10-28",
+   "roster": 602
+  },
+  "640_14_14": {
+   "active_stations": 465,
+   "calendar_days": 348,
+   "eligible_forecasts": 84994,
+   "excluded_overlap": 40,
+   "first": "2026-01-01",
+   "last": "2026-12-14",
+   "max_water_input": "2026-10-22",
+   "roster": 722
+  },
+  "640_14_30": {
+   "active_stations": 465,
+   "calendar_days": 348,
+   "eligible_forecasts": 84546,
+   "excluded_overlap": 40,
+   "first": "2026-01-01",
+   "last": "2026-12-14",
+   "max_water_input": "2026-10-22",
+   "roster": 722
+  },
+  "640_30_14": {
+   "active_stations": 465,
+   "calendar_days": 332,
+   "eligible_forecasts": 84434,
+   "excluded_overlap": 40,
+   "first": "2026-01-01",
+   "last": "2026-11-28",
+   "max_water_input": "2026-10-22",
+   "roster": 722
+  },
+  "640_30_30": {
+   "active_stations": 464,
+   "calendar_days": 332,
+   "eligible_forecasts": 83990,
+   "excluded_overlap": 40,
+   "first": "2026-01-01",
+   "last": "2026-11-28",
+   "max_water_input": "2026-10-22",
+   "roster": 722
+  }
+ },
+ "fit": "bfdfabe7159a6e576e3456514db7691af487fb77c9f5b9e0fe60aeedc325b450",
+ "forecasts": "4cdf433cd58e5df15162b029bc6b48331402432e063f91bc49177eed82d7e08d"
+}

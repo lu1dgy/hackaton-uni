@@ -1,0 +1,341 @@
+{
+  "by_analyte": {
+    "ammonia_unspecified": {
+      "countries": 1,
+      "days": 75,
+      "end": "2026-11-02",
+      "eq": 350,
+      "lake_days": 110,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 211,
+      "rows": 561,
+      "start": "2025-01-13",
+      "station_days": 441,
+      "stations": 62
+    },
+    "conductivity": {
+      "countries": 1,
+      "days": 75,
+      "end": "2026-11-02",
+      "eq": 561,
+      "lake_days": 110,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 0,
+      "rows": 561,
+      "start": "2025-01-13",
+      "station_days": 441,
+      "stations": 62
+    },
+    "dissolved_oxygen": {
+      "countries": 1,
+      "days": 75,
+      "end": "2026-11-02",
+      "eq": 561,
+      "lake_days": 110,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 0,
+      "rows": 561,
+      "start": "2025-01-13",
+      "station_days": 441,
+      "stations": 62
+    },
+    "oxygen_saturation": {
+      "countries": 1,
+      "days": 56,
+      "end": "2026-09-03",
+      "eq": 423,
+      "lake_days": 87,
+      "lakes": 17,
+      "loq": 0,
+      "lt": 0,
+      "rows": 423,
+      "start": "2025-02-04",
+      "station_days": 303,
+      "stations": 56
+    },
+    "pH": {
+      "countries": 1,
+      "days": 75,
+      "end": "2026-11-02",
+      "eq": 561,
+      "lake_days": 110,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 0,
+      "rows": 561,
+      "start": "2025-01-13",
+      "station_days": 441,
+      "stations": 62
+    },
+    "total_nitrogen": {
+      "countries": 1,
+      "days": 55,
+      "end": "2026-09-03",
+      "eq": 355,
+      "lake_days": 82,
+      "lakes": 14,
+      "loq": 0,
+      "lt": 63,
+      "rows": 418,
+      "start": "2025-02-04",
+      "station_days": 298,
+      "stations": 53
+    },
+    "total_phosphorus": {
+      "countries": 1,
+      "days": 83,
+      "end": "2026-11-02",
+      "eq": 603,
+      "lake_days": 124,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 8,
+      "rows": 611,
+      "start": "2025-01-13",
+      "station_days": 491,
+      "stations": 62
+    }
+  },
+  "by_country": {
+    "Taiwan": {
+      "countries": 1,
+      "days": 83,
+      "end": "2026-11-02",
+      "eq": 3414,
+      "lake_days": 124,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 282,
+      "rows": 3696,
+      "start": "2025-01-13",
+      "station_days": 491,
+      "stations": 62
+    }
+  },
+  "by_filtration": {
+    "unknown": {
+      "countries": 1,
+      "days": 83,
+      "end": "2026-11-02",
+      "eq": 3414,
+      "lake_days": 124,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 282,
+      "rows": 3696,
+      "start": "2025-01-13",
+      "station_days": 491,
+      "stations": 62
+    }
+  },
+  "by_kind": {
+    "reservoir": {
+      "countries": 1,
+      "days": 83,
+      "end": "2026-11-02",
+      "eq": 3414,
+      "lake_days": 124,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 282,
+      "rows": 3696,
+      "start": "2025-01-13",
+      "station_days": 491,
+      "stations": 62
+    }
+  },
+  "by_source": {
+    "TW_MOENV": {
+      "countries": 1,
+      "days": 83,
+      "end": "2026-11-02",
+      "eq": 3414,
+      "lake_days": 124,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 282,
+      "rows": 3696,
+      "start": "2025-01-13",
+      "station_days": 491,
+      "stations": 62
+    }
+  },
+  "by_year": {
+    "2025": {
+      "countries": 1,
+      "days": 48,
+      "end": "2025-12-16",
+      "eq": 1790,
+      "lake_days": 70,
+      "lakes": 17,
+      "loq": 0,
+      "lt": 123,
+      "rows": 1913,
+      "start": "2025-01-13",
+      "station_days": 278,
+      "stations": 61
+    },
+    "2026": {
+      "countries": 1,
+      "days": 35,
+      "end": "2026-11-02",
+      "eq": 1624,
+      "lake_days": 54,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 159,
+      "rows": 1783,
+      "start": "2026-01-08",
+      "station_days": 213,
+      "stations": 62
+    }
+  },
+  "excluded_duplicates": {},
+  "inputs": {
+    "tw-geo.json": {
+      "cache": "AlgaDoc-recent",
+      "fetched_utc": "2026-12-28T02:02:58+00:00",
+      "sha256": "d582866af950a71b87e4dd5118a7d9a78907b7d0c48f6fa4b456244801fb0a9a",
+      "size": 318752,
+      "url": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?geometry=118.12%2C21.7%2C122.2%2C26.5&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area&returnGeometry=true&outSR=4326&f=json"
+    },
+    "tw-history-full.ods": {
+      "cache": "AlgaDoc-recent",
+      "fetched_utc": "2026-12-28T02:02:03+00:00",
+      "sha256": "7be1a6848009d1fc01bce5efdb05b0c822e4965b7048d23c74d2a867fda69d46",
+      "size": 93200,
+      "url": "https://wq.moenv.gov.tw/EWQP/zh/ConService/DownLoad/HistoryData.aspx"
+    },
+    "tw-sites.csv": {
+      "cache": "AlgaDoc-recent",
+      "fetched_utc": "2026-12-28T02:01:00+00:00",
+      "sha256": "799541418a62df82e443a4681298353dc58912678541cb549853091dfade4fe9",
+      "size": 18575,
+      "url": "https://data.gov.tw/dataset/6395"
+    }
+  },
+  "linked": {
+    "countries": 1,
+    "days": 83,
+    "end": "2026-11-02",
+    "eq": 3414,
+    "lake_days": 124,
+    "lakes": 18,
+    "loq": 0,
+    "lt": 282,
+    "rows": 3696,
+    "start": "2025-01-13",
+    "station_days": 491,
+    "stations": 62
+  },
+  "no_polygon": {
+    "no_polygon": {
+      "countries": 1,
+      "days": 68,
+      "end": "2026-09-14",
+      "eq": 1445,
+      "lake_days": 0,
+      "lakes": 0,
+      "loq": 0,
+      "lt": 100,
+      "rows": 1545,
+      "start": "2025-02-04",
+      "station_days": 204,
+      "stations": 49
+    }
+  },
+  "observed_by_utc": "2026-12-28T02:02:58+00:00",
+  "reservoir_by_source": {
+    "TW_MOENV": {
+      "countries": 1,
+      "days": 83,
+      "end": "2026-11-02",
+      "eq": 3414,
+      "lake_days": 124,
+      "lakes": 18,
+      "loq": 0,
+      "lt": 282,
+      "rows": 3696,
+      "start": "2025-01-13",
+      "station_days": 491,
+      "stations": 62
+    }
+  },
+  "schema": [
+    "id",
+    "hylak_id",
+    "country",
+    "waterbody",
+    "waterbody_kind",
+    "station",
+    "site",
+    "lon",
+    "lat",
+    "coordinate_role",
+    "site_radius_m",
+    "geometry_file",
+    "date",
+    "sample_time",
+    "time_basis",
+    "sample_id",
+    "sample_kind",
+    "depth_top_m",
+    "depth_bottom_m",
+    "depth_raw",
+    "source_parameter",
+    "analyte",
+    "basis",
+    "filtration",
+    "pretreatment",
+    "method",
+    "ec_temperature_c",
+    "source_value",
+    "source_unit",
+    "qualifier",
+    "value",
+    "unit",
+    "reported_bound",
+    "lod",
+    "loq",
+    "flag",
+    "uncertainty_raw",
+    "available_utc",
+    "observed_by_utc",
+    "source",
+    "source_url",
+    "license",
+    "source_file",
+    "source_row"
+  ],
+  "sha256": {
+    "AlgaDoc-chemistry.csv.gz": "84b0355ffc261dda70df6056dc7844276c33b365c083e302fc5ae920b65f6bf1",
+    "AlgaDoc-unlinked.csv.gz": "b083c05e4ba9ad6e42f342cdac02a5391a4b701534ed47ad01e83887f02b9da7"
+  },
+  "skipped": {
+    "TW_MOENV:absent:ammonia_unspecified": 72,
+    "TW_MOENV:absent:conductivity": 72,
+    "TW_MOENV:absent:dissolved_oxygen": 72,
+    "TW_MOENV:absent:oxygen_saturation": 210,
+    "TW_MOENV:absent:pH": 72,
+    "TW_MOENV:absent:total_nitrogen": 281,
+    "TW_MOENV:unsampled_records": 55
+  },
+  "unlinked": {
+    "countries": 1,
+    "days": 68,
+    "end": "2026-09-14",
+    "eq": 1445,
+    "lake_days": 0,
+    "lakes": 0,
+    "loq": 0,
+    "lt": 100,
+    "rows": 1545,
+    "start": "2025-02-04",
+    "station_days": 204,
+    "stations": 49
+  },
+  "version": "AlgaDoc-chemistry-1"
+}

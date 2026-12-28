@@ -1,0 +1,9 @@
+{
+ "files": {
+  "development.csv": "de74bb6a0506afe74799c652aee43027222e2ea98fbc878aedea9b18e5b627f1",
+  "development.npz": "9d7b5ed86ee890f322576bf80ede923c081c60135e0af11c082e98ca0c2b9eb1",
+  "trials.json": "bafb0b01c0c7b9472dd8cc9262e236335479ddf4e9f7ebbafcdb4a3ffe24d34d",
+  "weights.json": "8f0b45fd4392d83b9b5e5519df0296a7126f130cddb0e638a476fee921173768"
+ },
+ "seal": "7d9d01267cc3013252226c7467f469b9c85989a4ef4a1b20a7b650e664001cef"
+}

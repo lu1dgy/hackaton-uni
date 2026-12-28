@@ -1,0 +1,15 @@
+{
+ "commitments": {
+  "archive": "d1ad3e91a1eebfdf2f99479a03b025d364f339dca42dde24e46cf5af154100c1",
+  "files": {
+   "core.py": "f496319b96cc5a1eb36f51cf003c0ce318d174f37200ea40b0e262716f72bb0c",
+   "forecast.py": "071212c098a7b146d990b19f144527f1d0a989dfb67f8ab5f9eac8eed1acb331",
+   "model.py": "a614fedaa52f0c57783245fde7c6851cd46c01ca884ac8839a62fb5099bbcb5b",
+   "protocol.md": "12044e8cd98f6aa5806724b4158ebeabc8a0950bf52d78bcb6b3d15caf9220fd",
+   "score.py": "733ee6c59cb4d433cc562a063d43845148da6b6f1fe45ae5bbc25587b02f3e6a",
+   "seal.py": "55457b918418c2a95cef09f627e786304a75d316bdf0363e8a77ca27f59e7707",
+   "train.py": "654369f6882aaae47cd6a9746aa69a96e5d5890d421095bda641e19bbd2576a8"
+  }
+ },
+ "created": "2026-12-28T02:16:05.841201+00:00"
+}

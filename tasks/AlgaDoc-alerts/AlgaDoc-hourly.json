@@ -1,0 +1,3035 @@
+{
+ "schema": "AlgaDoc-sensor-test/1",
+ "sensors": {
+  "cff28dfad735446ab65d0d4e57fb9e11": {
+   "station": "USGS-04236000",
+   "name": "Skaneateles Lake",
+   "reference_hours": 3638,
+   "p80": 0.39,
+   "p50": 0.10500000000000001,
+   "depth": null,
+   "depth_note": ""
+  },
+  "c45a74e1c61342b9890667b4614aa605": {
+   "station": "USGS-07144790",
+   "name": "Cheney Reservoir",
+   "reference_hours": 8702,
+   "p80": 1.87,
+   "p50": 1.24,
+   "depth": null,
+   "depth_note": "historical typical range 0.9144\u20131.8288 m below surface in 2014\u201321 report"
+  },
+  "b115e84894a64e24911f1ffb146524c1": {
+   "station": "USGS-294643095035200",
+   "name": "Lynchburg Reservoir",
+   "reference_hours": 8688,
+   "p80": 0.57,
+   "p50": 0.36,
+   "depth": null,
+   "depth_note": ""
+  },
+  "cfc7d0b201cd458ab1c661b29aa4ff84": {
+   "station": "USGS-295826095082200",
+   "name": "Lake Houston",
+   "reference_hours": 8131,
+   "p80": 2.1,
+   "p50": 1.41,
+   "depth": null,
+   "depth_note": ""
+  },
+  "a4a9a88c1229484ab48d9b3df0c9110a": {
+   "station": "USGS-391259097001800",
+   "name": "Milford Lake",
+   "reference_hours": 4765,
+   "p80": 3.61,
+   "p50": 2.13,
+   "depth": null,
+   "depth_note": "historical shallow monitor typically 0.5\u20131.0 m below surface in 2017\u201318 report"
+  },
+  "78b0ba0f301d4cd78808aa779350dd2d": {
+   "station": "USGS-403859074555201",
+   "name": "Spruce Run Reservoir",
+   "reference_hours": 1375,
+   "p80": 0.89,
+   "p50": 0.76,
+   "depth": "6",
+   "depth_note": "USGS sublocation, not measured per row"
+  },
+  "4bcf9d49e0774502aa9bf8d360e1e579": {
+   "station": "USGS-421935121551200",
+   "name": "Upper Klamath Lake",
+   "reference_hours": 4008,
+   "p80": 6.542000000000007,
+   "p50": 2.16,
+   "depth": null,
+   "depth_note": ""
+  }
+ },
+ "input_sha256": {
+  "AlgaDoc-hourly.csv.gz": "5ca6b99b5ebe35e63cfb51d84159c8716a3bb5c29b0fdbcfef2aebdf0739a226",
+  "AlgaDoc-sensors.csv": "1c336e702ebdbccbbe0a56116b29bf0289057ee8f23e8a2d34d8fcbe74527bbb"
+ },
+ "script_sha256": "67aaf289b396adc85c2d136d614f740ba84561575b1145e2864cc465663f32cf",
+ "columns": [
+  "hour_sin",
+  "hour_cos",
+  "annual_sin",
+  "annual_cos",
+  "semiannual_sin",
+  "semiannual_cos",
+  "last",
+  "change_3h",
+  "change_12h",
+  "change_23h",
+  "mean_6h",
+  "mean_24h",
+  "sd_24h",
+  "above_24h"
+ ],
+ "records": [
+  {
+   "lag": 1,
+   "lead": 24,
+   "fits": {
+    "cff28dfad735446ab65d0d4e57fb9e11": {
+     "labels": 5122,
+     "events": 19,
+     "stations": [
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "c45a74e1c61342b9890667b4614aa605": {
+     "labels": 4677,
+     "events": 19,
+     "stations": [
+      "USGS-04236000",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "b115e84894a64e24911f1ffb146524c1": {
+     "labels": 4569,
+     "events": 15,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84": {
+     "labels": 4667,
+     "events": 16,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a": {
+     "labels": 5050,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.45339436070949013,
+        0.4336711897233545,
+        -0.7484479294628713,
+        0.05721529761833213,
+        0.22799167556586333,
+        -0.4502872070115296
+       ],
+       "intercept": -5.6824681353767525,
+       "threshold": 0.010477526567713884
+      },
+      "water": {
+       "coefficients": [
+        -0.4039990898924549,
+        0.4382066010677907,
+        -0.45992232640047453,
+        -0.11443504648823125,
+        0.2775627732557274,
+        -0.15635522699606408,
+        0.5813994621000114,
+        1.096989687480167,
+        -1.1123064796475044,
+        0.3277458673486623,
+        0.5415476112072607,
+        0.7426348155892079,
+        -1.2291314906560888,
+        0.26918573493473386
+       ],
+       "intercept": -5.580638471065608,
+       "threshold": 0.010705186821802283
+      }
+     }
+    },
+    "78b0ba0f301d4cd78808aa779350dd2d": {
+     "labels": 5726,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.4547888580602957,
+        0.43259938348513455,
+        -0.6270756561334416,
+        0.07785431361523962,
+        0.2675070988512024,
+        -0.45816901849092023
+       ],
+       "intercept": -5.818422412271856,
+       "threshold": 0.008497704988399895
+      },
+      "water": {
+       "coefficients": [
+        -0.40026344081718407,
+        0.4478558682592297,
+        -0.3632324839775565,
+        -0.09843673303537002,
+        0.3123983354902306,
+        -0.15905791165951813,
+        0.6555375524847679,
+        1.29934524195506,
+        -1.3718361567446509,
+        0.4098145402985394,
+        0.6207576039845659,
+        0.8169333165583983,
+        -1.466887020835279,
+        0.12640008510463915
+       ],
+       "intercept": -5.618830670243288,
+       "threshold": 0.009481760505978654
+      }
+     }
+    },
+    "4bcf9d49e0774502aa9bf8d360e1e579": {
+     "labels": 5175,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.4542733307529987,
+        0.4334851935916203,
+        -0.675254981350283,
+        -0.011934721896632326,
+        0.2913113570553088,
+        -0.43925087184668143
+       ],
+       "intercept": -5.730378086699084,
+       "threshold": 0.009726694156309612
+      },
+      "water": {
+       "coefficients": [
+        -0.3936925576392451,
+        0.4443064546145303,
+        -0.44046621596283286,
+        -0.2172776449663559,
+        0.3338011779944145,
+        -0.1007227535288041,
+        0.6082235862546148,
+        1.001865438088509,
+        -1.1185756693758493,
+        0.2555804234426506,
+        0.5841164633555427,
+        0.7826350565946755,
+        -1.5453369213118309,
+        0.1052453692604381
+       ],
+       "intercept": -5.464420757111827,
+       "threshold": 0.011018505235284802
+      }
+     }
+    }
+   },
+   "years": {
+    "2025": {
+     "sites": {
+      "cff28dfad735446ab65d0d4e57fb9e11": {
+       "status": "insufficient_training"
+      },
+      "c45a74e1c61342b9890667b4614aa605": {
+       "status": "insufficient_training"
+      },
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1455,
+        "eligible": 818,
+        "scored": 799,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 140,
+        "false_alerts": 132,
+        "unverified": 8,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 5.953505458185799e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1455,
+        "eligible": 818,
+        "scored": 799,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 13,
+        "false_alerts": 11,
+        "unverified": 2,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 1.1731519783121482e-05,
+        "ap": null,
+        "auc": null
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1455,
+       "eligible": 818,
+       "scored": 799,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 140,
+       "false_alerts": 132,
+       "unverified": 8,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 5.953505458185799e-05,
+       "ap": null,
+       "auc": null
+      },
+      "water": {
+       "decisions": 1455,
+       "eligible": 818,
+       "scored": 799,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 13,
+       "false_alerts": 11,
+       "unverified": 2,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 1.1731519783121482e-05,
+       "ap": null,
+       "auc": null
+      }
+     }
+    },
+    "2026": {
+     "sites": {
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1439,
+        "eligible": 374,
+        "scored": 369,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 12,
+        "false_alerts": 11,
+        "unverified": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 0.008107308802203738,
+        "ap": 0.009888494216532002,
+        "auc": 0.4280510018214936
+       },
+       "water": {
+        "decisions": 1439,
+        "eligible": 374,
+        "scored": 369,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 2,
+        "false_alerts": 2,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 0.008075019090509733,
+        "ap": 0.08588322246858832,
+        "auc": 0.7367941712204007
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1439,
+       "eligible": 374,
+       "scored": 369,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 12,
+       "false_alerts": 11,
+       "unverified": 1,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 0.008107308802203738,
+       "ap": 0.009888494216532002,
+       "auc": 0.4280510018214936
+      },
+      "water": {
+       "decisions": 1439,
+       "eligible": 374,
+       "scored": 369,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 2,
+       "false_alerts": 2,
+       "unverified": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 0.008075019090509733,
+       "ap": 0.08588322246858832,
+       "auc": 0.7367941712204007
+      }
+     }
+    }
+   }
+  },
+  {
+   "lag": 1,
+   "lead": 48,
+   "fits": {
+    "cff28dfad735446ab65d0d4e57fb9e11": {
+     "labels": 5096,
+     "events": 18,
+     "stations": [
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "c45a74e1c61342b9890667b4614aa605": {
+     "labels": 4647,
+     "events": 18,
+     "stations": [
+      "USGS-04236000",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "b115e84894a64e24911f1ffb146524c1": {
+     "labels": 4544,
+     "events": 14,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84": {
+     "labels": 4651,
+     "events": 13,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a": {
+     "labels": 5025,
+     "events": 21,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.48224319415766104,
+        0.46526848948481686,
+        -0.7574686545945155,
+        -0.10419101878180148,
+        0.2396482860781351,
+        -0.5110464654781475
+       ],
+       "intercept": -5.8331761629333325,
+       "threshold": 0.009915831577228872
+      },
+      "water": {
+       "coefficients": [
+        -0.4509576957844004,
+        0.46361913800041527,
+        -0.5389829650043438,
+        -0.22728022767215866,
+        0.2565918534732696,
+        -0.32038174454536933,
+        0.43166220152301304,
+        0.9962364211871548,
+        -0.8032420922237626,
+        0.46588141898983476,
+        0.30612793884269524,
+        0.5657260403996553,
+        -0.4064945621314472,
+        -0.21279205770288417
+       ],
+       "intercept": -5.713901161032947,
+       "threshold": 0.010542444516047604
+      }
+     }
+    },
+    "78b0ba0f301d4cd78808aa779350dd2d": {
+     "labels": 5699,
+     "events": 21,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.48381309286629176,
+        0.4637834791412612,
+        -0.6420820424125467,
+        -0.0878488630701156,
+        0.2747166781565518,
+        -0.5206628464834622
+       ],
+       "intercept": -5.973139858343781,
+       "threshold": 0.008058163536569558
+      },
+      "water": {
+       "coefficients": [
+        -0.4486179458267917,
+        0.4683106783287071,
+        -0.42985385889364275,
+        -0.21848197607495293,
+        0.2923980115774619,
+        -0.3175872315933869,
+        0.5121612708220847,
+        1.216509140093986,
+        -0.9738106727365442,
+        0.515730925042076,
+        0.38739337300370635,
+        0.658954834719013,
+        -0.4538732901414203,
+        -0.3533941914614163
+       ],
+       "intercept": -5.778342452284944,
+       "threshold": 0.009138870235811251
+      }
+     }
+    },
+    "4bcf9d49e0774502aa9bf8d360e1e579": {
+     "labels": 5150,
+     "events": 21,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.4833367312391042,
+        0.464787044933947,
+        -0.687833735075552,
+        -0.17154151904484377,
+        0.29924320434507923,
+        -0.5018550586375485
+       ],
+       "intercept": -5.880077510890762,
+       "threshold": 0.009287430094528546
+      },
+      "water": {
+       "coefficients": [
+        -0.44445439060092234,
+        0.46829026767196197,
+        -0.4954065732762332,
+        -0.33250957253125024,
+        0.3230093108311635,
+        -0.2601049490549733,
+        0.48538885698123907,
+        0.893770770832793,
+        -0.8116186718809553,
+        0.3839718101432804,
+        0.37775096586445683,
+        0.6382183856958641,
+        -0.8090763319675184,
+        -0.41730485531742356
+       ],
+       "intercept": -5.595377524570876,
+       "threshold": 0.010563937254202373
+      }
+     }
+    }
+   },
+   "years": {
+    "2025": {
+     "sites": {
+      "cff28dfad735446ab65d0d4e57fb9e11": {
+       "status": "insufficient_training"
+      },
+      "c45a74e1c61342b9890667b4614aa605": {
+       "status": "insufficient_training"
+      },
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1451,
+        "eligible": 818,
+        "scored": 795,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 134,
+        "false_alerts": 126,
+        "unverified": 8,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 5.305848817324221e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1451,
+        "eligible": 818,
+        "scored": 795,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 32,
+        "false_alerts": 29,
+        "unverified": 3,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 2.0154362441298644e-05,
+        "ap": null,
+        "auc": null
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1451,
+       "eligible": 818,
+       "scored": 795,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 134,
+       "false_alerts": 126,
+       "unverified": 8,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 5.305848817324221e-05,
+       "ap": null,
+       "auc": null
+      },
+      "water": {
+       "decisions": 1451,
+       "eligible": 818,
+       "scored": 795,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 32,
+       "false_alerts": 29,
+       "unverified": 3,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 2.0154362441298644e-05,
+       "ap": null,
+       "auc": null
+      }
+     }
+    },
+    "2026": {
+     "sites": {
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1435,
+        "eligible": 374,
+        "scored": 365,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 16,
+        "false_alerts": 14,
+        "unverified": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 0.008196896824177301,
+        "ap": 0.01009970677536757,
+        "auc": 0.4337016574585635
+       },
+       "water": {
+        "decisions": 1435,
+        "eligible": 374,
+        "scored": 365,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 1,
+        "false_alerts": 1,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 0.008195663227319608,
+        "ap": 0.012952536292529241,
+        "auc": 0.5580110497237569
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1435,
+       "eligible": 374,
+       "scored": 365,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 16,
+       "false_alerts": 14,
+       "unverified": 2,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 0.008196896824177301,
+       "ap": 0.01009970677536757,
+       "auc": 0.4337016574585635
+      },
+      "water": {
+       "decisions": 1435,
+       "eligible": 374,
+       "scored": 365,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 1,
+       "false_alerts": 1,
+       "unverified": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 0.008195663227319608,
+       "ap": 0.012952536292529241,
+       "auc": 0.5580110497237569
+      }
+     }
+    }
+   }
+  },
+  {
+   "lag": 1,
+   "lead": 72,
+   "fits": {
+    "cff28dfad735446ab65d0d4e57fb9e11": {
+     "labels": 5052,
+     "events": 21,
+     "stations": [
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.7857168693463784,
+        0.4221866407574795,
+        -0.5775342964240262,
+        -0.11693388653157064,
+        0.4149589071023801,
+        -0.33148437688999205
+       ],
+       "intercept": -5.865028300447324,
+       "threshold": 0.009011958032253853
+      },
+      "water": {
+       "coefficients": [
+        -0.7258050106598887,
+        0.4174344144318731,
+        -0.2929905375328595,
+        -0.45728757091826366,
+        0.2990485297816139,
+        -0.13531878911803033,
+        0.8354510107111947,
+        1.127485930289721,
+        -1.3241977766281887,
+        -0.24808277061991607,
+        0.5982346018536348,
+        0.9375593292993335,
+        -0.46199746926197993,
+        -3.02694074667681
+       ],
+       "intercept": -5.454101383988485,
+       "threshold": 0.010419360694850692
+      }
+     }
+    },
+    "c45a74e1c61342b9890667b4614aa605": {
+     "labels": 4618,
+     "events": 21,
+     "stations": [
+      "USGS-04236000",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5643098575694633,
+        0.3551915527528374,
+        -0.955130774020048,
+        -0.14358169917195787,
+        0.13071918805539018,
+        -0.4168605887425539
+       ],
+       "intercept": -5.892597590403654,
+       "threshold": 0.01057799571191671
+      },
+      "water": {
+       "coefficients": [
+        -0.5621862465352649,
+        0.36807047096257406,
+        -0.7659141716567811,
+        -0.2503076285299006,
+        0.223744182511735,
+        -0.22038789728348276,
+        0.6903604597455179,
+        0.5768807227439587,
+        -0.9064813970815356,
+        -0.1488247751756426,
+        0.5552510854671293,
+        0.7326745979089716,
+        -1.0451311357504485,
+        -2.3646670626073565
+       ],
+       "intercept": -5.607739538100027,
+       "threshold": 0.0126369321349354
+      }
+     }
+    },
+    "b115e84894a64e24911f1ffb146524c1": {
+     "labels": 4500,
+     "events": 18,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84": {
+     "labels": 4613,
+     "events": 15,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a": {
+     "labels": 4981,
+     "events": 25,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5122877527190169,
+        0.39853919285069056,
+        -0.7568120378234499,
+        -0.009515345565796154,
+        0.2562866661575161,
+        -0.399970431833106
+       ],
+       "intercept": -5.603442866325476,
+       "threshold": 0.011589779083768547
+      },
+      "water": {
+       "coefficients": [
+        -0.5048037371351022,
+        0.398584400054573,
+        -0.5023529707184923,
+        -0.18381195020855853,
+        0.3106894194581912,
+        -0.18166265660555544,
+        0.6313666358366151,
+        1.0367084207566855,
+        -0.9925529833646837,
+        -0.0035893049840340033,
+        0.4149729370740902,
+        0.7109035888307504,
+        -0.6322601822388579,
+        -2.059372930483176
+       ],
+       "intercept": -5.44344921627673,
+       "threshold": 0.013005726660867441
+      }
+     }
+    },
+    "78b0ba0f301d4cd78808aa779350dd2d": {
+     "labels": 5654,
+     "events": 25,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5138187536318517,
+        0.3971631008670675,
+        -0.6359975462954365,
+        0.011197245492340841,
+        0.29474737521323585,
+        -0.40792989181323536
+       ],
+       "intercept": -5.740409970011544,
+       "threshold": 0.00943393803293707
+      },
+      "water": {
+       "coefficients": [
+        -0.504603569512042,
+        0.4026541341933098,
+        -0.422660232134944,
+        -0.17549812333958578,
+        0.35198119366261765,
+        -0.17691545138939763,
+        0.7046573865608442,
+        1.2200851372558845,
+        -1.0960135275832552,
+        -0.0006316617277350729,
+        0.49813551440203735,
+        0.8137496534094935,
+        -0.7644679336110464,
+        -2.1987322883297407
+       ],
+       "intercept": -5.501441218388636,
+       "threshold": 0.011613037646169245
+      }
+     }
+    },
+    "4bcf9d49e0774502aa9bf8d360e1e579": {
+     "labels": 5106,
+     "events": 25,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5134909113035706,
+        0.39823611633132283,
+        -0.6840074633367393,
+        -0.07939257492708847,
+        0.319499155525925,
+        -0.389106685999388
+       ],
+       "intercept": -5.6506516448115525,
+       "threshold": 0.010856849630689024
+      },
+      "water": {
+       "coefficients": [
+        -0.49658201432210974,
+        0.4004026539181475,
+        -0.4806795614238872,
+        -0.3040033513885923,
+        0.3867195661844059,
+        -0.11223917553230853,
+        0.6759805052299793,
+        0.9392126315553893,
+        -0.9899688306870357,
+        -0.08683288427403003,
+        0.4812679134034755,
+        0.7699164777592911,
+        -1.027045365973333,
+        -2.21722333160224
+       ],
+       "intercept": -5.321173962792722,
+       "threshold": 0.013325250658328557
+      }
+     }
+    }
+   },
+   "years": {
+    "2025": {
+     "sites": {
+      "cff28dfad735446ab65d0d4e57fb9e11": {
+       "calendar": {
+        "decisions": 1447,
+        "eligible": 722,
+        "scored": 699,
+        "observable": 733,
+        "events": 1,
+        "detected": 1,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 120,
+        "false_alerts": 115,
+        "unverified": 4,
+        "precision": 0.008620689655172414,
+        "recall": 1.0,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 1,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": 73.0,
+        "brier": 0.0014422019654943205,
+        "ap": 0.016129032258064516,
+        "auc": 0.9126074498567335
+       },
+       "water": {
+        "decisions": 1447,
+        "eligible": 722,
+        "scored": 699,
+        "observable": 733,
+        "events": 1,
+        "detected": 1,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 156,
+        "false_alerts": 151,
+        "unverified": 4,
+        "precision": 0.006578947368421052,
+        "recall": 1.0,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 1,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": 73.0,
+        "brier": 0.0015021679479551987,
+        "ap": 0.014705882352941176,
+        "auc": 0.9040114613180515
+       }
+      },
+      "c45a74e1c61342b9890667b4614aa605": {
+       "calendar": {
+        "decisions": 1447,
+        "eligible": 1201,
+        "scored": 1154,
+        "observable": 1208,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 123,
+        "false_alerts": 122,
+        "unverified": 1,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 4.338713359486069e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1447,
+        "eligible": 1201,
+        "scored": 1154,
+        "observable": 1208,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 6,
+        "false_alerts": 6,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 8.111580016242416e-06,
+        "ap": null,
+        "auc": null
+       }
+      },
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1447,
+        "eligible": 818,
+        "scored": 791,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 132,
+        "false_alerts": 124,
+        "unverified": 8,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 7.097611786271584e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1447,
+        "eligible": 818,
+        "scored": 791,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 18,
+        "false_alerts": 17,
+        "unverified": 1,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 2.1516103628001198e-05,
+        "ap": null,
+        "auc": null
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 4341,
+       "eligible": 2741,
+       "scored": 2644,
+       "observable": 2766,
+       "events": 1,
+       "detected": 1,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 375,
+       "false_alerts": 361,
+       "unverified": 13,
+       "precision": 0.0027624309392265192,
+       "recall": 1.0,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 1,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": 73.0,
+       "brier": 0.00042144857612647784,
+       "ap": 0.005076142131979695,
+       "auc": 0.9258418463866818
+      },
+      "water": {
+       "decisions": 4341,
+       "eligible": 2741,
+       "scored": 2644,
+       "observable": 2766,
+       "events": 1,
+       "detected": 1,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 180,
+       "false_alerts": 174,
+       "unverified": 5,
+       "precision": 0.005714285714285714,
+       "recall": 1.0,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 1,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": 73.0,
+       "brier": 0.00040710869777956746,
+       "ap": 0.012345679012345678,
+       "auc": 0.9697313658721151
+      }
+     }
+    },
+    "2026": {
+     "sites": {
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1431,
+        "eligible": 374,
+        "scored": 361,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 18,
+        "false_alerts": 15,
+        "unverified": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 0.008287998315197645,
+        "ap": 0.009402066694535508,
+        "auc": 0.36405959031657353
+       },
+       "water": {
+        "decisions": 1431,
+        "eligible": 374,
+        "scored": 361,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 0,
+        "false_alerts": 0,
+        "unverified": 0,
+        "precision": null,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 0.008270488117306461,
+        "ap": 0.029384544982651695,
+        "auc": 0.6219739292364991
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1431,
+       "eligible": 374,
+       "scored": 361,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 18,
+       "false_alerts": 15,
+       "unverified": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 0,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": null,
+       "brier": 0.008287998315197645,
+       "ap": 0.009402066694535508,
+       "auc": 0.36405959031657353
+      },
+      "water": {
+       "decisions": 1431,
+       "eligible": 374,
+       "scored": 361,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 0,
+       "false_alerts": 0,
+       "unverified": 0,
+       "precision": null,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 0,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": null,
+       "brier": 0.008270488117306461,
+       "ap": 0.029384544982651695,
+       "auc": 0.6219739292364991
+      }
+     }
+    }
+   }
+  },
+  {
+   "lag": 6,
+   "lead": 24,
+   "fits": {
+    "cff28dfad735446ab65d0d4e57fb9e11": {
+     "labels": 5116,
+     "events": 19,
+     "stations": [
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "c45a74e1c61342b9890667b4614aa605": {
+     "labels": 4671,
+     "events": 19,
+     "stations": [
+      "USGS-04236000",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "b115e84894a64e24911f1ffb146524c1": {
+     "labels": 4566,
+     "events": 16,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84": {
+     "labels": 4673,
+     "events": 15,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a": {
+     "labels": 5051,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.47027154207796196,
+        0.5144125194065753,
+        -0.7442906541250243,
+        0.06153545365547132,
+        0.22415728922645714,
+        -0.45353797162411447
+       ],
+       "intercept": -5.703931292911103,
+       "threshold": 0.010190804091632335
+      },
+      "water": {
+       "coefficients": [
+        -0.4324234194598455,
+        0.501210957817722,
+        -0.45109842590669214,
+        -0.09530854403905364,
+        0.23859614765459136,
+        -0.1961164679696512,
+        0.5187189991435219,
+        -0.26862236208890794,
+        -0.497640341269305,
+        1.0657926500052568,
+        0.617542914075782,
+        0.7286324924837722,
+        -0.23796056768877874,
+        -0.5323496238455856
+       ],
+       "intercept": -5.6956741344574535,
+       "threshold": 0.011152023842372634
+      }
+     }
+    },
+    "78b0ba0f301d4cd78808aa779350dd2d": {
+     "labels": 5728,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.47013513093067844,
+        0.5160289032017926,
+        -0.624725968952533,
+        0.08123581121396539,
+        0.2629023889692489,
+        -0.46075107986684594
+       ],
+       "intercept": -5.840741963145798,
+       "threshold": 0.008804277871102826
+      },
+      "water": {
+       "coefficients": [
+        -0.4272753557760791,
+        0.5080834228408826,
+        -0.36801722998298914,
+        -0.0830461760959605,
+        0.26380586539260603,
+        -0.20190823784924472,
+        0.5690141007677605,
+        -0.29504787354909007,
+        -0.5092658782834557,
+        1.155295226314891,
+        0.69554430369369,
+        0.8161055198549809,
+        -0.08891513595551671,
+        -0.6821712575700182
+       ],
+       "intercept": -5.788558350936238,
+       "threshold": 0.010000974981610122
+      }
+     }
+    },
+    "4bcf9d49e0774502aa9bf8d360e1e579": {
+     "labels": 5175,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.4712242953669741,
+        0.5150082628710927,
+        -0.671125303844726,
+        -0.007807411672286144,
+        0.2873044312059097,
+        -0.4422629970731284
+       ],
+       "intercept": -5.751718134400075,
+       "threshold": 0.009773750653004702
+      },
+      "water": {
+       "coefficients": [
+        -0.43043559541777043,
+        0.4993652880233365,
+        -0.4299475925239433,
+        -0.19761105630628942,
+        0.3019731034293878,
+        -0.1333259856390088,
+        0.5528176572716204,
+        -0.30390908886650403,
+        -0.4794112404691593,
+        0.9541179238460056,
+        0.664634838079436,
+        0.7763730240255731,
+        -0.5050081046924372,
+        -0.7070956252263125
+       ],
+       "intercept": -5.59493356141658,
+       "threshold": 0.011383398993037086
+      }
+     }
+    }
+   },
+   "years": {
+    "2025": {
+     "sites": {
+      "cff28dfad735446ab65d0d4e57fb9e11": {
+       "status": "insufficient_training"
+      },
+      "c45a74e1c61342b9890667b4614aa605": {
+       "status": "insufficient_training"
+      },
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1455,
+        "eligible": 818,
+        "scored": 798,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 137,
+        "false_alerts": 130,
+        "unverified": 7,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 6.0934770550994406e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1455,
+        "eligible": 818,
+        "scored": 798,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 27,
+        "false_alerts": 27,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 2.072392673532579e-05,
+        "ap": null,
+        "auc": null
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1455,
+       "eligible": 818,
+       "scored": 798,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 137,
+       "false_alerts": 130,
+       "unverified": 7,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 6.0934770550994406e-05,
+       "ap": null,
+       "auc": null
+      },
+      "water": {
+       "decisions": 1455,
+       "eligible": 818,
+       "scored": 798,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 27,
+       "false_alerts": 27,
+       "unverified": 0,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 2.072392673532579e-05,
+       "ap": null,
+       "auc": null
+      }
+     }
+    },
+    "2026": {
+     "sites": {
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1439,
+        "eligible": 377,
+        "scored": 371,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 15,
+        "false_alerts": 13,
+        "unverified": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 0,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": null,
+        "brier": 0.008062583190257773,
+        "ap": 0.010324813753422642,
+        "auc": 0.45471014492753625
+       },
+       "water": {
+        "decisions": 1439,
+        "eligible": 377,
+        "scored": 371,
+        "observable": 390,
+        "events": 3,
+        "detected": 1,
+        "missed": 2,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 2,
+        "alerts": 6,
+        "false_alerts": 5,
+        "unverified": 0,
+        "precision": 0.16666666666666666,
+        "recall": 0.3333333333333333,
+        "lead_h_histogram": {
+         "24": 0,
+         "25": 0,
+         "26": 1,
+         "27": 0,
+         "28": 0,
+         "29": 0
+        },
+        "median_hours": 26.0,
+        "brier": 0.007948809835770834,
+        "ap": 0.17843642611683846,
+        "auc": 0.6675724637681159
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1439,
+       "eligible": 377,
+       "scored": 371,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 15,
+       "false_alerts": 13,
+       "unverified": 2,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": null,
+       "brier": 0.008062583190257773,
+       "ap": 0.010324813753422642,
+       "auc": 0.45471014492753625
+      },
+      "water": {
+       "decisions": 1439,
+       "eligible": 377,
+       "scored": 371,
+       "observable": 390,
+       "events": 3,
+       "detected": 1,
+       "missed": 2,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 2,
+       "alerts": 6,
+       "false_alerts": 5,
+       "unverified": 0,
+       "precision": 0.16666666666666666,
+       "recall": 0.3333333333333333,
+       "lead_h_histogram": {
+        "24": 0,
+        "25": 0,
+        "26": 1,
+        "27": 0,
+        "28": 0,
+        "29": 0
+       },
+       "median_hours": 26.0,
+       "brier": 0.007948809835770834,
+       "ap": 0.17843642611683846,
+       "auc": 0.6675724637681159
+      }
+     }
+    }
+   }
+  },
+  {
+   "lag": 6,
+   "lead": 48,
+   "fits": {
+    "cff28dfad735446ab65d0d4e57fb9e11": {
+     "labels": 5087,
+     "events": 19,
+     "stations": [
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "c45a74e1c61342b9890667b4614aa605": {
+     "labels": 4644,
+     "events": 18,
+     "stations": [
+      "USGS-04236000",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "b115e84894a64e24911f1ffb146524c1": {
+     "labels": 4537,
+     "events": 16,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84": {
+     "labels": 4650,
+     "events": 13,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a": {
+     "labels": 5022,
+     "events": 22,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5228326191975681,
+        0.47601032883836997,
+        -0.6978427552868925,
+        0.017743550386196405,
+        0.30568227916147095,
+        -0.4433590816682993
+       ],
+       "intercept": -5.752334167068415,
+       "threshold": 0.00984659118436959
+      },
+      "water": {
+       "coefficients": [
+        -0.5130515554445131,
+        0.47787113763734873,
+        -0.4606266709313383,
+        -0.1107378881055869,
+        0.3168692488122003,
+        -0.25972633548347873,
+        0.3262809768271439,
+        -0.2919896447269453,
+        -0.6270682200428264,
+        0.6205801741312118,
+        0.46669343487525966,
+        0.6006867130113749,
+        0.2008445745491101,
+        -1.2710840673069657
+       ],
+       "intercept": -5.694655529407233,
+       "threshold": 0.010682876061346458
+      }
+     }
+    },
+    "78b0ba0f301d4cd78808aa779350dd2d": {
+     "labels": 5696,
+     "events": 22,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5230375128426575,
+        0.4776235160860958,
+        -0.5816165973336178,
+        0.03675380400625549,
+        0.3407329971103887,
+        -0.45259834240833524
+       ],
+       "intercept": -5.88812244351371,
+       "threshold": 0.008130213452852314
+      },
+      "water": {
+       "coefficients": [
+        -0.5100385674354361,
+        0.4874524528844685,
+        -0.3580492688707648,
+        -0.10571737321844947,
+        0.34551539607104215,
+        -0.26287017313093874,
+        0.383594054691265,
+        -0.30756983638184887,
+        -0.631187405353851,
+        0.6565265804871082,
+        0.5518658408911759,
+        0.6947613576065739,
+        0.3728634371526528,
+        -1.461534041286763
+       ],
+       "intercept": -5.782508418664152,
+       "threshold": 0.009336466821475538
+      }
+     }
+    },
+    "4bcf9d49e0774502aa9bf8d360e1e579": {
+     "labels": 5146,
+     "events": 22,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.5241842604656911,
+        0.4766460571907024,
+        -0.6294013567945805,
+        -0.04880760571553377,
+        0.3653098916111665,
+        -0.4327207561088233
+       ],
+       "intercept": -5.798690424056434,
+       "threshold": 0.009186956549567821
+      },
+      "water": {
+       "coefficients": [
+        -0.5074893359972058,
+        0.4731139002535089,
+        -0.4232396198518732,
+        -0.2203040849642802,
+        0.3847452101408532,
+        -0.19491592048576684,
+        0.3858732529466523,
+        -0.31823991776928945,
+        -0.6175553264802881,
+        0.5195610291722571,
+        0.5326782869750761,
+        0.6730546485616172,
+        -0.08119139788862403,
+        -1.4724582546693956
+       ],
+       "intercept": -5.600129464045335,
+       "threshold": 0.010550881054859192
+      }
+     }
+    }
+   },
+   "years": {
+    "2025": {
+     "sites": {
+      "cff28dfad735446ab65d0d4e57fb9e11": {
+       "status": "insufficient_training"
+      },
+      "c45a74e1c61342b9890667b4614aa605": {
+       "status": "insufficient_training"
+      },
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1451,
+        "eligible": 818,
+        "scored": 794,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 130,
+        "false_alerts": 123,
+        "unverified": 7,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 5.356106657832504e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1451,
+        "eligible": 818,
+        "scored": 794,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 35,
+        "false_alerts": 32,
+        "unverified": 3,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 1.9833486826565867e-05,
+        "ap": null,
+        "auc": null
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1451,
+       "eligible": 818,
+       "scored": 794,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 130,
+       "false_alerts": 123,
+       "unverified": 7,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 5.356106657832504e-05,
+       "ap": null,
+       "auc": null
+      },
+      "water": {
+       "decisions": 1451,
+       "eligible": 818,
+       "scored": 794,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 35,
+       "false_alerts": 32,
+       "unverified": 3,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 1.9833486826565867e-05,
+       "ap": null,
+       "auc": null
+      }
+     }
+    },
+    "2026": {
+     "sites": {
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1435,
+        "eligible": 377,
+        "scored": 367,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 19,
+        "false_alerts": 16,
+        "unverified": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 0.008152940179825551,
+        "ap": 0.009916459089917935,
+        "auc": 0.4157509157509158
+       },
+       "water": {
+        "decisions": 1435,
+        "eligible": 377,
+        "scored": 367,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 2,
+        "false_alerts": 2,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "48": 0,
+         "49": 0,
+         "50": 0,
+         "51": 0,
+         "52": 0,
+         "53": 0
+        },
+        "median_hours": null,
+        "brier": 0.008142018363405045,
+        "ap": 0.018950779937384664,
+        "auc": 0.6153846153846153
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1435,
+       "eligible": 377,
+       "scored": 367,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 19,
+       "false_alerts": 16,
+       "unverified": 3,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 0.008152940179825551,
+       "ap": 0.009916459089917935,
+       "auc": 0.4157509157509158
+      },
+      "water": {
+       "decisions": 1435,
+       "eligible": 377,
+       "scored": 367,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 2,
+       "false_alerts": 2,
+       "unverified": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "48": 0,
+        "49": 0,
+        "50": 0,
+        "51": 0,
+        "52": 0,
+        "53": 0
+       },
+       "median_hours": null,
+       "brier": 0.008142018363405045,
+       "ap": 0.018950779937384664,
+       "auc": 0.6153846153846153
+      }
+     }
+    }
+   }
+  },
+  {
+   "lag": 6,
+   "lead": 72,
+   "fits": {
+    "cff28dfad735446ab65d0d4e57fb9e11": {
+     "labels": 5044,
+     "events": 19,
+     "stations": [
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "c45a74e1c61342b9890667b4614aa605": {
+     "labels": 4612,
+     "events": 19,
+     "stations": [
+      "USGS-04236000",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "b115e84894a64e24911f1ffb146524c1": {
+     "labels": 4496,
+     "events": 17,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84": {
+     "labels": 4616,
+     "events": 14,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-391259097001800",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ]
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a": {
+     "labels": 4980,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-403859074555201",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.459233928118386,
+        0.42327628568703884,
+        -0.6954414842803848,
+        0.00831802655026252,
+        0.21625478539147633,
+        -0.3286401632180605
+       ],
+       "intercept": -5.632879760162357,
+       "threshold": 0.009732564597633919
+      },
+      "water": {
+       "coefficients": [
+        -0.4663918886277666,
+        0.43433060275062363,
+        -0.46464988990074524,
+        -0.14085642860082986,
+        0.2365676419610471,
+        -0.15693398110374376,
+        0.3386997613258214,
+        -0.08847686495526075,
+        -0.9526471266663914,
+        0.033542478658121204,
+        0.5041834164398168,
+        0.6554033541481484,
+        0.1786554058110964,
+        -3.119019105420026
+       ],
+       "intercept": -5.536040540585762,
+       "threshold": 0.01142552853784362
+      }
+     }
+    },
+    "78b0ba0f301d4cd78808aa779350dd2d": {
+     "labels": 5654,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-421935121551200"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.45890618009931766,
+        0.42435013810807154,
+        -0.5802239459950944,
+        0.029323007790122365,
+        0.2520429112347167,
+        -0.3361289527728107
+       ],
+       "intercept": -5.769977236792092,
+       "threshold": 0.008189263709118294
+      },
+      "water": {
+       "coefficients": [
+        -0.463784232042701,
+        0.4411840777255519,
+        -0.3806113808392813,
+        -0.1348616662210454,
+        0.27238615134306887,
+        -0.1550923008945963,
+        0.4040407208383249,
+        -0.09209314030565101,
+        -0.9935449403776714,
+        0.001631815250787108,
+        0.5945426851964805,
+        0.7553216562878186,
+        0.22208430281215372,
+        -3.4515185362627636
+       ],
+       "intercept": -5.610216852390804,
+       "threshold": 0.010082862911355718
+      }
+     }
+    },
+    "4bcf9d49e0774502aa9bf8d360e1e579": {
+     "labels": 5104,
+     "events": 23,
+     "stations": [
+      "USGS-04236000",
+      "USGS-07144790",
+      "USGS-294643095035200",
+      "USGS-295826095082200",
+      "USGS-391259097001800",
+      "USGS-403859074555201"
+     ],
+     "models": {
+      "calendar": {
+       "coefficients": [
+        -0.460550717658752,
+        0.42383516473471095,
+        -0.6229916611928815,
+        -0.05972487004438161,
+        0.27544947738231157,
+        -0.31712273597930113
+       ],
+       "intercept": -5.678469493050385,
+       "threshold": 0.009111842475099437
+      },
+      "water": {
+       "coefficients": [
+        -0.45929754247192545,
+        0.4279416426621701,
+        -0.43454863562314716,
+        -0.25777785860055025,
+        0.31359608180055193,
+        -0.08858619035532815,
+        0.40419625759916206,
+        -0.10011424685875626,
+        -0.9328051537013459,
+        -0.06182878373665448,
+        0.5712220778945648,
+        0.7294273038712598,
+        -0.0961901249576665,
+        -3.222740854224793
+       ],
+       "intercept": -5.443177675824681,
+       "threshold": 0.01157717156132317
+      }
+     }
+    }
+   },
+   "years": {
+    "2025": {
+     "sites": {
+      "cff28dfad735446ab65d0d4e57fb9e11": {
+       "status": "insufficient_training"
+      },
+      "c45a74e1c61342b9890667b4614aa605": {
+       "status": "insufficient_training"
+      },
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1447,
+        "eligible": 818,
+        "scored": 790,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 130,
+        "false_alerts": 124,
+        "unverified": 6,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 5.369757276966961e-05,
+        "ap": null,
+        "auc": null
+       },
+       "water": {
+        "decisions": 1447,
+        "eligible": 818,
+        "scored": 790,
+        "observable": 825,
+        "events": 0,
+        "detected": 0,
+        "missed": 0,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 0,
+        "alerts": 25,
+        "false_alerts": 25,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": null,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 2.1678604175286367e-05,
+        "ap": null,
+        "auc": null
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1447,
+       "eligible": 818,
+       "scored": 790,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 130,
+       "false_alerts": 124,
+       "unverified": 6,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 0,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": null,
+       "brier": 5.369757276966961e-05,
+       "ap": null,
+       "auc": null
+      },
+      "water": {
+       "decisions": 1447,
+       "eligible": 818,
+       "scored": 790,
+       "observable": 825,
+       "events": 0,
+       "detected": 0,
+       "missed": 0,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 0,
+       "alerts": 25,
+       "false_alerts": 25,
+       "unverified": 0,
+       "precision": 0.0,
+       "recall": null,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 0,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": null,
+       "brier": 2.1678604175286367e-05,
+       "ap": null,
+       "auc": null
+      }
+     }
+    },
+    "2026": {
+     "sites": {
+      "b115e84894a64e24911f1ffb146524c1": {
+       "status": "insufficient_training"
+      },
+      "cfc7d0b201cd458ab1c661b29aa4ff84": {
+       "status": "insufficient_training"
+      },
+      "a4a9a88c1229484ab48d9b3df0c9110a": {
+       "calendar": {
+        "decisions": 1431,
+        "eligible": 377,
+        "scored": 363,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 22,
+        "false_alerts": 18,
+        "unverified": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 0.008236957097586295,
+        "ap": 0.010029747622994582,
+        "auc": 0.4092592592592592
+       },
+       "water": {
+        "decisions": 1431,
+        "eligible": 377,
+        "scored": 363,
+        "observable": 390,
+        "events": 3,
+        "detected": 0,
+        "missed": 3,
+        "missed_gap": 0,
+        "missed_high": 0,
+        "missed_low_score": 3,
+        "alerts": 3,
+        "false_alerts": 3,
+        "unverified": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "lead_h_histogram": {
+         "72": 0,
+         "73": 0,
+         "74": 0,
+         "75": 0,
+         "76": 0,
+         "77": 0
+        },
+        "median_hours": null,
+        "brier": 0.00823544332703595,
+        "ap": 0.016007269771442383,
+        "auc": 0.6425925925925925
+       }
+      }
+     },
+     "combined": {
+      "calendar": {
+       "decisions": 1431,
+       "eligible": 377,
+       "scored": 363,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 22,
+       "false_alerts": 18,
+       "unverified": 4,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 0,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": null,
+       "brier": 0.008236957097586295,
+       "ap": 0.010029747622994582,
+       "auc": 0.4092592592592592
+      },
+      "water": {
+       "decisions": 1431,
+       "eligible": 377,
+       "scored": 363,
+       "observable": 390,
+       "events": 3,
+       "detected": 0,
+       "missed": 3,
+       "missed_gap": 0,
+       "missed_high": 0,
+       "missed_low_score": 3,
+       "alerts": 3,
+       "false_alerts": 3,
+       "unverified": 0,
+       "precision": 0.0,
+       "recall": 0.0,
+       "lead_h_histogram": {
+        "72": 0,
+        "73": 0,
+        "74": 0,
+        "75": 0,
+        "76": 0,
+        "77": 0
+       },
+       "median_hours": null,
+       "brier": 0.00823544332703595,
+       "ap": 0.016007269771442383,
+       "auc": 0.6425925925925925
+      }
+     }
+    }
+   }
+  }
+ ],
+ "live": false,
+ "outcome": "Sustained phycocyanin fluorescence crossing, USGS 32321"
+}

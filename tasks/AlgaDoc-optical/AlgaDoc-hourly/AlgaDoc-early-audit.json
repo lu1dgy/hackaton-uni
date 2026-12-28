@@ -1,0 +1,159 @@
+{
+  "checks": {
+    "4bcf9d49e0774502aa9bf8d360e1e579-2022": {
+      "accepted": 3998,
+      "off_hour": 4009
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a-2018": {
+      "accepted": 4381,
+      "off_hour": 13135
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a-2019": {
+      "accepted": 4656,
+      "off_hour": 13999
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a-2020": {
+      "accepted": 4946,
+      "off_hour": 14843
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a-2021": {
+      "accepted": 4858,
+      "off_hour": 14577
+    },
+    "a4a9a88c1229484ab48d9b3df0c9110a-2022": {
+      "accepted": 4728,
+      "off_hour": 14199
+    },
+    "b115e84894a64e24911f1ffb146524c1-2022": {
+      "accepted": 1460,
+      "off_hour": 4378
+    },
+    "c45a74e1c61342b9890667b4614aa605-2018": {
+      "accepted": 8569,
+      "off_hour": 3146
+    },
+    "c45a74e1c61342b9890667b4614aa605-2019": {
+      "accepted": 8682,
+      "invalid_or_negative": 11,
+      "off_hour": 6086
+    },
+    "c45a74e1c61342b9890667b4614aa605-2020": {
+      "accepted": 8725,
+      "invalid_or_negative": 9,
+      "off_hour": 8721
+    },
+    "c45a74e1c61342b9890667b4614aa605-2021": {
+      "accepted": 8744,
+      "off_hour": 23220
+    },
+    "c45a74e1c61342b9890667b4614aa605-2022": {
+      "accepted": 8642,
+      "off_hour": 25936
+    },
+    "cfc7d0b201cd458ab1c661b29aa4ff84-2022": {
+      "accepted": 247,
+      "off_hour": 742
+    },
+    "cff28dfad735446ab65d0d4e57fb9e11-2018": {
+      "accepted": 77,
+      "off_hour": 228,
+      "qualifier": 10136
+    },
+    "cff28dfad735446ab65d0d4e57fb9e11-2019": {
+      "accepted": 1416,
+      "off_hour": 4252,
+      "qualifier": 8453
+    },
+    "cff28dfad735446ab65d0d4e57fb9e11-2020": {
+      "accepted": 2817,
+      "off_hour": 8418,
+      "qualifier": 524
+    },
+    "cff28dfad735446ab65d0d4e57fb9e11-2021": {
+      "accepted": 5153,
+      "off_hour": 16374,
+      "qualifier": 1611
+    },
+    "cff28dfad735446ab65d0d4e57fb9e11-2022": {
+      "accepted": 2014,
+      "off_hour": 12914,
+      "qualifier": 171
+    }
+  },
+  "cutoff": "2026-12-28T00:00:00Z",
+  "inputs": {
+    "early-4bcf9d49e0774502aa9bf8d360e1e579-2022.json.gz": {
+      "sha256": "66ce8890f3b3ba63b4c986e022b102114bfe77691cbbed63fc2204d0cd7dd69e",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=4bcf9d49e0774502aa9bf8d360e1e579&datetime=2022-01-01T00:00:00Z/2022-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-a4a9a88c1229484ab48d9b3df0c9110a-2018.json.gz": {
+      "sha256": "163e82c51d8aa94d90dba662b643c65185f5a99b6ddf9a1499db462a306e6345",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=a4a9a88c1229484ab48d9b3df0c9110a&datetime=2018-01-01T00:00:00Z/2018-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-a4a9a88c1229484ab48d9b3df0c9110a-2019.json.gz": {
+      "sha256": "a88b378549d037a278e8e5697a7afb7a5cdf11075e5cfe80ed5626b99c9517fa",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=a4a9a88c1229484ab48d9b3df0c9110a&datetime=2019-01-01T00:00:00Z/2019-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-a4a9a88c1229484ab48d9b3df0c9110a-2020.json.gz": {
+      "sha256": "0ee84dc39bf362f4c354dec5a16487e2e8cde3c436e89b26ed88e2c758fe2672",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=a4a9a88c1229484ab48d9b3df0c9110a&datetime=2020-01-01T00:00:00Z/2020-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-a4a9a88c1229484ab48d9b3df0c9110a-2021.json.gz": {
+      "sha256": "a8bd7906a3a25b4ba46709fac51381c9bb1aae567592e29769a674a9d6617b8b",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=a4a9a88c1229484ab48d9b3df0c9110a&datetime=2021-01-01T00:00:00Z/2021-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-a4a9a88c1229484ab48d9b3df0c9110a-2022.json.gz": {
+      "sha256": "3e97787f6c904a8213ce705342407ca144051dc7ca30dd5c77d7836ac99de848",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=a4a9a88c1229484ab48d9b3df0c9110a&datetime=2022-01-01T00:00:00Z/2022-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-b115e84894a64e24911f1ffb146524c1-2022.json.gz": {
+      "sha256": "e1475c9eb63d452864860383c31fd4d1b1c0489d7e6abb7cf6f00d136bd12d30",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=b115e84894a64e24911f1ffb146524c1&datetime=2022-01-01T00:00:00Z/2022-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-c45a74e1c61342b9890667b4614aa605-2018.json.gz": {
+      "sha256": "8368ea3e758373a2f65037c1bb30c8e69bafe2e0c713ec18dcd9b71f1b71cf42",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c45a74e1c61342b9890667b4614aa605&datetime=2018-01-01T00:00:00Z/2018-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-c45a74e1c61342b9890667b4614aa605-2019.json.gz": {
+      "sha256": "61a62698ae26b05900af8e767d796719281e0ca7cac5ca826e2e91ed392ce878",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c45a74e1c61342b9890667b4614aa605&datetime=2019-01-01T00:00:00Z/2019-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-c45a74e1c61342b9890667b4614aa605-2020.json.gz": {
+      "sha256": "2e94652c2cfcb6db86d13a4963a990bde83438b76b66f718800997a85e806b4e",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c45a74e1c61342b9890667b4614aa605&datetime=2020-01-01T00:00:00Z/2020-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-c45a74e1c61342b9890667b4614aa605-2021.json.gz": {
+      "sha256": "99ef98e65391c7c0292cd2b9ff3c6e078a023319e01930da6709a770be6417b5",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c45a74e1c61342b9890667b4614aa605&datetime=2021-01-01T00:00:00Z/2021-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-c45a74e1c61342b9890667b4614aa605-2022.json.gz": {
+      "sha256": "e1c367889e15fd48cd47ff44573f79125a0ef35f80ff1e7c38a67fc8272f4e62",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c45a74e1c61342b9890667b4614aa605&datetime=2022-01-01T00:00:00Z/2022-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-cfc7d0b201cd458ab1c661b29aa4ff84-2022.json.gz": {
+      "sha256": "768bcafe4d460b4ddad6b3ab817e879c69139aed5525c11a8dc7280a42bc25dd",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=cfc7d0b201cd458ab1c661b29aa4ff84&datetime=2022-01-01T00:00:00Z/2022-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-cff28dfad735446ab65d0d4e57fb9e11-2018.json.gz": {
+      "sha256": "2788dfebb016e984b26605e022fe7b81808f29ddaca2416445bb6022c71aad0d",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=cff28dfad735446ab65d0d4e57fb9e11&datetime=2018-01-01T00:00:00Z/2018-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-cff28dfad735446ab65d0d4e57fb9e11-2019.json.gz": {
+      "sha256": "d037c12cf6b9af6b143f3ee973396fbc6f0dd294f21a142eea2f4ff8ee6a4fb1",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=cff28dfad735446ab65d0d4e57fb9e11&datetime=2019-01-01T00:00:00Z/2019-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-cff28dfad735446ab65d0d4e57fb9e11-2020.json.gz": {
+      "sha256": "408e36dc6720aff8db0a55c31c44a6140fd01a68a0c72537c4c4459639b0a5bc",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=cff28dfad735446ab65d0d4e57fb9e11&datetime=2020-01-01T00:00:00Z/2020-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-cff28dfad735446ab65d0d4e57fb9e11-2021.json.gz": {
+      "sha256": "bebf0d476952a989d62c0d44650f053871451e4d74b55d77bafb2f4444757d4c",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=cff28dfad735446ab65d0d4e57fb9e11&datetime=2021-01-01T00:00:00Z/2021-12-31T23:59:59Z&limit=50000&f=json"
+    },
+    "early-cff28dfad735446ab65d0d4e57fb9e11-2022.json.gz": {
+      "sha256": "cea4dd244be1d7dd997d22a494c572fb5697f878b5ab1167f09c2fe978a28743",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=cff28dfad735446ab65d0d4e57fb9e11&datetime=2022-01-01T00:00:00Z/2022-12-31T23:59:59Z&limit=50000&f=json"
+    }
+  },
+  "sha256": "0e5583dc39aededaf2b97e8fc6b7d4c9d5aa010d42952f34d9a967565fcc853c"
+}
