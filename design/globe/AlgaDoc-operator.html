@@ -88,8 +88,26 @@
     <label>Review completed, if known<input type="datetime-local" id="reviewDone"></label>
   </div>
   <div class="pairs" id="pilotEvidence"></div>
+  <details id="operatingLog">
+    <summary>Filter and irrigation records, if available</summary>
+    <p>Copy measured values from this intake’s log. Enter zero only for a measured zero. Leave missing fields blank. A pressure reading alone cannot confirm clogging.</p>
+    <div class="pairs">
+      <label>Filter measurement time<input id="filterTime" type="datetime-local"></label>
+      <label>Pressure drop across filter · kPa<input id="dropKpa" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Flow at that time · m³/h<input id="flowRate" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Backwash water · m³<input id="washWater" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Unplanned downtime · min<input id="lostMinutes" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Additional inspection trips<input id="extraTrips" type="number" min="0" step="1" inputmode="numeric"></label>
+    </div>
+  </details>
   <p id="pilotNote" aria-live="polite">No shifts recorded. Blank fields stay unknown.</p>
   <div class="pilotButtons"><button id="addShift">Add shift</button><button id="exportShifts" disabled>Save JSON</button><button id="undoShift" disabled>Undo last row</button></div>
+  <label for="restoreShifts">Restore or merge saved shifts · local JSON</label>
+  <input id="restoreShifts" type="file" accept=".json,application/json">
+  <div id="shiftDetail" hidden>
+    <label>Results by site and intake<select id="shiftSite"></select></label>
+    <div id="intakeSummary" aria-live="polite"></div>
+  </div>
   <div id="shiftSummary" aria-live="polite"></div>
   <small>Kept in this tab until you leave or reload. Save a copy before leaving. No shift data is uploaded. A recorded blockage does not establish its cause.</small>
 </details>

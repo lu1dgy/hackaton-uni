@@ -490,6 +490,14 @@ footer .brand{font-size:29px}
 #deadlineStudy .table {max-height:320px}
 #deadlineStudy th {background:var(--paper);position:sticky;top:0}
 @media print {#additionalStations,#weeklyComparison {display:none}}
+
+#pilot #operatingLog {margin:14px 0;border-bottom:1px solid var(--rule);padding:14px 0}
+#operatingLog summary {font-size:16px}
+#restoreShifts {max-width:420px}
+#shiftDetail {padding:16px 0}
+#shiftDetail select {max-width:490px}
+#shiftDetail th {white-space:normal}
+#pilot #shiftDetail .table {margin:10px 0}
 </style>
 </head>
 <body>
@@ -572,8 +580,26 @@ footer .brand{font-size:29px}
     <label>Review completed, if known<input type="datetime-local" id="reviewDone"></label>
   </div>
   <div class="pairs" id="pilotEvidence"></div>
+  <details id="operatingLog">
+    <summary>Filter and irrigation records, if available</summary>
+    <p>Copy measured values from this intake’s log. Enter zero only for a measured zero. Leave missing fields blank. A pressure reading alone cannot confirm clogging.</p>
+    <div class="pairs">
+      <label>Filter measurement time<input id="filterTime" type="datetime-local"></label>
+      <label>Pressure drop across filter · kPa<input id="dropKpa" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Flow at that time · m³/h<input id="flowRate" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Backwash water · m³<input id="washWater" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Unplanned downtime · min<input id="lostMinutes" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label>Additional inspection trips<input id="extraTrips" type="number" min="0" step="1" inputmode="numeric"></label>
+    </div>
+  </details>
   <p id="pilotNote" aria-live="polite">No shifts recorded. Blank fields stay unknown.</p>
   <div class="pilotButtons"><button id="addShift">Add shift</button><button id="exportShifts" disabled>Save JSON</button><button id="undoShift" disabled>Undo last row</button></div>
+  <label for="restoreShifts">Restore or merge saved shifts · local JSON</label>
+  <input id="restoreShifts" type="file" accept=".json,application/json">
+  <div id="shiftDetail" hidden>
+    <label>Results by site and intake<select id="shiftSite"></select></label>
+    <div id="intakeSummary" aria-live="polite"></div>
+  </div>
   <div id="shiftSummary" aria-live="polite"></div>
   <small>Kept in this tab until you leave or reload. Save a copy before leaving. No shift data is uploaded. A recorded blockage does not establish its cause.</small>
 </details>
@@ -852,7 +878,7 @@ footer .brand{font-size:29px}
    $('requestState').value='unknown';
    $('received').disabled=true;
    $('intakeCode').value='';
-   for(const key of shiftInputs)$(key).value='';
+   for(const key of [...shiftInputs,'filterTime',...fields])$(key).value='';
    for(const key in outcomes)$('evidence-'+key).value='unknown';
  }
  $('reservoir').addEventListener('change',resetShift);
@@ -862,21 +888,85 @@ footer .brand{font-size:29px}
    if($('received').disabled)$('received').value='';
  };
  const minutesApart=(a,b)=>a&&b?Math.round((Date.parse(a)-Date.parse(b))/minute):null;
+ const fields=['dropKpa','flowRate','washWater','lostMinutes','extraTrips'];
+ const normal=v=>v.trim().toLowerCase();
+ const identity=(site,intake)=>JSON.stringify([normal(site),normal(intake)]);
+ const signature=(site,intake,time)=>JSON.stringify([normal(site),normal(intake),time]);
+ function realNumber(x,k){
+   if(x==null)return null;
+   if(typeof x!=='number'||!Number.isFinite(x)||x<0||x>Number.MAX_SAFE_INTEGER||
+      (['lostMinutes','extraTrips'].includes(k)&&!Number.isSafeInteger(x)))throw Error('Use nonnegative readings, with whole numbers for minutes and trips.');
+   return x;
+ }
+ function storedTime(val){
+   if(val==null)return null;
+   if(typeof val!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:00\.000Z$/.test(val)||!Number.isFinite(Date.parse(val))||
+       new Date(val).toISOString()!==val||Date.parse(val)>Date.now())throw Error('Use valid completed timestamps in the original export format.');
+   return val;
+ }
+ function shiftRow(row){
+   if(!row||typeof row.site!=='string'||typeof row.intake!=='string'||!row.site.trim()||!row.intake.trim()||
+       row.site.length>256||row.intake.length>32||!['unknown','none','received'].includes(row.request))throw Error('Invalid site, intake code or request status.');
+   const site=row.site.trim(),intake=row.intake.trim(),request=row.request;
+   const tests={};
+   for(const key of Object.keys(outcomes)){
+     const v=row.tests?.[key];
+     if(!['unknown','yes','no'].includes(v))throw Error('All four outcomes must have an explicit status.');
+     tests[key]=v;
+   }
+   const t=Object.fromEntries(shiftInputs.map(k=>[k,storedTime(row[k])]));
+   if(!t.actualStart||Boolean(t.received)!==(request==='received'))throw Error('Check the irrigation start and request time.');
+   if(t.received&&t.reviewDone&&t.reviewDone<t.received)throw Error('Review completion cannot precede the request it answers.');
+   if(row.operations!=null&&(typeof row.operations!=='object'||Array.isArray(row.operations)))throw Error('Invalid operating log.');
+   const operations={filterTime:storedTime(row.operations?.filterTime)};
+   for(const key of fields)operations[key]=realNumber(row.operations?.[key],key);
+   if((operations.dropKpa!=null||operations.flowRate!=null)!==Boolean(operations.filterTime))throw Error('Add a measurement time with a pressure or flow reading.');
+   return {key:signature(site,intake,t.actualStart),site,intake,request,...t,tests,operations,timing:{
+     routine_minus_request_min:minutesApart(t.routineSeen,t.received),
+     irrigation_minus_request_min:minutesApart(t.actualStart,t.received),
+     irrigation_minus_completion_min:minutesApart(t.actualStart,t.reviewDone)
+   }};
+ }
+ function localReport(){
+   const id=$('shiftSite').value;
+   const group=shifts.filter(s=>identity(s.site,s.intake)===id);
+   if(!group.length){set('intakeSummary','');return}
+   const complete=group.filter(s=>s.timing.irrigation_minus_completion_min!=null);
+   const ready=complete.filter(s=>s.timing.irrigation_minus_completion_min>=0).length;
+   const paired=group.filter(s=>s.timing.routine_minus_request_min!=null);
+   const ahead=paired.filter(s=>s.timing.routine_minus_request_min>0).length;
+   const identified=group.filter(s=>s.request!=='unknown'&&s.tests.chlorophyll!=='unknown');
+   const unexpected=identified.filter(s=>s.request==='received'&&s.tests.chlorophyll==='no').length;
+   const missed=identified.filter(s=>s.request==='none'&&s.tests.chlorophyll==='yes').length;
+   const summary=Object.entries(outcomes).map(([k,label])=>[label,...['yes','no','unknown'].map(x=>group.filter(s=>s.tests[k]===x).length)]);
+   const totals=[['washWater','Backwash water','m³'],['lostMinutes','Downtime','min'],['extraTrips','Extra trips','trips']].map(([key,label,unit])=>{
+     const vals=group.map(s=>s.operations[key]).filter(v=>v!=null);
+     return [label,vals.length?fmt(vals.reduce((sum,v)=>sum+v,0),4)+' '+unit:'Unknown',vals.length+' / '+group.length];
+   });
+   const pressure=group.filter(s=>s.operations.dropKpa!=null);
+   html('intakeSummary','<p>'+(complete.length?'Review finished by irrigation in '+ready+' of '+complete.length+' timed shifts.':'No timed completions.')+
+     ' Completion unknown for '+(group.length-complete.length)+'. '+(paired.length?'Requests arrived earlier in '+ahead+' of '+paired.length+' independent pairs.':'No paired detection times.')+'</p>'+
+     '<p>Of '+identified.length+' shifts with a known request status and chlorophyll result, '+unexpected+' requests had no exceedance and '+missed+' exceedances had no request.</p>'+
+     '<div class="table">'+grid(['Local records','Yes','No','Unknown'],summary)+'</div>'+
+     '<p>'+pressure.length+' shifts include a dated pressure reading. Totals below cover recorded shifts only. These are observed costs, without an estimate of savings.</p>'+
+     '<div class="table">'+grid(['Item','Total','Recorded shifts'],totals)+'</div>');
+ }
+ $('shiftSite').onchange=localReport;
  function showShifts(){
    $('exportShifts').disabled=$('undoShift').disabled=shifts.length===0;
+   $('shiftDetail').hidden=!shifts.length;
    html('shiftSummary','');
+   const locations=new Map(shifts.map(s=>[identity(s.site,s.intake),s.site+' · '+s.intake]));
+   const previous=$('shiftSite').value;
+   html('shiftSite',Array.from(locations,([key,name])=>option(key,name)).join(''));
+   if(locations.has(previous))$('shiftSite').value=previous;
+   localReport();
    if(!shifts.length)return;
-   const paired=shifts.filter(s=>s.timing.routine_minus_request_min!=null);
-   const nPositive=paired.filter(s=>s.timing.routine_minus_request_min>0).length;
-   const known=shifts.filter(s=>s.request!=='unknown'&&s.tests.chlorophyll!=='unknown');
-   const falseCalls=known.filter(s=>s.request==='received'&&s.tests.chlorophyll==='no').length;
-   const missed=known.filter(s=>s.request==='none'&&s.tests.chlorophyll==='yes').length;
    const rows=shifts.slice(-5).reverse().map(s=>{
-     const t=s.timing.routine_minus_request_min;
-     const m=s.timing.irrigation_minus_completion_min;
+     const t=s.timing.routine_minus_request_min,m=s.timing.irrigation_minus_completion_min;
      return [s.site+' · '+s.intake,stamp(Date.parse(s.actualStart)),t==null?'Unknown':t===0?'Same time':duration(Math.abs(t))+(t>0?' earlier':' later'),m==null?'Unknown':m===0?'At start':duration(Math.abs(m))+(m>0?' before':' after')];
    });
-   html('shiftSummary','<p><b>'+shifts.length+' shifts in this tab.</b> Requests arrived earlier in '+nPositive+' of '+paired.length+' paired detections. In '+known.length+' shifts with a known request status and chlorophyll result, '+falseCalls+' requests had no exceedance and '+missed+' exceedances had no request.</p><div class="table">'+grid(['Last five entries','Irrigation','Request vs routine','Review vs irrigation'],rows)+'</div>');
+   html('shiftSummary','<p><b>'+shifts.length+' shifts in this tab.</b></p><div class="table">'+grid(['Last five entries','Irrigation','Request vs routine','Review vs irrigation'],rows)+'</div>');
  }
  $('addShift').onclick=()=>{
    const fail=t=>set('pilotNote',t);
@@ -884,23 +974,53 @@ footer .brand{font-size:29px}
    const name=$('siteName').textContent.trim();
    if(!name||$('reservoir').value==='other'&&!$('own').value.trim()||!intake)return fail('Enter a site and an intake code for this shift.');
    const times={};
-   for(const k of shiftInputs){
+   for(const k of [...shiftInputs,'filterTime']){
      const t=readTime(k);
+     if($(k).validity.badInput)return fail('Enter a valid date and time.');
      if(!$(k).value&&k!=='actualStart'&&!(k==='received'&&request==='received'))times[k]=null;
      else if(!Number.isFinite(t)||t>Date.now())return fail('Use completed shift times, including the actual start and the time of any received request.');
      else times[k]=new Date(t).toISOString();
    }
-   if(times.received&&times.reviewDone&&Date.parse(times.reviewDone)<Date.parse(times.received))return fail('Review completion cannot precede the request it answers.');
-   const key=[name,intake,times.actualStart].map(v=>v.trim().toLowerCase()).join('|');
-   if(shifts.some(s=>s.key===key))return fail('That shift is already in this tab. Undo the last row if it needs correction.');
+   const operations={filterTime:times.filterTime};
+   for(const k of fields){
+     if(!$(k).validity.valid)return fail('Check each log value and its units. Use whole numbers for minutes and trips.');
+     operations[k]=$(k).value===''?null:$(k).valueAsNumber;
+   }
    const tests=Object.fromEntries(Object.keys(outcomes).map(k=>[k,$('evidence-'+k).value]));
-   shifts.push({key,site:name,intake,request,...times,tests,timing:{
-     routine_minus_request_min:minutesApart(times.routineSeen,times.received),
-     irrigation_minus_request_min:minutesApart(times.actualStart,times.received),
-     irrigation_minus_completion_min:minutesApart(times.actualStart,times.reviewDone)
-   }});
+   let added;
+   try{added=shiftRow({site:name,intake,request,...times,tests,operations})}catch(err){return fail(err.message)}
+   if(shifts.some(s=>s.key===added.key))return fail('That shift is already in this tab. Undo the last row if it needs correction.');
+   if(shifts.length>=2000)return fail('This tab holds 2,000 shifts. Save your file before starting another batch.');
+   shifts.push(added);
    set('pilotNote','Shift added. Review the recorded times below.');
-   showShifts();resetShift();
+   showShifts();$('shiftSite').value=identity(added.site,added.intake);localReport();resetShift();
+ };
+ $('restoreShifts').onchange=async e=>{
+   const f=e.target.files[0];
+   if(!f)return;
+   e.target.value='';
+   try{
+     if(f.size>10000000)throw Error('File exceeds 10 MB.');
+     const data=JSON.parse(await f.text());
+     if(data?.schema!=='AlgaDoc-pilot/1'||data.timestamps!=='UTC'||!Array.isArray(data.rows)||!data.rows.length||data.rows.length>2000)
+       throw Error('Choose an AlgaDoc pilot JSON export containing 1–2,000 shifts.');
+     const batch=[],seen=new Map(shifts.map(s=>[s.key,s]));
+     let skipped=0;
+     for(const row of data.rows){
+       const s=shiftRow(row);
+       if(seen.has(s.key)){
+         const same=seen.get(s.key);
+         if(JSON.stringify({...s,site:same.site,intake:same.intake})!==JSON.stringify(same))throw Error('Two versions of the same shift disagree. Resolve the conflict before merging.');
+         skipped++;continue;
+       }
+       batch.push(s);seen.set(s.key,s);
+     }
+     if(seen.size>2000)throw Error('This batch would exceed 2,000 shifts.');
+     shifts.push(...batch);showShifts();
+     set('pilotNote','Imported '+batch.length+' shifts. Skipped '+skipped+' duplicates. Times are shown in your device time zone.');
+   }catch(err){
+     set('pilotNote','No rows imported. '+(err instanceof SyntaxError?'Invalid JSON.':err.message));
+   }
  };
  $('undoShift').onclick=()=>{shifts.pop();showShifts();set('pilotNote','Last entry removed. '+shifts.length+' remaining.')};
  $('exportShifts').onclick=()=>{
