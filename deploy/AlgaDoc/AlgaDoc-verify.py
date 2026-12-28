@@ -72,7 +72,46 @@ def check_periods(rows, growth, lakes, counts, issued):
     return dict(lake_days=days, fresh_with_forecast=with_forecast)
 
 
-def verify(revision):
+def summarize_kpis(results, counts):
+    """Keep current coverage separate from retrospective tests of individual components."""
+    def report(name):
+        return json.loads(results[f"AlgaDoc-{name}.json"])
+
+    def risk_score(data):
+        require(data["lakes"] <= data["n"] and 0 <= data["auc"] <= 1
+                and 0 <= data["brier"] <= 1, "Invalid chlorophyll validation report")
+        return {key: data[key] for key in ("n", "lakes", "auc", "brier", "season_brier", "skill")}
+
+    def temperature_score(data, control):
+        require(0 <= data["mae"] and 0 < data[control], "Invalid temperature report")
+        return {key: data[key] for key in ("n", "lakes", "mae", control)}
+
+    output = {}
+    for h in ("14", "30"):
+        benchmark = report("benchmarks")[h]
+        relative = report("relative")[h]
+        weather = report("anomalies")["glcd" + h]
+        temp = report("water-weather")["temperature" + h]
+        row = dict(
+            issued_forecasts=counts[h + "_ok"],
+            seasonal_cci_geo=risk_score(benchmark["rolling_geographic"]),
+            historical_recent_cci_geo=risk_score(benchmark["recent_geographic"]),
+            olci_adjustment=dict(enabled=relative["enabled"], geographic=risk_score(relative["geographic"])),
+            glcd_weather=dict(enabled=weather["enabled"], geographic=risk_score(weather["geographic"])),
+            temperature_cci_geo=temperature_score(temp["geographic"], "seasonal_mae"),
+        )
+        if "AlgaDoc-aqua-trial.json" in results:
+            aqua = report("aqua-trial")[h]
+            require(aqua["published"] == counts.get("aqua_temperature_" + h, 0),
+                    f"Inconsistent MODIS temperature count for day {h}")
+            row["temperature_aqua"] = dict(
+                enabled=aqua["enabled"], published=aqua["published"], checked_months=aqua["checked_months"],
+                geographic=temperature_score(aqua["geographic"], "weather_mae"))
+        output[h] = row
+    return output
+
+
+def verify(revision, kpi=False):
     if revision:
         sha = git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     else:
@@ -86,6 +125,10 @@ def verify(revision):
     published = git("ls-tree", "--name-only", sha + ":AlgaDoc-site/public").decode().splitlines()
     if "AlgaDoc-periods.csv" in published:
         assets.extend(["AlgaDoc-periods.csv", "AlgaDoc-growth.json"])
+    if kpi:
+        assets.extend(f"AlgaDoc-{key}.json" for key in ("benchmarks", "relative", "anomalies", "water-weather"))
+        if "AlgaDoc-aqua-trial.json" in published:
+            assets.append("AlgaDoc-aqua-trial.json")
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = dict(zip(assets, pool.map(fetch, assets)))
     for path, body in results.items():
@@ -122,6 +165,11 @@ def verify(revision):
     if "AlgaDoc-periods.csv" in results:
         detail = check_periods(table("AlgaDoc-periods.csv"), json.loads(results["AlgaDoc-growth.json"]),
                                lakes, counts, issued)
+    if kpi:
+        detail["kpi"] = summarize_kpis(results, counts)
+        detail["season_only"] = counts["season_only"]
+        detail["fresh_input_any"] = counts["fresh_any"]
+        detail["metrics"] = {row["metric"]: row["lakes"] for row in coverage}
     optical = table("AlgaDoc-optical.csv")
     require(len(optical) == len({(r["HydroLAKES"], r["date_UTC"]) for r in optical})
             == live["optical"]["days"], "Optical count or uniqueness mismatch")
@@ -153,4 +201,6 @@ def verify(revision):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", help="Use a specific local Git revision instead of the remote branch tip")
-    print(json.dumps(verify(parser.parse_args().revision), ensure_ascii=False))
+    parser.add_argument("--kpi", action="store_true", help="Also verify and summarize geographic tests")
+    args = parser.parse_args()
+    print(json.dumps(verify(args.revision, args.kpi), ensure_ascii=False, indent=2 if args.kpi else None))

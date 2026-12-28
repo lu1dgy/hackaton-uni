@@ -10,6 +10,11 @@ from datetime import date, timedelta
 import gzip
 import json
 from pathlib import Path
+import os
+import shutil
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -96,7 +101,10 @@ def observations(issued):
         dates = set()
         for row in sorted(site['days'], key=lambda r:r['date']):
             d = row['date']
-            register('Sentinel-2', i, d)
+            # Earlier optical images may supply a reference season. They are outside
+            # the reporting interval but still participate in the causality checks.
+            if d >= start:
+                register('Sentinel-2', i, d)
             previous = set(row['recent_dates'])
             require(d not in dates and previous <= dates and all(
                 0 < (date.fromisoformat(d) - date.fromisoformat(p)).days <= 45 for p in previous
@@ -106,6 +114,26 @@ def observations(issued):
             require(all(set(items) <= dates for items in seasons), f'Non-causal season {i} {d}')
             require(row['season_delta_median'] is None or len(seasons) >= 2, f'Missing season {i} {d}')
             dates.add(d)
+    if (DATA / 'AlgaDoc-levels.json.gz').exists():
+        levels = read('levels')
+        require(levels['datum'] == 'EGM2008', 'Unexpected level datum')
+        for i, lake in levels['lakes'].items():
+            for series in lake['series']:
+                rows = series['rows']
+                dates = [row[0] for row in rows]
+                require(len(dates) > 0 and dates == sorted(set(dates)), f'Level dates for {i}')
+                for d, _, _, height, relative, error, preliminary in rows:
+                    require(0 <= error <= .5 and preliminary in (0,1)
+                            and abs(height-relative-series['offset_egm2008_m']) <= .020001,
+                            f'Inconsistent level for {i} on {d}')
+                    register('NASA USDA GWM', i, d)
+                if series.get('latest_change'):
+                    a, b = rows[-2:]
+                    delta = (date.fromisoformat(b[0])-date.fromisoformat(a[0])).days
+                    require(b[2]-a[2] == 1 and abs(delta-series['period_days']) <= 1
+                            and series['latest_change'] == [a[0], b[0], delta, round(b[3]-a[3], 2)]
+                            and bool(series['latest_change_provisional']) == bool(a[6] or b[6]),
+                            f'Invalid level change for {i}')
     for path in DATA.glob('AlgaDoc-spatial-*.json'):
         site = json.loads(path.read_bytes())
         i = path.stem.rsplit('-', 1)[-1]
@@ -161,11 +189,20 @@ def coverage(catalogue, issued):
                 and len(countries) == metric['countries'], f'Summary mismatch on metric {k}')
         require(all(r['first_date'] <= r['last_date'] <= str(issued) for r in group),
                 f'Out-of-period source in metric {k}')
+        latest = max((r.get('linked_last', r['last_date']) for r in linked), default=None)
+        if 'linked' in metric:
+            for row in group:
+                require(0 <= int(row['linked_count']) <= int(row['observations'])
+                        and bool(int(row['linked_count'])) == bool(row['HydroLAKES_ids']),
+                        f'Linked count for metric {k}')
+            require(metric['linked']['end'] == latest and metric['linked']['start'] ==
+                    min((r['linked_first'] for r in linked), default=None),
+                    f'Linked and unlinked date ranges confused in metric {k}')
         report[k] = dict(ids=len(ids), outside_catalogue=len(ids-catalogue),
                          countries=len(countries), countries_with_linked_rows=len(
                              {r['country_or_territory'] for r in linked} - {'Unassigned'}),
                          latest_source=metric['end'],
-                         latest_row_with_ids=max((r['last_date'] for r in linked), default=None))
+                         latest_linked=latest)
     return report
 
 
@@ -234,6 +271,36 @@ def audit():
                 coverage=coverage(catalogue, issued))
 
 
+def audit_commit(revision):
+    """Use immutable Git blobs when background jobs are updating working-tree inputs."""
+    global ROOT, DATA, ASSETS
+    original = ROOT, DATA, ASSETS
+    sha = subprocess.check_output(['git', 'rev-parse', '--verify', '--end-of-options',
+                                   revision + '^{commit}'], cwd=ROOT, text=True).strip()
+    paths = ['modules/outlook/data', 'modules/risk/species.json',
+             'design/globe/assets/AlgaDoc-outlook.json', 'design/globe/assets/AlgaDoc-taxa.json']
+    with TemporaryDirectory(prefix='AlgaDoc-audit-') as folder:
+        base = Path(folder)
+        cmd = ['git', 'archive', '--format=tar', sha, '--', *paths]
+        env = dict(os.environ, GIT_LFS_SKIP_SMUDGE='1')
+        with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, env=env) as process:
+            with tarfile.open(fileobj=process.stdout, mode='r|') as tar:
+                for item in tar:
+                    if item.isdir():
+                        continue
+                    target = base / item.name
+                    require(item.isfile() and target.resolve().is_relative_to(base.resolve()), item.name)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    with target.open('xb') as dst:
+                        shutil.copyfileobj(tar.extractfile(item), dst)
+            require(process.wait() == 0, 'Failed to read Git archive')
+        try:
+            ROOT, DATA, ASSETS = base, base / 'modules/outlook/data', base / 'design/globe/assets'
+            return dict(revision=sha, **audit())
+        finally:
+            ROOT, DATA, ASSETS = original
+
+
 def check_matrices(directory):
     import numpy as np
     epoch = date(2000,1,1)
@@ -259,8 +326,9 @@ def check_matrices(directory):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--matrices', type=Path)
+    parser.add_argument('--revision', help='Read inputs from a local commit, e.g. HEAD')
     args = parser.parse_args()
-    result = audit()
+    result = audit_commit(args.revision) if args.revision else audit()
     if args.matrices:
         result['training'] = check_matrices(args.matrices)
     print(json.dumps(result, indent=2, ensure_ascii=False))
