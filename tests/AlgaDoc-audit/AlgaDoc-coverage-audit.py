@@ -81,6 +81,19 @@ def observations(issued):
             eligible[key].add(i)
     require(seen == {(k,i) for i,v in index.items() for k in SENSORS if k in v},
             'Unexpected satellite index entries')
+    if (DATA / 'AlgaDoc-water-context.zip').is_file():
+        meta = read('water-context')
+        seen_ids=set()
+        for i, pack in records('water-context'):
+            samples=pack['observations']
+            require(len(samples)==meta[i].get('chemistry',{}).get('n',0), f'Wrong chemistry count for {i}')
+            for sample in samples:
+                r=dict(zip(pack['columns'],sample,strict=True))
+                require(r['id']not in seen_ids and r['qualifier']in ('eq','lt'), f'Invalid ID or qualifier for {i}')
+                seen_ids.add(r['id'])
+                require((r['qualifier']=='eq')==bool(r['value']) and bool(r['value'])!=bool(r['reported_bound']), f'Invalid bound for {i}')
+                register('Chemistry',i,r['date'])
+        require(len(seen_ids)==read('water-audit')['chemistry']['rows'],'Chemistry archive is incomplete')
     if (DATA / 'AlgaDoc-alpine.zip').is_file():
         idx = read('alpine-index')
         expected = {f'{k}/{i}' for i, site in idx.items() for k in site['series']}

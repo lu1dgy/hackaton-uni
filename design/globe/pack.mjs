@@ -31,11 +31,13 @@ fs.writeFileSync(output,html);console.log(output,Math.round(html.length/1024)+' 
 const planPath=path.join(path.dirname(output),'AlgaDoc-operator.html');
 const planFiles=['irrigation','alerts'].map(key=>'assets/AlgaDoc-'+key+'.json');
 const planInputs=Object.fromEntries(planFiles.map(file=>[file,JSON.parse(read(file))]));
+const planningBook=JSON.parse(read('assets/AlgaDoc-outlook.json'));
+planInputs['assets/AlgaDoc-outlook.json']={issued:planningBook.issued,catalogue:planningBook.catalogue};
 const relative=encodeURIComponent(path.basename(output));
 const plan=read('AlgaDoc-operator.html')
  .replaceAll('href="./','href="'+relative)
  .replace('<link rel="stylesheet" href="fonts/latin.css">',()=>'<style>'+css+'</style>\n<!--'+license+'-->')
  .replace(/<link rel="stylesheet" href="([\w-]+\.css)">/g,(_,file)=>'<style>'+read(file)+'</style>')
- .replace('<script src="AlgaDoc-operator.js"></script>',()=>'<script>window.atlasFiles='+
+ .replace('<script src="AlgaDoc-operator.js"></script>',()=>'<script>window.AlgaDocAtlasFile='+JSON.stringify(relative)+';window.atlasFiles='+
    JSON.stringify(planInputs).replaceAll('<','\\u003c')+';</script><script>'+read('AlgaDoc-operator.js')+'</script>');
 fs.writeFileSync(planPath,plan);console.log(planPath,Math.round(plan.length/1024)+' KiB');

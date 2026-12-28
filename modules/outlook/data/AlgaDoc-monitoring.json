@@ -14,6 +14,11 @@
    "DAERA Northern Ireland and NIEA",
    "https://www.daera-ni.gov.uk/sites/default/files/2026-10/Summary%20of%20Blue-Green%20Algae%20Monitoring%20in%20Northern%20Ireland%20Bathing%20Waters%202025.pdf",
    "Open Government Licence v3.0"
+  ],
+  "Taiwan": [
+   "Taiwan Ministry of Environment · EWQP / Taipei Feitsui Reservoir Administration",
+   "https://wq.moenv.gov.tw/EWQP/zh/ConService/DownLoad/HistoryData.aspx",
+   "CC BY 4.0 · station metadata under Taiwan OGDL 1.0"
   ]
  },
  "downloaded": {
@@ -54,15 +59,16 @@
   "geo-ars-d98be4b5628a.json": "53e09cdbe6a6290bde5f13e84a73f8ee04f635d54d0165007ee37c315c982433",
   "geo-ars-dffece1895ed.json": "c34e891eb7634a49e5db97df616f640df7cf1a869f8535ebb3548b05f86c2413",
   "geo-ars-f1ec5d89cf7a.json": "e6fb2e8aae7ce804eafaa31a14c9fc8c44c250904a64fe45933929b5cc11ba07",
-  "stclair.csv": "ca2c167fbaf77e8ec371bf864e136509df716fbde55ec958ba72807170cc8edd"
+  "stclair.csv": "ca2c167fbaf77e8ec371bf864e136509df716fbde55ec958ba72807170cc8edd",
+  "AlgaDoc-monitoring-delta.zip": "2afe9aa1996d1b0c9e2453c6c416f698aa0646917897ba2939a2f204b7e2423c"
  },
  "france_projection": "Lambert-93 inferred in mainland domain despite Lambert II header. Commune centre within 8 km. Strict lake containment with 30 m minimum shoreline distance.",
  "field": {
-  "rows": 1928,
-  "lakes": 53,
+  "rows": 3591,
+  "lakes": 71,
   "start": "2023-04-27",
-  "end": "2025-09-15",
-  "lake_days": 1006
+  "end": "2026-11-02",
+  "lake_days": 1130
  },
  "tests": {
   "rows": 1433,
@@ -96,6 +102,15 @@
    "by_metric": {},
    "tests": 259,
    "qualified": 241
+  },
+  "Taiwan": {
+   "by_metric": {
+    "secchi": 491,
+    "chlorophyll": 611,
+    "turbidity": 561
+   },
+   "tests": 0,
+   "qualified": 0
   }
  },
  "northern_ireland": {
@@ -130,5 +145,8 @@
   "fields": 259,
   "eligible_for_training": 0,
   "scope": "Named sites linked by report and waterbody polygons. No verified sample coordinates or depth."
+ },
+ "station_location_only": {
+  "Taiwan": 1663
  }
 }

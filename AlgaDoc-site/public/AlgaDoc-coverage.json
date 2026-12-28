@@ -553,8 +553,8 @@
   {
    "metric": 7,
    "label": "Turbidity",
-   "lakes": 2756,
-   "countries": 124,
+   "lakes": 2774,
+   "countries": 125,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -663,6 +663,7 @@
     "Sweden",
     "Switzerland",
     "Syria",
+    "Taiwan",
     "Tajikistan",
     "Tanzania",
     "Thailand",
@@ -690,12 +691,13 @@
     "Lakes_cci",
     "NOAA GLERL",
     "Syke ja ELY-keskukset · VESLA",
+    "Taiwan Ministry of Environment · EWQP",
     "UNEP GEMS/Water",
     "WQP"
    ],
    "linked": {
-    "lakes": 2756,
-    "countries": 122,
+    "lakes": 2774,
+    "countries": 123,
     "start": "2002-04-29",
     "end": "2026-12-12",
     "sources": [
@@ -705,6 +707,7 @@
      "Lakes_cci",
      "NOAA GLERL",
      "Syke ja ELY-keskukset · VESLA",
+     "Taiwan Ministry of Environment · EWQP",
      "UNEP GEMS/Water",
      "WQP"
     ]
@@ -713,8 +716,8 @@
   {
    "metric": 8,
    "label": "Transparency / Secchi depth",
-   "lakes": 2130,
-   "countries": 35,
+   "lakes": 2148,
+   "countries": 36,
    "country_list": [
     "Australia",
     "Austria",
@@ -747,6 +750,7 @@
     "Spain",
     "Sweden",
     "Switzerland",
+    "Taiwan",
     "United Kingdom",
     "United States",
     "Uruguay",
@@ -766,13 +770,14 @@
     "Ontario Lake Partner",
     "Slovenian Environment Agency (ARSO) · Datalakes",
     "Syke ja ELY-keskukset · VESLA",
+    "Taiwan Ministry of Environment · EWQP",
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 2130,
-    "countries": 28,
+    "lakes": 2148,
+    "countries": 29,
     "start": "1933-10-05",
     "end": "2026-12-16",
     "sources": [
@@ -787,6 +792,7 @@
      "Ontario Lake Partner",
      "Slovenian Environment Agency (ARSO) · Datalakes",
      "Syke ja ELY-keskukset · VESLA",
+     "Taiwan Ministry of Environment · EWQP",
      "UNEP GEMS/Water",
      "WQP",
      "Zhai et al. (2024)"
@@ -1026,8 +1032,8 @@
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 5208,
-   "countries": 127,
+   "lakes": 5226,
+   "countries": 128,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -1139,6 +1145,7 @@
     "Sweden",
     "Switzerland",
     "Syria",
+    "Taiwan",
     "Tajikistan",
     "Tanzania",
     "Thailand",
@@ -1177,13 +1184,14 @@
     "Sentinel-3 OLCI",
     "Slovenian Environment Agency (ARSO) · Datalakes",
     "Syke ja ELY-keskukset · VESLA",
+    "Taiwan Ministry of Environment · EWQP",
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 5208,
-    "countries": 123,
+    "lakes": 5226,
+    "countries": 124,
     "start": "1986-05-20",
     "end": "2026-12-26",
     "sources": [
@@ -1204,6 +1212,7 @@
      "Sentinel-3 OLCI",
      "Slovenian Environment Agency (ARSO) · Datalakes",
      "Syke ja ELY-keskukset · VESLA",
+     "Taiwan Ministry of Environment · EWQP",
      "UNEP GEMS/Water",
      "WQP",
      "Zhai et al. (2024)"

@@ -29,7 +29,24 @@
    return val&&Number.isFinite(ms)&&local(ms)===val?ms:NaN;
  }
  const plan=document.querySelector('.plan');
- let example,archive,site;
+ let example,archive,site,atlas;
+ const params=new URLSearchParams(location.search);
+ const lake=params.get('lake');
+ function atlasSelection(){
+   if(!atlas)return;
+   set('archiveNote','HydroLAKES '+lake+' · '+(atlas.row[1]||'Location on file'));
+   set('siteName',atlas.title);
+   const map=location.protocol==='file:'?(window.AlgaDocAtlasFile||'AlgaDoc.html'):'./';
+   let note='<p><a href="'+map+'#outlook/'+lake+'">Return to this water body ↗</a></p>';
+   const row=atlas.row;
+   if(row[9]==='ok'){
+     note+='<p><b>'+pct(row[7])+'</b> probability of elevated weekly chlorophyll a, for the week starting '+
+       new Date(Date.parse(atlas.issued+'T00:00:00Z')+14*86400000).toISOString().slice(0,10)+'.</p>'+
+       '<p>Atlas snapshot issued '+escape(atlas.issued)+'. '+(row[12]==='olci'?'Sentinel-3 observation '+escape(row[13])+'.':'Seasonal estimate.')+
+       ' This is a lake-wide estimate. It cannot establish a bloom or present conditions at your intake.</p>';
+   }else note+='<p>No 14-day chlorophyll estimate in this snapshot. No local intake result is linked.</p>';
+   html('summary',note+'<p>Use the site procedure to plan a local check. The schedule above is independent of the probability.</p>');
+ }
  function drill(hours){
    example=hours;
    $('irrigation').value=local(Date.now()+hours*60*minute);
@@ -119,6 +136,11 @@
    $('samples').hidden=true;
    $('manual').open=!site;
    html('recent','');html('testValues','');html('sample','');
+   if(atlas&&$('reservoir').value==='atlas'){
+     $('own').hidden=true;
+     atlasSelection();
+     return;
+   }
    if(!site){
      set('archiveNote',archive?'Independent of the Israel report archive.':'Reports unavailable. Manual planning is available.');
      set('siteName',$('own').value.trim()||'Your site');
@@ -150,12 +172,19 @@
  $('sample').onchange=sample;
  $('reservoir').onchange=siteChange;
  $('own').oninput=()=>set('siteName',$('own').value.trim()||'Your site');
- load('irrigation').then(data=>{
+ load('irrigation').then(async data=>{
    if(!Array.isArray(data.reservoirs)||!data.reservoirs.length)throw Error('No records');
    archive=data;
    html('reservoir',data.reservoirs.map(r=>option(r.id,r.name)).join('')+option('other','Other reservoir · enter a site'));
-   const requested=new URLSearchParams(location.search).get('site');
-   const id=requested||'afek';
+   if(lake&&/^\d{1,7}$/.test(lake)){
+     const book=await load('outlook');
+     const row=book.catalogue[lake];
+     if(row){
+       atlas={row,title:row[0]||'Lake '+lake,issued:book.issued};
+       $('reservoir').insertAdjacentHTML('afterbegin',option('atlas',atlas.title+' · World atlas'));
+     }
+   }
+   const id=params.has('lake')?(atlas?'atlas':'other'):params.get('site')||'afek';
    $('reservoir').value=[...$('reservoir').options].some(o=>o.value===id)?id:'other';
    siteChange();
  }).catch(()=>{archive=null;$('reservoir').value='other';siteChange()});

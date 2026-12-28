@@ -183,3 +183,8 @@ body[data-theme=paper] #outlook{
  #outlook :is(.ol-years,.ol-months){gap:1px}
  #outlook :is(.ol-years,.ol-months)>span:first-child{width:86px;font-size:11px}
 }
+#outlook #ol-water-list {min-width:0;max-width:100%;overflow-wrap:anywhere}
+#outlook #ol-water-key {display:block;box-sizing:border-box;width:100%;margin:8px 0;min-height:40px}
+#outlook #ol-water-body td {white-space:normal;vertical-align:top;overflow-wrap:anywhere;min-width:85px;max-width:190px}
+#outlook #ol-water-body td small {display:block;line-height:1.5;margin-top:4px}
+#outlook #ol-water-body td:last-child {min-width:145px}

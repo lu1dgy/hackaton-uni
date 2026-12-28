@@ -241,7 +241,13 @@ def series(i,update):
             for var,entry in read('alpine-index')[str(i)]['series'].items():
                 rows=[r for r in json.loads(z.read(var+'/'+str(i))) if r[0]>='2023-01-01']
                 alpine[var]=dict(name=entry['name'],unit=entry['unit'],rows=rows+additions(entry,update,var),source=entry['source'])
-    return dict(lake_id=i,alpine=alpine,alpine_columns=read('alpine')['columns'],alpine_credit=read('alpine')['credit'],field_sources=meta.get('sources',[]),license_notice=meta.get('license_notice'),from_date='2023-01-01',units={'glcd':'mg/m³','olci':'mg/m³ and g/m³','aqua':'°C'},
+    context={}
+    site=read('water-context').get(str(i),{})
+    if site.get('chemistry') or site.get('exchange',{}).get('records'):
+        with zipfile.ZipFile(DATA/'AlgaDoc-water-context.zip') as z:
+            context=json.loads(z.read(str(i)))
+        context['sources']=site.get('chemistry',{}).get('sources',{})
+    return dict(lake_id=i,water_context=context,alpine=alpine,alpine_columns=read('alpine')['columns'],alpine_credit=read('alpine')['credit'],field_sources=meta.get('sources',[]),license_notice=meta.get('license_notice'),from_date='2023-01-01',units={'glcd':'mg/m³','olci':'mg/m³ and g/m³','aqua':'°C'},
        satellite_columns=['date_or_composite_end','n','reference_cells','mean','sd'],
        olci_extra=['median','tsm_mean','tsm_sd','tsm_median','scene'],
        field_columns=['date','site','value_or_station_daily_median','unit','depth','depth_unit','method','n','GEMS_quality_if_applicable','GEMS_integrated_if_applicable','sample_id_if_applicable'],series=values)

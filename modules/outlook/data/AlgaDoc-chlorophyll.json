@@ -2,12 +2,12 @@
  "issued": "2026-12-28",
  "scope": "Unique lake and date in the released chlorophyll-a series. Satellite, field and approximate station locations remain separate. Dates do not imply equivalence or publication by that date. Counts exclude undated summaries, optical indices, temperature, levels and non-chlorophyll samples.",
  "all": {
-  "lakes": 4479,
-  "lake_days": 140799,
-  "calendar_dates": 1315,
+  "lakes": 4497,
+  "lake_days": 140923,
+  "calendar_dates": 1334,
   "first": "2023-01-01",
   "last": "2026-12-26",
-  "countries": 117
+  "countries": 118
  },
  "without_station_centres": {
   "lakes": 3904,
@@ -75,12 +75,12 @@
    "countries": 7
   },
   "station_centre": {
-   "lakes": 934,
-   "lake_days": 3458,
-   "calendar_dates": 459,
+   "lakes": 952,
+   "lake_days": 3582,
+   "calendar_dates": 508,
    "first": "2023-02-14",
    "last": "2026-11-09",
-   "countries": 2
+   "countries": 3
   }
  },
  "recent": {
@@ -109,20 +109,20 @@
    "countries": 91
   },
   "2025": {
-   "lakes": 2112,
-   "lake_days": 5615,
-   "calendar_dates": 295,
+   "lakes": 2129,
+   "lake_days": 5685,
+   "calendar_dates": 306,
    "first": "2025-01-08",
    "last": "2025-12-30",
-   "countries": 84
+   "countries": 85
   },
   "2026": {
-   "lakes": 2251,
-   "lake_days": 6749,
-   "calendar_dates": 289,
+   "lakes": 2269,
+   "lake_days": 6803,
+   "calendar_dates": 297,
    "first": "2026-01-07",
    "last": "2026-12-26",
-   "countries": 97
+   "countries": 98
   }
  },
  "olci_screen": {
@@ -137,7 +137,7 @@
   },
   "current_lakes": 530
  },
- "no_record": 3701,
+ "no_record": 4078,
  "continuous_months": 1,
  "horizons": {
   "14": {

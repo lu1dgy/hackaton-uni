@@ -21,6 +21,11 @@ def run():
             file=record['geometry_file']
             assert file and '/' not in file and '..' not in file
             path=CACHE/'environment'/file if file.startswith('geo-ars-') else RAW/('AlgaDoc-'+file)
+            if file=='tw-geo.json':
+                # Only the HydroLAKES rings define the pixel grid. Station positions are approximate.
+                path=RAW.parent/'AlgaDoc-recent'/('AlgaDoc-'+file)
+                checks=[json.loads(row) for row in (path.parent/'AlgaDoc-transfer.jsonl').read_text().splitlines()]
+                assert any(v.get('key')==file and v.get('sha256')==hashlib.sha256(path.read_bytes()).hexdigest() for v in checks)
             mapping[path].add(key)
     for key in read('optical-sites'):
         if key in original:continue

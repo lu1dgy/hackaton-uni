@@ -33,6 +33,14 @@ def dates(root):
                         add(label+r['country'],key,r['date'])
                 else:
                     for r in rows:add(source,key,r[0])
+    if (root/'AlgaDoc-water-context.zip').exists():
+        with zipfile.ZipFile(root/'AlgaDoc-water-context.zip')as z:
+            for i in z.namelist():
+                bundle=json.loads(z.read(i))
+                fields=bundle['columns']
+                for row in bundle['observations']:
+                    kind='Station centre ' if row[fields.index('coordinate_role')]=='station_center_only' else 'Station '
+                    add(kind+'chemistry',i,row[fields.index('date')])
     if (root/'AlgaDoc-alpine.zip').exists():
         with zipfile.ZipFile(root/'AlgaDoc-alpine.zip')as z:
             for name in z.namelist():
@@ -125,7 +133,7 @@ def update(counts,issued,property_ids):
                         *[int(r['mode'+h] in ('recent','aqua','olci','glcd'))for h in ('14','30')],
                         *[int(i in active[h])for h in (14,30)],*[m[t] for t in months]])
     info=dict(reference=base['counts']['issued'],issued=issued,reference_sha256=hashlib.sha256(BASE.read_bytes()).hexdigest(),
-          scope='Distinct HydroLAKES ID and date among indexed satellite water series, station archive, WQP, GEMS, NASA USDA GWM, surveys and retained spatial observations. Excludes weather, toxin test counts, model outputs and point-only optical observations.',
+          scope='Distinct HydroLAKES ID and date among indexed satellite water series, station archive including chemistry bounds, WQP, GEMS, NASA USDA GWM, surveys and retained spatial observations. Excludes water exchange, weather, toxin test counts, model outputs and point-only optical observations.',
           comparison='Issue dates differ by one or more days. Catalogue and forecast counts are descriptive, not a skill comparison.',
           catalogue=dict(previous=len(before),current=len(ids),added=len(ids-before),removed=len(before-ids)),
           dates=compare(a,b),sources=by_source,annual={year:summary({(i,d) for i,d in b if d.startswith(str(year))})for year in range(2023,int(issued[:4])+1)},

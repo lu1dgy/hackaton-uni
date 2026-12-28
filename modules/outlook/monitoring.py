@@ -166,6 +166,23 @@ def run(net=False):
                  method=method,metric=metric,value=v,unit=unit,sampling='bathing water',
                  depth_top_m='',depth_bottom_m='',geometry_file=meta[i][0],sample=sid))
     ni=northern_ireland(tests)
+    recent=DATA.parents[2]/'tasks'/'AlgaDoc-field'/'AlgaDoc-recent'
+    delta=runpy.run_path(str(recent/'AlgaDoc-import.py'))
+    identifiers={r['id'] for a in records.values() for r in a}
+    additions=0
+    for i,package in delta['bundles']():
+        if i not in meta:meta[i]=[None,package['name']]
+        for r in package['records']:
+            assert r['country']=='Taiwan' and r['id']not in identifiers
+            assert r['metric']in ('chlorophyll','secchi','turbidity') and math.isfinite(float(r['value'])) and float(r['value'])>=0
+            assert r['license']=='CC BY 4.0' and r['spatial_status']=='within'
+            assert dt.datetime.fromisoformat(r['observed_by_utc'])<=dt.datetime.now(dt.timezone.utc)
+            identifiers.add(r['id'])
+            records[i].append(r)
+            additions+=1
+    assert additions==sum(1 for _ in delta['samples'](history=True))
+    SOURCES['Taiwan']=['Taiwan Ministry of Environment · EWQP / Taipei Feitsui Reservoir Administration',
+        'https://wq.moenv.gov.tw/EWQP/zh/ConService/DownLoad/HistoryData.aspx','CC BY 4.0 · station metadata under Taiwan OGDL 1.0']
     for a in records.values():a.sort(key=lambda r:(r['date'],r['id']))
     for a in tests.values():a.sort(key=lambda r:(r[2],r[3]))
     with zipfile.ZipFile(DATA/'AlgaDoc-monitoring.zip','w',compression=zipfile.ZIP_DEFLATED)as z:
@@ -193,7 +210,9 @@ def run(net=False):
                countries={c:dict(by_metric=Counter(r['metric'] for a in records.values() for r in a if r['country']==c),
                         tests=sum(len(a)for a in tests.values()if a[0][0]==c),qualified=sum(bool(r[5])for a in tests.values() for r in a if r[0]==c)) for c in SOURCES})
     audit['northern_ireland']=ni
-    assert len(rows)+ni['fields']==sum(counts.values())+audit['field']['rows']+audit['tests']['rows']
+    audit['station_location_only']=dict(Taiwan=additions)
+    audit['downloaded']['AlgaDoc-monitoring-delta.zip']=hashlib.sha256((recent/'AlgaDoc-monitoring-delta.zip').read_bytes()).hexdigest()
+    assert len(rows)+ni['fields']+additions==sum(counts.values())+audit['field']['rows']+audit['tests']['rows']
     (DATA/'AlgaDoc-monitoring.json').write_text(json.dumps(audit,indent=1,ensure_ascii=False))
     print(audit['field'],audit['tests'],audit['countries'],counts)
 if __name__=='__main__':run('--download' in sys.argv)

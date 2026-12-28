@@ -141,6 +141,48 @@ class TestAlgaDoc(unittest.TestCase):
             self.assertEqual(max(a[9]for a in r),v['end'])
             self.assertLessEqual(v['end'],str(utc()))
 
+    def test_measurement_bounds_and_modelled_exchange(self):
+        from modules.outlook.live import series
+        import hashlib
+        audit=read('water-audit')
+        ctx=read('water-context')
+        raw=(DATA/'AlgaDoc-water-context.zip').read_bytes()
+        self.assertEqual(audit['archive_sha256'],hashlib.sha256(raw).hexdigest())
+        self.assertFalse(audit['model_input'])
+        count=bounds=flows=0
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for i,entry in ctx.items():
+                q=entry.get('exchange')
+                if q and q['status']!='estimated':self.assertIsNone(q['residence_days'])
+                if i not in z.NameToInfo:
+                    self.assertNotIn('chemistry',entry)
+                    self.assertFalse(q['records'])
+                    continue
+                detail=json.loads(z.read(i))
+                for row in detail['observations']:
+                    v=dict(zip(detail['columns'],row,strict=True))
+                    self.assertEqual(bool(v['value']),v['qualifier']=='eq')
+                    self.assertEqual(bool(v['reported_bound']),v['qualifier']=='lt')
+                    self.assertIn(v['source'],entry['chemistry']['sources'])
+                    bounds+=v['qualifier']=='lt'
+                    count+=1
+                for f,source in zip(detail['flows'],q['records'] if q else [],strict=True):
+                    self.assertEqual(f['series'][-1],source['latest'])
+                    self.assertEqual(len(f['series']),source['n'])
+                    if f['kind']=='irrigation_withdrawal':
+                        self.assertEqual(f['scope'],'one_irrigation_canal')
+                        self.assertEqual(f['unit'],'m3')
+                    flows+=source['n']
+        self.assertEqual((count,bounds,flows),(audit['chemistry']['rows'],audit['chemistry']['lt'],audit['dated_exchange_values']))
+        self.assertGreaterEqual(count,44124)
+        a=evaluate(177138,str(utc()))
+        self.assertFalse(a['chemistry']['model_input'])
+        self.assertEqual(a['chemistry']['n'],len(series(177138,{})['water_context']['observations']))
+        self.assertTrue(a['station_archive']['only_station_centres'])
+        self.assertIn('total_phosphorus',a['chemistry']['analytes'])
+        self.assertNotIn('chemistry',evaluate(177138,'2022-06-05'))
+        self.assertNotIn('water_exchange',evaluate(75,'2022-06-05'))
+
     def test_station_details(self):
         from modules.outlook.live import series
         aus=series(1426401,{})['series']['temperature']

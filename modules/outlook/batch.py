@@ -89,6 +89,12 @@ def publish(live=False):
         index[k]=[m['lat'],m['lon'],m['country'],0,None,0,None,None]
         names[k]=[m['name'],m['country']]
         supplementary[k]='Alplakes model'
+    for k,item in read('water-context').items():
+        if k in index or 'chemistry'not in item:continue
+        m=item['location']
+        index[k]=[m['lat'],m['lon'],m['country'],0,None,0,None,None]
+        names[k]=[m['name'],m['country']]
+        supplementary[k]='Chemistry station'
     if not (set(dated['lakes'])|set(dated['plant_sources']))<=index.keys():
         raise ValueError('Dated records have no verified catalogue coordinates')
     global_rows={}

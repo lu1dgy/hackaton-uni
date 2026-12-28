@@ -229,6 +229,16 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
                 model_input=False,credit=info['credit'],source=info['source'],scope=info['scope'],run_initialization_utc=None)
             loc=simulation['location']
             if not meta:result.setdefault('additional_site',[loc['lat'],loc['lon'],loc['country'],loc['name']])
+        context=read('water-context').get(str(i))
+        if context:
+            if 'exchange' in context:result['water_exchange']=context['exchange']
+            if 'chemistry' in context:
+                loc=context['location']
+                result['chemistry']=dict(**context['chemistry'],model_input=False)
+                if not meta:
+                    result.setdefault('additional_site',[loc['lat'],loc['lon'],loc['country'],loc['name']])
+                    if result['additional_site'][:2]==[loc['lat'],loc['lon']]:
+                        result['location_role']=loc['role']
         result['surveys']=read('survey-index').get(str(i),{})
         optical=read('optical-history').get(str(i))
         if optical:

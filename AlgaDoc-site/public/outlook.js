@@ -435,6 +435,92 @@ const lakeOutlook=(()=>{
    if(e.nla_count)body+='<p>EPA NLA · '+e.nla_count+' historical visits inside the lake. Laboratory flags are preserved in JSON.</p>';
    return body+'<p>Intake flow, filter pressure drop and current toxin levels require local measurements.</p>';
  }
+ const contextName=k=>({pH:'pH',conductivity:'Conductivity',nitrite_plus_nitrate:'Nitrite + nitrate',
+   oxygen_saturation:'Oxygen saturation',phosphate_unspecified:'Phosphate (unspecified)',ammonia_unspecified:'Ammonia (unspecified)',
+   irrigation_withdrawal:'Irrigation canal volume'}[k]||k.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase()));
+ const sourceURL=(url,name)=>/^https:\/\//.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+' ↗</a>':esc(name);
+ const contextOrder=rows=>Object.keys(rows).sort((a,b)=>{
+   const priority=['total_phosphorus','total_nitrogen','nitrate','ammonium','dissolved_oxygen','pH','conductivity'];
+   const rank=v=>priority.indexOf(v)<0?100:priority.indexOf(v);
+   return rank(a)-rank(b)||a.localeCompare(b);
+ });
+ function waterContext(r){
+   if(r.replay||r.summaryOnly)return '';
+   const c=r.chemistry,x=r.water_exchange,flow=x?.records||[];
+   if(!c&&!x)return '';
+   let body='';
+   if(c){
+     body+='<p><b>'+count(c.n)+' results</b> from '+count(c.stations)+' stations · '+esc(c.start)+' to '+esc(c.end)+'. '+
+       count(c.bounds)+' are below a reported limit. These are historical station records. Conditions at an intake may differ.</p>'+
+       '<div class="ol-series-table">'+table(['Parameter','Results','Below limit','Latest sample'],contextOrder(c.analytes).map(k=>{
+         const v=c.analytes[k];
+         return [esc(contextName(k)),count(v.n),count(v.bounds),esc(v.end)];
+       }))+'</div><small>'+Object.entries(c.sources).map(([k,v])=>sourceURL(v.url,k.replaceAll('_',' '))+' · '+esc(v.license)).join('<br>')+'</small>';
+   }else body+='<p>No linked station chemistry in this release.</p>';
+   if(flow.length){
+     body+='<p><b>Water movement</b> · Latest dated records</p>'+table(['Series','Date','Value','Method'],flow.map(f=>[
+       esc(contextName(f.kind)),esc(f.latest[0]),measurement(f.latest[1])+' '+(f.unit==='m3'?'m³':'m³/s'),esc(contextName(f.method))]))+
+       '<p>'+flow.map(f=>sourceURL(f.url,f.source)+' · '+esc(contextName(f.scope))+' · '+esc(f.quality)).join('<br>')+'</p>';
+     if(flow.some(q=>q.scope==='one_irrigation_canal'))body+='<p>One irrigation canal only. Total withdrawals are unknown.</p>';
+   }else body+='<p>Daily inflows and withdrawals are unknown here.</p>';
+   if(x){
+     body+='<p><b>Long-term model · '+esc(x.period)+'</b><br>'+
+       (x.status==='estimated'?'Estimated average discharge '+measurement(x.discharge_m3s)+' m³/s. Estimated residence time '+(x.residence_days===0.1?'at the model floor of 0.1':measurement(x.residence_days))+' days.':
+        x.status==='zero_model_discharge'?'The model reports zero discharge. Residence time is undefined.':'Discharge and residence time are unavailable.')+
+       ' These historical estimates cannot describe today’s flow. '+sourceURL('https://doi.org/10.1038/ncomms13603','HydroLAKES · WaterGAP')+' · CC BY 4.0</p>';
+   }
+   body+='<p>These data provide context for a local check. They do not change the chlorophyll probability.</p>';
+   if(server&&(c||flow.length))body+=button('water-records','Inspect results and depths')+'<div id="ol-water-list"></div>';
+   return info('Nutrients and water exchange',body,!!c&&!r.windows.some(w=>w.status==='ok'));
+ }
+ async function waterRecords(r,g){
+   const root=el('water-list');
+   if(!root||root.dataset.active)return;
+   root.dataset.active='true';
+   root.textContent='Loading dated records…';
+   try{
+     const response=await fetch(endpoint+'?lake_id='+r.lake_id+'&series=1');
+     if(!response.ok)throw Error();
+     const payload=await response.json();
+     if(!root.isConnected||serial!==g||!dialog.open)return;
+     if(String(payload.lake_id)!==String(r.lake_id))throw Error();
+     const {columns,observations,flows}=payload.water_context;
+     const rows=observations.map(v=>Object.fromEntries(columns.map((k,i)=>[k,v[i]]))).reverse();
+     if(rows.length!==(r.chemistry?.n||0))throw Error();
+     const keys=contextOrder(r.chemistry?.analytes||{});
+     const options=[...keys.map(k=>contextName(k)),...flows.map(f=>contextName(f.kind)+' · '+contextName(f.scope))];
+     if(!options.length)throw Error();
+     root.innerHTML='<label>Measurement<select id="ol-water-key">'+options.map((k,i)=>'<option value="'+i+'">'+esc(k)+'</option>').join('')+'</select></label>'+
+       '<div id="ol-water-body" aria-live="polite"></div>';
+     const key=el('water-key');
+     let page=0;
+     function drawRecords(){
+       const index=key.selectedIndex;
+       const series=flows[index-keys.length];
+       const list=series?[...series.series].reverse():rows.filter(q=>q.analyte===keys[index]);
+       const slice=list.slice(page*10,page*10+10);
+       const p=el('water-body');
+       const grid=series?table(['Date','Value'],slice.map(([d,x])=>[esc(d),measurement(x)+' '+(series.unit==='m3'?'m³':'m³/s')])):
+         table(['Sample','Result','Station & depth','Source & method'],slice.map(v=>[
+           stamp(v.date)+(v.sample_time?'<small>'+esc(v.sample_time)+' · '+esc(v.time_basis.replaceAll('_',' '))+'</small>':''),
+           (v.qualifier==='lt'?'&lt;':'')+esc(v.value||v.reported_bound)+' '+esc(v.unit),
+           esc(v.station)+'<small>'+depthAt(v.depth_top_m,'m',v.depth_bottom_m)+' · '+esc(v.sample_kind.replaceAll('_',' '))+'</small>',
+           sourceURL(r.chemistry.sources[v.source].url,v.source.replaceAll('_',' '))+'<small>'+
+           [v.method,v.filtration==='unknown'?'Filtration unknown':v.filtration,v.pretreatment,v.ec_temperature_c?v.ec_temperature_c+' °C':'',v.flag].filter(Boolean).map(esc).join(' · ')+'</small>'
+         ]));
+       p.innerHTML='<p>'+count(page*10+1)+'–'+count(page*10+slice.length)+' of '+count(list.length)+'</p><div class="ol-series-table">'+grid+'</div>'+
+         (page?button('water-newer','Newer'):'')+((page+1)*10<list.length?button('water-older','Older'):'')+
+         (series?'':'<p>“&lt;” marks a limit. Compare the same station, depth, units and method. Exact intake coordinates are unknown.</p>');
+       if(el('water-newer'))el('water-newer').onclick=()=>{page--;drawRecords()};
+       if(el('water-older'))el('water-older').onclick=()=>{page++;drawRecords()};
+     }
+     key.onchange=()=>{page=0;drawRecords()};
+     drawRecords();el('water-records').hidden=true;
+   }catch{
+     root.textContent='Could not load this series. Select Inspect to try again.';
+     delete root.dataset.active;
+   }
+ }
  function recentChlorophyll(r){
    const row=r.water_since_2023?.olci?.latest;
    if(!row||!row[2]||r.replay||row[0]<date(r.issued,-30))return '';
@@ -514,6 +600,12 @@ const lakeOutlook=(()=>{
    return html;
  }
  function draw(r){
+   // A user may start reading the cached taxon list before the full API card arrives.
+   const prior=document.getElementById('taxon-ref');
+   const context=[r.lake_id,r.issued,!!r.replay].join('/');
+   const keep=prior?.open&&prior.dataset.context===context;
+   const anchor=keep?prior.getBoundingClientRect().top:0;
+   const focus=keep&&prior.contains(document.activeElement)?document.activeElement:null;
    const row=book.catalogue[r.lake_id],name=row?.[0]||selection.name||'Lake '+r.lake_id;
    const forecasts=r.windows.filter(w=>w.status==='ok');
    const products=new Set(forecasts.map(w=>w.product||'Lakes_cci'));
@@ -528,16 +620,25 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
+    (r.replay?'':'<p><a class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
     recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
     glcdHistory(r)+fieldContext(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
     hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
-    opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
+    waterContext(r)+opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
     (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):'')+taxonReference.panel()+
     '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
    paint(r.spatial);
-   taxonReference.connect(r.lake_id);
+   const taxonPanel=document.getElementById('taxon-ref');
+   if(keep){
+     taxonPanel.replaceWith(prior);
+     if(focus)focus.focus({preventScroll:true});
+     dialog.scrollTop+=prior.getBoundingClientRect().top-anchor;
+   }else{
+     taxonPanel.dataset.context=context;
+     taxonReference.connect(r.lake_id);
+   }
    if(el('records'))el('records').onclick=()=>{
      const panel=document.getElementById('taxon-ref');
      if(!panel)return;
@@ -545,6 +646,7 @@ const lakeOutlook=(()=>{
      panel.scrollIntoView({block:'start'});
      panel.querySelector('summary')?.focus({preventScroll:true});
    };
+   if(el('water-records'))el('water-records').onclick=()=>waterRecords(r,serial);
    if(el('series'))el('series').onclick=()=>seriesView(r,serial);
    el('save').onclick=()=>{
      const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));
@@ -646,7 +748,7 @@ const lakeOutlook=(()=>{
      const merged=await refreshSite('lake_id='+r.lake_id,r);
      if(g!==serial||!dialog.open||merged.issued!==r.issued)return;
      merged.evidence={...r.evidence,...merged.evidence};
-     if(document.getElementById('taxon-ref')?.open||el('plot')?.dataset.active||el('graph')||el('param')||!el('live')||el('date')?.matches(':focus')||el('date')?.value!=='2022-06-05'){
+     if(document.getElementById('taxon-ref')?.open||el('water-list')?.dataset.active||el('plot')?.dataset.active||el('graph')||el('param')||!el('live')||el('date')?.matches(':focus')||el('date')?.value!=='2022-06-05'){
         if(el('live'))el('live').textContent='Refresh the forecast to load the latest observations.';
         return;
      }

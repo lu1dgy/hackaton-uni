@@ -9,7 +9,7 @@
     "temperature_reference_any": 894,
     "fresh_any": 417,
     "season_only": 576,
-    "unavailable": 7187,
+    "unavailable": 7582,
     "water_used": 417,
     "property_forecasts": 0,
     "both": 880,
@@ -35,12 +35,12 @@
     "glcd_2023_changed_additional_30": 40,
     "glcd_2023_additional_14": 61,
     "glcd_2023_changed_additional_14": 48,
-    "14_no_history": 2587,
-    "30_no_history": 2592,
+    "14_no_history": 2982,
+    "30_no_history": 2987,
     "quality_le30": 1568,
-    "quality_since_2023": 5044,
-    "station_centre_only": 610,
+    "quality_since_2023": 5441,
+    "station_centre_only": 1007,
     "water_le30": 1572,
-    "observed_since_2023": 5044
+    "observed_since_2023": 5441
   }
 }
