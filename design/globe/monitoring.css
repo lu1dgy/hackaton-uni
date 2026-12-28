@@ -75,12 +75,7 @@ header{z-index:5}
 #pins .pin[data-state=unknown]{--tone:#708390}
 #pins .pin i{background:var(--tone);box-shadow:0 0 0 1px #123535d0,0 0 12px var(--tone)}
 #pins .pin.saved i{outline:1px solid #fffaef;outline-offset:3px}
-#pins .pin .flag{display:flex;gap:7px;align-items:center;white-space:nowrap;max-width:200px;text-overflow:ellipsis;overflow:hidden}
-#pins .pin.dot .flag{display:none}
-#pins .pin[data-state]:not([data-state=neutral]) .flag:before{content:'';width:7px;height:7px;flex:none;border-radius:50%;background:var(--tone)}
-.pin[data-state=watch] .flag:before,.pin[data-state=watch] i{border-radius:1px!important;rotate:45deg}
-.pin[data-state=priority] .flag:before{clip-path:polygon(50% 0,100% 100%,0 100%);width:10px!important;height:10px!important;border-radius:0!important}
-.pin[data-state=priority] i{width:14px;height:14px}
+#pins .pin .flag{max-width:200px;text-overflow:ellipsis;overflow:hidden}
 #pins .pin[data-state=priority]:after{content:'';position:absolute;inset:0;border:1px solid #ff9787;border-radius:100%;animation:attention 1.7s ease-out both;pointer-events:none}
 @keyframes attention{from{scale:.65;opacity:1}to{scale:2.5;opacity:0}}
 #detail,#index{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
@@ -289,7 +284,6 @@ header{z-index:5}
 @media(max-width:535px){
  #utilities{gap:11px}
  .pin .flag{font-size:11px}
- #pins .pin .flag{gap:4px}
 }
 @media(max-width:365px){
  #home{font-size:29px}

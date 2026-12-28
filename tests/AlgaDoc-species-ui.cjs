@@ -76,7 +76,16 @@ async function check(b,width,height){
      assert(tex.some(([w,hidden,earth])=>w===8192&&!hidden&&(earth||base.startsWith('file:'))),JSON.stringify(tex));
      assert(tex.some(([w,hidden])=>w===6144&&!hidden),JSON.stringify(tex));
      assert.equal(await q('.lake-pin .flag:visible').count(),4);
-     assert((await q('.lake-pin').count())>0);assert.equal(await q('.lake-pin i').count(),0);
+     const pins=await q('.lake-pin:visible').evaluateAll(nodes=>nodes.map(pin=>{
+       const dot=pin.querySelector('i'),flag=pin.querySelector('.flag'),stem=pin.querySelector('.stem');
+       const a=pin.getBoundingClientRect(),d=dot.getBoundingClientRect();
+       const css=getComputedStyle(dot);
+       const hit=document.elementFromPoint(d.x+d.width/2,d.y+d.height/2)?.closest('button');
+       return hit===pin&&d.width>0&&d.width===d.height&&css.borderRadius==='50%'&&
+         Math.abs(a.x+a.width/2-d.x-d.width/2)<1&&Math.abs(a.y+a.height/2-d.y-d.height/2)<1&&
+         getComputedStyle(flag,'::before').content==='none'&&getComputedStyle(stem,'::after').content==='none';
+     }));
+     assert(pins.length>0&&pins.every(Boolean),'Each lake has one round marker at its coordinates');
      if(dir&&!base.startsWith('file:'))await p.waitForFunction(()=>document.querySelector('#list .site .badge[data-state]'),null,{timeout:12000}).catch(()=>{});
      await shot('Earth');
      await q('#query').fill('Zurich');await q('#matches [data-species="zurich"]').waitFor();
@@ -87,6 +96,10 @@ async function check(b,width,height){
      await p.waitForFunction(()=>!document.getElementById('atlas').classList.contains('flying'));
      await q('#tag').waitFor();await p.waitForTimeout(1200);assert(!await q('#station').isVisible());
      if(dir)await p.waitForFunction(()=>!document.querySelector('#tag').textContent.includes('Checking'),null,{timeout:12000}).catch(()=>{});
+     assert(await q('#tag').evaluate(tag=>{
+       const dot=getComputedStyle(tag,'::before');
+       return dot.width===dot.height&&dot.borderRadius==='50%'&&dot.clipPath==='none';
+     }),'Shoreline indicator should be a dot');
      await shot('Kinneret');
      await q('#next').click();await q('#algaeBrief[data-lake="1261"] .ab-browse').click();
      await q('#matches [data-species="ca-scrippspier"]').waitFor();
