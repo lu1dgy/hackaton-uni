@@ -256,8 +256,7 @@ const AlgaDocCoastal=(()=>{
    const box=el('taxa').querySelector('div');
    if(!el('taxa').open||box.querySelector('select'))return;
    try{
-     const path='assets/AlgaDoc-taxa.json';
-     const taxa=Object.values(window.atlasFiles?.[path]||await (await fetch(path)).json());
+     const taxa=Object.values(await taxonReference.catalogue());
      const marine=r=>r.habitat.split(',').some(v=>['marine','brackish'].includes(v.trim()));
      taxa.sort((a,b)=>Number(marine(b))-Number(marine(a))||a.name.localeCompare(b.name));
      const note=document.createElement('p'),select=document.createElement('select'),profile=document.createElement('p');

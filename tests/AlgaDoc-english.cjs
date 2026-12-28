@@ -22,6 +22,42 @@ async function checkPage(page) {
   assert.equal(copy, undefined);
 }
 
+async function checkStaleCatalogue(browser) {
+  const page = await browser.newPage({locale:'ru-RU'});
+  page.setDefaultTimeout(5000);
+  const rows = require('../design/globe/assets/AlgaDoc-taxa.json');
+  const stale = {...rows, C01:{...rows.C01, regional:'Тайху, Китай', rank:'Исторические записи'}};
+  const html = '<!doctype html><html lang="en"><body><script src="taxa.js"></script>'+
+    '<script>document.body.insertAdjacentHTML("beforeend",taxonReference.panel());taxonReference.connect(null)</script>';
+  let requests, staleCount;
+  await page.route('**/*', route => {
+    const {pathname} = new URL(route.request().url());
+    if (pathname === '/') return route.fulfill({contentType:'text/html',body:html});
+    if (pathname === '/taxa.js') return route.fulfill({path:path.resolve(__dirname,'../design/globe/taxa.js')});
+    if (pathname === '/assets/AlgaDoc-taxa.json') return route.fulfill({json:++requests <= staleCount ? stale : rows});
+    return route.abort();
+  });
+  const toggle = page.locator('#taxon-ref summary');
+  for (staleCount of [1,2]) {
+    requests = 0;
+    await page.goto('https://algadoc.test/');
+    await toggle.click();
+    if (staleCount === 2) {
+      await page.getByText(/reopen to retry/i).waitFor();
+      assert.equal(requests, 2);
+      await checkPage(page);
+      await toggle.click();
+      await toggle.click();
+    }
+    await page.locator('#taxon-ref select').selectOption('C01');
+    const text = await page.locator('.ol-profile').innerText();
+    assert.ok(text.includes(english.C01.regional) && text.includes(english.C01.rank));
+    assert.equal(requests, staleCount + 1);
+    await checkPage(page);
+  }
+  await page.close();
+}
+
 async function run(browser, width, height) {
   const page = await browser.newPage({viewport:{width,height}, locale:'ru-RU', reducedMotion:'reduce',
     isMobile:width < 600, hasTouch:width < 600});
@@ -120,6 +156,7 @@ async function run(browser, width, height) {
 (async () => {
   const browser = await chromium.launch({channel:process.env.BROWSER || 'chrome',args:['--lang=ru-RU','--enable-unsafe-swiftshader']});
   try {
+    await checkStaleCatalogue(browser);
     await run(browser,1360,860);
     await run(browser,390,844);
   } finally { await browser.close(); }

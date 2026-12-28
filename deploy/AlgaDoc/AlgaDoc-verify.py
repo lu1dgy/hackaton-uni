@@ -121,7 +121,7 @@ def verify(revision, kpi=False):
         return git("show", f"{sha}:AlgaDoc-site/{path}")
     reports = {k: f"AlgaDoc-{s}.json" for k, s in AUDITS.items()}
     assets = [*reports.values(), "AlgaDoc-outlook.csv", "AlgaDoc-coverage.json",
-              "AlgaDoc-optical.csv", "outlook.js"]
+              "AlgaDoc-optical.csv", "outlook.js", "index.html", "taxa.js", "assets/AlgaDoc-taxa.json"]
     published = git("ls-tree", "--name-only", sha + ":AlgaDoc-site/public").decode().splitlines()
     if "AlgaDoc-periods.csv" in published:
         assets.extend(["AlgaDoc-periods.csv", "AlgaDoc-growth.json"])

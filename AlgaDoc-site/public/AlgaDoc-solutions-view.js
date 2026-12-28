@@ -97,7 +97,7 @@ window.AlgaDocSolutionView=(()=>{
       body.querySelectorAll('details').forEach((d,i)=>{d.open=previous.querySelectorAll('details')[i].open});
     }
     const notice=body.querySelector('.sol-edited');
-    const loaded=Promise.all([fetchAsset('solutions'),fetchAsset('taxa')]).then(([index,catalogue])=>{
+    const loaded=Promise.all([fetchAsset('solutions'),taxonReference.catalogue().catch(()=>null)]).then(([index,catalogue])=>{
       const update=()=>{
         const result=assess(card,index,catalogue,state.entry);
         if(!result){box.hidden=true;return}

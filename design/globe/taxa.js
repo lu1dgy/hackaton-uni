@@ -7,7 +7,7 @@ const taxonReference=(()=>{
   const regionalLabels={regional_series:'Regional time series',dated_event:'Dated observation',continuous_event:'Continuous event',no_season:'Seasonality unknown'};
   const habitat=r=>r.habitat.split(',').map(v=>habitats[v.trim()]||v.trim().replaceAll('_',' ')).join(' · ');
   const text=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  let rows,records,selected='',opening='',lake=null,needle='',localOnly=true;
+  let catalogueRequest,records,selected='',opening='',lake=null,needle='',localOnly=true;
   async function archive(){
     if(!records){
       const path='assets/AlgaDoc-occurrences.json';
@@ -40,13 +40,27 @@ const taxonReference=(()=>{
     };
     picker.onchange();
   }
-  async function catalogue(){
-    if(!rows){
-      const data=window.atlasFiles?.[file]||await (await fetch(file)).json();
-      if(!data||!Object.keys(data).length)throw Error('Empty taxon reference');
-      rows=data;
+  async function loadCatalogue(){
+    const valid=data=>data&&Object.keys(data).length&&!/\p{Script=Cyrillic}/u.test(JSON.stringify(data));
+    const read=async(url,cache)=>{
+      const response=await fetch(url,{cache,signal:AbortSignal.timeout(8000)});
+      if(!response.ok)throw Error('Taxon reference unavailable');
+      return response.json();
+    };
+    const data=window.atlasFiles?.[file]??await read(file,'default');
+    if(valid(data))return data;
+    // Earlier builds served mixed-language profiles at the same URL.
+    if(location.protocol!=='file:'){
+      const fresh=await read(file+'?lang=en','reload');
+      if(valid(fresh))return fresh;
     }
-    return rows;
+    throw Error('English taxon reference required');
+  }
+  function catalogue(){
+    return catalogueRequest??=loadCatalogue().catch(error=>{
+      catalogueRequest=null;
+      throw error;
+    });
   }
   function dimensions(r,pore){
     const compare=Number.isFinite(pore)&&pore>0;
@@ -90,7 +104,7 @@ const taxonReference=(()=>{
       if(!box.open||inside.querySelector('select'))return;
       try{
         inside.textContent='Loading taxa…';
-        const [,data]=await Promise.all([catalogue(),id==null?null:archive().catch(()=>null)]);
+        const [rows,data]=await Promise.all([catalogue(),id==null?null:archive().catch(()=>null)]);
         if(!box.isConnected)return;
         const all=Object.entries(rows);
         const linkedRows=data?.lakes[String(id)]||[];
@@ -146,5 +160,5 @@ const taxonReference=(()=>{
     box.ontoggle=show;
     show();
   }
-  return {panel,connect,compareSample};
+  return {panel,connect,compareSample,catalogue};
 })();
