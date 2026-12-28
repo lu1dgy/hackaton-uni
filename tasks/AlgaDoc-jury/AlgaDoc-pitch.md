@@ -1,6 +1,6 @@
 # AlgaDoc · A water check before irrigation
 
-**4 минуты, 440 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
+**4 минуты, 438 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
 
 Откройте [Afek](https://algadoc.vercel.app/AlgaDoc-operator.html?site=afek) и [сравнение расписаний](https://algadoc.vercel.app/AlgaDoc-operator.html#timing) в отдельных вкладках. Резерв без интернета — [AlgaDoc-operator.html](../../design/AlgaDoc-operator.html). Выберите Afek, 120 минут и **6 h drill**. Во время пятого слайда переключите на **1 h drill**, затем вернитесь к презентации. Если экран недоступен, оба исхода есть на слайде. Даты и часы в работающем примере зависят от компьютера. [Регламент по ссылкам организаторов](AlgaDoc-rules.md).
 
@@ -14,7 +14,7 @@ In northern Israel, Maagrey Asher manages reservoirs of treated wastewater for i
 
 ## 00:55–01:25 · The climate scenario
 
-Super El Niño can shift rainfall and heat around the world. The eastern Mediterranean response varies. So we ask what actually happened here. Did the water warm? Did a storm carry nutrients into the reservoir? Did chlorophyll rise above the local seasonal pattern? If the only evidence is an old report, the operator sees the gap and can request a fresh sample.
+Super El Niño can shift heat and rainfall. Runoff can carry nutrients into a reservoir. To test our warning, we matched 8,940 pairs of dates on 925 lakes using NOAA’s climate index. During the warm episode the one-day model caught 23 percent of crossings. That is too few to replace routine checks. In Israel the local climate response also varies.
 
 ## 01:25–01:58 · Forecast evidence
 
@@ -70,6 +70,8 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 ## Как читать новые результаты
 
 Таблица на слайде 4 зафиксирована для версии 6de2c24. Откройте [исходные сравнения](https://algadoc.vercel.app/assets/AlgaDoc-checks.json) или блок **Did satellite readings improve the weekly forecast?** внизу [рабочей страницы](https://algadoc.vercel.app/AlgaDoc-operator.html#weeklyComparison). Нельзя переносить эти 3,2% на все водоёмы. Пересчёт в версии 7452cd2 на тех же 600 неделях дал 0,16615 против 0,17242. Это повторная оценка на той же выборке.
+
+**Why mention Super El Niño?** We tested a historical warm episode, without assuming how severe a future event might be. The daily model used no climate labels as predictors. We matched dates after scoring using NOAA’s [Relative Oceanic Niño Index](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/). During the warm period, we identified 322 of 1,378 crossings, with 928 false alerts. Only 8,940 pairs had verified outcomes on both dates, and only 4,739 pairs had scores on both dates. These are separate from the weekly satellite comparison on the next slide. [Reproduce the comparison](https://algadoc.vercel.app/AlgaDoc-operator.html#enso).
 
 **What happened when you tested newer water observations?** With a different satellite target, GLCD in 2023–24, adding Sentinel-3 increased error at 14 days from 0.14766 to 0.19245 in held-out regions. We rejected that model. We also tested our daily warning on 2,146 additional lakes without changing its thresholds. In new regions, assuming a three-day data delay, it found 2,547 of 13,248 transitions one day ahead. Only 24% of verifiable alerts were correct.
 

@@ -29,7 +29,7 @@ const html=read('index.html').replace('<link rel="stylesheet" href="fonts/latin.
 fs.writeFileSync(output,html);console.log(output,Math.round(html.length/1024)+' KiB');
 // Keep the linked shift plan available even when Wi-Fi is unavailable at the demo.
 const planPath=path.join(path.dirname(output),'AlgaDoc-operator.html');
-const planFiles=['irrigation','alerts','intake','checks','schedule'].map(key=>'assets/AlgaDoc-'+key+'.json');
+const planFiles=['irrigation','alerts','intake','checks','schedule','ENSO'].map(key=>'assets/AlgaDoc-'+key+'.json');
 const planInputs=Object.fromEntries(planFiles.map(file=>[file,JSON.parse(read(file))]));
 const planningBook=JSON.parse(read('assets/AlgaDoc-outlook.json'));
 planInputs['assets/AlgaDoc-outlook.json']={issued:planningBook.issued,catalogue:planningBook.catalogue};

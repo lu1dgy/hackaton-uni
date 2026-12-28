@@ -198,6 +198,16 @@ async function test(browser,width){
    await val('model').selectOption('season');
    assert.match(await val('trialData').innerText(),/3,801 onsets/);
    await checkWidth();
+   await val('phaseLead').waitFor();
+   assert.match(await val('phaseResults').innerText(),/8,940 pairs of days on 925 lakes/);
+   assert.match(await val('phaseResults').innerText(),/928/);
+   await val('phaseLead').selectOption('2');
+   assert.match(await val('phaseResults').innerText(),/8,933/);
+   await val('phaseLead').selectOption('3');
+   assert.match(await val('phaseResults').innerText(),/8,926/);
+   await val('phaseResults').locator('summary').click();
+   assert.match(await val('phaseResults').innerText(),/0.09935/);
+   await checkWidth();
    assert.deepEqual(errors,[]);
    console.log('PASS',width,totals);
  }finally{await p.close()}

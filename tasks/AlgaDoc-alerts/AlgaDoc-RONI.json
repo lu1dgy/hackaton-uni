@@ -1,0 +1,131 @@
+{
+ "source": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+ "provider": "NOAA Climate Prediction Center",
+ "variable": "RONI",
+ "dataset": "ERSST.v6",
+ "units": "degrees Celsius",
+ "retrieved": "2026-12-28",
+ "html_sha256": "d08d850c52cfa7078628dfdc0d8850b48e934eaabdc6d2b5948b5abdcbcfe23f",
+ "central_month": {
+  "2023-01": {
+   "season": "DJF",
+   "value": -0.9,
+   "phase": "cold"
+  },
+  "2023-02": {
+   "season": "JFM",
+   "value": -0.7,
+   "phase": "cold"
+  },
+  "2023-03": {
+   "season": "FMA",
+   "value": -0.5,
+   "phase": "cold"
+  },
+  "2023-04": {
+   "season": "MAM",
+   "value": -0.3,
+   "phase": "normal"
+  },
+  "2023-05": {
+   "season": "AMJ",
+   "value": 0.0,
+   "phase": "normal"
+  },
+  "2023-06": {
+   "season": "MJJ",
+   "value": 0.3,
+   "phase": "normal"
+  },
+  "2023-07": {
+   "season": "JJA",
+   "value": 0.5,
+   "phase": "warm"
+  },
+  "2023-08": {
+   "season": "JAS",
+   "value": 0.8,
+   "phase": "warm"
+  },
+  "2023-09": {
+   "season": "ASO",
+   "value": 1.0,
+   "phase": "warm"
+  },
+  "2023-10": {
+   "season": "SON",
+   "value": 1.3,
+   "phase": "warm"
+  },
+  "2023-11": {
+   "season": "OND",
+   "value": 1.4,
+   "phase": "warm"
+  },
+  "2023-12": {
+   "season": "NDJ",
+   "value": 1.4,
+   "phase": "warm"
+  },
+  "2024-01": {
+   "season": "DJF",
+   "value": 1.1,
+   "phase": "warm"
+  },
+  "2024-02": {
+   "season": "JFM",
+   "value": 0.8,
+   "phase": "warm"
+  },
+  "2024-03": {
+   "season": "FMA",
+   "value": 0.4,
+   "phase": "normal"
+  },
+  "2024-04": {
+   "season": "MAM",
+   "value": 0.0,
+   "phase": "normal"
+  },
+  "2024-05": {
+   "season": "AMJ",
+   "value": -0.3,
+   "phase": "normal"
+  },
+  "2024-06": {
+   "season": "MJJ",
+   "value": -0.4,
+   "phase": "normal"
+  },
+  "2024-07": {
+   "season": "JJA",
+   "value": -0.5,
+   "phase": "cold"
+  },
+  "2024-08": {
+   "season": "JAS",
+   "value": -0.6,
+   "phase": "cold"
+  },
+  "2024-09": {
+   "season": "ASO",
+   "value": -0.7,
+   "phase": "cold"
+  },
+  "2024-10": {
+   "season": "SON",
+   "value": -0.8,
+   "phase": "cold"
+  },
+  "2024-11": {
+   "season": "OND",
+   "value": -0.9,
+   "phase": "cold"
+  },
+  "2024-12": {
+   "season": "NDJ",
+   "value": -1.0,
+   "phase": "cold"
+  }
+ }
+}

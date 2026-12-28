@@ -505,4 +505,25 @@
    performance(data,checks);
    if(checks)supportingTests(checks);
  }).catch(()=>set('trialIntro','Historical results unavailable. No short-term forecast is issued here.'));
+ load('ENSO').then(report=>{
+   if(report.schema!=='AlgaDoc-ENSO/1'||report.prediction_input!==false)throw Error('Unexpected comparison');
+   datasets.ENSO=report;
+   const phaseReport=()=>{
+     const v=report.runs.find(row=>row.lead_days===Number($('phaseLead').value));
+     const rows=[['Warm',v.warm],['Cold',v.cold]].map(([label,r])=>[label,fmt(r.crossings),fmt(r.detected),fmt(r.missed),fmt(r.false_alerts),pct(r.recall),pct(r.precision)]);
+     const scores=[['Warm',v.warm],['Cold',v.cold]].map(([label,r])=>[label,r.season_brier.toFixed(5),r.trend_brier.toFixed(5)]);
+     html('phaseResults','<p>We compared <b>'+fmt(v.observed_pairs)+' pairs of days on '+fmt(v.lakes)+' lakes</b> in regions outside training. Each pair matches the same lake, month and day in 2023 and 2024. The model used observations at least three days old.</p>'+
+       '<p>NOAA classified July 2023 through February 2024 as warm in its historical relative Niño index. The corresponding months in the other year were cold. We used those labels only after scoring.</p>'+
+       '<div class="table">'+grid(['Pacific phase','Crossings','Found','Missed','False alerts','Recall','Precision'],rows)+'</div>'+
+       '<p class="lag">The warning missed '+pct(v.warm.missed/v.warm.crossings)+' of observed crossings during this warm episode. A crossing means a rise above the lake’s historical chlorophyll threshold. It cannot identify a harmful bloom.</p>'+
+       '<details><summary>Check probability error and missing dates</summary>'+
+       '<p>'+fmt(v.observed_pairs)+' of '+fmt(v.candidate_pairs)+' possible date pairs had enough measurements to verify both outcomes. We count missed events when inputs are stale or already high. Only '+fmt(v.jointly_scored_pairs)+' pairs on '+fmt(v.jointly_scored_lakes)+' lakes had forecasts on both dates.</p>'+
+       '<div class="table">'+grid(['Pacific phase','Seasonal Brier score','Water and trend Brier score'],scores)+'</div>'+
+       '<p>Lower probability error is better. These paired dates cover one warm episode. Differences in cloud cover and sampling can change the results. This test cannot establish causation or predict a future Super El Niño.</p>'+
+       '<p>'+download('ENSO','Save the historical comparison')+' · <a href="#performance">See unverified alerts in the full test</a></p></details>');
+   };
+   $('phaseControls').hidden=false;
+   $('phaseLead').onchange=phaseReport;
+   phaseReport();
+ }).catch(()=>set('phaseResults','Matched observations unavailable. No local forecast is inferred from the climate index.'));
 })();

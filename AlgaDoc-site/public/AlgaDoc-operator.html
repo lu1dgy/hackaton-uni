@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="AlgaDoc-operator.css">
 </head>
 <body>
-<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><button id="print">Print plan</button></nav></header>
+<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><a href="#enso">El Niño ↓</a><button id="print">Print plan</button></nav></header>
 <main>
 <div class="title">
   <div><div class="eyebrow">Field Atlas &nbsp;/&nbsp; Operator plan</div><h1>Before irrigation</h1></div>
@@ -179,10 +179,23 @@
   <summary>Did satellite readings improve the weekly forecast?</summary>
   <div id="weeklyData"></div>
 </details>
+<section id="enso">
+  <div class="eyebrow">06 &nbsp; / &nbsp; El Niño · Historical comparison</div>
+  <h2>How did the warning perform during El Niño?</h2>
+  <p>Super El Niño can change rainfall and heat. Local weather, nutrient runoff and water temperature can affect bloom conditions. The eastern Mediterranean response varies, so a Pacific index alone cannot tell us what happened at an intake.</p>
+  <div id="phaseControls" hidden>
+    <label>Target date after issue<select id="phaseLead">
+      <option value="1">One day</option><option value="2">Two days</option><option value="3">Three days</option>
+    </select></label>
+  </div>
+  <div id="phaseResults" aria-live="polite">Reading the matched observations…</div>
+  <p>Keep routine checks. If local measurements show a change, compare a new sample with the intake’s review level and check the time left <a href="#top">before irrigation</a>.</p>
+  <p class="sources"><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/">NOAA climate index ↗</a> · <a href="https://directrains.com/hackathon/en/el-nino">Regional context ↗</a> · <a href="https://www.epa.gov/habs/what-causes-habs">EPA on bloom drivers ↗</a></p>
+</section>
 <details class="climate">
   <summary>How to test a climate disruption</summary>
   <p>Run the six-hour schedule first. Then try one hour to simulate a verification request arriving late after a heatwave or runoff event. Compare the time left to collect a new sample, check the filter and contact the duty operator. Both are planning examples.</p>
-  <p>The <a href="https://directrains.com/hackathon/workshop/en/water">Super El Niño challenge</a> asks how operators can prepare for rapid water-quality changes. Local responses vary by site. AlgaDoc does not attribute a particular event to El Niño. <a href="https://www.epa.gov/habs/what-causes-habs">EPA overview of bloom drivers ↗</a></p>
+  <p><a href="https://directrains.com/hackathon/workshop/en/water">Water challenge 2.4 ↗</a></p>
 </details>
 </main>
 <footer><a class="brand" href="./">AlgaDoc</a><span>Field Atlas &nbsp;/&nbsp; Irrigation planning</span><a href="#top">Back to top ↑</a></footer>

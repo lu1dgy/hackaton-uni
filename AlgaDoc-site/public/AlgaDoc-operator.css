@@ -174,3 +174,9 @@ footer .brand{font-size:29px}
 #shiftDetail select {max-width:490px}
 #shiftDetail th {white-space:normal}
 #pilot #shiftDetail .table {margin:10px 0}
+
+#enso {padding:28px 0 16px;border-top:1px solid var(--rule)}
+#phaseControls {max-width:320px;margin:16px 0}
+#phaseResults .table {margin:16px 0}
+@media(max-width:535px){header{align-items:flex-start;flex-direction:column;gap:10px}nav{width:100%;gap:10px;flex-wrap:wrap}}
+@media print {#enso {display:none}}
