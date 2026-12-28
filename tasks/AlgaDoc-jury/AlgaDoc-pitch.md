@@ -1,6 +1,6 @@
 # AlgaDoc · A water check before irrigation
 
-**4 минуты, 445 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
+**4 минуты, 440 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
 
 Откройте [Afek](https://algadoc.vercel.app/AlgaDoc-operator.html?site=afek) и [сравнение расписаний](https://algadoc.vercel.app/AlgaDoc-operator.html#timing) в отдельных вкладках. Резерв без интернета — [AlgaDoc-operator.html](../../design/AlgaDoc-operator.html). Выберите Afek, 120 минут и **6 h drill**. Во время пятого слайда переключите на **1 h drill**, затем вернитесь к презентации. Если экран недоступен, оба исхода есть на слайде. Даты и часы в работающем примере зависят от компьютера. [Регламент по ссылкам организаторов](AlgaDoc-rules.md).
 
@@ -26,7 +26,7 @@ Let’s go back to Afek. The operator enters the next irrigation time and the ti
 
 ## 02:36–03:21 · Actual readings, simulated shifts
 
-Would the operator actually hear sooner? We replayed hourly fluorescence at a US raw water intake, with a one-hour delivery delay. On June thirteenth, two high readings would have triggered a request at five in the morning. Routine review was at seven. Across eight comparable episodes the median gain was two hours. With four reviews a day it fell to zero. Fifteen of 42 requests were false. We detected a sensor change, and still need to test the benefit at an irrigation reservoir.
+We replayed US intake readings with a one-hour delay. Of 42 requests, 15 were false. Just eight sustained rises lasted long enough for a complete daily comparison. Median gain was two hours. With four reviews, it was zero. Would that change the decision? For a hypothetical eight o’clock irrigation, six of those eight checks could finish only with the alert. That was the best of 24 schedules. At two in the afternoon, both methods worked for all eight.
 
 ## 03:21–03:52 · A measurable pilot
 
@@ -34,7 +34,7 @@ We want one irrigation operator to test AlgaDoc alongside routine checks. Log wh
 
 ## Дополнительная минута финала
 
-После шестого слайда откройте таблицу событий Maumelle. Переключите число плановых проверок. Не меняйте одновременно задержку данных.
+После шестого слайда откройте [пример Maumelle](https://algadoc.vercel.app/AlgaDoc-operator.html#deadlineStudy). При проверке в 07:00, задержке один час и длительности анализа 120 минут покажите два гипотетических полива. В 08:00 только по ранней заявке успели бы в шести парах, ещё в двух не успел бы никто. В 14:00 оба подхода успевают во всех восьми парах. Из 24 времён старта девять дают преимущество заявкам, в пятнадцати разницы нет. Утренний пример даёт максимальный эффект. Нельзя выдавать его за типичное расписание. [Правила расчёта](../AlgaDoc-alerts/AlgaDoc-irrigation-time.md).
 
 Here is one example you can verify. On June 13, 2025, the local sensor read 2.19, 2.10 and 2.09 relative fluorescence units. Its reference year was 2023, with a threshold of 2.07. The second reading triggered the simulated request. Only the third confirmed persistence. With daily review, fifteen sustained changes had already faded by the next check, and four lacked complete follow-up. We excluded both groups from the timing comparison. A site with frequent checks may have little to gain from our alerts. This is why we ask about the operator’s schedule before proposing a pilot.
 

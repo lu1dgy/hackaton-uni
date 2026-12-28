@@ -99,17 +99,32 @@
   <p id="timingIntro">Loading the independent intake replay…</p>
   <div class="filters" id="timingInputs" hidden>
     <label>Routine checks · local time<select id="routine">
-      <option value="daily">Once daily at 07:00</option>
+      <option value="daily">Once a day</option>
       <option value="four">Four times at 01, 07, 13 and 19</option>
     </select></label>
+    <label id="reviewLabel">Daily review time<select id="reviewHour"></select></label>
     <label>Assumed sensor delay<select id="waitHours">
       <option value="1">One hour</option><option value="6">Six hours</option>
     </select></label>
   </div>
   <div id="timingResult" aria-live="polite"></div>
+  <div id="deadlineStudy" hidden>
+    <h3>Could a check finish before irrigation?</h3>
+    <p>Try the same deadline for each pair. This US intake has no known irrigation schedule. Choose an illustrative daily start and a check duration for both methods.</p>
+    <div class="filters">
+      <label>Hypothetical daily start<select id="deadlineHour"></select></label>
+      <label>Check duration in minutes<input type="number" id="deadlineMinutes" min="1" max="1440" step="1" value="120" inputmode="numeric"></label>
+    </div>
+    <div id="deadlineResults" aria-live="polite"></div>
+    <details><summary>See all 24 possible irrigation times</summary>
+      <p>The deadline is the first scheduled start at or after the first high reading becomes available. Neither path gets to choose a later deadline. A result at the start counts as on time, with no margin.</p>
+      <div id="allDeadlines" class="table"></div>
+      <small>These schedules reuse the same events. Do not add their counts. On clock changes, a repeated irrigation hour counts once and a missing hour skips that date.</small>
+    </details>
+  </div>
   <details id="episodeLog" hidden>
     <summary>Inspect the paired events</summary>
-    <p>Once-daily 07:00 review, one-hour delay, station local time. The first three high readings are in relative fluorescence units (RFU).</p>
+    <p id="episodeNote"></p>
     <div class="table" id="episodeRows"></div>
   </details>
   <details id="timingMethod" hidden>

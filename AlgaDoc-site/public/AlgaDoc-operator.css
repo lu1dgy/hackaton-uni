@@ -158,3 +158,11 @@ footer .brand{font-size:29px}
 #pilot td:not(:first-child) {min-width:92px}
 @media (max-width:640px) {#pilot .pairs {grid-template-columns:minmax(0,1fr)}}
 @media print {#pilot {display:none}}
+
+#deadlineStudy {border-top:1px solid var(--rule);margin:26px 0 12px;padding-top:16px}
+#deadlineStudy h3 {font:500 clamp(26px,3vw,35px)/1.12 var(--ser);margin:8px 0}
+#deadlineStudy .comparison {font-size:18px;line-height:1.46}
+#deadlineStudy .filters label {max-width:380px}
+#deadlineStudy .table {max-height:320px}
+#deadlineStudy th {background:var(--paper);position:sticky;top:0}
+@media print {#additionalStations,#weeklyComparison {display:none}}

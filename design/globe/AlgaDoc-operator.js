@@ -42,7 +42,8 @@
    if(row[9]==='ok'){
      note+='<p><b>'+pct(row[7])+'</b> probability of elevated weekly chlorophyll a, for the week starting '+
        new Date(Date.parse(atlas.issued+'T00:00:00Z')+14*86400000).toISOString().slice(0,10)+'.</p>'+
-       '<p>Atlas snapshot issued '+escape(atlas.issued)+'. '+(row[12]==='olci'?'Sentinel-3 observation '+escape(row[13])+'.':'Seasonal estimate.')+
+       '<p>Atlas snapshot issued '+escape(atlas.issued)+' · '+escape(row[16])+'. '+(row[12]==='olci'?'Sentinel-3 observation '+escape(row[13])+'.':
+        ['power','atmosphere'].includes(row[12])?'Seasonal history and NASA POWER weather through '+escape(row[13])+'. No recent water reading entered this estimate.':'Seasonal estimate.')+
        ' This is a lake-wide estimate. It cannot establish a bloom or present conditions at your intake.</p>';
    }else note+='<p>No 14-day chlorophyll estimate in this snapshot. No local intake result is linked.</p>';
    html('summary',note+'<p>Use the site procedure to plan a local check. The schedule above is independent of the probability.</p>');
@@ -257,11 +258,64 @@
    a.href=URL.createObjectURL(blob);a.download='AlgaDoc-pilot-'+file.exported.slice(0,10)+'.json';
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  };
- function timing(data){
-   const item=data.sites[data.primary],lag=Number($('waitHours').value);
-   const stats=item['lag_'+lag],daily=$('routine').value==='daily',r=daily?stats.daily:stats.four;
-   const diff=r.median_minutes;
-   const headline=diff===null?'No comparable events':diff===0?'Same time':duration(Math.abs(diff))+(diff>0?' earlier':' later');
+ const timesOfDay=Array.from({length:24},(_,h)=>option(h,pad(h)+':00')).join('');
+ for(const id of ['reviewHour','deadlineHour'])html(id,timesOfDay);
+ $('reviewHour').value='7';
+ $('deadlineHour').value='8';
+ function deadlines(item,schedule,lag,slot,r,clock){
+   const panel=$('deadlineStudy');
+   panel.hidden=true;
+   if(!schedule||schedule.series!==item.series||!schedule.simulated)return;
+   const group=schedule.cases[String(lag)][slot];
+   if(!group||group.pairs.length!==r.pairs)return;
+   const minutes=Number($('deadlineMinutes').value),hour=Number($('deadlineHour').value);
+   panel.hidden=false;
+   if(!Number.isInteger(minutes)||minutes<1||minutes>1440){
+     set('deadlineResults','Enter a whole number from 1 to 1,440 minutes.');set('allDeadlines','');
+     $('episodeLog').hidden=true;return;
+   }
+   const count=h=>{
+     const totals=[0,0,0,0];
+     for(const [,request,routine,limit] of group.pairs){
+       const a=request+minutes<=limit[h],b=routine+minutes<=limit[h];
+       totals[a?(b?0:1):(b?2:3)]++;
+     }
+     return totals;
+   };
+   const all=Array.from({length:24},(_,h)=>count(h));
+   const [both,early,regular,neither]=all[hour];
+   const gain=all.map(([,a,b])=>a-b);
+   const more=gain.filter(d=>d>0).length,less=gain.filter(d=>d<0).length;
+   const same=24-more-less;
+   const message=early===regular?'Both methods fit equally often.':early>regular?
+     'The request would allow '+(early-regular)+' more checks to finish on time.':
+     'Routine review would allow '+(regular-early)+' more checks to finish on time.';
+   const counts=r.pairs?'<p class="comparison"><b>'+message+'</b> At '+pad(hour)+':00, the check fits in '+(both+early)+' of '+r.pairs+' pairs with a request and '+(both+regular)+' of '+r.pairs+' with routine review.</p>'+
+     '<p>'+both+' both on time · '+early+' request only · '+regular+' routine only · '+neither+' neither on time.</p>':
+     '<p>No paired readings for this schedule.</p>';
+   const best=early>regular&&early-regular===Math.max(...gain);
+   html('deadlineResults',counts+(r.pairs?'<p class="lag">'+(best?'This is a best-case start time in this replay. ':'')+
+     'Across 24 possible starts, requests fit more often at '+more+' times, equally often at '+same+' and less often at '+less+'.</p>':'')+
+     '<small>Calendar simulation only. The comparison excludes signals that faded, data gaps and false requests. It does not establish any avoided blockage or missed irrigation.</small>');
+   html('allDeadlines',grid(['Start','Both','Request only','Routine only','Neither'],all.map((row,h)=>[pad(h)+':00',...row])));
+   const signals=new Map(item.events.map(e=>[e.start_utc,e.signal_rfu]));
+   const rows=group.pairs.map(([start,a,b,cut])=>{
+     const show=d=>clock.format(new Date(Date.parse(start)+d*minute));
+     const result=a+minutes<=cut[hour]?(b+minutes<=cut[hour]?'Both':'Request only'):(b+minutes<=cut[hour]?'Routine only':'Neither');
+     return [show(0),signals.get(start).join(' / '),show(a),show(b),show(cut[hour]),result];
+   });
+   html('episodeRows',grid(['First high','Three readings','Request','Routine review','Irrigation','On time'],rows));
+   set('episodeNote','Current simulation in '+item.timezone+' local time. The first three high readings use relative fluorescence units (RFU). Results show which checks could finish by the hypothetical deadline.');
+   $('episodeLog').hidden=!rows.length;
+ }
+ function timing(data,schedule,clock){
+   const item={...data.sites[data.primary],series:data.primary},lag=Number($('waitHours').value);
+   const stats=item['lag_'+lag],daily=$('routine').value==='daily',review=Number($('reviewHour').value);
+   $('reviewLabel').hidden=!daily;
+   const r=daily?stats.by_hour[review]:stats.four;
+   const title=v=>v===null?'No comparable events':v===0?'Same time':duration(Math.abs(v))+(v>0?' earlier':' later');
+   const headline=title(r.median_minutes);
+   const other=daily?stats.four:stats.by_hour[review];
    const tile=(v,label)=>'<div class="tile"><strong>'+escape(v)+'</strong><small>'+escape(label)+'</small></div>';
    html('timingResult','<div class="timingHero"><div><strong id="leadTime">'+escape(headline)+'</strong>'+
      '<span>Median difference across '+r.pairs+' paired events</span></div>'+
@@ -269,10 +323,10 @@
      '<div class="tiles">'+tile(item.confirmed+' / '+item.requests,'Review requests followed by a third high reading')+
      tile(item.false_requests+' false requests',item.unverified+' requests without a third reading')+'</div>'+
      '<p>Of '+item.confirmed+' sustained rises, '+r.returned_below+' ended before the scheduled reading and '+r.unknown+' lacked follow-up. Only '+r.pairs+' could be compared.</p>'+
-     '<p class="lag">With '+(daily?'four reviews per day':'one review at 07:00')+' and the same delay, the median difference was '+
-     duration(Math.abs((daily?stats.four:stats.daily).median_minutes))+' across '+(daily?stats.four:stats.daily).pairs+' pairs.</p>'+
+     '<p class="lag">With '+(daily?'four reviews per day':'one review at '+pad(review)+':00')+' and the same delay, the result was '+title(other.median_minutes).toLowerCase()+' across '+other.pairs+' pairs.</p>'+
      '<p class="muted">Simulated review times on real readings. This is not a measured saving on a shift or a forecast of a bloom.</p>');
-   $('episodeLog').hidden=!daily||lag!==1;
+   $('episodeLog').hidden=true;
+   deadlines(item,schedule,lag,daily?String(review):'four',r,clock);
  }
  function hours(runs){
    const subset=runs.filter(r=>r.year===$('testYear').value&&r.lag===Number($('testLag').value)&&r.model===$('testMethod').value);
@@ -281,20 +335,19 @@
        r.lead+' h',r.detected+' / '+r.events,r.missed,r.false_alerts,r.unverified,pct(r.precision)]))+'</div>'+
      '<p class="muted">Precision counts only alerts with known outcomes. This exploratory test added earlier sensor history after a smaller first study had too few events.</p>');
  }
- load('intake').then(({timing:data,hourly})=>{
+ Promise.all([load('intake'),load('schedule').catch(()=>null)]).then(([{timing:data,hourly},schedule])=>{
    const s=data.sites[data.primary];
    const stamp=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:s.timezone});
    html('timingIntro',link(s.url,s.name)+' · '+s.first.slice(0,10)+' to '+s.last.slice(0,10)+'. A real US station provides '+fmt(s.followup_hours)+' hourly observations. The schedule is simulated. This site is separate from the selected reservoir.');
    set('methodText','Six hours at or below the '+s.reference+' local 80th percentile ('+fmt(s.p80,4)+' RFU), then two consecutive hourly readings above it, trigger a review request. A third high reading confirms a sustained signal. This threshold is specific to this instrument. USGS 32315 measures relative chlorophyll fluorescence.');
-   html('episodeRows',grid(['First high','Three readings','Request','Routine review','Earlier by'],s.events.filter(e=>e.outcome==='paired').map(e=>
-     [stamp.format(new Date(e.start_utc)),e.signal_rfu.join(' / '),stamp.format(new Date(e.review_request_utc)),stamp.format(new Date(e.scheduled_review_utc)),e.difference_hours+' h'])));
    html('stationDetails','<p>All six channels in the comparison, with a separate reference for each depth</p><div class="table">'+
      grid(['Sensor','Hours in test','Sustained rises','False requests','Pairs at 07:00'],Object.values(data.sites).map(q=>[
        q.name+(q.placement?' · '+q.placement:''),q.followup_hours??'Insufficient reference',q.confirmed??'—',q.false_requests??'—',q.lag_1?.daily.pairs??'—']))+'</div>');
    $('timingInputs').hidden=$('timingMethod').hidden=false;
-   for(const id of ['routine','waitHours'])$(id).onchange=()=>timing(data);
+   for(const id of ['routine','waitHours','reviewHour','deadlineHour'])$(id).onchange=()=>timing(data,schedule,stamp);
+   $('deadlineMinutes').oninput=()=>timing(data,schedule,stamp);
    for(const id of ['testYear','testLag','testMethod'])$(id).onchange=()=>hours(hourly);
-   timing(data);hours(hourly);
+   timing(data,schedule,stamp);hours(hourly);
  }).catch(()=>{set('timingIntro','Historical sensor replay unavailable. No time advantage can be calculated.');set('hourReport','Test results unavailable.')});
  const dataURLs={},datasets={};
  function download(key,name){
