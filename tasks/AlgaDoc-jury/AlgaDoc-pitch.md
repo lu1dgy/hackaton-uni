@@ -67,6 +67,14 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 
 Зафиксируйте роль, время проверки, длительность анализа, действие, ошибку при выполнении задания и согласие на цитату. Для подтверждения полезности нужны исходы всех сопоставимых смен, включая дни без сигналов. Интервью подтверждает потребность, а снижение ущерба требует отдельной проверки.
 
+## Как читать новые результаты
+
+Таблица на слайде 4 зафиксирована для версии 6de2c24. Откройте [исходные сравнения](https://algadoc.vercel.app/assets/AlgaDoc-checks.json) или блок **Did satellite readings improve the weekly forecast?** внизу [рабочей страницы](https://algadoc.vercel.app/AlgaDoc-operator.html#weeklyComparison). Нельзя переносить эти 3,2% на все водоёмы. Пересчёт в версии 7452cd2 на тех же 600 неделях дал 0,16615 против 0,17242. Это повторная оценка на той же выборке.
+
+**What happened when you tested newer water observations?** With a different satellite target, GLCD in 2023–24, adding Sentinel-3 increased error at 14 days from 0.14766 to 0.19245 in held-out regions. We rejected that model. We also tested our daily warning on 2,146 additional lakes without changing its thresholds. In new regions, assuming a three-day data delay, it found 2,547 of 13,248 transitions one day ahead. Only 24% of verifiable alerts were correct.
+
+**Can you reproduce the intake result elsewhere?** Fifteen additional US sensor channels met the calendar requirement. Only one yielded paired events for daily review. At Winona Dam, just three of 27 sustained changes were comparable at 07:00. Twenty-two faded and two had missing follow-up. That is too little evidence for a general claim.
+
 ## Проверяемые источники
 
 - [Задача 2.4](https://directrains.com/hackathon/workshop/en/water), [критерии](https://directrains.com/media/hackathon/opening/opening-ceremony.pdf#page=27), [климатический сценарий](https://directrains.com/hackathon/en/el-nino), [условия цветения по EPA](https://www.epa.gov/habs/what-causes-habs).

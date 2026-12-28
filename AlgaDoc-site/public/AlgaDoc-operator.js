@@ -296,31 +296,66 @@
    for(const id of ['testYear','testLag','testMethod'])$(id).onchange=()=>hours(hourly);
    timing(data);hours(hourly);
  }).catch(()=>{set('timingIntro','Historical sensor replay unavailable. No time advantage can be calculated.');set('hourReport','Test results unavailable.')});
- function performance(data){
+ const dataURLs={},datasets={};
+ function download(key,name){
+   const path='assets/AlgaDoc-'+key+'.json';
+   const doc=datasets[key]||window.atlasFiles?.[path];
+   if(doc&&!dataURLs[key])dataURLs[key]=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
+   return '<a download="AlgaDoc-'+key+'.json" href="'+escape(dataURLs[key]||path)+'">'+escape(name)+'</a>';
+ }
+ function supportingTests(checks){
+   const channels=checks.extra_channels;
+   const tested=channels.filter(c=>c.status==='evaluated');
+   const samples=tested.filter(c=>c.lag_1.daily.pairs>0);
+   const site=samples[0],one=site?.lag_1.daily,four=site?.lag_1.four;
+   const panel=$('additionalStations');
+   panel.hidden=false;
+   html('extraText','<p>We repeated the same sensor test on '+channels.length+' other US lake channels with readings in more than one calendar year. '+(channels.length-tested.length)+' lacked a usable reference year. Only '+samples.length+' had comparable events at 07:00.</p>'+
+     (site?'<p>'+link(site.url,site.name)+' had '+site.requests+' requests, '+site.confirmed+' sustained changes and '+site.false_requests+' false requests. With a one-hour delay, '+one.returned_below+' changes ended before daily review and '+one.unknown+' lacked follow-up.</p>'+
+       '<div class="table">'+grid(['Daily reviews','Pairs','Earlier','Tied','Later','Median gain'],[one,four].map((c,i)=>[i?4:1,c.pairs,c.earlier,c.tied,c.later,c.median_minutes==null?'Unknown':c.median_minutes+' min']))+'</div>':'')+
+     '<p>These are simulated shifts. With so few pairs, the comparison cannot establish a typical benefit for another intake.</p>');
+   const cci=checks.cci[0];
+   const rows=checks.glcd_olci.runs.map(r=>{
+      const g=r.subsets.geographic;
+      return ['GLCD · 2023–24',r.lead+' days',g.lakes,fmt(g.n),g.season.brier.toFixed(5),g.water.brier.toFixed(5)];
+   });
+   rows.unshift(['Lakes_cci · '+cci.year,cci.lead+' days',cci.lakes,fmt(cci.n),cci.season_brier.toFixed(5),cci.brier.toFixed(5)]);
+   html('weeklyData','<p>Each row compares two forecasts of the same week in regions outside training. A smaller Brier score means the probabilities were closer to what happened. Compare scores within each row.</p>'+
+     '<div class="table">'+grid(['Target','Lead','Lakes','Weeks','Season','With OLCI'],rows)+'</div>'+
+     '<p>For Lakes_cci, adding Sentinel-3 OLCI reduced the probability error by '+pct(cci.skill_fraction)+' in version '+escape(cci.version)+'. This historical test used a 1,458-day gap in the seasonal archive and helped select the model.</p>'+
+     '<p>For GLCD, adding OLCI increased error in both tests. AlgaDoc keeps this candidate out of the forecast. The products have different scales and reference periods for the available observations.</p>'+
+     '<p>'+download('checks','Save evaluation results')+'</p>');
+   $('weeklyComparison').hidden=false;
+ }
+ function performance(data,checks){
    const group=$('group').value,method=$('model').value,lag=Number($('delivery').value);
-   const runs=data.runs.filter(r=>r.assumed_latency_days===lag);
+   const extra=group==='unseen_cells'||group==='known_cells';
+   const runs=(extra?checks.external:data).runs.filter(r=>r.assumed_latency_days===lag);
    const labels=['Found','Missed','False alerts','Unverified','Recall','Precision'];
    const rows=runs.map(r=>{
      const z=r[group],m=z.methods[method];
-     const values=[m.detected,m.missed,m.false_alerts,m.unverified,pct(m.recall),pct(m.precision)];
+     const values=[fmt(m.detected),fmt(m.missed),fmt(m.false_alerts),fmt(m.unverified),pct(m.recall),pct(m.precision)];
      return '<tr><td>D + '+r.lead_days+' · '+fmt(z.observed_onsets)+' onsets</td>'+values.map((v,i)=>'<td data-label="'+labels[i]+'">'+v+'</td>').join('')+'</tr>';
    });
    const one=runs[0][group],a=one.methods[method],s=one.methods.season;
-   html('trialData','<p><strong>'+fmt(one.event_lakes)+' lakes with observed transitions on the first horizon.</strong> '+
+   html('trialData','<p><strong>'+fmt(one.calendar_lakes)+' lakes in this comparison.</strong> '+fmt(one.event_lakes)+' had observed transitions on the first horizon. '+
      (lag?'Inputs stop three days before issue.':'Optimistic scenario. Results are assumed available on the observation date.')+
      ' Each row targets one calendar date.</p>'+
      '<div class="table"><table><thead><tr><th>Target date</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'+
      '<small>Recall includes misses when no signal was available. Precision counts only alerts with a verifiable outcome. Unverified alerts lack one or both daily observations. One episode can cross the threshold more than once. Do not add the rows together.</small>'+
      '<p class="sources">D + 1 · '+fmt(a.alerts)+' alerts, including '+fmt(a.unverified)+' without a verifiable outcome. The seasonal comparison generated '+fmt(s.alerts)+' alerts and found '+fmt(s.detected)+' transitions.</p>'+
-     '<p class="sources">'+link('https://doi.org/10.5281/zenodo.22912781','GLCD250-MOD, Yang et al.')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+link('assets/AlgaDoc-alerts.json','Evaluation data')+'</p>');
+     '<p class="sources">'+link('https://doi.org/10.5281/zenodo.22912781','GLCD250-MOD, Yang et al.')+' · '+link('https://doi.org/10.5281/zenodo.22913019','Additional lakes')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+download(extra?'checks':'alerts','Save evaluation data')+'</p>');
  }
- load('alerts').then(data=>{
-   set('trialIntro','Daily satellite replay across '+fmt(data.base_lakes)+' lakes, evaluated in 2023–24. The event is a rise above the lake’s 2002–16 chlorophyll 80th percentile following a day at or below it. These are independent of the selected reservoir and its lab reports. The archive cannot establish exact hours of warning or confirm a bloom.');
+ Promise.all([load('alerts'),load('checks').catch(()=>null)]).then(([data,checks])=>{
+   datasets.alerts=data;datasets.checks=checks;
+   const extra=checks?option('unseen_cells','New lakes in unseen regions')+option('known_cells','New lakes in training regions'):'';
+   set('trialIntro','We tested daily satellite observations in 2023–24 on '+fmt(data.base_lakes)+' original lakes.'+(checks?' We then tested the same model and thresholds on '+fmt(checks.external.eligible_new_lakes)+' additional lakes.':'')+' A transition means chlorophyll rose above its local 2002–16 80th percentile after a day at or below it. This test cannot confirm a bloom or establish hours of warning. It is separate from the selected intake.');
    html('trialOptions','<div class="filters">'+
-     '<label>Test set<select id="group">'+option('geography','Unseen regions')+option('time','Later years in training regions')+'</select></label>'+
+     '<label>Test set<select id="group">'+extra+option('geography','Original lakes in unseen regions')+option('time','Original lakes in training regions')+'</select></label>'+
      '<label>Data delay<select id="delivery">'+option(3,'Three days')+option(0,'Same day')+'</select></label>'+
      '<label>Predictors<select id="model">'+option('trend','Chlorophyll and trend')+option('last','Latest measurement')+option('season','Season only')+'</select></label></div>');
-   for(const id of ['group','delivery','model'])$(id).onchange=()=>performance(data);
-   performance(data);
+   for(const id of ['group','delivery','model'])$(id).onchange=()=>performance(data,checks);
+   performance(data,checks);
+   if(checks)supportingTests(checks);
  }).catch(()=>set('trialIntro','Historical results unavailable. No short-term forecast is issued here.'));
 })();

@@ -1,0 +1,103 @@
+{
+ "results_sha256": "5746b4b1323c94cf9497591a8416b482d442673a4c3794bcf3663a4c481530a2",
+ "check_sha256": "a0554c15cb906b0d94873bb75c77fef013caad383777faef1164dd3d7280a177",
+ "replay_sha256": "3327cee9972a645566592d7a121979864477db4716740e8387349bdf246866bc",
+ "cases": [
+  {
+   "group": "unseen_cells",
+   "horizon": 1,
+   "delay": 3,
+   "lakes": 1419,
+   "issued": 1035870,
+   "known": 66625
+  },
+  {
+   "group": "known_cells",
+   "horizon": 1,
+   "delay": 3,
+   "lakes": 727,
+   "issued": 530710,
+   "known": 17545
+  },
+  {
+   "group": "unseen_cells",
+   "horizon": 2,
+   "delay": 3,
+   "lakes": 1419,
+   "issued": 1034451,
+   "known": 66132
+  },
+  {
+   "group": "known_cells",
+   "horizon": 2,
+   "delay": 3,
+   "lakes": 727,
+   "issued": 529983,
+   "known": 17515
+  },
+  {
+   "group": "unseen_cells",
+   "horizon": 3,
+   "delay": 3,
+   "lakes": 1419,
+   "issued": 1033032,
+   "known": 66121
+  },
+  {
+   "group": "known_cells",
+   "horizon": 3,
+   "delay": 3,
+   "lakes": 727,
+   "issued": 529256,
+   "known": 17534
+  },
+  {
+   "group": "unseen_cells",
+   "horizon": 1,
+   "delay": 0,
+   "lakes": 1419,
+   "issued": 1035870,
+   "known": 69959
+  },
+  {
+   "group": "known_cells",
+   "horizon": 1,
+   "delay": 0,
+   "lakes": 727,
+   "issued": 530710,
+   "known": 18753
+  },
+  {
+   "group": "unseen_cells",
+   "horizon": 2,
+   "delay": 0,
+   "lakes": 1419,
+   "issued": 1034451,
+   "known": 66756
+  },
+  {
+   "group": "known_cells",
+   "horizon": 2,
+   "delay": 0,
+   "lakes": 727,
+   "issued": 529983,
+   "known": 17536
+  },
+  {
+   "group": "unseen_cells",
+   "horizon": 3,
+   "delay": 0,
+   "lakes": 1419,
+   "issued": 1033032,
+   "known": 66330
+  },
+  {
+   "group": "known_cells",
+   "horizon": 3,
+   "delay": 0,
+   "lakes": 727,
+   "issued": 529256,
+   "known": 17444
+  }
+ ]
+}
