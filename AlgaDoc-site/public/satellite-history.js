@@ -244,7 +244,7 @@ window.satelliteHistory = (() => {
       if (!bundled) {
         let data = window.atlasFiles?.[file];
         if (!data) {
-          const response = await fetch(file,{signal:AbortSignal.timeout(10000)});
+          const response = await fetch(file,{priority:'high',signal:AbortSignal.timeout(45000)});
           if (!response.ok) throw Error();
           data = await response.json();
         }

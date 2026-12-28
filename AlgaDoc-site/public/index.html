@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AlgaDoc — Water atlas</title>
+<script>
+if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
+  const assets = ['AlgaDoc-satellite-history'];
+  if (location.hash.startsWith('#satellite/kinneret-tal-a/')) assets.push('AlgaDoc-taxa');
+  for (const name of assets) {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'fetch';
+    link.crossOrigin = 'anonymous';
+    link.fetchPriority = 'high';
+    link.href = 'assets/' + name + '.json';
+    document.head.appendChild(link);
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23113c31'/%3E%3Cpath d='M5 25L15 5H17L27 25H22L19 18H11L8 25Z M12 16H18L15 9Z' fill='%23f2eee0' fill-rule='evenodd'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/latin.css">
 <link rel="stylesheet" href="style.css">
