@@ -1,0 +1,368 @@
+{
+  "product": "AlgaDoc",
+  "asOf": "2026-12-28",
+  "station": {
+    "id": "hamp10",
+    "name": "Sainte-Flavie",
+    "area": "Québec, Canada",
+    "medium": "sea",
+    "panel": true,
+    "coords": [
+      48.6442,
+      -68.1655
+    ],
+    "description": "Combined count of five marine taxa at 0 m",
+    "unit": "cells/L",
+    "test": "2006-01-01",
+    "source": "Fisheries and Oceans Canada, HAMP",
+    "url": "https://open.canada.ca/data/en/dataset/ccbffcfc-d81d-438a-ab1c-08df0e7525d8",
+    "notes": "Surface counts for five fully enumerated taxa only. Other species are outside this denominator. Only same-time bottle measurements enter the model. Contains information under the Open Government Licence – Canada.",
+    "columns": [
+      "date",
+      "signal",
+      "M07",
+      "M12",
+      "M13",
+      "M31",
+      "M32",
+      "water",
+      "salinity",
+      "secchi",
+      "chl",
+      "nitrate",
+      "phosphate",
+      "silicate"
+    ]
+  },
+  "lead": 14,
+  "threshold": 880000,
+  "scope": "Only the five counted species enter the total.",
+  "codes": [
+    "M07",
+    "M12",
+    "M13",
+    "M31",
+    "M32"
+  ],
+  "names": {
+    "M07": "Alexandrium ostenfeldii",
+    "M12": "Dinophysis acuminata",
+    "M13": "Dinophysis acuta",
+    "M31": "Pseudo-nitzschia seriata",
+    "M32": "Pseudo-nitzschia pungens"
+  },
+  "estimate": {
+    "issue": "2012-08-06",
+    "start": "2012-08-20",
+    "end": "2012-08-26",
+    "sample": "2012-07-30",
+    "release": "2012-08-01",
+    "signal": 12400000,
+    "probability": 0.7475492471927598,
+    "band": {
+      "min": 60,
+      "max": 80,
+      "n": 5,
+      "positive": 5
+    },
+    "gridDate": null,
+    "season": 0.3232160123959913,
+    "composition": {
+      "values": [
+        0.002639918335377829,
+        0.05980753581095549,
+        0,
+        0.9340803236314446,
+        0.003472222222222222
+      ],
+      "dates": [
+        "2000-08-15",
+        "2000-09-06",
+        "1995-08-21",
+        "1998-09-01",
+        "1999-08-03",
+        "1995-08-28",
+        "1998-07-14",
+        "1995-08-15",
+        "1999-08-25",
+        "1997-08-26",
+        "2001-08-22",
+        "1998-08-10"
+      ]
+    },
+    "observed": {
+      "date": "2012-08-23",
+      "value": 104280000,
+      "high": true,
+      "shares": [
+        0,
+        0,
+        0,
+        0.13386075949367088,
+        0.8661392405063291
+      ]
+    },
+    "factors": [
+      {
+        "key": "seasonSin",
+        "n": 262,
+        "value": -0.748812860859597,
+        "contribution": 0.2200357831915241
+      },
+      {
+        "key": "seasonCos",
+        "n": 262,
+        "value": -0.6627814869255672,
+        "contribution": 0.09405818364375383
+      },
+      {
+        "key": "level",
+        "n": 262,
+        "value": 16.333207111220425,
+        "contribution": 0.3985090262071287
+      },
+      {
+        "key": "age",
+        "n": 262,
+        "value": 7,
+        "contribution": 0.021106317854932728
+      },
+      {
+        "key": "water",
+        "n": 260,
+        "value": 18.5,
+        "contribution": 0.6472146273157264
+      },
+      {
+        "key": "salinity",
+        "n": 258,
+        "value": 26.31,
+        "contribution": 0.010863329811325798
+      },
+      {
+        "key": "secchi",
+        "n": 258,
+        "value": 4.2,
+        "contribution": 0.05962920622092715
+      },
+      {
+        "key": "chl",
+        "n": 260,
+        "value": 1.98,
+        "contribution": -0.1163183626421526
+      },
+      {
+        "key": "nitrate",
+        "n": 259,
+        "value": 0.06,
+        "contribution": 0.14523533567055677
+      },
+      {
+        "key": "phosphate",
+        "n": 259,
+        "value": 0.01,
+        "contribution": 0.08685972930056325
+      },
+      {
+        "key": "silicate",
+        "n": 258,
+        "value": 2.35,
+        "contribution": 0.08214240749590387
+      },
+      {
+        "key": "share_M07",
+        "n": 146,
+        "value": 0,
+        "contribution": 0.07477625180375042
+      },
+      {
+        "key": "share_M12",
+        "n": 146,
+        "value": 0,
+        "contribution": 0.06352047248314856
+      },
+      {
+        "key": "share_M31",
+        "n": 146,
+        "value": 0.0032258064516129032,
+        "contribution": -0.1818224499459616
+      },
+      {
+        "key": "share_M32",
+        "n": 146,
+        "value": 0.9967741935483871,
+        "contribution": 0.9936749371458582
+      }
+    ]
+  },
+  "heldOut": {
+    "train": 262,
+    "events": 58,
+    "test": 122,
+    "positives": 50,
+    "missing": 232,
+    "brier": 0.23239373753613934,
+    "season": 0.2659273681389029,
+    "persistence": 0.3770491803278688,
+    "bands": [
+      {
+        "min": 0,
+        "max": 20,
+        "n": 53,
+        "positive": 12
+      },
+      {
+        "min": 20,
+        "max": 40,
+        "n": 40,
+        "positive": 19
+      },
+      {
+        "min": 40,
+        "max": 60,
+        "n": 24,
+        "positive": 14
+      },
+      {
+        "min": 60,
+        "max": 80,
+        "n": 5,
+        "positive": 5
+      },
+      {
+        "min": 80,
+        "max": 100,
+        "n": 0,
+        "positive": 0
+      }
+    ],
+    "afterLow": {
+      "n": 74,
+      "positives": 24,
+      "brier": 0.22305583244393765,
+      "season": 0.23248811543376002
+    },
+    "afterHigh": {
+      "n": 48,
+      "positives": 26,
+      "brier": 0.24678967455328316,
+      "season": 0.3174795493926651
+    },
+    "mixture": {
+      "n": 50,
+      "train": 58,
+      "matches": 19,
+      "namedTotal": 50,
+      "namedMatches": 19,
+      "error": 0.49322720856461855,
+      "reference": 0.5162710361511612
+    }
+  },
+  "archiveWarning": "No sample available in the previous 21 days.",
+  "units": {
+    "nitrate": [
+      "Nitrate",
+      "mmol/m³"
+    ],
+    "phosphate": [
+      "Phosphate",
+      "mmol/m³"
+    ],
+    "silicate": [
+      "Silicate",
+      "mmol/m³"
+    ],
+    "water": [
+      "Water temperature",
+      "°C"
+    ],
+    "velocity": [
+      "River velocity",
+      "m/s"
+    ],
+    "doc": [
+      "Dissolved organic carbon",
+      "mg/L"
+    ],
+    "fdom": [
+      "Organic fluorescence",
+      "µg/L QSE"
+    ],
+    "tn": [
+      "Total nitrogen",
+      "µg/L"
+    ],
+    "tp": [
+      "Total phosphorus",
+      "µg/L"
+    ],
+    "nox": [
+      "Nitrate + nitrite as N",
+      "mg/L"
+    ],
+    "chl": [
+      "Chlorophyll a",
+      "µg/L"
+    ],
+    "secchi": [
+      "Secchi depth",
+      "m"
+    ],
+    "turbidity": [
+      "Turbidity",
+      "FNU"
+    ],
+    "oxygen": [
+      "Dissolved oxygen",
+      "mg/L"
+    ],
+    "salinity": [
+      "Salinity",
+      "PSU"
+    ],
+    "air": [
+      "Air temperature",
+      "°C"
+    ],
+    "wind": [
+      "Mean wind",
+      "m/s"
+    ],
+    "rain": [
+      "Precipitation",
+      "mm"
+    ],
+    "radiation": [
+      "Solar irradiance",
+      "W/m²"
+    ],
+    "solar": [
+      "Daily solar energy",
+      "MJ/m²"
+    ],
+    "gridTemp": [
+      "Surface temperature (grid)",
+      "°C"
+    ],
+    "east": [
+      "Eastward current",
+      "m/s"
+    ],
+    "north": [
+      "Northward current",
+      "m/s"
+    ],
+    "speed": [
+      "Surface current speed",
+      "m/s"
+    ],
+    "sin": [
+      "Current speed × sin(direction)",
+      "m/s"
+    ],
+    "cos": [
+      "Current speed × cos(direction)",
+      "m/s"
+    ]
+  }
+}

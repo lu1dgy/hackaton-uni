@@ -1,0 +1,450 @@
+{
+  "product": "AlgaDoc",
+  "asOf": "2026-12-28",
+  "station": {
+    "id": "kinneret",
+    "name": "Lake Kinneret",
+    "area": "Station A, Israel",
+    "medium": "lake",
+    "coords": [
+      32.82175,
+      35.5924
+    ],
+    "description": "Integrated phytoplankton biomass to the thermocline",
+    "unit": "µg/L",
+    "test": "2007-01-01",
+    "source": "GEISHA / FEMC",
+    "lakeId": 1414,
+    "url": "https://www.uvm.edu/femc/data/archive/project/geisha-stormblitzfr/dataset/kinneret-phytoplankton-data",
+    "notes": "102 reported categories. Sampling depth varies. Cell volume methods changed in 2006. Chemistry and surface temperature cover different depths.",
+    "columns": [
+      "date",
+      "signal",
+      "F07",
+      "F03",
+      "F15",
+      "C01",
+      "C02",
+      "C03",
+      "F08",
+      "F05",
+      "F01",
+      "other",
+      "chl",
+      "doc",
+      "secchi",
+      "tn",
+      "tp",
+      "water",
+      "wind",
+      "air",
+      "rain",
+      "radiation"
+    ]
+  },
+  "lead": 14,
+  "threshold": 5043.1,
+  "scope": "The total includes all reported taxa.",
+  "codes": [
+    "F07",
+    "F03",
+    "F15",
+    "C01",
+    "C02",
+    "C03",
+    "F08",
+    "F05",
+    "F01",
+    "other"
+  ],
+  "names": {
+    "F07": "Aulacoseira granulata",
+    "F03": "Ceratium hirundinella",
+    "F15": "Closterium aciculare",
+    "C01": "Microcystis aeruginosa",
+    "C02": "Microcystis flos-aquae",
+    "C03": "Microcystis wesenbergii",
+    "F08": "Pantocsekiella polymorpha",
+    "F05": "Peridiniopsis borgei",
+    "F01": "Peridinium gatunense",
+    "other": "Other taxa"
+  },
+  "estimate": {
+    "issue": "2012-03-26",
+    "start": "2012-04-09",
+    "end": "2012-04-15",
+    "sample": "2012-03-11",
+    "release": "2012-03-13",
+    "signal": 8985.9,
+    "probability": 0.9677901330040442,
+    "band": {
+      "min": 80,
+      "max": 100,
+      "n": 5,
+      "positive": 4
+    },
+    "gridDate": null,
+    "season": 0.39390595816419244,
+    "composition": {
+      "values": [
+        0.00016833355081098463,
+        0.0009701797379540147,
+        0.003716209443917618,
+        0.0006134508313965873,
+        0.010718874520282175,
+        0.0000069098525283918165,
+        0.0007072450218694663,
+        0.007679113800321547,
+        0.9320995997491927,
+        0.043320083491726565
+      ],
+      "dates": [
+        "2004-03-28",
+        "2003-04-27",
+        "1998-05-03",
+        "2003-06-22",
+        "2003-05-25",
+        "1998-06-14",
+        "2003-05-11",
+        "1998-06-01",
+        "1998-05-17",
+        "2004-04-13",
+        "2004-05-03",
+        "1998-04-19"
+      ]
+    },
+    "observed": {
+      "date": "2012-04-15",
+      "value": 19875.7,
+      "high": true,
+      "shares": [
+        0,
+        0.002470353245420287,
+        0.0006389712060455732,
+        0.006223680172270662,
+        0.006007335590696177,
+        0,
+        0.0007395965928244036,
+        0.0002565947362860176,
+        0.9575058991632998,
+        0.02615756929315697
+      ]
+    },
+    "factors": [
+      {
+        "key": "seasonSin",
+        "n": 267,
+        "value": 0.9916786661863412,
+        "contribution": 0.5854950553684055
+      },
+      {
+        "key": "seasonCos",
+        "n": 267,
+        "value": -0.12873780730958329,
+        "contribution": 0.025443639236197264
+      },
+      {
+        "key": "level",
+        "n": 267,
+        "value": 9.103523240412756,
+        "contribution": 0.6219631094615308
+      },
+      {
+        "key": "age",
+        "n": 267,
+        "value": 15,
+        "contribution": -0.0290867144380135
+      },
+      {
+        "key": "chl",
+        "n": 255,
+        "value": 48.33333,
+        "contribution": 0.4391714127446455
+      },
+      {
+        "key": "doc",
+        "n": 96,
+        "value": null,
+        "contribution": 0
+      },
+      {
+        "key": "secchi",
+        "n": 167,
+        "value": 1.25,
+        "contribution": 0.708979278291516
+      },
+      {
+        "key": "tn",
+        "n": 170,
+        "value": 1312.5,
+        "contribution": 0.1641434331884059
+      },
+      {
+        "key": "tp",
+        "n": 172,
+        "value": 69.75,
+        "contribution": 0.7503353933648393
+      },
+      {
+        "key": "water",
+        "n": 134,
+        "value": 17.342,
+        "contribution": 0.3730744051526659
+      },
+      {
+        "key": "wind",
+        "n": 246,
+        "value": 3.5,
+        "contribution": 0.15910509094218603
+      },
+      {
+        "key": "air",
+        "n": 254,
+        "value": 19.2,
+        "contribution": 0.1449644982001814
+      },
+      {
+        "key": "rain",
+        "n": 258,
+        "value": 0,
+        "contribution": 0.0775017126026835
+      },
+      {
+        "key": "radiation",
+        "n": 246,
+        "value": 167.9,
+        "contribution": 0.11291660598744972
+      },
+      {
+        "key": "share_F07",
+        "n": 267,
+        "value": 0.01842887189930892,
+        "contribution": 0.02092261116239722
+      },
+      {
+        "key": "share_F03",
+        "n": 267,
+        "value": 0.004039662137348512,
+        "contribution": -0.011710388612710183
+      },
+      {
+        "key": "share_F15",
+        "n": 267,
+        "value": 0.000778998208304121,
+        "contribution": 0.13057223852745706
+      },
+      {
+        "key": "share_C01",
+        "n": 267,
+        "value": 0.08720328514672988,
+        "contribution": 0.7270094406644013
+      },
+      {
+        "key": "share_C02",
+        "n": 267,
+        "value": 0.09384702700898073,
+        "contribution": -0.20580311050838304
+      },
+      {
+        "key": "share_C03",
+        "n": 267,
+        "value": 0,
+        "contribution": 0.06077182434113621
+      },
+      {
+        "key": "share_F08",
+        "n": 267,
+        "value": 0.0027042366373985914,
+        "contribution": 0.019239766581159213
+      },
+      {
+        "key": "share_F05",
+        "n": 267,
+        "value": 0.00013354254999499215,
+        "contribution": -0.024166260218108648
+      },
+      {
+        "key": "share_F01",
+        "n": 267,
+        "value": 0.7267385570727473,
+        "contribution": 0.45512733649185316
+      },
+      {
+        "key": "share_other",
+        "n": 267,
+        "value": 0.06612581933918696,
+        "contribution": -0.06308431437084164
+      }
+    ]
+  },
+  "heldOut": {
+    "train": 267,
+    "events": 54,
+    "test": 146,
+    "positives": 27,
+    "missing": 166,
+    "brier": 0.10027403432409379,
+    "season": 0.12398464704724074,
+    "persistence": 0.13013698630136986,
+    "bands": [
+      {
+        "min": 0,
+        "max": 20,
+        "n": 99,
+        "positive": 6
+      },
+      {
+        "min": 20,
+        "max": 40,
+        "n": 28,
+        "positive": 8
+      },
+      {
+        "min": 40,
+        "max": 60,
+        "n": 8,
+        "positive": 3
+      },
+      {
+        "min": 60,
+        "max": 80,
+        "n": 6,
+        "positive": 6
+      },
+      {
+        "min": 80,
+        "max": 100,
+        "n": 5,
+        "positive": 4
+      }
+    ],
+    "afterLow": {
+      "n": 118,
+      "positives": 9,
+      "brier": 0.07468453555587908,
+      "season": 0.08411853826405784
+    },
+    "afterHigh": {
+      "n": 28,
+      "positives": 18,
+      "brier": 0.20811549341871305,
+      "season": 0.2919918197763689
+    },
+    "mixture": {
+      "n": 27,
+      "train": 54,
+      "matches": 21,
+      "namedTotal": 15,
+      "namedMatches": 13,
+      "error": 0.324100693722309,
+      "reference": 0.5132177665972752
+    }
+  },
+  "archiveWarning": "No sample available in the previous 21 days.",
+  "units": {
+    "nitrate": [
+      "Nitrate",
+      "mmol/m³"
+    ],
+    "phosphate": [
+      "Phosphate",
+      "mmol/m³"
+    ],
+    "silicate": [
+      "Silicate",
+      "mmol/m³"
+    ],
+    "water": [
+      "Water temperature",
+      "°C"
+    ],
+    "velocity": [
+      "River velocity",
+      "m/s"
+    ],
+    "doc": [
+      "Dissolved organic carbon",
+      "mg/L"
+    ],
+    "fdom": [
+      "Organic fluorescence",
+      "µg/L QSE"
+    ],
+    "tn": [
+      "Total nitrogen",
+      "µg/L"
+    ],
+    "tp": [
+      "Total phosphorus",
+      "µg/L"
+    ],
+    "nox": [
+      "Nitrate + nitrite as N",
+      "mg/L"
+    ],
+    "chl": [
+      "Chlorophyll a",
+      "µg/L"
+    ],
+    "secchi": [
+      "Secchi depth",
+      "m"
+    ],
+    "turbidity": [
+      "Turbidity",
+      "FNU"
+    ],
+    "oxygen": [
+      "Dissolved oxygen",
+      "mg/L"
+    ],
+    "salinity": [
+      "Salinity",
+      "PSU"
+    ],
+    "air": [
+      "Air temperature",
+      "°C"
+    ],
+    "wind": [
+      "Mean wind",
+      "m/s"
+    ],
+    "rain": [
+      "Precipitation",
+      "mm"
+    ],
+    "radiation": [
+      "Solar irradiance",
+      "W/m²"
+    ],
+    "solar": [
+      "Daily solar energy",
+      "MJ/m²"
+    ],
+    "gridTemp": [
+      "Surface temperature (grid)",
+      "°C"
+    ],
+    "east": [
+      "Eastward current",
+      "m/s"
+    ],
+    "north": [
+      "Northward current",
+      "m/s"
+    ],
+    "speed": [
+      "Surface current speed",
+      "m/s"
+    ],
+    "sin": [
+      "Current speed × sin(direction)",
+      "m/s"
+    ],
+    "cos": [
+      "Current speed × cos(direction)",
+      "m/s"
+    ]
+  }
+}

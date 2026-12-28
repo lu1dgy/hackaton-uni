@@ -1,0 +1,145 @@
+{
+  "issued": "2026-12-28",
+  "catalogue": 8895,
+  "counts": {
+    "water_used": 467,
+    "season_only": 663,
+    "fresh_any": 762,
+    "14_ok": 1392,
+    "30_ok": 1376,
+    "unavailable": 7470,
+    "both": 1343,
+    "water_le30": 1705,
+    "observed_since_2023": 5830
+  },
+  "fresh_by_source": {
+    "aqua": 1361,
+    "olci": 762,
+    "Alplakes ST": 116,
+    "Alplakes Z490": 183,
+    "Alplakes Zsd_lee": 5,
+    "Alplakes chla": 3,
+    "Alplakes tsm_binding754": 5,
+    "Alplakes tsm_dogliotti665": 183,
+    "station": 6,
+    "Sentinel-2": 87,
+    "NASA USDA GWM": 66,
+    "Landsat": 3
+  },
+  "recent_without_forecast": 632,
+  "recent_both": 1023,
+  "no_history_status_with_series": 3039,
+  "no_history_status_with_recent_water": 273,
+  "sensor_prechecks_both": 977,
+  "temperature_ge_5m": {
+    "WQP_metres": 6936,
+    "regional": 441,
+    "Atitlan": 29429
+  },
+  "coverage": {
+    "1": {
+      "ids": 3558,
+      "outside_catalogue": 5,
+      "countries": 128,
+      "countries_with_linked_rows": 124,
+      "latest_source": "2026-12-23",
+      "latest_linked": "2026-12-23"
+    },
+    "2": {
+      "ids": 94,
+      "outside_catalogue": 0,
+      "countries": 47,
+      "countries_with_linked_rows": 47,
+      "latest_source": "2026-12-27",
+      "latest_linked": "2026-12-27"
+    },
+    "3": {
+      "ids": 87,
+      "outside_catalogue": 0,
+      "countries": 44,
+      "countries_with_linked_rows": 44,
+      "latest_source": "2026-12-27",
+      "latest_linked": "2026-12-27"
+    },
+    "4": {
+      "ids": 101,
+      "outside_catalogue": 0,
+      "countries": 48,
+      "countries_with_linked_rows": 48,
+      "latest_source": "2026-12-27",
+      "latest_linked": "2026-12-27"
+    },
+    "5": {
+      "ids": 86,
+      "outside_catalogue": 0,
+      "countries": 43,
+      "countries_with_linked_rows": 43,
+      "latest_source": "2026-12-27",
+      "latest_linked": "2026-12-27"
+    },
+    "6": {
+      "ids": 4091,
+      "outside_catalogue": 12,
+      "countries": 122,
+      "countries_with_linked_rows": 122,
+      "latest_source": "2026-12-26",
+      "latest_linked": "2026-12-26"
+    },
+    "7": {
+      "ids": 2901,
+      "outside_catalogue": 0,
+      "countries": 125,
+      "countries_with_linked_rows": 123,
+      "latest_source": "2026-12-25",
+      "latest_linked": "2026-12-25"
+    },
+    "8": {
+      "ids": 2270,
+      "outside_catalogue": 0,
+      "countries": 36,
+      "countries_with_linked_rows": 29,
+      "latest_source": "2026-12-25",
+      "latest_linked": "2026-12-25"
+    },
+    "9": {
+      "ids": 461,
+      "outside_catalogue": 0,
+      "countries": 155,
+      "countries_with_linked_rows": 80,
+      "latest_source": "2026-12-27",
+      "latest_linked": "2026-12-27"
+    },
+    "10": {
+      "ids": 95,
+      "outside_catalogue": 0,
+      "countries": 10,
+      "countries_with_linked_rows": 10,
+      "latest_source": "2026-12-27",
+      "latest_linked": "2026-12-27"
+    },
+    "11": {
+      "ids": 5571,
+      "outside_catalogue": 0,
+      "countries": 133,
+      "countries_with_linked_rows": 130,
+      "latest_source": "2026-12-26",
+      "latest_linked": "2026-12-26"
+    },
+    "12": {
+      "ids": 31,
+      "outside_catalogue": 0,
+      "countries": 5,
+      "countries_with_linked_rows": 4,
+      "latest_source": "2026-11-24",
+      "latest_linked": "2025-11-10"
+    },
+    "13": {
+      "ids": 0,
+      "outside_catalogue": 0,
+      "countries": 3,
+      "countries_with_linked_rows": 0,
+      "latest_source": "2026-11-30",
+      "latest_linked": null
+    }
+  }
+}

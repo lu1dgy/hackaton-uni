@@ -1,3 +1,6 @@
 modules/outlook/data/AlgaDoc-POWER.zip filter=lfs diff=lfs merge=lfs -text
 AlgaDoc-archive/*.tar.zst filter=lfs diff=lfs merge=lfs -text
 AlgaDoc-archive/*.tar.gz filter=lfs diff=lfs merge=lfs -text
+
+# PDF exports retain the byte offsets of their embedded images and fonts.
+*.pdf binary

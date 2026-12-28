@@ -1,0 +1,2379 @@
+{
+  "historical": true,
+  "operational": false,
+  "seed": 1458,
+  "bootstrap_draws": 3000,
+  "hashes": {
+    "AlgaDoc-OLCI-lag-inputs.json.gz": "6f45fc03c16e5e47de123d9773234a4a76f743a62a8852d1f76ebf5a5c6f7e75",
+    "AlgaDoc-water.zip": "48a5d7852424006450991d74d12db8fd990ac313a42b4d5ce9d5be6bf054e032",
+    "AlgaDoc-POWER.zip": "77d610b426928e0fafd4e5072d71fe1218bfea6de3389caaaeb0e0a95a7af6a1",
+    "AlgaDoc-transfer.json": "aa75a28deb853b5d553d837a3a6a12a7f48644891d0a56ce582e00a583a4c637",
+    "AlgaDoc-lag-test.json": "29c822b29fb2641e123c0f1eafd507a6670720765fecdf47196ef719abdc65c1"
+  },
+  "14": {
+    "fits": {
+      "weather": {
+        "weights": [
+          0.19355401348659668,
+          -0.008927958878558231,
+          0.07824137585228622,
+          0.03906872540785928,
+          0.034048394794541414,
+          0.1837815521857989,
+          -0.05161767938232873,
+          0.012731691160224034,
+          0.0975210807950673,
+          -0.16416041843855625,
+          0.18061154409705374,
+          0.10175871034388541,
+          0.05896023130986636,
+          0.18801804130816083,
+          0.008683388529339822,
+          0.06017055359256398
+        ],
+        "n_fit": 7771
+      },
+      "solar": {
+        "weights": [
+          -0.051801042754133636,
+          -0.07542018327486374
+        ],
+        "n_fit": 7771
+      },
+      "weather_solar": {
+        "weights": [
+          0.20196183710303378,
+          -0.002469887391077847,
+          0.06641763266381646,
+          0.01877325915888407,
+          0.033454705661722754,
+          0.18325577133482307,
+          -0.053654580858756684,
+          0.012295837954886204,
+          0.09152298665469932,
+          -0.16513361290016007,
+          0.1888626112200568,
+          0.11072929079334627,
+          0.059705252058479534,
+          0.18805145588552133,
+          0.00890291569485237,
+          0.06057761724615653,
+          -0.060657590840749114,
+          0.030564105278666133
+        ],
+        "n_fit": 7771
+      },
+      "cci_temperature": {
+        "weights": [
+          0.5730420058426824
+        ],
+        "n_fit": 7768
+      },
+      "cci_chlorophyll": {
+        "weights": [
+          0.7983166153508905
+        ],
+        "n_fit": 7768
+      },
+      "cci_chlorophyll_temperature": {
+        "weights": [
+          0.8369534917908468,
+          0.6591140324508037
+        ],
+        "n_fit": 7768
+      }
+    },
+    "splits": {
+      "development_2021": {
+        "olci": {
+          "weeks": 3808,
+          "lakes": 729,
+          "inputs": 1329,
+          "first": "2021-01-03",
+          "last": "2021-12-05",
+          "events": 955,
+          "single_day_targets": 879,
+          "mean_p": 0.24779279606364948,
+          "observed": 0.2507878151260504,
+          "bias": -0.0029950190624009406,
+          "brier": 0.15980149558515375,
+          "roc_auc": 0.7386995960897227,
+          "average_precision": 0.5153540042380165,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 833,
+              "mean_p": 0.05411944539094746,
+              "observed": 0.07202881152460984
+            },
+            {
+              "lower": 0.1,
+              "n": 966,
+              "mean_p": 0.147746067199487,
+              "observed": 0.16045548654244307
+            },
+            {
+              "lower": 0.2,
+              "n": 751,
+              "mean_p": 0.24691605785176798,
+              "observed": 0.2529960053262317
+            },
+            {
+              "lower": 0.3,
+              "n": 525,
+              "mean_p": 0.34512346811876515,
+              "observed": 0.30095238095238097
+            },
+            {
+              "lower": 0.4,
+              "n": 352,
+              "mean_p": 0.4453314565668055,
+              "observed": 0.4431818181818182
+            },
+            {
+              "lower": 0.5,
+              "n": 217,
+              "mean_p": 0.5411906089541897,
+              "observed": 0.5299539170506913
+            },
+            {
+              "lower": 0.6,
+              "n": 100,
+              "mean_p": 0.6409698818187579,
+              "observed": 0.64
+            },
+            {
+              "lower": 0.7,
+              "n": 37,
+              "mean_p": 0.7446557614358442,
+              "observed": 0.8378378378378378
+            },
+            {
+              "lower": 0.8,
+              "n": 21,
+              "mean_p": 0.8451172450484427,
+              "observed": 0.9523809523809523
+            },
+            {
+              "lower": 0.9,
+              "n": 6,
+              "mean_p": 0.9292066533983472,
+              "observed": 1.0
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 550,
+              "false_positive": 708,
+              "missed": 405,
+              "precision": 0.43720190779014306,
+              "recall": 0.5759162303664922
+            },
+            "0.5": {
+              "true_positive": 236,
+              "false_positive": 145,
+              "missed": 719,
+              "precision": 0.6194225721784777,
+              "recall": 0.24712041884816754
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 3808,
+          "lakes": 729,
+          "blocks": 161,
+          "events": 955,
+          "reference_brier": 0.16450734714251425,
+          "candidate_brier": 0.15980149558515375,
+          "delta": 0.00470585155736052,
+          "relative_gain": 0.02860572271756212,
+          "delta_ci95_blocks": [
+            0.002032121593855628,
+            0.007447757196972099
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.1395769186314142,
+            "delta": 0.020224576953739557,
+            "relative_gain": 0.12656062372684396,
+            "delta_ci95_blocks": [
+              0.013117331169889043,
+              0.028168436411350885
+            ]
+          },
+          "weather": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.16105382348161884,
+            "delta": -0.0012523278964650798,
+            "relative_gain": -0.007836772064487851,
+            "delta_ci95_blocks": [
+              -0.0029356595256024775,
+              0.0002602979706562694
+            ]
+          },
+          "solar": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.15975429299609292,
+            "delta": 4.72025890608377e-05,
+            "relative_gain": 0.00029538264887929433,
+            "delta_ci95_blocks": [
+              -0.0003409914603718244,
+              0.0003870052923417245
+            ]
+          },
+          "weather_solar": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.16101637476246003,
+            "delta": -0.0012148791773062774,
+            "relative_gain": -0.007602426828720699,
+            "delta_ci95_blocks": [
+              -0.0029008835080921442,
+              0.00028309008879494953
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.16565644011137418,
+            "delta": -0.005854944526220439,
+            "relative_gain": -0.036638859384770184,
+            "delta_ci95_blocks": [
+              -0.00928215163955769,
+              -0.0026467845803585226
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.15009297833705987,
+            "delta": 0.00970851724809386,
+            "relative_gain": 0.060753606920534,
+            "delta_ci95_blocks": [
+              0.0069651388603201485,
+              0.012763542318037328
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 3808,
+            "lakes": 729,
+            "blocks": 161,
+            "events": 955,
+            "reference_brier": 0.15980149558515375,
+            "candidate_brier": 0.15557306790784925,
+            "delta": 0.004228427677304517,
+            "relative_gain": 0.026460501272663528,
+            "delta_ci95_blocks": [
+              -0.00039692624417400304,
+              0.009047635644482771
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 3808,
+          "lakes": 729,
+          "blocks": 161,
+          "events": 955,
+          "reference_brier": 0.16105382348161884,
+          "candidate_brier": 0.16101637476246003,
+          "delta": 3.744871915880241e-05,
+          "relative_gain": 0.00023252300596943165,
+          "delta_ci95_blocks": [
+            -7.326999720867647e-05,
+            0.0001487170727963934
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 3808,
+          "lakes": 729,
+          "blocks": 161,
+          "events": 955,
+          "reference_brier": 0.15009297833705987,
+          "candidate_brier": 0.15557306790784925,
+          "delta": -0.005480089570789342,
+          "relative_gain": -0.03651129873965786,
+          "delta_ci95_blocks": [
+            -0.009055244226622346,
+            -0.0021033754670764246
+          ]
+        }
+      },
+      "temporal_2022": {
+        "olci": {
+          "weeks": 3004,
+          "lakes": 603,
+          "inputs": 1066,
+          "first": "2022-01-02",
+          "last": "2022-12-11",
+          "events": 807,
+          "single_day_targets": 605,
+          "mean_p": 0.3143780489655874,
+          "observed": 0.268641810918775,
+          "bias": 0.04573623804681244,
+          "brier": 0.16486223643447973,
+          "roc_auc": 0.7631889605009423,
+          "average_precision": 0.5397579260363361,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 532,
+              "mean_p": 0.05470768823731098,
+              "observed": 0.05263157894736842
+            },
+            {
+              "lower": 0.1,
+              "n": 527,
+              "mean_p": 0.1506857942020867,
+              "observed": 0.12333965844402277
+            },
+            {
+              "lower": 0.2,
+              "n": 535,
+              "mean_p": 0.2494907110903256,
+              "observed": 0.20934579439252338
+            },
+            {
+              "lower": 0.3,
+              "n": 449,
+              "mean_p": 0.3511160083085976,
+              "observed": 0.2873051224944321
+            },
+            {
+              "lower": 0.4,
+              "n": 332,
+              "mean_p": 0.44800702323317854,
+              "observed": 0.35240963855421686
+            },
+            {
+              "lower": 0.5,
+              "n": 293,
+              "mean_p": 0.547155305237624,
+              "observed": 0.4778156996587031
+            },
+            {
+              "lower": 0.6,
+              "n": 173,
+              "mean_p": 0.6472291881594658,
+              "observed": 0.5780346820809249
+            },
+            {
+              "lower": 0.7,
+              "n": 134,
+              "mean_p": 0.7444020119592921,
+              "observed": 0.6940298507462687
+            },
+            {
+              "lower": 0.8,
+              "n": 29,
+              "mean_p": 0.8266131703385887,
+              "observed": 0.7931034482758621
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 602,
+              "false_positive": 808,
+              "missed": 205,
+              "precision": 0.4269503546099291,
+              "recall": 0.7459727385377943
+            },
+            "0.5": {
+              "true_positive": 356,
+              "false_positive": 273,
+              "missed": 451,
+              "precision": 0.5659777424483307,
+              "recall": 0.44114002478314746
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 3004,
+          "lakes": 603,
+          "blocks": 133,
+          "events": 807,
+          "reference_brier": 0.16735342182998128,
+          "candidate_brier": 0.16486223643447973,
+          "delta": 0.0024911853955015615,
+          "relative_gain": 0.014885775075650476,
+          "delta_ci95_blocks": [
+            -0.0002560543155614141,
+            0.004916085512083712
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 3004,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16486223643447973,
+            "candidate_brier": 0.14841463421798615,
+            "delta": 0.016447602216493572,
+            "relative_gain": 0.09976573515081644,
+            "delta_ci95_blocks": [
+              0.010061709159694154,
+              0.02413932699142807
+            ]
+          },
+          "weather": {
+            "weeks": 3004,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16486223643447973,
+            "candidate_brier": 0.16553261427390403,
+            "delta": -0.0006703778394243176,
+            "relative_gain": -0.004066291067759131,
+            "delta_ci95_blocks": [
+              -0.001971779978300697,
+              0.000828270926269803
+            ]
+          },
+          "solar": {
+            "weeks": 3004,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16486223643447973,
+            "candidate_brier": 0.16460249515306322,
+            "delta": 0.00025974128141651056,
+            "relative_gain": 0.0015755050218534405,
+            "delta_ci95_blocks": [
+              -1.4180132797369003e-05,
+              0.000562096766659644
+            ]
+          },
+          "weather_solar": {
+            "weeks": 3004,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16486223643447973,
+            "candidate_brier": 0.16557855871901422,
+            "delta": -0.0007163222845344852,
+            "relative_gain": -0.004344974931958845,
+            "delta_ci95_blocks": [
+              -0.002028976250214488,
+              0.0007773672111558585
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 3003,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16489130425516696,
+            "candidate_brier": 0.17217725156813446,
+            "delta": -0.0072859473129675105,
+            "relative_gain": -0.044186364744211115,
+            "delta_ci95_blocks": [
+              -0.01023661360693981,
+              -0.004006022496671465
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 3003,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16489130425516696,
+            "candidate_brier": 0.15632503413214743,
+            "delta": 0.008566270123019509,
+            "relative_gain": 0.051951011981586026,
+            "delta_ci95_blocks": [
+              0.005260749109459518,
+              0.012060670533479012
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 3003,
+            "lakes": 603,
+            "blocks": 133,
+            "events": 807,
+            "reference_brier": 0.16489130425516696,
+            "candidate_brier": 0.1631579634950287,
+            "delta": 0.0017333407601382376,
+            "relative_gain": 0.010512020436541314,
+            "delta_ci95_blocks": [
+              -0.0025002633812168757,
+              0.006589172903858949
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 3004,
+          "lakes": 603,
+          "blocks": 133,
+          "events": 807,
+          "reference_brier": 0.16553261427390403,
+          "candidate_brier": 0.16557855871901422,
+          "delta": -4.5944445110167555e-05,
+          "relative_gain": -0.00027755524379124985,
+          "delta_ci95_blocks": [
+            -0.0001743169796347779,
+            6.741899629309251e-05
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 3003,
+          "lakes": 603,
+          "blocks": 133,
+          "events": 807,
+          "reference_brier": 0.15632503413214743,
+          "candidate_brier": 0.1631579634950287,
+          "delta": -0.00683292936288127,
+          "relative_gain": -0.04370975769053809,
+          "delta_ci95_blocks": [
+            -0.009879111617608698,
+            -0.003265390390422035
+          ]
+        }
+      },
+      "geographic_2022": {
+        "olci": {
+          "weeks": 600,
+          "lakes": 127,
+          "inputs": 212,
+          "first": "2022-01-02",
+          "last": "2022-12-11",
+          "events": 173,
+          "single_day_targets": 121,
+          "mean_p": 0.30932283236694824,
+          "observed": 0.28833333333333333,
+          "bias": 0.02098949903361494,
+          "brier": 0.1662458362711358,
+          "roc_auc": 0.7619769598353888,
+          "average_precision": 0.6113827126986786,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 107,
+              "mean_p": 0.04945141784873659,
+              "observed": 0.09345794392523364
+            },
+            {
+              "lower": 0.1,
+              "n": 122,
+              "mean_p": 0.15054759816759625,
+              "observed": 0.13114754098360656
+            },
+            {
+              "lower": 0.2,
+              "n": 85,
+              "mean_p": 0.24497766906115417,
+              "observed": 0.18823529411764706
+            },
+            {
+              "lower": 0.3,
+              "n": 84,
+              "mean_p": 0.35051218165353265,
+              "observed": 0.3333333333333333
+            },
+            {
+              "lower": 0.4,
+              "n": 92,
+              "mean_p": 0.4440725768038738,
+              "observed": 0.3695652173913043
+            },
+            {
+              "lower": 0.5,
+              "n": 47,
+              "mean_p": 0.5369767884476127,
+              "observed": 0.5106382978723404
+            },
+            {
+              "lower": 0.6,
+              "n": 24,
+              "mean_p": 0.6366447884800785,
+              "observed": 0.5416666666666666
+            },
+            {
+              "lower": 0.7,
+              "n": 28,
+              "mean_p": 0.7609055558002329,
+              "observed": 0.75
+            },
+            {
+              "lower": 0.8,
+              "n": 11,
+              "mean_p": 0.8174589996263603,
+              "observed": 1.0
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 131,
+              "false_positive": 155,
+              "missed": 42,
+              "precision": 0.458041958041958,
+              "recall": 0.7572254335260116
+            },
+            "0.5": {
+              "true_positive": 69,
+              "false_positive": 41,
+              "missed": 104,
+              "precision": 0.6272727272727273,
+              "recall": 0.3988439306358382
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 600,
+          "lakes": 127,
+          "blocks": 29,
+          "events": 173,
+          "reference_brier": 0.17242067432836983,
+          "candidate_brier": 0.1662458362711358,
+          "delta": 0.006174838057234032,
+          "relative_gain": 0.035812631410281126,
+          "delta_ci95_blocks": [
+            0.000688140495548513,
+            0.012167165284939788
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.1354489140130255,
+            "delta": 0.030796922258110277,
+            "relative_gain": 0.18524928472724322,
+            "delta_ci95_blocks": [
+              0.012278433666361548,
+              0.05571917576641698
+            ]
+          },
+          "weather": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.16567470210587373,
+            "delta": 0.0005711341652620522,
+            "relative_gain": 0.003435479516795681,
+            "delta_ci95_blocks": [
+              -0.001748250519367337,
+              0.003244441470836076
+            ]
+          },
+          "solar": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.16586308022211332,
+            "delta": 0.00038275604902246035,
+            "relative_gain": 0.002302349686510108,
+            "delta_ci95_blocks": [
+              -0.00020805635026228231,
+              0.0009258632277095995
+            ]
+          },
+          "weather_solar": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.16587642590070778,
+            "delta": 0.0003694103704280008,
+            "relative_gain": 0.0022220729175167486,
+            "delta_ci95_blocks": [
+              -0.0019426891844296918,
+              0.002994674031144981
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.17303779640416395,
+            "delta": -0.006791960133028144,
+            "relative_gain": -0.04085491874786529,
+            "delta_ci95_blocks": [
+              -0.012123378642030553,
+              -0.0009053601740949991
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.15549109176119197,
+            "delta": 0.010754744509943813,
+            "relative_gain": 0.06469181274653735,
+            "delta_ci95_blocks": [
+              0.0024300037589514243,
+              0.01990813400186604
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 600,
+            "lakes": 127,
+            "blocks": 29,
+            "events": 173,
+            "reference_brier": 0.1662458362711358,
+            "candidate_brier": 0.16092062434273632,
+            "delta": 0.0053252119283994535,
+            "relative_gain": 0.032032152190051844,
+            "delta_ci95_blocks": [
+              -0.004614678392495923,
+              0.017527995186255068
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 600,
+          "lakes": 127,
+          "blocks": 29,
+          "events": 173,
+          "reference_brier": 0.16567470210587373,
+          "candidate_brier": 0.16587642590070778,
+          "delta": -0.00020172379483405134,
+          "relative_gain": -0.0012175896034214428,
+          "delta_ci95_blocks": [
+            -0.00038429187143114907,
+            -5.270746341517062e-05
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 600,
+          "lakes": 127,
+          "blocks": 29,
+          "events": 173,
+          "reference_brier": 0.15549109176119197,
+          "candidate_brier": 0.16092062434273632,
+          "delta": -0.0054295325815443595,
+          "relative_gain": -0.0349186086485469,
+          "delta_ci95_blocks": [
+            -0.011306289555759045,
+            0.000985288698385504
+          ]
+        }
+      },
+      "geographic_two_days_2022": {
+        "olci": {
+          "weeks": 479,
+          "lakes": 123,
+          "inputs": 196,
+          "first": "2022-01-02",
+          "last": "2022-12-11",
+          "events": 139,
+          "single_day_targets": 0,
+          "mean_p": 0.31300776781542144,
+          "observed": 0.29018789144050106,
+          "bias": 0.022819876374920445,
+          "brier": 0.16627870392701977,
+          "roc_auc": 0.7600507829030893,
+          "average_precision": 0.6280239332390876,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 83,
+              "mean_p": 0.050356920154548984,
+              "observed": 0.10843373493975904
+            },
+            {
+              "lower": 0.1,
+              "n": 104,
+              "mean_p": 0.15123057656165353,
+              "observed": 0.1346153846153846
+            },
+            {
+              "lower": 0.2,
+              "n": 62,
+              "mean_p": 0.24519227214811828,
+              "observed": 0.20967741935483872
+            },
+            {
+              "lower": 0.3,
+              "n": 65,
+              "mean_p": 0.3477657453775901,
+              "observed": 0.2923076923076923
+            },
+            {
+              "lower": 0.4,
+              "n": 74,
+              "mean_p": 0.44407667443346965,
+              "observed": 0.35135135135135137
+            },
+            {
+              "lower": 0.5,
+              "n": 35,
+              "mean_p": 0.5352376199911755,
+              "observed": 0.4857142857142857
+            },
+            {
+              "lower": 0.6,
+              "n": 21,
+              "mean_p": 0.640383067817114,
+              "observed": 0.5714285714285714
+            },
+            {
+              "lower": 0.7,
+              "n": 24,
+              "mean_p": 0.7575557540751423,
+              "observed": 0.75
+            },
+            {
+              "lower": 0.8,
+              "n": 11,
+              "mean_p": 0.8174589996263603,
+              "observed": 1.0
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 103,
+              "false_positive": 127,
+              "missed": 36,
+              "precision": 0.44782608695652176,
+              "recall": 0.7410071942446043
+            },
+            "0.5": {
+              "true_positive": 58,
+              "false_positive": 33,
+              "missed": 81,
+              "precision": 0.6373626373626373,
+              "recall": 0.4172661870503597
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 479,
+          "lakes": 123,
+          "blocks": 28,
+          "events": 139,
+          "reference_brier": 0.1711348860142541,
+          "candidate_brier": 0.16627870392701977,
+          "delta": 0.004856182087234365,
+          "relative_gain": 0.028376342196119286,
+          "delta_ci95_blocks": [
+            -0.0016645552695899607,
+            0.011677346243474466
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.13146014366742378,
+            "delta": 0.03481856025959598,
+            "relative_gain": 0.20939879513902127,
+            "delta_ci95_blocks": [
+              0.013953291498694531,
+              0.06278623624198257
+            ]
+          },
+          "weather": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.16446869140932358,
+            "delta": 0.0018100125176961754,
+            "relative_gain": 0.010885413916207898,
+            "delta_ci95_blocks": [
+              -0.0013731281287087372,
+              0.005336157939329703
+            ]
+          },
+          "solar": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.165656706402785,
+            "delta": 0.0006219975242348061,
+            "relative_gain": 0.003740692641601151,
+            "delta_ci95_blocks": [
+              -1.0820515801694553e-05,
+              0.0013617381346192577
+            ]
+          },
+          "weather_solar": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.1647293126125724,
+            "delta": 0.0015493913144473798,
+            "relative_gain": 0.009318038196445166,
+            "delta_ci95_blocks": [
+              -0.0016395067776172785,
+              0.005079825445355738
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.17452021719131222,
+            "delta": -0.008241513264292453,
+            "relative_gain": -0.049564454555224735,
+            "delta_ci95_blocks": [
+              -0.014199965033848466,
+              -0.0023019020955536824
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.15452019601637548,
+            "delta": 0.011758507910644278,
+            "relative_gain": 0.07071565770566224,
+            "delta_ci95_blocks": [
+              0.0023892483903653412,
+              0.02147004068451826
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 479,
+            "lakes": 123,
+            "blocks": 28,
+            "events": 139,
+            "reference_brier": 0.16627870392701977,
+            "candidate_brier": 0.16154912246572753,
+            "delta": 0.004729581461292257,
+            "relative_gain": 0.02844369934088531,
+            "delta_ci95_blocks": [
+              -0.006621009697652352,
+              0.01657107240486271
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 479,
+          "lakes": 123,
+          "blocks": 28,
+          "events": 139,
+          "reference_brier": 0.16446869140932358,
+          "candidate_brier": 0.1647293126125724,
+          "delta": -0.0002606212032487954,
+          "relative_gain": -0.0015846250189963662,
+          "delta_ci95_blocks": [
+            -0.00045906160378988064,
+            -9.299615757776777e-05
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 479,
+          "lakes": 123,
+          "blocks": 28,
+          "events": 139,
+          "reference_brier": 0.15452019601637548,
+          "candidate_brier": 0.16154912246572753,
+          "delta": -0.007028926449352022,
+          "relative_gain": -0.04548872335501786,
+          "delta_ci95_blocks": [
+            -0.013728549654689736,
+            -0.0003390368737825801
+          ]
+        }
+      },
+      "kinneret_2022": {
+        "olci": {
+          "weeks": 12,
+          "lakes": 1,
+          "inputs": 4,
+          "first": "2022-01-02",
+          "last": "2022-12-11",
+          "events": 1,
+          "single_day_targets": 1,
+          "mean_p": 0.42259109195115063,
+          "observed": 0.08333333333333333,
+          "bias": 0.3392577586178173,
+          "brier": 0.19930316938710593,
+          "roc_auc": 0.8181818181818181,
+          "average_precision": 0.3333333333333333,
+          "bins": [
+            {
+              "lower": 0.1,
+              "n": 4,
+              "mean_p": 0.1404279449754941,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.3,
+              "n": 2,
+              "mean_p": 0.36667835799047965,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.4,
+              "n": 2,
+              "mean_p": 0.43163267517465287,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.6,
+              "n": 1,
+              "mean_p": 0.6147969195874806,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.7,
+              "n": 3,
+              "mean_p": 0.765987445864695,
+              "observed": 0.3333333333333333
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 1,
+              "false_positive": 7,
+              "missed": 0,
+              "precision": 0.125,
+              "recall": 1.0
+            },
+            "0.5": {
+              "true_positive": 1,
+              "false_positive": 3,
+              "missed": 0,
+              "precision": 0.25,
+              "recall": 1.0
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 12,
+          "lakes": 1,
+          "blocks": 1,
+          "events": 1,
+          "reference_brier": 0.15641182280520177,
+          "candidate_brier": 0.19930316938710593,
+          "delta": -0.04289134658190413,
+          "relative_gain": -0.27422061716729584,
+          "delta_ci95_blocks": null
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.1691629790264075,
+            "delta": 0.030140190360698437,
+            "relative_gain": 0.15122785279022444,
+            "delta_ci95_blocks": null
+          },
+          "weather": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.1974051317682162,
+            "delta": 0.0018980376188896936,
+            "relative_gain": 0.009523368969628243,
+            "delta_ci95_blocks": null
+          },
+          "solar": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.20005242184189886,
+            "delta": -0.0007492524547929499,
+            "relative_gain": -0.0037593604612360387,
+            "delta_ci95_blocks": null
+          },
+          "weather_solar": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.19727963890683084,
+            "delta": 0.00202353048027507,
+            "relative_gain": 0.010153027101866052,
+            "delta_ci95_blocks": null
+          },
+          "cci_temperature": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.21260650558605318,
+            "delta": -0.013303336198947259,
+            "relative_gain": -0.06674924558328632,
+            "delta_ci95_blocks": null
+          },
+          "cci_chlorophyll": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.16294989787614897,
+            "delta": 0.03635327151095694,
+            "relative_gain": 0.18240187360165916,
+            "delta_ci95_blocks": null
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 12,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.19930316938710593,
+            "candidate_brier": 0.1716894669437533,
+            "delta": 0.027613702443352595,
+            "relative_gain": 0.13855124596497814,
+            "delta_ci95_blocks": null
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 12,
+          "lakes": 1,
+          "blocks": 1,
+          "events": 1,
+          "reference_brier": 0.1974051317682162,
+          "candidate_brier": 0.19727963890683084,
+          "delta": 0.00012549286138537744,
+          "relative_gain": 0.0006357122545967986,
+          "delta_ci95_blocks": null
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 12,
+          "lakes": 1,
+          "blocks": 1,
+          "events": 1,
+          "reference_brier": 0.16294989787614897,
+          "candidate_brier": 0.1716894669437533,
+          "delta": -0.00873956906760436,
+          "relative_gain": -0.053633473733422754,
+          "delta_ci95_blocks": null
+        }
+      }
+    }
+  },
+  "30": {
+    "fits": {
+      "weather": {
+        "weights": [
+          0.13105120550943078,
+          -0.08985007598474262,
+          0.09056861771285042,
+          0.009761470792976764,
+          -0.003977292167678638,
+          0.061194926328701445,
+          -0.060934714191265164,
+          0.054300857629299655,
+          0.280940140431596,
+          -0.15633544431462343,
+          0.17926318976404237,
+          0.011439872490880918,
+          0.04731233609428124,
+          0.11811270026203624,
+          -0.15725994127954146,
+          0.08590372517964608
+        ],
+        "n_fit": 6545
+      },
+      "solar": {
+        "weights": [
+          0.03258971931219027,
+          -0.014476259971896206
+        ],
+        "n_fit": 6545
+      },
+      "weather_solar": {
+        "weights": [
+          0.11636135797859481,
+          -0.09816636567354337,
+          0.11174476800440782,
+          0.043720148976452225,
+          -0.0030537037408061743,
+          0.06266392831119234,
+          -0.058716455830313125,
+          0.05476069016238245,
+          0.28271329949750074,
+          -0.1608968825535039,
+          0.1763813963590375,
+          0.015626760102391644,
+          0.04684471854560124,
+          0.11874510999600132,
+          -0.15689496470154118,
+          0.08655737609888028,
+          0.1009574079588752,
+          0.02486734065074177
+        ],
+        "n_fit": 6545
+      },
+      "cci_temperature": {
+        "weights": [
+          0.5137727396873515
+        ],
+        "n_fit": 6541
+      },
+      "cci_chlorophyll": {
+        "weights": [
+          0.41147404654141195
+        ],
+        "n_fit": 6541
+      },
+      "cci_chlorophyll_temperature": {
+        "weights": [
+          0.46979290962842657,
+          0.5596245613255959
+        ],
+        "n_fit": 6541
+      }
+    },
+    "splits": {
+      "development_2021": {
+        "olci": {
+          "weeks": 3111,
+          "lakes": 610,
+          "inputs": 1041,
+          "first": "2021-01-03",
+          "last": "2021-11-21",
+          "events": 891,
+          "single_day_targets": 679,
+          "mean_p": 0.21594877574761198,
+          "observed": 0.28640308582449375,
+          "bias": -0.07045431007688177,
+          "brier": 0.18419923409509129,
+          "roc_auc": 0.7179411734967291,
+          "average_precision": 0.5106070829070545,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 667,
+              "mean_p": 0.05600977039074227,
+              "observed": 0.11244377811094453
+            },
+            {
+              "lower": 0.1,
+              "n": 970,
+              "mean_p": 0.1502202996582236,
+              "observed": 0.1824742268041237
+            },
+            {
+              "lower": 0.2,
+              "n": 782,
+              "mean_p": 0.2465972021186941,
+              "observed": 0.3721227621483376
+            },
+            {
+              "lower": 0.3,
+              "n": 383,
+              "mean_p": 0.3413382160386524,
+              "observed": 0.4151436031331593
+            },
+            {
+              "lower": 0.4,
+              "n": 168,
+              "mean_p": 0.4400075665019585,
+              "observed": 0.5059523809523809
+            },
+            {
+              "lower": 0.5,
+              "n": 69,
+              "mean_p": 0.5427477642233768,
+              "observed": 0.6666666666666666
+            },
+            {
+              "lower": 0.6,
+              "n": 25,
+              "mean_p": 0.6445831540494364,
+              "observed": 0.84
+            },
+            {
+              "lower": 0.7,
+              "n": 24,
+              "mean_p": 0.7410835241350453,
+              "observed": 0.75
+            },
+            {
+              "lower": 0.8,
+              "n": 19,
+              "mean_p": 0.8522878470504489,
+              "observed": 0.8421052631578947
+            },
+            {
+              "lower": 0.9,
+              "n": 4,
+              "mean_p": 0.9269914009796693,
+              "observed": 0.75
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 348,
+              "false_positive": 344,
+              "missed": 543,
+              "precision": 0.5028901734104047,
+              "recall": 0.39057239057239057
+            },
+            "0.5": {
+              "true_positive": 104,
+              "false_positive": 37,
+              "missed": 787,
+              "precision": 0.7375886524822695,
+              "recall": 0.11672278338945005
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 3111,
+          "lakes": 610,
+          "blocks": 137,
+          "events": 891,
+          "reference_brier": 0.1946160063985162,
+          "candidate_brier": 0.18419923409509129,
+          "delta": 0.010416772303424922,
+          "relative_gain": 0.05352474596613821,
+          "delta_ci95_blocks": [
+            0.006005727894612505,
+            0.014835573193249584
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.14875029085497388,
+            "delta": 0.0354489432401174,
+            "relative_gain": 0.19244891768560335,
+            "delta_ci95_blocks": [
+              0.023162424836415212,
+              0.04789392786745494
+            ]
+          },
+          "weather": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.18365495691737224,
+            "delta": 0.0005442771777190599,
+            "relative_gain": 0.0029548286690381786,
+            "delta_ci95_blocks": [
+              -0.0012997059957918999,
+              0.002295146124445052
+            ]
+          },
+          "solar": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.18419257024608487,
+            "delta": 6.663849006428419e-06,
+            "relative_gain": 3.617739801764497e-05,
+            "delta_ci95_blocks": [
+              -9.946594600352428e-05,
+              0.00012191846307024562
+            ]
+          },
+          "weather_solar": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.18361711464257552,
+            "delta": 0.0005821194525157255,
+            "relative_gain": 0.003160270754520411,
+            "delta_ci95_blocks": [
+              -0.0013433871449317326,
+              0.0024485328442794435
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.1872762335879769,
+            "delta": -0.0030769994928856255,
+            "relative_gain": -0.01670473554356433,
+            "delta_ci95_blocks": [
+              -0.008354804815196015,
+              0.0021969382646496254
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.18010332490772546,
+            "delta": 0.0040959091873658095,
+            "relative_gain": 0.02223629868760124,
+            "delta_ci95_blocks": [
+              0.0014643508317755778,
+              0.007004274688090051
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 3111,
+            "lakes": 610,
+            "blocks": 137,
+            "events": 891,
+            "reference_brier": 0.18419923409509129,
+            "candidate_brier": 0.1825737745351833,
+            "delta": 0.0016254595599079747,
+            "relative_gain": 0.008824464270404286,
+            "delta_ci95_blocks": [
+              -0.004588367517914191,
+              0.00807440707115928
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 3111,
+          "lakes": 610,
+          "blocks": 137,
+          "events": 891,
+          "reference_brier": 0.18365495691737224,
+          "candidate_brier": 0.18361711464257552,
+          "delta": 3.784227479666534e-05,
+          "relative_gain": 0.0002060509306794911,
+          "delta_ci95_blocks": [
+            -0.00025305373978194636,
+            0.00034269221053130015
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 3111,
+          "lakes": 610,
+          "blocks": 137,
+          "events": 891,
+          "reference_brier": 0.18010332490772546,
+          "candidate_brier": 0.1825737745351833,
+          "delta": -0.0024704496274578353,
+          "relative_gain": -0.01371684630877068,
+          "delta_ci95_blocks": [
+            -0.008055943013402461,
+            0.002854739769070439
+          ]
+        }
+      },
+      "temporal_2022": {
+        "olci": {
+          "weeks": 2407,
+          "lakes": 557,
+          "inputs": 872,
+          "first": "2022-01-02",
+          "last": "2022-11-20",
+          "events": 618,
+          "single_day_targets": 516,
+          "mean_p": 0.29119607022993554,
+          "observed": 0.25675114250103864,
+          "bias": 0.03444492772889693,
+          "brier": 0.1655540345847146,
+          "roc_auc": 0.7383506903931071,
+          "average_precision": 0.5079976936070774,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 459,
+              "mean_p": 0.05518249078782896,
+              "observed": 0.05664488017429194
+            },
+            {
+              "lower": 0.1,
+              "n": 479,
+              "mean_p": 0.14812992415436796,
+              "observed": 0.14822546972860126
+            },
+            {
+              "lower": 0.2,
+              "n": 451,
+              "mean_p": 0.24647855486531042,
+              "observed": 0.25055432372505543
+            },
+            {
+              "lower": 0.3,
+              "n": 355,
+              "mean_p": 0.3483630303872702,
+              "observed": 0.2507042253521127
+            },
+            {
+              "lower": 0.4,
+              "n": 257,
+              "mean_p": 0.44801013133391077,
+              "observed": 0.38910505836575876
+            },
+            {
+              "lower": 0.5,
+              "n": 189,
+              "mean_p": 0.5467502308954656,
+              "observed": 0.4126984126984127
+            },
+            {
+              "lower": 0.6,
+              "n": 118,
+              "mean_p": 0.6478772884919111,
+              "observed": 0.5847457627118644
+            },
+            {
+              "lower": 0.7,
+              "n": 86,
+              "mean_p": 0.7458107838773322,
+              "observed": 0.6976744186046512
+            },
+            {
+              "lower": 0.8,
+              "n": 13,
+              "mean_p": 0.825507324816084,
+              "observed": 0.9230769230769231
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 408,
+              "false_positive": 610,
+              "missed": 210,
+              "precision": 0.40078585461689586,
+              "recall": 0.6601941747572816
+            },
+            "0.5": {
+              "true_positive": 219,
+              "false_positive": 187,
+              "missed": 399,
+              "precision": 0.5394088669950738,
+              "recall": 0.35436893203883496
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 2407,
+          "lakes": 557,
+          "blocks": 129,
+          "events": 618,
+          "reference_brier": 0.1660180051363008,
+          "candidate_brier": 0.1655540345847146,
+          "delta": 0.00046397055158617644,
+          "relative_gain": 0.0027947001965556995,
+          "delta_ci95_blocks": [
+            -0.002690880108253764,
+            0.0033002368286427055
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 2407,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.1655540345847146,
+            "candidate_brier": 0.1476750780231306,
+            "delta": 0.01787895656158402,
+            "relative_gain": 0.10799468950685875,
+            "delta_ci95_blocks": [
+              0.010544970026614744,
+              0.027389055005306626
+            ]
+          },
+          "weather": {
+            "weeks": 2407,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.1655540345847146,
+            "candidate_brier": 0.16599834384225248,
+            "delta": -0.0004443092575378723,
+            "relative_gain": -0.002683771849187666,
+            "delta_ci95_blocks": [
+              -0.0021476886920721167,
+              0.00130716538662684
+            ]
+          },
+          "solar": {
+            "weeks": 2407,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.1655540345847146,
+            "candidate_brier": 0.1655312025462651,
+            "delta": 2.2832038449542813e-05,
+            "relative_gain": 0.0001379129086570563,
+            "delta_ci95_blocks": [
+              -9.49213284968294e-05,
+              0.0001340273686944421
+            ]
+          },
+          "weather_solar": {
+            "weeks": 2407,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.1655540345847146,
+            "candidate_brier": 0.16613987188794244,
+            "delta": -0.0005858373032278239,
+            "relative_gain": -0.00353864709306162,
+            "delta_ci95_blocks": [
+              -0.0022418626665089486,
+              0.0011313503030470043
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 2406,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.16560971465127053,
+            "candidate_brier": 0.17894282466911063,
+            "delta": -0.013333110017840065,
+            "relative_gain": -0.08050922644191516,
+            "delta_ci95_blocks": [
+              -0.01890639949936331,
+              -0.007974189151147967
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 2406,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.16560971465127053,
+            "candidate_brier": 0.15980342438781903,
+            "delta": 0.0058062902634515275,
+            "relative_gain": 0.03506008253004955,
+            "delta_ci95_blocks": [
+              0.003637850464859259,
+              0.008154150418455563
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 2406,
+            "lakes": 557,
+            "blocks": 129,
+            "events": 618,
+            "reference_brier": 0.16560971465127053,
+            "candidate_brier": 0.17286613112947224,
+            "delta": -0.007256416478201695,
+            "relative_gain": -0.043816369670594435,
+            "delta_ci95_blocks": [
+              -0.013372329277895178,
+              -0.0009799151461359953
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 2407,
+          "lakes": 557,
+          "blocks": 129,
+          "events": 618,
+          "reference_brier": 0.16599834384225248,
+          "candidate_brier": 0.16613987188794244,
+          "delta": -0.00014152804568995183,
+          "relative_gain": -0.0008525870946305414,
+          "delta_ci95_blocks": [
+            -0.0004316318029906515,
+            0.0001432600060357376
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 2406,
+          "lakes": 557,
+          "blocks": 129,
+          "events": 618,
+          "reference_brier": 0.15980342438781903,
+          "candidate_brier": 0.17286613112947224,
+          "delta": -0.013062706741653224,
+          "relative_gain": -0.0817423455829831,
+          "delta_ci95_blocks": [
+            -0.018561792575308336,
+            -0.007503209738210558
+          ]
+        }
+      },
+      "geographic_2022": {
+        "olci": {
+          "weeks": 480,
+          "lakes": 110,
+          "inputs": 169,
+          "first": "2022-01-02",
+          "last": "2022-11-20",
+          "events": 126,
+          "single_day_targets": 112,
+          "mean_p": 0.2944911362565997,
+          "observed": 0.2625,
+          "bias": 0.03199113625659966,
+          "brier": 0.16207273483714826,
+          "roc_auc": 0.7530938929244013,
+          "average_precision": 0.5324846784589542,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 98,
+              "mean_p": 0.04889560010283936,
+              "observed": 0.10204081632653061
+            },
+            {
+              "lower": 0.1,
+              "n": 96,
+              "mean_p": 0.14643323648812803,
+              "observed": 0.10416666666666667
+            },
+            {
+              "lower": 0.2,
+              "n": 84,
+              "mean_p": 0.24876137758061817,
+              "observed": 0.21428571428571427
+            },
+            {
+              "lower": 0.3,
+              "n": 68,
+              "mean_p": 0.35099186262378185,
+              "observed": 0.3088235294117647
+            },
+            {
+              "lower": 0.4,
+              "n": 51,
+              "mean_p": 0.4486397701484389,
+              "observed": 0.27450980392156865
+            },
+            {
+              "lower": 0.5,
+              "n": 27,
+              "mean_p": 0.5407915077258044,
+              "observed": 0.5185185185185185
+            },
+            {
+              "lower": 0.6,
+              "n": 17,
+              "mean_p": 0.6435871120525197,
+              "observed": 0.5882352941176471
+            },
+            {
+              "lower": 0.7,
+              "n": 36,
+              "mean_p": 0.7455280084847464,
+              "observed": 0.8055555555555556
+            },
+            {
+              "lower": 0.8,
+              "n": 3,
+              "mean_p": 0.8269984395097961,
+              "observed": 0.0
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 88,
+              "false_positive": 114,
+              "missed": 38,
+              "precision": 0.43564356435643564,
+              "recall": 0.6984126984126984
+            },
+            "0.5": {
+              "true_positive": 53,
+              "false_positive": 30,
+              "missed": 73,
+              "precision": 0.6385542168674698,
+              "recall": 0.42063492063492064
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 480,
+          "lakes": 110,
+          "blocks": 29,
+          "events": 126,
+          "reference_brier": 0.16883633180033708,
+          "candidate_brier": 0.16207273483714826,
+          "delta": 0.0067635969631888275,
+          "relative_gain": 0.04006008002582839,
+          "delta_ci95_blocks": [
+            -0.0003516876076200129,
+            0.015187081656826447
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.12849881068672797,
+            "delta": 0.0335739241504203,
+            "relative_gain": 0.2071534375239339,
+            "delta_ci95_blocks": [
+              0.013556606116618849,
+              0.05887414327205912
+            ]
+          },
+          "weather": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.164958075536775,
+            "delta": -0.0028853406996267234,
+            "relative_gain": -0.01780275197136616,
+            "delta_ci95_blocks": [
+              -0.006961114907485419,
+              0.0008324644107985856
+            ]
+          },
+          "solar": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.16226666006610138,
+            "delta": -0.00019392522895306997,
+            "relative_gain": -0.0011965320949756109,
+            "delta_ci95_blocks": [
+              -0.000347492916623844,
+              -5.8560391187041156e-05
+            ]
+          },
+          "weather_solar": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.16522172129068124,
+            "delta": -0.0031489864535329854,
+            "relative_gain": -0.019429464534532093,
+            "delta_ci95_blocks": [
+              -0.007230304710503588,
+              0.0006186846966354634
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.17642577096590734,
+            "delta": -0.014353036128759074,
+            "relative_gain": -0.08855922708517938,
+            "delta_ci95_blocks": [
+              -0.02200447337718537,
+              -0.006359599011571677
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.15290135973396027,
+            "delta": 0.009171375103187985,
+            "relative_gain": 0.056588019646879206,
+            "delta_ci95_blocks": [
+              0.004580456213896093,
+              0.01393895221121577
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 480,
+            "lakes": 110,
+            "blocks": 29,
+            "events": 126,
+            "reference_brier": 0.16207273483714826,
+            "candidate_brier": 0.16615288523992375,
+            "delta": -0.004080150402775446,
+            "relative_gain": -0.02517481059892801,
+            "delta_ci95_blocks": [
+              -0.01423195705347894,
+              0.006555437092368864
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 480,
+          "lakes": 110,
+          "blocks": 29,
+          "events": 126,
+          "reference_brier": 0.164958075536775,
+          "candidate_brier": 0.16522172129068124,
+          "delta": -0.0002636457539062618,
+          "relative_gain": -0.0015982591518988176,
+          "delta_ci95_blocks": [
+            -0.0006534985282981507,
+            7.952256913078805e-05
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 480,
+          "lakes": 110,
+          "blocks": 29,
+          "events": 126,
+          "reference_brier": 0.15290135973396027,
+          "candidate_brier": 0.16615288523992375,
+          "delta": -0.013251525505963428,
+          "relative_gain": -0.08666715279066439,
+          "delta_ci95_blocks": [
+            -0.021236471774016583,
+            -0.005146191471450707
+          ]
+        }
+      },
+      "geographic_two_days_2022": {
+        "olci": {
+          "weeks": 368,
+          "lakes": 103,
+          "inputs": 148,
+          "first": "2022-01-02",
+          "last": "2022-11-06",
+          "events": 100,
+          "single_day_targets": 0,
+          "mean_p": 0.29402496272283724,
+          "observed": 0.2717391304347826,
+          "bias": 0.022285832288054606,
+          "brier": 0.1640757878468214,
+          "roc_auc": 0.7546641791044775,
+          "average_precision": 0.5481582428401595,
+          "bins": [
+            {
+              "lower": 0.0,
+              "n": 81,
+              "mean_p": 0.04943691580967467,
+              "observed": 0.1111111111111111
+            },
+            {
+              "lower": 0.1,
+              "n": 78,
+              "mean_p": 0.14797901308804232,
+              "observed": 0.11538461538461539
+            },
+            {
+              "lower": 0.2,
+              "n": 57,
+              "mean_p": 0.25124045171533016,
+              "observed": 0.21052631578947367
+            },
+            {
+              "lower": 0.3,
+              "n": 49,
+              "mean_p": 0.3528423832333402,
+              "observed": 0.32653061224489793
+            },
+            {
+              "lower": 0.4,
+              "n": 35,
+              "mean_p": 0.44955847004073995,
+              "observed": 0.2857142857142857
+            },
+            {
+              "lower": 0.5,
+              "n": 20,
+              "mean_p": 0.5377091988541925,
+              "observed": 0.6
+            },
+            {
+              "lower": 0.6,
+              "n": 15,
+              "mean_p": 0.6451396458267966,
+              "observed": 0.5333333333333333
+            },
+            {
+              "lower": 0.7,
+              "n": 31,
+              "mean_p": 0.749576495509295,
+              "observed": 0.7741935483870968
+            },
+            {
+              "lower": 0.8,
+              "n": 2,
+              "mean_p": 0.8208770388229094,
+              "observed": 0.0
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 70,
+              "false_positive": 82,
+              "missed": 30,
+              "precision": 0.4605263157894737,
+              "recall": 0.7
+            },
+            "0.5": {
+              "true_positive": 44,
+              "false_positive": 24,
+              "missed": 56,
+              "precision": 0.6470588235294118,
+              "recall": 0.44
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 368,
+          "lakes": 103,
+          "blocks": 28,
+          "events": 100,
+          "reference_brier": 0.16999246787447014,
+          "candidate_brier": 0.1640757878468214,
+          "delta": 0.005916680027648731,
+          "relative_gain": 0.034805542278601886,
+          "delta_ci95_blocks": [
+            -0.0013056459885251253,
+            0.013670918494580877
+          ]
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.13226075285880684,
+            "delta": 0.031815034988014565,
+            "relative_gain": 0.19390450843189966,
+            "delta_ci95_blocks": [
+              0.009905945426590033,
+              0.05846158608747329
+            ]
+          },
+          "weather": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.16747422762619135,
+            "delta": -0.003398439779369974,
+            "relative_gain": -0.020712622038680628,
+            "delta_ci95_blocks": [
+              -0.00755824265103458,
+              0.0005127309480370143
+            ]
+          },
+          "solar": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.1642801164707453,
+            "delta": -0.00020432862392392125,
+            "relative_gain": -0.0012453307499256105,
+            "delta_ci95_blocks": [
+              -0.00042978235093615907,
+              8.460963404973877e-06
+            ]
+          },
+          "weather_solar": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.16780067546475477,
+            "delta": -0.0037248876179333842,
+            "relative_gain": -0.022702238196234514,
+            "delta_ci95_blocks": [
+              -0.008041764092997412,
+              0.000327359798549658
+            ]
+          },
+          "cci_temperature": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.18122065037834031,
+            "delta": -0.01714486253151891,
+            "relative_gain": -0.10449355603597721,
+            "delta_ci95_blocks": [
+              -0.027155631194536307,
+              -0.00728761145740554
+            ]
+          },
+          "cci_chlorophyll": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.1539267672447365,
+            "delta": 0.0101490206020849,
+            "relative_gain": 0.06185568715086631,
+            "delta_ci95_blocks": [
+              0.0050631564102652064,
+              0.015639447885213
+            ]
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 368,
+            "lakes": 103,
+            "blocks": 28,
+            "events": 100,
+            "reference_brier": 0.1640757878468214,
+            "candidate_brier": 0.16997538590541525,
+            "delta": -0.005899598058593839,
+            "relative_gain": -0.03595654261981429,
+            "delta_ci95_blocks": [
+              -0.017570901106576844,
+              0.004752986232828323
+            ]
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 368,
+          "lakes": 103,
+          "blocks": 28,
+          "events": 100,
+          "reference_brier": 0.16747422762619135,
+          "candidate_brier": 0.16780067546475477,
+          "delta": -0.00032644783856341,
+          "relative_gain": -0.0019492422397795472,
+          "delta_ci95_blocks": [
+            -0.0008613593921571372,
+            0.0001913044041294602
+          ]
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 368,
+          "lakes": 103,
+          "blocks": 28,
+          "events": 100,
+          "reference_brier": 0.1539267672447365,
+          "candidate_brier": 0.16997538590541525,
+          "delta": -0.016048618660678738,
+          "relative_gain": -0.10426138967215604,
+          "delta_ci95_blocks": [
+            -0.0259078040131392,
+            -0.006086603147846493
+          ]
+        }
+      },
+      "kinneret_2022": {
+        "olci": {
+          "weeks": 10,
+          "lakes": 1,
+          "inputs": 3,
+          "first": "2022-01-02",
+          "last": "2022-07-17",
+          "events": 1,
+          "single_day_targets": 1,
+          "mean_p": 0.5429054853332244,
+          "observed": 0.1,
+          "bias": 0.4429054853332244,
+          "brier": 0.33183792758861314,
+          "roc_auc": 0.5555555555555556,
+          "average_precision": 0.2,
+          "bins": [
+            {
+              "lower": 0.1,
+              "n": 2,
+              "mean_p": 0.1452279895242673,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.2,
+              "n": 2,
+              "mean_p": 0.23161753083222952,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.6,
+              "n": 1,
+              "mean_p": 0.6590185318349511,
+              "observed": 0.0
+            },
+            {
+              "lower": 0.7,
+              "n": 2,
+              "mean_p": 0.767674981127455,
+              "observed": 0.5
+            },
+            {
+              "lower": 0.8,
+              "n": 3,
+              "mean_p": 0.8269984395097961,
+              "observed": 0.0
+            }
+          ],
+          "illustrative_thresholds": {
+            "0.3": {
+              "true_positive": 1,
+              "false_positive": 5,
+              "missed": 0,
+              "precision": 0.16666666666666666,
+              "recall": 1.0
+            },
+            "0.5": {
+              "true_positive": 1,
+              "false_positive": 5,
+              "missed": 0,
+              "precision": 0.16666666666666666,
+              "recall": 1.0
+            }
+          }
+        },
+        "olci_vs_season": {
+          "weeks": 10,
+          "lakes": 1,
+          "blocks": 1,
+          "events": 1,
+          "reference_brier": 0.275976173058358,
+          "candidate_brier": 0.33183792758861314,
+          "delta": -0.05586175453025518,
+          "relative_gain": -0.2024151357387025,
+          "delta_ci95_blocks": null
+        },
+        "vs_olci": {
+          "history_60d": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.3016882159765787,
+            "delta": 0.030149711612034457,
+            "relative_gain": 0.09085673789950777,
+            "delta_ci95_blocks": null
+          },
+          "weather": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.3276019766532746,
+            "delta": 0.004235950935338472,
+            "relative_gain": 0.012765119906938183,
+            "delta_ci95_blocks": null
+          },
+          "solar": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.33179780510398366,
+            "delta": 4.012248462944845e-05,
+            "relative_gain": 0.0001209098818842902,
+            "delta_ci95_blocks": null
+          },
+          "weather_solar": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.3281566121891191,
+            "delta": 0.003681315399494022,
+            "relative_gain": 0.011093715013968608,
+            "delta_ci95_blocks": null
+          },
+          "cci_temperature": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.3232754658607493,
+            "delta": 0.008562461727863808,
+            "relative_gain": 0.02580314369151593,
+            "delta_ci95_blocks": null
+          },
+          "cci_chlorophyll": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.31813630851228025,
+            "delta": 0.01370161907633291,
+            "relative_gain": 0.04129009355832014,
+            "delta_ci95_blocks": null
+          },
+          "cci_chlorophyll_temperature": {
+            "weeks": 10,
+            "lakes": 1,
+            "blocks": 1,
+            "events": 1,
+            "reference_brier": 0.33183792758861314,
+            "candidate_brier": 0.3059136104919581,
+            "delta": 0.025924317096655065,
+            "relative_gain": 0.0781234299678788,
+            "delta_ci95_blocks": null
+          }
+        },
+        "weather_solar_vs_weather": {
+          "weeks": 10,
+          "lakes": 1,
+          "blocks": 1,
+          "events": 1,
+          "reference_brier": 0.3276019766532746,
+          "candidate_brier": 0.3281566121891191,
+          "delta": -0.0005546355358444502,
+          "relative_gain": -0.0016930164509707524,
+          "delta_ci95_blocks": null
+        },
+        "cci_chlorophyll_temperature_vs_cci_chlorophyll": {
+          "weeks": 10,
+          "lakes": 1,
+          "blocks": 1,
+          "events": 1,
+          "reference_brier": 0.31813630851228025,
+          "candidate_brier": 0.3059136104919581,
+          "delta": 0.012222698020322156,
+          "relative_gain": 0.03841968896125025,
+          "delta_ci95_blocks": null
+        }
+      }
+    }
+  }
+}

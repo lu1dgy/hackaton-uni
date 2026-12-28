@@ -1,0 +1,129 @@
+AlgaDoc    /    Evidence for the BGU pitch    /    28 December 2026
+
+01–02    WHAT HAPPENED TO THE FILTERS?
+
+At Fujairah 1 in the UAE, the interval between backwashes of granular media filters fell from 24 hours to 2 hours during the 2008 bloom. This is a documented example at one desalination plant. AlgaDoc did not take part.
+IOC-UNESCO, Harmful Algal Blooms and Desalination (2017), ch. 9, section 9.6, printed p. 280, PDF p. 278.
+https://www.vliz.be/imisdocs/publications/310449.pdf#page=278
+
+The photograph illustrates another plant, at El Prat near Barcelona, Spain. James Grellier, Reverse osmosis desalination plant, 29 July 2010. AlgaDoc cropped, resized and re-encoded the photo for this presentation. The photograph and adapted crop retain the Creative Commons Attribution-ShareAlike 3.0 Unported licence.
+https://commons.wikimedia.org/wiki/File:Reverse_osmosis_desalination_plant.JPG
+https://creativecommons.org/licenses/by-sa/3.0/
+
+03    WHAT THE TWO COSTS MEASURE
+
+Global damage from harmful blooms in marine and fresh waters
+Bernard, Kudela and Velo-Suarez (2014) estimated about US$10 billion per year across sectors, as reported in Frontiers in Marine Science (2019). The total comes from the 2019 review. The repository holds the earlier chapter abstract.
+https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2019.00399/full
+https://researchspace.csir.co.za/items/62c23235-a17d-493c-b82f-e3588af4f39b
+
+We assumed the year of publication as the price base. Using annual average US CPI-U, all items, US$10 billion × 321.943 / 236.736 ≈ US$13.6 billion per year in 2025 dollars. The slide rounds this to about US$14 billion. The calculation adjusts for inflation alone. It leaves changes in bloom frequency, exposure and actual losses since 2014 unmeasured.
+US Bureau of Labor Statistics, 2014, 2016, 2018 and 2025 indices.
+https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm
+
+UK drinking water treatment
+UK Centre for Ecology & Hydrology, Climate-driven threshold effects in the natural environment, table 5, p. 38. For the 2001–2010 baseline, the estimated cost of removing algae was £28.8 million per year across the UK. This is a scaled estimate for a single treatment cost. We retain the published basis in pounds.
+https://www.ukclimaterisk.org/wp-content/uploads/2021/05/Climate-driven-threshold-effects-in-the-natural-environment-UKCEH.pdf#page=38
+
+Additional figures for questions
+These studies cover different populations, time periods and economic outcomes. Estimates can overlap. Do not add them. To estimate a plant's potential savings we would need its own treatment costs and evidence that acting on the forecast changed operations.
+
+• Coastal capture fisheries worldwide. The World Bank (2025) estimated US$12.21–18.59 billion in losses over 2003–2015. Dividing by 13 gives a simple average of US$0.94–1.43 billion per year on the report's original price basis.
+https://documents1.worldbank.org/curated/en/099082225151536569/pdf/P504960-c063fa7b-3aa9-4547-855f-db281dd156b3.pdf#page=122
+
+• Chilean salmon farms. The 2016 bloom killed farmed salmon. Assuming the event year as the price base, US$800 million × 321.943 / 240.007 ≈ US$1.07 billion for this event in 2025 dollars.
+https://pubmed.ncbi.nlm.nih.gov/33421787/
+
+• Florida tourism. The estimated revenue loss associated with the 2018 red tide was US$2.7 billion in 2018 dollars. US$2.7 billion × 321.943 / 251.107 ≈ US$3.46 billion for the event in 2025 dollars.
+https://www.sciencedirect.com/science/article/pii/S0301479723025999
+
+• Canadian Lake Erie basin. A 30-year scenario without further action included market losses and lost recreational value. The estimate of C$272 million per year in 2015 prices becomes about US$252 million per year in 2025 prices. We used Canadian all-items CPI and the Bank of Canada annual average rate, C$272 million × 164.2 / 126.6 ÷ 1.3978 Canadian dollars per US dollar.
+https://pubmed.ncbi.nlm.nih.gov/31349881/
+https://www.sciencedirect.com/science/article/abs/pii/S1568988319300915
+https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501
+https://www.bankofcanada.ca/valet/observations/FXAUSDCAD/json?start_date=2025-01-01&end_date=2025-12-31
+
+04–05    WHERE CAN WE FORECAST?
+
+AlgaDoc atlas snapshot, 28 December 2026. Of 8,895 lakes and reservoirs, 1,425 have at least one weekly chlorophyll estimate, including 663 based on season alone. The other 7,470 lack sufficient data. The online snapshot can change.
+https://algadoc.vercel.app/assets/AlgaDoc-outlook.json
+AlgaDoc-89-taxa.csv lists the full reference with names, size, identification limits and sources. In a separate layer, 6,676 dated records document 20 of these taxa across 379 water bodies. A reference entry alone cannot establish local presence.
+
+At Lake Kinneret, atlas record 1414, the 24 December Sentinel-3 observation informed the 28 December 2026 outlook. It gave a 29% chance for 11–17 January and 45% for 27 January–2 February 2027 that weekly median chlorophyll-a would exceed 9.62 mg/m³. This satellite signal cannot identify the species. The biomass replay on slide 6 uses different historical data.
+https://algadoc.vercel.app/#outlook/1414/enso
+
+Super El Niño is a scenario in the BGU challenge. Rain can carry nutrients into the water. Local evidence determines the relevance at each site. Adding NOAA's Relative Oceanic Niño Index to a seasonal baseline increased probability error in all four AlgaDoc satellite tests, at 14 and 30 days in both Lakes_cci (2021–22) and GLCD250-MOD (2021–24).
+https://directrains.com/hackathon/en/el-nino
+https://www.epa.gov/habs/what-causes-habs
+https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/
+
+06–08    HOW THE TEAM CHECKED THE FORECAST
+
+In AlgaDoc-Demo/AlgaDoc-bloom.html, select 14 days. Check the issue date, inspect the probability on the left and read the conditional shares in the middle. Select Reveal sample to see the first measurement in the target week. Open All measured taxa and shares to see the full breakdown. Only the leading shares appear in the compact view.
+
+Lake Kinneret, Station A, Israel. Issue 26 March 2012, window 9–15 April. The 11 March reading already exceeded 5,043.1 µg/L. AlgaDoc estimated a 97% chance of high biomass against 39% from season alone. Conditional on high biomass, it estimated a 93% share for Peridinium gatunense. The 15 April sample measured 96%. The denominator includes nine named taxa plus the rest of the biomass across 102 categories. At a 14-day lead, four of five test weeks in the 80–100% probability band were high. See AlgaDoc-Kinneret.json.
+
+AlgaDoc aggregated and aligned GEISHA observations by sample date. Depth and cell volume methods vary over the record. Forest Ecosystem Monitoring Cooperative, CC BY 4.0.
+Zohary et al., phytoplankton    https://www.uvm.edu/femc/data/archive/project/geisha-stormblitzfr/dataset/kinneret-phytoplankton-data
+Imberger and Marti, temperature    https://www.uvm.edu/femc/data/archive/project/geisha-stormblitzfr/dataset/kinneret-raw-sonde-data
+Beei-Shlevin et al., chemistry including dissolved organic carbon    https://www.uvm.edu/femc/data/archive/project/geisha-stormblitzfr/dataset/kinneret-raw-nutrient-data
+Ziv et al., weather    https://www.uvm.edu/femc/data/archive/project/geisha-stormblitzfr/dataset/kinneret-daily-weather-data
+https://creativecommons.org/licenses/by/4.0/
+
+Sainte-Flavie, Québec. Issue 6 August 2012, window 20–26 August. The 30 July count already exceeded 880,000 cells/L. AlgaDoc gave a 75% chance of a high count against 32% from season alone. It expected Pseudo-nitzschia seriata to lead if high. On 23 August, Pseudo-nitzschia pungens made up 86.61% of the five-species count. The lead category matched in 19 of 50 high samples. See AlgaDoc-Sainte-Flavie.json. The surface sample leaves conditions at intake depth unknown.
+For a rise from below the threshold, use the same station on 10 July 2006. The last reading was 60,000 cells/L. The estimate was 55% against 29% from season alone. On 25 July the sample reached 2,160,000 cells/L. The model missed the leading species.
+
+Fisheries and Oceans Canada, HAMP. Contains information under the Open Government Licence – Canada. AlgaDoc used complete surface counts of Alexandrium ostenfeldii, Dinophysis acuminata, Dinophysis acuta, Pseudo-nitzschia seriata and Pseudo-nitzschia pungens at 11 stations.
+https://open.canada.ca/data/en/dataset/ccbffcfc-d81d-438a-ab1c-08df0e7525d8
+https://open.canada.ca/en/open-government-licence-canada
+
+09    HOW TO READ THE STATION TESTS
+
+The 18 historical station series cover 16 coastal sites, one lake and one river. Each model uses earlier data to fit a regularized logistic regression with season, the latest reading, sample age and local variables with sufficient history. Each weekly issue assumes a two-day reporting delay and a maximum sample age of 21 days. Reporting time and later revisions are partly unknown. Neighbouring weeks can share an input.
+
+The lead is 7, 14 or 30 days to the start of a seven-day window. The event occurs when the first available reading in that window exceeds the local threshold. The default threshold is the training 80th percentile. Missing target samples receive no score. These targets measure elevated readings. They cannot establish toxicity, filter blockage or the exact onset of a bloom.
+
+Where composition data support it, the model averages the shares from the 12 most similar high training examples. Only the lake and Québec have this test. Florida tracks one species. Freeport tracks chlorophyll fluorescence. The 89-taxon reference covers a broader set of organisms.
+
+AlgaDoc-Station-tests.csv has 54 standard tests. At each lead count the stations where Brier is below Seasonal Brier. The Brier score averages squared differences between estimated probability and the observed outcome, coded 0 or 1. Lower is better. A station win measures the relative quality of its probabilities.
+
+Lead       Scored weeks     High results     Stations beating season
+7 days          2,311              335               14 of 18
+14 days         2,242              319               14 of 18
+30 days         2,088              277                9 of 18
+
+At 14 days 2,617 further windows lacked matched data. In 1,898 scored cases the previous reading was at or below the threshold. Of those, 190 later readings were high. For this subset the model beat season alone at 12 of 18 sites. At Kinneret the leading category matched in 21 of 27 high samples including the remainder, and in 13 of 15 where a named taxon led.
+
+Five Florida stations. The daily maximum of Karenia brevis at 0.5 m must exceed 100,000 cells/L. Targeted bloom sampling and routine sampling are both present. The standard series lacked enough current history to fit that predictor.
+https://myfwc.com/research/redtide/monitoring/database/
+https://myfwc.com/research/redtide/statewide/
+ERA5 and marine fields via Open-Meteo, CC BY 4.0
+https://open-meteo.com/en/docs/historical-weather-api
+https://open-meteo.com/en/docs/marine-weather-api
+
+Separate Florida experiment. HYCOM + NCODA GOFS 3.1, experiment 93.0, Friday 12 UTC fields from 2018–2024, assumed available by Monday. On matched weeks at 14 days, currents improved on surface temperature at two of four sites. Local data alone gave lower error than the combined model at all four. Mullet Key had too few high cases to train. Keep these runs separate from the standard tests in AlgaDoc-Ocean-and-station-scores.csv and AlgaDoc-weeks.csv.
+https://www.hycom.org/dataserver/gofs-3pt1/analysis
+
+Sacramento River at Freeport. USGS 11447650. AlgaDoc used daily medians, including provisional records, with flow, temperature, dissolved organic matter fluorescence and other available measurements. The target is chlorophyll fluorescence above the equivalent of 2.2 µg/L.
+https://waterdata.usgs.gov/monitoring-location/USGS-11447650/all-graphs
+
+10    WHAT A PLANT COULD TEST
+
+AlgaDoc-pilot.md describes a proposed pilot comparing confirmation times, false alarms, missed events and sampling costs with routine practice. The team needs a partner and matched intake, pressure and backwash records to measure operational effects. The operator keeps control. No savings or guaranteed warning time have been demonstrated.
+Slide 10 QR code, online intake worksheet    https://algadoc.vercel.app/#outlook/intake
+Water challenge 2.1    https://directrains.com/hackathon/en/challenge
+Schedule    https://directrains.com/hackathon/en/schedule
+AI disclosure and scoring    https://directrains.com/media/hackathon/opening/opening-ceremony.pdf#page=26
+
+VISUAL CREDITS
+
+AlgaDoc Field Atlas. The team rendered the globe, captured the product screens and assembled the silent video from two historical replays. The plant photograph and crop licence are credited above.
+Earth imagery by NASA Earth Observatory, Reto Stöckli and Robert Simmon.
+https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+Gulf of Finland image by NASA Earth Observatory, Joshua Stevens and Lauren Dauphin, using USGS Landsat data. Cropped for slide 10.
+https://science.nasa.gov/earth/earth-observatory/summer-blooms-in-the-baltic-and-barents-92462/
+AlgaDoc adapted lake names and boundaries from HydroLAKES v1.0, Messager et al. (2016), CC BY 4.0.
+https://www.hydrosheds.org/products/hydrolakes
+https://creativecommons.org/licenses/by/4.0/
+Newsreader, DM Sans and IBM Plex Mono use the SIL Open Font License. See AlgaDoc-Design/AlgaDoc-Fonts for desktop copies and licences.
