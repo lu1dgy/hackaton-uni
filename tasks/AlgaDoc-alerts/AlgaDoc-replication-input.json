@@ -1,0 +1,556 @@
+{
+ "cutoff": "2026-12-28T00:00:00Z",
+ "excluded": {
+  "16da64c275d7496d843415b3fa60ad5b": [
+   "USGS-375713121174401",
+   "less than two calendar years in interval"
+  ],
+  "23626a486d284883b4c4f79c86c971aa": [
+   "USGS-390029122410601",
+   "original study"
+  ],
+  "25171b0a54384f65b3b15dca2fcb1476": [
+   "USGS-415941111175401",
+   "less than two calendar years in interval"
+  ],
+  "2aa5b35b063042bab67f54988bb0e1ba": [
+   "USGS-390029122410601",
+   "original study"
+  ],
+  "4154f173126c431797f71e907cea0d7a": [
+   "USGS-390058122395501",
+   "less than two calendar years in interval"
+  ],
+  "44ada2dd7ae34029aa1d6742fbaa3f24": [
+   "USGS-401330074001201",
+   "less than two calendar years in interval"
+  ],
+  "4c4391d7b75b475d91bd22bd56f06b79": [
+   "USGS-401345074010601",
+   "less than two calendar years in interval"
+  ],
+  "502499472c2840428abf2cb1c87e2a2b": [
+   "USGS-400853105563701",
+   "original study"
+  ],
+  "5579ed4335374167a916812ad1b0e3bb": [
+   "USGS-072632996",
+   "original study"
+  ],
+  "5d0b3d5690594500942186f59a935394": [
+   "USGS-401336074002901",
+   "less than two calendar years in interval"
+  ],
+  "68295a2877ed44a4a6b20573794c4963": [
+   "USGS-431314077315901",
+   "less than two calendar years in interval"
+  ],
+  "6d05995a8f5346f39d3605080f59248d": [
+   "USGS-375713121174401",
+   "less than two calendar years in interval"
+  ],
+  "74bccf064c91415ca8381269792dbe20": [
+   "USGS-401350073595201",
+   "less than two calendar years in interval"
+  ],
+  "758420da582342859ece6753bdf42821": [
+   "USGS-401352074002701",
+   "less than two calendar years in interval"
+  ],
+  "8685c9cb66794ed593576e014aba383e": [
+   "USGS-381241121542601",
+   "less than two calendar years in interval"
+  ],
+  "8ae8e54aaee34aec87cd6c6db913c6ed": [
+   "USGS-431533076582101",
+   "less than two calendar years in interval"
+  ],
+  "986f0db3962e4f41bbe022615e4c1ad9": [
+   "USGS-375713121174401",
+   "less than two calendar years in interval"
+  ],
+  "9cef0d6e43424da6ba1a1f39f84650ee": [
+   "USGS-415955111212401",
+   "less than two calendar years in interval"
+  ],
+  "b489280a038d4d62b1588b9a4534ba2f": [
+   "USGS-375722121173601",
+   "less than two calendar years in interval"
+  ],
+  "d65fd4480f144004bf5712a5699d8e52": [
+   "USGS-375713121174401",
+   "less than two calendar years in interval"
+  ],
+  "d7f49f130b3c45f084e6b9fbb2db7afc": [
+   "USGS-480349088433501",
+   "less than two calendar years in interval"
+  ],
+  "dfd06649e22d4a7288b6c06519ffdf47": [
+   "USGS-401349074000601",
+   "less than two calendar years in interval"
+  ],
+  "e6c5153cad174c91aadc2f1b5f712a2d": [
+   "USGS-375722121173601",
+   "less than two calendar years in interval"
+  ],
+  "f932f71d95b9462a8b03b7816fc6f09c": [
+   "USGS-403859074555201",
+   "original study"
+  ],
+  "fe090067edc9467b9c23ea1204e7fa53": [
+   "USGS-04236000",
+   "original study"
+  ]
+ },
+ "parameter": "32315",
+ "series": {
+  "0c4eed2bef5a4a51950e328c34f856be": {
+   "name": "BETHANY LAKE NEAR BETHANY, OR",
+   "placement": null,
+   "station": "USGS-142063398",
+   "timezone": "America/Los_Angeles",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-142063398/"
+  },
+  "1029e484d08e48d2a75567ab8b030bc9": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 08",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "1559b11551a44861ace24c52d1f9e0f9": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 10",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "16df0ec938e1440ebc6c8f643f2582a7": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 06",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "17a488e670114f15b7e00658b8f519ae": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 01",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "4dada1a08bcc4957abf1a7a7b395cbab": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 03",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "753761492e66400e867123058d186474": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 07",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "8a0774ed57b0441aa30475b47a24a46c": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 09",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "afed9a0322a64ae28dafa3d2ce851512": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 02",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "b125c582c1304caca983ce14c7f8cacb": {
+   "name": "DETROIT LAKE AT LOG BOOM BEHIND DETROIT DAM, OR",
+   "placement": null,
+   "station": "USGS-444306122144600",
+   "timezone": "America/Los_Angeles",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-444306122144600/"
+  },
+  "bcd20a819aa742dba709d468a8e730ef": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": null,
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "c1b3e00dc3d741bd9c100489f6c317e4": {
+   "name": "LOWER GRANITE LK FOREBAY AT LOWER GRANITE DAM, WA",
+   "placement": null,
+   "station": "USGS-13343590",
+   "timezone": "America/Los_Angeles",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-13343590/"
+  },
+  "f61e47f562fc45ec9d8b32ee64c96acc": {
+   "name": "DETROIT LAKE AT LOG BOOM BEHIND DETROIT DAM, OR",
+   "placement": "Variable Depth Profile Data",
+   "station": "USGS-444306122144600",
+   "timezone": "America/Los_Angeles",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-444306122144600/"
+  },
+  "f759f4f547ba4a7e9c1de4a0cc5ee1c5": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 04",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  },
+  "fd97cab0edda4d0dbd04a12051b3d71e": {
+   "name": "Alum Fork Saline River at Winona Dam at Reform, AR",
+   "placement": "STEP 05",
+   "station": "USGS-07362591",
+   "timezone": "America/Chicago",
+   "url": "https://waterdata.usgs.gov/monitoring-location/USGS-07362591/"
+  }
+ },
+ "sha256": "490c0f0ff0372a81d12441aee4313e0ce84960cb8752b320d0ac8948109338e1",
+ "sources": {
+  "catalogue-32315.json": {
+   "sha256": "c811ed040cc8f0b77b53907bd5ee43a04f80ee2b48cd9ec0187af29edc809b57",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?parameter_code=32315&statistic_id=00011&limit=5000&f=json"
+  },
+  "fchl-0c4eed2bef5a4a51950e328c34f856be-2024.json.gz": {
+   "screen": {
+    "not_approved": 11117
+   },
+   "sha256": "4b377e0042e76aa40e9495de4ffcf493ebd1bdc0dcb6180b0a1d4ac98e13014b",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=0c4eed2bef5a4a51950e328c34f856be&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-0c4eed2bef5a4a51950e328c34f856be-2025.json.gz": {
+   "screen": {
+    "not_approved": 22709
+   },
+   "sha256": "f008e4444113000694715345c45d7e1d719b48c3657668c6aa0a5e9f809dc862",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=0c4eed2bef5a4a51950e328c34f856be&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-0c4eed2bef5a4a51950e328c34f856be-2026.json.gz": {
+   "screen": {
+    "not_approved": 13170
+   },
+   "sha256": "1aea10dd31f3208699da9b5fb5854d65a44faff95bf8e62b4ecfc2321c80b182",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=0c4eed2bef5a4a51950e328c34f856be&datetime=2026-01-01T00:00:00Z/2026-12-27T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-1029e484d08e48d2a75567ab8b030bc9-2023.json.gz": {
+   "screen": {
+    "off_hour": 722,
+    "qualifier": 160
+   },
+   "sha256": "bd9be835cc462c10a50bbedc60e2b68986dcd9dbfc9c691a118a8e075e8ddd4d",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=1029e484d08e48d2a75567ab8b030bc9&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-1029e484d08e48d2a75567ab8b030bc9-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "54f5850b94b5506e8721ac143743621cd1c38b05ad69d3fb7c4e220f87a53800",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=1029e484d08e48d2a75567ab8b030bc9&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-1029e484d08e48d2a75567ab8b030bc9-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "e4cb9925b2d7557ed509d103faab3d514258a0a0619dcbf97d575bd2d5ec27e8",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=1029e484d08e48d2a75567ab8b030bc9&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-1559b11551a44861ace24c52d1f9e0f9-2023.json.gz": {
+   "screen": {
+    "invalid_or_negative": 1,
+    "off_hour": 662,
+    "qualifier": 160
+   },
+   "sha256": "a4147ecb9af5e8c5f6bd50fa5bd9686418d840f0408e1fd4013ecbdc50049eaf",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=1559b11551a44861ace24c52d1f9e0f9&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-1559b11551a44861ace24c52d1f9e0f9-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "bec5e655c7bff3de0067356be3a271c613ab9e9579980074e81e33cc1a84c7b1",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=1559b11551a44861ace24c52d1f9e0f9&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-1559b11551a44861ace24c52d1f9e0f9-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "72e4ac6a3fe21abb58c6f9f0ec45c72d42ece772fda45e5343793eedae660fc8",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=1559b11551a44861ace24c52d1f9e0f9&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-16df0ec938e1440ebc6c8f643f2582a7-2023.json.gz": {
+   "screen": {
+    "invalid_or_negative": 3,
+    "off_hour": 613,
+    "qualifier": 161
+   },
+   "sha256": "435c98928e0010ad64f6ae5fe561b0edcbb1e4322bb5ca2460d1ac90c2d451d4",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=16df0ec938e1440ebc6c8f643f2582a7&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-16df0ec938e1440ebc6c8f643f2582a7-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "d28cfd7bdf27aba5096e15b3f0e9ad34884b51afe0e7aa8720df160d935aaf1d",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=16df0ec938e1440ebc6c8f643f2582a7&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-16df0ec938e1440ebc6c8f643f2582a7-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "aae30487cc5f77c554d17fbd53e8671705559616a8a18d8ce6a683364daf07d9",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=16df0ec938e1440ebc6c8f643f2582a7&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-17a488e670114f15b7e00658b8f519ae-2023.json.gz": {
+   "screen": {
+    "off_hour": 745,
+    "qualifier": 160
+   },
+   "sha256": "f24f915f0128afcf3c623d375d40516af58f59fce364b4a2d4fdbf2ab60e0afa",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=17a488e670114f15b7e00658b8f519ae&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-17a488e670114f15b7e00658b8f519ae-2024.json.gz": {
+   "screen": {
+    "off_hour": 1107
+   },
+   "sha256": "fad466808876f00899a05196cc51c063dd0b025f27d2d30f6b427696f2d14d1b",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=17a488e670114f15b7e00658b8f519ae&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-17a488e670114f15b7e00658b8f519ae-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "7346e70181587186ac24f744770e8a0b5f03965811687236ffe7ad9193822ef5",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=17a488e670114f15b7e00658b8f519ae&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-4dada1a08bcc4957abf1a7a7b395cbab-2023.json.gz": {
+   "screen": {
+    "off_hour": 748,
+    "qualifier": 160
+   },
+   "sha256": "a66f72b5bb6142a7a13e7adafdb1fa4165fbde7a812b0d2e5f19d88aa2768f44",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=4dada1a08bcc4957abf1a7a7b395cbab&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-4dada1a08bcc4957abf1a7a7b395cbab-2024.json.gz": {
+   "screen": {
+    "off_hour": 1108
+   },
+   "sha256": "541933cb031cbbecfe03e6d66ad4c1a623af68a5ee5eba6a4e85da18d487b749",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=4dada1a08bcc4957abf1a7a7b395cbab&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-4dada1a08bcc4957abf1a7a7b395cbab-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "fc81869134b15654a63389fecd3e674faeed27c2124a1fca622ade30e75e451c",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=4dada1a08bcc4957abf1a7a7b395cbab&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-753761492e66400e867123058d186474-2023.json.gz": {
+   "screen": {
+    "off_hour": 675,
+    "qualifier": 160
+   },
+   "sha256": "f3a3f7b1a562dad75f43f0388d1b70f68f550f107d9a7641445a5b931eb74a36",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=753761492e66400e867123058d186474&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-753761492e66400e867123058d186474-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "f3d4ec4489b61d61b598f6b18e68fbf0d6d5e308df3a502a4e88b5e9c23b2c45",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=753761492e66400e867123058d186474&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-753761492e66400e867123058d186474-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "ac942edb7d1c2fc25bb9137ffe36b0dfe5bcb3c550f4ffa66e67c97f24e3ac04",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=753761492e66400e867123058d186474&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-8a0774ed57b0441aa30475b47a24a46c-2023.json.gz": {
+   "screen": {
+    "off_hour": 705,
+    "qualifier": 160
+   },
+   "sha256": "f3f0a08c54d8f5e0c4ddee8d9804d1762cd322c8dff3646901379b455a32fdbc",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=8a0774ed57b0441aa30475b47a24a46c&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-8a0774ed57b0441aa30475b47a24a46c-2024.json.gz": {
+   "screen": {
+    "off_hour": 1107
+   },
+   "sha256": "200106d31833769d4cec41129ecb4a0ad762f2cce219ab7ca625dbef033ee149",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=8a0774ed57b0441aa30475b47a24a46c&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-8a0774ed57b0441aa30475b47a24a46c-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "3670a5a3f67b39b6a4fdac71db9f7904fe1b08a2b14fc125f4a648e6ea552e25",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=8a0774ed57b0441aa30475b47a24a46c&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-afed9a0322a64ae28dafa3d2ce851512-2023.json.gz": {
+   "screen": {
+    "off_hour": 749,
+    "qualifier": 160
+   },
+   "sha256": "15ade23fdeb5c8aae8c014e08bd494274f34509ba0d3961c249005c9ea02a544",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=afed9a0322a64ae28dafa3d2ce851512&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-afed9a0322a64ae28dafa3d2ce851512-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "c78eb61369ac11edbd03d60855c088aa2449f6cbb10c7440bbc06d97a390f4ee",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=afed9a0322a64ae28dafa3d2ce851512&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-afed9a0322a64ae28dafa3d2ce851512-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "2d9808660e5715aec3f22feebede1cc533be969c5b338dcfe9e7be98d08cd67d",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=afed9a0322a64ae28dafa3d2ce851512&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-b125c582c1304caca983ce14c7f8cacb-2024.json.gz": {
+   "screen": {
+    "not_approved": 4409
+   },
+   "sha256": "e7a4b7d49741197c45e3e333c08127c54fef371328039dde6eaeb2bb38e1a49f",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=b125c582c1304caca983ce14c7f8cacb&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-b125c582c1304caca983ce14c7f8cacb-2025.json.gz": {
+   "screen": {
+    "not_approved": 4418
+   },
+   "sha256": "d10c1764ca691bee7ca4104c1faa87118a9d6096b3d5214ae9020226bdb79124",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=b125c582c1304caca983ce14c7f8cacb&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-b125c582c1304caca983ce14c7f8cacb-2026.json.gz": {
+   "screen": {
+    "not_approved": 4811
+   },
+   "sha256": "effb40dbb3aada7206b9e6cdfc2c36a045e21e1e04537d2b9c28d5e536535ee1",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=b125c582c1304caca983ce14c7f8cacb&datetime=2026-01-01T00:00:00Z/2026-12-27T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-bcd20a819aa742dba709d468a8e730ef-2025.json.gz": {
+   "screen": {
+    "kept": 6717
+   },
+   "sha256": "2f84c4b05dee46f7c43f85f0d73222a30664706b58b243c8ba4c2b0be9a55185",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=bcd20a819aa742dba709d468a8e730ef&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-bcd20a819aa742dba709d468a8e730ef-2026.json.gz": {
+   "screen": {
+    "kept": 6232,
+    "not_approved": 3642,
+    "off_hour": 5905
+   },
+   "sha256": "568f95a9df7d4fc75200c38b44020cbb0843431443b0c21175594599de55174c",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=bcd20a819aa742dba709d468a8e730ef&datetime=2026-01-01T00:00:00Z/2026-12-27T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-c1b3e00dc3d741bd9c100489f6c317e4-2025.json.gz": {
+   "screen": {
+    "kept": 2525,
+    "off_hour": 7565
+   },
+   "sha256": "4157253a12612b7f77f6f8d3254c37fd60d90403860d3b312b7d8f719e01a150",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c1b3e00dc3d741bd9c100489f6c317e4&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-c1b3e00dc3d741bd9c100489f6c317e4-2026.json.gz": {
+   "screen": {
+    "kept": 68,
+    "not_approved": 1,
+    "off_hour": 215
+   },
+   "sha256": "b376894d08cf33cae52c8711874322d934b5cbdeaf68aa66d67040dbb7fdb36c",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=c1b3e00dc3d741bd9c100489f6c317e4&datetime=2026-01-01T00:00:00Z/2026-12-27T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-f61e47f562fc45ec9d8b32ee64c96acc-2024.json.gz": {
+   "screen": {
+    "not_approved": 9790
+   },
+   "sha256": "93fb1b48258370f5ff1b3f3a4fe8b934de27a517c2d9d12c68a82ad89eff2645",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=f61e47f562fc45ec9d8b32ee64c96acc&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-f61e47f562fc45ec9d8b32ee64c96acc-2025.json.gz": {
+   "screen": {
+    "not_approved": 9317
+   },
+   "sha256": "6bb4509b3ad98fb9d3ec46c9a6d70802afb59f60926fde4d63bd9f68acf5a8cf",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=f61e47f562fc45ec9d8b32ee64c96acc&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-f61e47f562fc45ec9d8b32ee64c96acc-2026.json.gz": {
+   "screen": {
+    "not_approved": 4317
+   },
+   "sha256": "a97e7fb291b15094e0515534a51e4c38743d8bd880918b3c7fee9ccb8f24413b",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=f61e47f562fc45ec9d8b32ee64c96acc&datetime=2026-01-01T00:00:00Z/2026-12-27T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-f759f4f547ba4a7e9c1de4a0cc5ee1c5-2023.json.gz": {
+   "screen": {
+    "invalid_or_negative": 1,
+    "off_hour": 731,
+    "qualifier": 160
+   },
+   "sha256": "9558b9fb60525bdcb0f38157073e6e22a2a8e1d3c264393245091e1aa9f28e05",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=f759f4f547ba4a7e9c1de4a0cc5ee1c5&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-f759f4f547ba4a7e9c1de4a0cc5ee1c5-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "dd5371d35967172145d8fe48ea88a3e4f924709540804a1b75cf10a972d3f00f",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=f759f4f547ba4a7e9c1de4a0cc5ee1c5&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-f759f4f547ba4a7e9c1de4a0cc5ee1c5-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "2f2df5e8427384a01e2fec606294cd18464b301a8e1061c385933e56b445d1d4",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=f759f4f547ba4a7e9c1de4a0cc5ee1c5&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-fd97cab0edda4d0dbd04a12051b3d71e-2023.json.gz": {
+   "screen": {
+    "invalid_or_negative": 2,
+    "off_hour": 665,
+    "qualifier": 160
+   },
+   "sha256": "3c347c40e4715171cad8cd915f00965772c617011c969512a4e66c1b9d157f47",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=fd97cab0edda4d0dbd04a12051b3d71e&datetime=2023-01-01T00:00:00Z/2023-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-fd97cab0edda4d0dbd04a12051b3d71e-2024.json.gz": {
+   "screen": {
+    "off_hour": 1109
+   },
+   "sha256": "135a6df85dac5bd81d5e21d61ce283d73dc0940f54be6cf9ac2310ce7751eb93",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=fd97cab0edda4d0dbd04a12051b3d71e&datetime=2024-01-01T00:00:00Z/2024-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "fchl-fd97cab0edda4d0dbd04a12051b3d71e-2025.json.gz": {
+   "screen": {
+    "not_approved": 1,
+    "off_hour": 222
+   },
+   "sha256": "cd108a3c3339fc5e690622708f172395e5b1597b728f549471e7c8cbcbff9256",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?time_series_id=fd97cab0edda4d0dbd04a12051b3d71e&datetime=2025-01-01T00:00:00Z/2025-12-31T23:59:59Z&limit=50000&f=json"
+  },
+  "relative-chl-sites.json": {
+   "sha256": "b7487877760682869c63afb9cfc19ba45059c02d2dc8726a89c8e8d8aff89b32",
+   "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?id=USGS-011008745,USGS-01124149,USGS-01125100,USGS-01127768,USGS-01184490,USGS-01194750,USGS-01194796,USGS-01196500,USGS-01196573,USGS-01208837,USGS-01208873,USGS-01303152,USGS-01304057,USGS-01304650,USGS-0135749950,USGS-01359165,USGS-01389005,USGS-01400500,USGS-01402000,USGS-01407639,USGS-01427510,USGS-01460595,USGS-014670261,USGS-01467200,USGS-02102500,USGS-02105769,USGS-02276998,USGS-02292900,USGS-03293510,USGS-03378500,USGS-040851385,USGS-04157005,USGS-04193500,USGS-04231600,USGS-04236000,USGS-05545750,USGS-06174500,USGS-06177000,USGS-072632996,USGS-07362591,USGS-09014050,USGS-11273400,USGS-11336600,USGS-11455136,USGS-11455338,USGS-11455730,USGS-12413860,USGS-1247351910,USGS-1247351985,USGS-12514450,USGS-13343590,USGS-14158850,USGS-14159500,USGS-14162200,USGS-14162440,USGS-14162450,USGS-14162500,USGS-14163000,USGS-14163900,USGS-14164550,USGS-14181500,USGS-14182500,USGS-14183020,USGS-14202650,USGS-14203500,USGS-142063398,USGS-14207200,USGS-14210000,USGS-14211010,USGS-14211720,USGS-375712121185101,USGS-375713121174401,USGS-375722121173601,USGS-380807122034701,USGS-381126121554801,USGS-381154121545401,USGS-381241121542601,USGS-390029122410601,USGS-390058122395501,USGS-400853105563701,USGS-401330074001201,USGS-401336074002901,USGS-401345074010601,USGS-401349074000601,USGS-401350073594801,USGS-401350073595201,USGS-401352074002701,USGS-403859074555201,USGS-410502073236000,USGS-410606073245700,USGS-410613073215801,USGS-410724073221001,USGS-410729073171701,USGS-410757073165601,USGS-411940071590300,USGS-412141071580200,USGS-413846070480601,USGS-414204071111601,USGS-414224070452001,USGS-415941111175401,USGS-415955111212401,USGS-423223070531001,USGS-431314077315901,USGS-431533076582101,USGS-444306122144600,USGS-452041119321500,USGS-452731123092100,USGS-453027122400000,USGS-480349088433501&limit=500&f=json"
+  }
+ },
+ "unit": "RFU",
+ "valid": 15542
+}
