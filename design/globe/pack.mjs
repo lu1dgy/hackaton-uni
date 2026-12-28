@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const dir=fileURLToPath(new URL('.',import.meta.url));
 const output=path.resolve(process.argv[2] || path.join(dir,'../AlgaDoc.html'));
-if(path.basename(output)==='AlgaDoc-operator.html')throw Error('The atlas and operator plan need separate filenames.');
+if(['AlgaDoc-operator.html','AlgaDoc-bloom.html'].includes(path.basename(output)))throw Error('The atlas and operator plan need separate filenames.');
 process.chdir(dir);
 const read=file=>fs.readFileSync(file,'utf8');
 const encode=file=>fs.readFileSync(file).toString('base64');
@@ -49,3 +49,18 @@ const plan=read('AlgaDoc-operator.html')
  .replace('<script src="AlgaDoc-operator.js"></script>',()=>'<script>window.AlgaDocAtlasFile='+JSON.stringify(relative)+';window.atlasFiles='+
    JSON.stringify(planInputs).replaceAll('<','\\u003c')+';</script><script>'+read('AlgaDoc-operator.js')+'</script>');
 fs.writeFileSync(planPath,plan);console.log(planPath,Math.round(plan.length/1024)+' KiB');
+// Keep local observations apart from the global satellite atlas and the reservoir planning tool.
+const archive=Object.fromEntries(['assets/AlgaDoc-taxa.json','assets/AlgaDoc-bloom.json','assets/AlgaDoc-bloom-sea.json'].map(readAsset));
+const bloom=read('AlgaDoc-bloom.html')
+ .replace('<link rel="stylesheet" href="fonts/latin.css">',()=>'<style>'+css+'</style>\n<!--'+license.replaceAll('\r\n','\n')+'-->')
+ .replace('<link rel="stylesheet" href="AlgaDoc-bloom.css">',()=>'<style>'+read('AlgaDoc-bloom.css')+'</style>')
+ .replace('<script src="AlgaDoc-bloom-model.js"></script>',()=>'<script>window.atlasFiles='+JSON.stringify(archive).replaceAll('<','\\u003c')+';</script><script>'+read('AlgaDoc-bloom-model.js')+'</script>')
+ .replace('<script src="AlgaDoc-bloom-view.js"></script>',()=>'<script>'+read('AlgaDoc-bloom-view.js')+'</script>');
+const bloomPath=path.join(path.dirname(output),'AlgaDoc-bloom.html');
+fs.writeFileSync(bloomPath,bloom.replaceAll('href="./','href="'+relative));
+console.log(bloomPath,Math.round(bloom.length/1024)+' KiB');
+if(process.env.ALGADOC_STANDALONE){
+ const dir=path.resolve(process.env.ALGADOC_STANDALONE);
+ fs.mkdirSync(dir,{recursive:true});
+ fs.writeFileSync(path.join(dir,'AlgaDoc-bloom.html'),bloom.replaceAll('href="./','href="https://algadoc.vercel.app/'));
+}

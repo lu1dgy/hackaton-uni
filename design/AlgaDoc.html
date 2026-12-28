@@ -1076,12 +1076,12 @@ header{z-index:5}
 /* Keep the routes in flow during focus changes. Moving the search panel
    between pointerdown and pointerup can send a tap to a different lake. */
 #forecastRoutes{display:flex;align-items:stretch;gap:7px;flex:none;margin-top:clamp(8px,2vh,24px)}
-#forecastRoutes #openForecasts,#openIrrigation{display:flex;align-items:center;justify-content:center;flex:1;gap:6px;min-width:0;margin:0;padding:12px 3px;border-radius:8px;text-decoration:none;font:500 clamp(12px,1.05vw,15px) var(--sans);white-space:nowrap}
+#forecastRoutes #openForecasts,#openBloom{display:flex;align-items:center;justify-content:center;flex:1;gap:6px;min-width:0;margin:0;padding:12px 3px;border-radius:8px;text-decoration:none;font:500 clamp(12px,1.05vw,15px) var(--sans);white-space:nowrap}
 #forecastRoutes #openForecasts small,#forecastRoutes #openForecasts svg:last-child{display:none}
-#openIrrigation{color:var(--mint);border:1px solid var(--edge)}
-#openIrrigation:hover{background:var(--hover)}
-@media(max-height:760px),(max-width:790px){#forecastRoutes{margin-top:7px}#forecastRoutes #openForecasts,#openIrrigation{padding:9px 3px;font-size:13px}}
-@media(max-width:380px){#openIrrigation span,#forecastRoutes #openForecasts svg:first-child{display:none}}
+#openBloom{color:var(--mint);border:1px solid var(--edge)}
+#openBloom:hover{background:var(--hover)}
+@media(max-height:760px),(max-width:790px){#forecastRoutes{margin-top:7px}#forecastRoutes #openForecasts,#openBloom{padding:9px 3px;font-size:13px}}
+@media(max-width:380px){#openBloom span,#forecastRoutes #openForecasts svg:first-child{display:none}}
 </style>
 <style>/* Keep annotation positions in the globe's CSS-pixel projection. */
 #mapNames{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -1854,10 +1854,10 @@ body[data-theme=paper] #outlook{
 #forecastRoutes #openCoast svg{width:17px;height:17px}
 #forecastRoutes #openCoast:hover,#coastHere:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--tint)}
 #coastHere{padding:12px;width:100%;font-size:14px;justify-content:space-between}
-#forecastRoutes #openIrrigation{flex:1.16}
+#forecastRoutes #openBloom{flex:1.16}
 #forecastRoutes #openForecasts{width:auto}
 @media(max-width:1220px),(max-height:760px){
- #forecastRoutes #openCoast,#forecastRoutes #openForecasts,#forecastRoutes #openIrrigation{font-size:12px}
+ #forecastRoutes #openCoast,#forecastRoutes #openForecasts,#forecastRoutes #openBloom{font-size:12px}
  #forecastRoutes #openCoast{padding:0 9px}
 }
 @media(max-width:370px){
@@ -1999,6 +1999,8 @@ body[data-theme=paper] #coastal{--surface:var(--page);--leaf:#186247;--dim:var(-
  #coastal #co-form input{font-size:13px}
  #coastal #co-mode{font-size:10px}
 }
+#coastal .co-bloom{margin:14px 0;font-size:14px;line-height:1.5}
+#coastal .co-bloom a{color:var(--mint);text-underline-offset:3px}
 </style>
 <style>/* AlgaDoc · Field Atlas / plant and river records */
 :is(#outlook,#coastal) .ai-panel{color:var(--text);overflow-wrap:anywhere;container-type:inline-size}
@@ -2089,7 +2091,7 @@ body[data-theme=paper] #coastal{--surface:var(--page);--leaf:#186247;--dim:var(-
 <span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
 </button>
 <button id="openCoast" type="button" aria-haspopup="dialog" aria-label="Coastal waters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></svg>Coasts</button>
-<a id="openIrrigation" href="AlgaDoc-operator.html">Before irrigation <span aria-hidden="true">↗</span></a>
+<a id="openBloom" href="AlgaDoc-bloom.html">Bloom forecast <span aria-hidden="true">↗</span></a>
 </div>
 </aside>
 <aside id="detail" hidden>
@@ -6866,7 +6868,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><h2 class="ol-title">Chlorophyll outlook</h2>'+issued(book.issued)+'</div>'+
     '<p class="ol-intro">Chance that weekly chlorophyll-a exceeds the lake’s historical 80th percentile. Each week starts 14 or 30 days after issue.</p>'+
     '<p class="ol-intro">Select a lake to compare bloom management options using its local evidence.</p>'+
-    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-operator.html">Before irrigation ↗</a> &nbsp; Review reservoir samples and time left for a check.</p>'+
+    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-bloom.html">Bloom forecast ↗</a> &nbsp; Check high readings and species shares at monitored stations in seas, rivers and lakes.</p>'+
     '<div id="ol-river"></div>'+
     '<div id="ol-list">'+lakeRows(lakes)+'</div><small class="ol-caption">— &nbsp; No forecast for that week</small>'+
     inventory(total)+taxonReference.panel()+(hosted?'<div class="ol-actions"><a href="/AlgaDoc-outlook.csv" download class="ol-action">Download forecasts (CSV)</a></div>':'');
@@ -7485,7 +7487,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1,levelFor(r,w))).join('')+'</div>')+
-    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
+    (Number(r.lake_id)===1414?'<p class="ol-intro"><a class="ol-action" href="AlgaDoc-bloom.html?site=kinneret">Explore bloom composition ↗</a> &nbsp; Station A historical replay · 9 named taxa and remaining biomass.</p>':'<p class="ol-intro">No local species forecast in this archive. <a class="ol-action" href="AlgaDoc-bloom.html?upload=1">Test a station record ↗</a></p>')+
     (solutions?.shell()||'')+
     (r.replay?'':'<div id="ol-intake"></div>')+
     ensoPanel.render(r,context)+levelForecast(r,context)+recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
@@ -7494,6 +7496,7 @@ const lakeOutlook=(()=>{
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
     waterContext(r)+opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
     (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):'')+taxonReference.panel()+
+    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Reservoir sampling plan ↗</a></p>')+
     '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
    const assessment=solutions?.connect(el('solutions'),r,previousSolutions);
@@ -7855,6 +7858,7 @@ const AlgaDocCoastal=(()=>{
   '<div class="co-content"><div class="co-tools">'+
   '<select id="co-sites" aria-label="Saved coastal areas"><option>Loading coastal areas…</option></select>'+
   '<button id="co-pick">Pick on globe</button></div>'+
+  '<p class="co-bloom"><a href="AlgaDoc-bloom.html?site=hamp10">Marine bloom forecast ↗</a> &nbsp; Independent station records in Québec and Florida.</p>'+
   '<div id="co-layout" hidden><div class="co-heading"><div><span id="co-sea" class="mono"></span><h2 id="co-name"></h2></div>'+
   '<span class="mono" id="co-mode"></span></div>'+
   '<div class="co-columns"><div class="co-left"><div id="co-map"></div>'+

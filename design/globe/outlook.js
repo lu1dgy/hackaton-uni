@@ -277,7 +277,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><h2 class="ol-title">Chlorophyll outlook</h2>'+issued(book.issued)+'</div>'+
     '<p class="ol-intro">Chance that weekly chlorophyll-a exceeds the lake’s historical 80th percentile. Each week starts 14 or 30 days after issue.</p>'+
     '<p class="ol-intro">Select a lake to compare bloom management options using its local evidence.</p>'+
-    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-operator.html">Before irrigation ↗</a> &nbsp; Review reservoir samples and time left for a check.</p>'+
+    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-bloom.html">Bloom forecast ↗</a> &nbsp; Check high readings and species shares at monitored stations in seas, rivers and lakes.</p>'+
     '<div id="ol-river"></div>'+
     '<div id="ol-list">'+lakeRows(lakes)+'</div><small class="ol-caption">— &nbsp; No forecast for that week</small>'+
     inventory(total)+taxonReference.panel()+(hosted?'<div class="ol-actions"><a href="/AlgaDoc-outlook.csv" download class="ol-action">Download forecasts (CSV)</a></div>':'');
@@ -896,7 +896,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1,levelFor(r,w))).join('')+'</div>')+
-    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
+    (Number(r.lake_id)===1414?'<p class="ol-intro"><a class="ol-action" href="AlgaDoc-bloom.html?site=kinneret">Explore bloom composition ↗</a> &nbsp; Station A historical replay · 9 named taxa and remaining biomass.</p>':'<p class="ol-intro">No local species forecast in this archive. <a class="ol-action" href="AlgaDoc-bloom.html?upload=1">Test a station record ↗</a></p>')+
     (solutions?.shell()||'')+
     (r.replay?'':'<div id="ol-intake"></div>')+
     ensoPanel.render(r,context)+levelForecast(r,context)+recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
@@ -905,6 +905,7 @@ const lakeOutlook=(()=>{
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
     waterContext(r)+opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
     (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):'')+taxonReference.panel()+
+    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Reservoir sampling plan ↗</a></p>')+
     '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
    const assessment=solutions?.connect(el('solutions'),r,previousSolutions);

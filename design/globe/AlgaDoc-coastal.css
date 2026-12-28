@@ -4,10 +4,10 @@
 #forecastRoutes #openCoast svg{width:17px;height:17px}
 #forecastRoutes #openCoast:hover,#coastHere:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--tint)}
 #coastHere{padding:12px;width:100%;font-size:14px;justify-content:space-between}
-#forecastRoutes #openIrrigation{flex:1.16}
+#forecastRoutes #openBloom{flex:1.16}
 #forecastRoutes #openForecasts{width:auto}
 @media(max-width:1220px),(max-height:760px){
- #forecastRoutes #openCoast,#forecastRoutes #openForecasts,#forecastRoutes #openIrrigation{font-size:12px}
+ #forecastRoutes #openCoast,#forecastRoutes #openForecasts,#forecastRoutes #openBloom{font-size:12px}
  #forecastRoutes #openCoast{padding:0 9px}
 }
 @media(max-width:370px){
@@ -149,3 +149,5 @@ body[data-theme=paper] #coastal{--surface:var(--page);--leaf:#186247;--dim:var(-
  #coastal #co-form input{font-size:13px}
  #coastal #co-mode{font-size:10px}
 }
+#coastal .co-bloom{margin:14px 0;font-size:14px;line-height:1.5}
+#coastal .co-bloom a{color:var(--mint);text-underline-offset:3px}
