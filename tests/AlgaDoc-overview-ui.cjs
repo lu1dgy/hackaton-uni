@@ -43,6 +43,7 @@ async function check(b,width,height,touch){
    await q('.ab-species summary').first().click();
    await q('.ab-profile p:nth-child(3)').first().waitFor();
    assert.match(await q('.ab-profile').first().innerText(),/filter impact/i);
+   if(touch)assert(await q('.ab-record>span').evaluate(e=>e.getBoundingClientRect().top>=e.closest('#detail').getBoundingClientRect().top),'Past sample label was cut off');
    await fits('#detail');await shot('Species');
    await q('.ab-species summary').first().click();
    await q('#pointReadings summary').click();
