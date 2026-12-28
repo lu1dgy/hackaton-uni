@@ -1,0 +1,11 @@
+# AlgaDoc · Could a check finish before the next irrigation?
+
+This is a scenario analysis after examining the Maumelle sensor results. The site is a US raw water intake. No irrigation schedule, duty roster, delivery timestamps, completed interventions or prevented blockages are known. The simulation estimates schedule feasibility only.
+
+Keep every rule and denominator of the [intake comparison](AlgaDoc-intake-protocol.md). Use approved USGS readings, a one-hour and a six-hour delivery delay, each of the 24 possible whole-hour daily review times and the four-review schedule. Continue to show false requests, gaps, rises that ended before review, wins, ties and losses. Report both approaches on the same paired events. Sensitivity to local daylight saving time follows actual UTC instants.
+
+For both paths set the same deadline. Start the clock at the time the first above-threshold hourly reading becomes available, before either method can have an advantage. Choose the first scheduled local irrigation hour at or after this instant. A deadline exactly then leaves no time. Use an illustrative morning irrigation at 08:00 local and a 120-minute turnaround for the initial view. Both inputs are hypothetical. The user may select any whole-hour local schedule and their own positive turnaround time. On a day when the chosen hour does not exist, skip that local date. When an hour occurs twice, use its first occurrence only.
+
+Classify each pair into exactly one of four outcomes. Both checks could finish by the scheduled start, only the alert path could finish, only the routine path could finish, or neither could finish. The same duration applies to each path. Finishing at the scheduled start counts as on time with zero margin. Report counts for the selected scenario. Include a sensitivity check across all 24 hypothetical irrigation hours with the same review time and duration. Never sum the 24 scenarios as independent events. No assumed savings, avoided harm or transfer to treated effluent.
+
+Test every time, pair count and outcome against the source records and independently recompute the local calendar deadlines. Verify at least one nondefault time and the four-review mode in the browser.
