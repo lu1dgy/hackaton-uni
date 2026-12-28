@@ -1,5 +1,5 @@
 """Assemble an explicit Vercel deployment outside AlgaDoc's source and private workspaces."""
-import json,shutil,sys,subprocess
+import json,re,shutil,sys,subprocess
 from pathlib import Path
 here=Path(__file__).resolve().parent
 root=here.parents[1]
@@ -27,7 +27,20 @@ for name in ['fonts','assets']:
     for f in (app/name).rglob('*'):
         if f.is_file() and f.suffix.lower() in ('.png','.json','.bin','.woff2','.txt','.css','.jpg','.jpeg','.webp','.svg'):
             add(f,out/'public'/f.relative_to(app))
-index=out/'public/index.html'
+# Use the complete AlgaDoc mark on every hosted page, including standalone tools.
+logo=root/'design/AlgaDoc-logo'
+public=out/'public'
+add(logo/'AlgaDoc-mark.svg',public/'AlgaDoc-mark.svg')
+add(logo/'AlgaDoc-mark.ico',public/'favicon.ico')
+add(logo/'AlgaDoc-mark-180.png',public/'AlgaDoc-mark-180.png')
+icons='''<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/AlgaDoc-mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/AlgaDoc-mark-180.png">
+'''
+for page in public.glob('*.html'):
+    html=re.sub(r'<link rel="icon" href="data:image/svg\+xml,[^"]*">\n?', '', page.read_text())
+    page.write_text(html.replace('</head>',icons+'</head>',1))
+index=public/'index.html'
 bootstrap='<script>window.AlgaDocHosted=true;</script>'
 if shutil.which('node') and subprocess.run(['node','-e',"require.resolve('sharp')"],cwd=here,stderr=subprocess.DEVNULL).returncode==0:
     subprocess.run(['node',str(here/'textures.cjs'),str(out/'public/assets')],check=True)
