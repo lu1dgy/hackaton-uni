@@ -23,6 +23,6 @@ const license=fs.readdirSync('fonts').filter(n=>n.endsWith('OFL.txt')).map(n=>re
 const html=read('index.html').replace('<link rel="stylesheet" href="fonts/latin.css">',()=>'<style>'+css+'</style>\n<!--'+license+'-->')
  .replace(/<link rel="stylesheet" href="([\w-]+\.css)">/g,(_,file)=>'<style>'+read(file)+'</style>')
  .replace('</main>',()=>'</main>\n<script>window.bundle='+JSON.stringify(data)+';window.atlasFiles='+
-   JSON.stringify(Object.fromEntries(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json','assets/AlgaDoc-taxa.json','assets/AlgaDoc-outlook.json','assets/AlgaDoc-weather-history.json','assets/AlgaDoc-satellite-history.json','assets/scenes/index.json'].map(file=>[file,JSON.parse(read(file))]))).replaceAll('<','\\u003c')+';</script>')
+   JSON.stringify(Object.fromEntries(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json','assets/AlgaDoc-taxa.json','assets/AlgaDoc-occurrences.json','assets/AlgaDoc-outlook.json','assets/AlgaDoc-weather-history.json','assets/AlgaDoc-satellite-history.json','assets/scenes/index.json'].map(file=>[file,JSON.parse(read(file))]))).replaceAll('<','\\u003c')+';</script>')
  .replace(/<script src="([\w-]+\.js)"><\/script>/g,(_,file)=>'<script>'+read(file)+'</script>');
 fs.writeFileSync(output,html);console.log(output,Math.round(html.length/1024)+' KiB');

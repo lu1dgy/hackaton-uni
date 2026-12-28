@@ -131,6 +131,12 @@ body[data-theme=paper] #outlook{
 #outlook .ol-taxa select{width:100%;margin-bottom:8px}
 #outlook .ol-taxa .ol-links{display:flex;flex-wrap:wrap;gap:5px 15px}
 #outlook .ol-taxa .ol-links a{font:12px var(--mono);padding:6px 0}
+#outlook .ol-taxa .ol-local{min-height:40px;cursor:pointer;color:var(--leaf)}
+#outlook .ol-local input[type=checkbox]{margin:0;width:18px;height:18px;accent-color:var(--leaf);cursor:pointer}
+#outlook .ol-occurrence:not(:empty){padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#outlook .ol-occurrence .ol-label{margin:12px 0 8px}
+#outlook .ol-occurrence select{flex-basis:100%;text-overflow:ellipsis}
+#outlook .ol-occurrence small{display:block;line-height:1.55}
 #outlook .ol-profile :is(p,small){line-height:1.55}
 #outlook .ol-series-table .ol-table{max-height:360px}
 #outlook .ol-series-table table{min-width:452px}

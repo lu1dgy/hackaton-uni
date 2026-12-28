@@ -1,0 +1,68 @@
+{
+  "by_source": {
+    "FI": {
+      "first": "2023-01-17",
+      "lake_days": 1161,
+      "lakes": 361,
+      "last": "2026-09-02",
+      "records": 6631,
+      "taxa": 18,
+      "taxon_lake_days": 5012
+    },
+    "NO": {
+      "first": "2023-06-05",
+      "lake_days": 40,
+      "lakes": 17,
+      "last": "2025-09-11",
+      "records": 42,
+      "taxa": 9,
+      "taxon_lake_days": 42
+    },
+    "UG": {
+      "first": "2026-06-23",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2026-06-23",
+      "records": 3,
+      "taxa": 3,
+      "taxon_lake_days": 3
+    }
+  },
+  "raw_json_sha256": "9a7af56ca1a6544fe3b250a3dc2b5bbed058fbad68561d3ce7383fad0362607f",
+  "skipped": {
+    "FI": {
+      "invalid_coordinates": 41,
+      "location_border_zone": 2751,
+      "location_outside": 236,
+      "name_or_basis": 56,
+      "outside_lake_visits": 3165
+    },
+    "NO": {
+      "ambiguous_monitoring_record": 13,
+      "location_border_zone": 25,
+      "location_outside": 2686,
+      "name_or_rank": 1074,
+      "quality_or_basis": 77
+    },
+    "UG": {
+      "location_border_zone": 25,
+      "location_outside": 6,
+      "name_or_rank": 336
+    }
+  },
+  "total": {
+    "first": "2023-01-17",
+    "lake_days": 1202,
+    "lakes": 379,
+    "last": "2026-09-02",
+    "records": 6676,
+    "taxa": 20,
+    "taxon_lake_days": 5057
+  },
+  "years": {
+    "2023": 2514,
+    "2024": 2278,
+    "2025": 1695,
+    "2026": 189
+  }
+}
