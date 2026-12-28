@@ -1,5 +1,7 @@
 """Station-held-out replay of new sustained phycocyanin fluorescence elevations."""
+import argparse
 import csv
+import itertools
 import datetime as dt
 import gzip
 import hashlib
@@ -39,12 +41,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read():
+def read(extended=False):
     with (SOURCE/'AlgaDoc-sensors.csv').open(encoding='utf-8-sig')as f:
         sites={r['time_series_id']:r for r in csv.DictReader(f)}
     series={}
     with gzip.open(SOURCE/'AlgaDoc-hourly.csv.gz','rt',encoding='utf-8-sig')as f:
-        for r in csv.DictReader(f):
+        def early_rows():
+            filename=SOURCE.parent/'AlgaDoc-early.csv.gz'
+            assert json.loads((SOURCE.parent/'AlgaDoc-early-audit.json').read_text())['sha256']==digest(filename)
+            with gzip.open(filename,'rt',encoding='utf-8-sig') as g:
+                yield from csv.DictReader(g)
+        for r in itertools.chain(early_rows() if extended else (),csv.DictReader(f)):
             k=r['time_series_id']
             if k not in series:series[k]=np.full(N,np.nan)
             val=float(r['value'])
@@ -56,14 +63,17 @@ def read():
             series[k][hour(ts)]=val
     eligible={};station_info={}
     for k,v in series.items():
-        ref=v[:jan(2024)]
-        months={stamp(i)[:7]for i in np.where(np.isfinite(ref))[0]}
-        if np.isfinite(ref).sum()<720 or len(months)<3:continue
-        med,threshold=np.nanpercentile(ref,[50,80])
-        if threshold<=med:continue
+        for ref_year in range(T0.year,2024):
+            start=jan(ref_year)
+            ref=v[start:jan(ref_year+1)]
+            months={stamp(i+start)[:7]for i in np.where(np.isfinite(ref))[0]}
+            if np.isfinite(ref).sum()<720 or len(months)<3:continue
+            med,threshold=np.nanpercentile(ref,[50,80])
+            if threshold>med:break
+        else:continue
         s=sites[k]
         eligible[k]=(v,threshold,med)
-        station_info[k]=dict(station=s['station_id'],name=s['waterbody'],reference_hours=int(np.isfinite(ref).sum()),
+        station_info[k]=dict(station=s['station_id'],name=s['waterbody'],reference_year=ref_year,reference_hours=int(np.isfinite(ref).sum()),
                              p80=float(threshold),p50=float(med),depth=s['depth_m']or None,depth_note=s['depth_note'])
     return eligible,station_info
 
@@ -84,7 +94,7 @@ def table(series,year,h,lag):
         if (verified&onset&(offset>=0)).any():raise AssertionError('overlapping onsets')
         offset[verified&onset]=i
     y=np.where(verified,offset>=0,-1)
-    # Normalise per instrument by the frozen local 2023 scale only.
+    # Normalise per instrument by the frozen local reference scale only.
     a=np.clip((past-p50)/(p80-p50),-5,5)
     phi=(target+2.5)*2*np.pi/24
     ann=phi/365.2425
@@ -147,12 +157,24 @@ def score(t,h):
 
 
 def main():
-    series,info=read()
+    global T0,N
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--extended',action='store_true')
+    extended=parser.parse_args().extended
+    if extended:
+        T0=T0.replace(year=2018)
+        N=hour(END)
+    series,info=read(extended)
     stats={'schema':'AlgaDoc-sensor-test/1','sensors':info,'input_sha256':{k:digest(SOURCE/k)for k in ('AlgaDoc-hourly.csv.gz','AlgaDoc-sensors.csv')},
         'script_sha256':digest(Path(__file__)),'columns':COLUMNS,'records':[],'live':False,'outcome':'Sustained phycocyanin fluorescence crossing, USGS 32321'}
+    stats['extended']=extended
+    if extended:
+        stats['input_sha256']['AlgaDoc-early.csv.gz']=digest(SOURCE.parent/'AlgaDoc-early.csv.gz')
+    print('Reference',[(v['name'],v['reference_year'])for v in info.values()])
     for lag in (1,6):
         for h in (24,48,72):
-            pool={k:table(s,2024,h,lag)for k,s in series.items()}
+            pool={k:np.vstack([table(s,y,h,lag)for y in range(info[k]['reference_year']+1,2025)])
+                  for k,s in series.items()}
             fits={}
             for k in series:
                 held=info[k]
@@ -162,11 +184,15 @@ def main():
             for year in (2025,2026):
                 by_method={name:[]for name in METHODS}
                 per_site={}
+                excluded_events=0
                 for k,s in series.items():
                     if not np.isfinite(s[0][jan(year):min(N,jan(year+1))]).any():continue
-                    if 'models'not in fits[k]:
-                        per_site[k]=dict(status='insufficient_training');continue
                     r=table(s,year,h,lag)
+                    if 'models'not in fits[k]:
+                        n=int((r[:,2]==1).sum())
+                        excluded_events+=n
+                        per_site[k]=dict(status='insufficient_training',events=n,observable=int((r[:,2]>=0).sum()))
+                        continue
                     per_site[k]={}
                     for name,n in METHODS.items():
                         m=fits[k]['models'][name]
@@ -176,13 +202,17 @@ def main():
                         per_site[k][name]=score(values,h)
                         by_method[name].append(values)
                 combined={k:score(np.vstack(v),h)for k,v in by_method.items()if v}
-                cohort['years'][year]=dict(sites=per_site,combined=combined)
+                for summary in combined.values():
+                    total=summary['events']+excluded_events
+                    summary.update(all_events=total,total_missed=total-summary['detected'],
+                                   total_recall=rate(summary['detected'],total))
+                cohort['years'][year]=dict(sites=per_site,combined=combined,events_outside_model=excluded_events)
                 if combined:
                     v=combined['water'];b=combined['calendar']
-                    print(year,lag,h,len(per_site),v['events'],v['detected'],v['missed'],v['false_alerts'],v['unverified'],v['median_hours'],
+                    print(year,lag,h,len(per_site),excluded_events,v['events'],v['detected'],v['missed'],v['false_alerts'],v['unverified'],v['median_hours'],
                           'calendar detected',b['detected'],'Brier',round(b['brier'],5),round(v['brier'],5))
             stats['records'].append(cohort)
-    (HERE/'AlgaDoc-hourly.json').write_text(json.dumps(stats,allow_nan=False,indent=1)+'\n')
+    (HERE/('AlgaDoc-extended.json' if extended else 'AlgaDoc-hourly.json')).write_text(json.dumps(stats,allow_nan=False,indent=1)+'\n')
 
 
 if __name__=='__main__':main()

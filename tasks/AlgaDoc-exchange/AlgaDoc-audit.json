@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "cutoff": "2026-12-26",
-  "n_ids": 8073,
-  "extra_ids": 160,
-  "source_countries": 123,
+  "n_ids": 8576,
+  "extra_ids": 663,
+  "source_countries": 127,
   "by_lake_type": {
-    "1": 7609,
-    "2": 403,
-    "3": 61
+    "1": 8065,
+    "2": 445,
+    "3": 66
   },
   "by_volume_source": {
-    "1": 249,
-    "3": 7409,
-    "2": 415
+    "1": 250,
+    "3": 7868,
+    "2": 458
   },
   "by_status": {
-    "estimated": 7811,
+    "estimated": 8314,
     "zero_model_discharge": 262
   },
   "min_residence_0_1d": 71,
@@ -394,6 +394,6 @@
       }
     }
   },
-  "inputs_sha256": "5fa19c64783e30bbc6528e734637c82b173c141240716deaebff56ddc6f3835a",
-  "json_sha256": "41896b68220f68f0eefdf81c45f1fab93df3f96380ecb4b0b270968501ca46c3"
+  "inputs_sha256": "a8d2e1c7d88e5ab7e8bb293b1b5b7b0279d126f3d336673f3139c9d8d19c1024",
+  "json_sha256": "8ee48a98b366dec5979bde682047b469a0bb49b648fb0b0767061a52bc1348af"
 }

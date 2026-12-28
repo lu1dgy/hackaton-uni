@@ -4,6 +4,7 @@
   "cff28dfad735446ab65d0d4e57fb9e11": {
    "station": "USGS-04236000",
    "name": "Skaneateles Lake",
+   "reference_year": 2023,
    "reference_hours": 3638,
    "p80": 0.39,
    "p50": 0.10500000000000001,
@@ -13,6 +14,7 @@
   "c45a74e1c61342b9890667b4614aa605": {
    "station": "USGS-07144790",
    "name": "Cheney Reservoir",
+   "reference_year": 2023,
    "reference_hours": 8702,
    "p80": 1.87,
    "p50": 1.24,
@@ -22,6 +24,7 @@
   "b115e84894a64e24911f1ffb146524c1": {
    "station": "USGS-294643095035200",
    "name": "Lynchburg Reservoir",
+   "reference_year": 2023,
    "reference_hours": 8688,
    "p80": 0.57,
    "p50": 0.36,
@@ -31,6 +34,7 @@
   "cfc7d0b201cd458ab1c661b29aa4ff84": {
    "station": "USGS-295826095082200",
    "name": "Lake Houston",
+   "reference_year": 2023,
    "reference_hours": 8131,
    "p80": 2.1,
    "p50": 1.41,
@@ -40,6 +44,7 @@
   "a4a9a88c1229484ab48d9b3df0c9110a": {
    "station": "USGS-391259097001800",
    "name": "Milford Lake",
+   "reference_year": 2023,
    "reference_hours": 4765,
    "p80": 3.61,
    "p50": 2.13,
@@ -49,6 +54,7 @@
   "78b0ba0f301d4cd78808aa779350dd2d": {
    "station": "USGS-403859074555201",
    "name": "Spruce Run Reservoir",
+   "reference_year": 2023,
    "reference_hours": 1375,
    "p80": 0.89,
    "p50": 0.76,
@@ -58,6 +64,7 @@
   "4bcf9d49e0774502aa9bf8d360e1e579": {
    "station": "USGS-421935121551200",
    "name": "Upper Klamath Lake",
+   "reference_year": 2023,
    "reference_hours": 4008,
    "p80": 6.542000000000007,
    "p50": 2.16,
@@ -69,7 +76,7 @@
   "AlgaDoc-hourly.csv.gz": "5ca6b99b5ebe35e63cfb51d84159c8716a3bb5c29b0fdbcfef2aebdf0739a226",
   "AlgaDoc-sensors.csv": "1c336e702ebdbccbbe0a56116b29bf0289057ee8f23e8a2d34d8fcbe74527bbb"
  },
- "script_sha256": "67aaf289b396adc85c2d136d614f740ba84561575b1145e2864cc465663f32cf",
+ "script_sha256": "0e19e300253ca37081e9be75f0e2c75003436a3fadac3abe118862be375e0833",
  "columns": [
   "hour_sin",
   "hour_cos",
@@ -282,16 +289,24 @@
     "2025": {
      "sites": {
       "cff28dfad735446ab65d0d4e57fb9e11": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 1,
+       "observable": 733
       },
       "c45a74e1c61342b9890667b4614aa605": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 0,
+       "observable": 1216
       },
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 1435
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 6,
+       "observable": 1180
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -382,7 +397,10 @@
        "median_hours": null,
        "brier": 5.953505458185799e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1455,
@@ -411,17 +429,25 @@
        "median_hours": null,
        "brier": 1.1731519783121482e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 32
     },
     "2026": {
      "sites": {
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 955
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 17,
+       "observable": 809
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -512,7 +538,10 @@
        "median_hours": null,
        "brier": 0.008107308802203738,
        "ap": 0.009888494216532002,
-       "auc": 0.4280510018214936
+       "auc": 0.4280510018214936,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1439,
@@ -541,9 +570,13 @@
        "median_hours": null,
        "brier": 0.008075019090509733,
        "ap": 0.08588322246858832,
-       "auc": 0.7367941712204007
+       "auc": 0.7367941712204007,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 42
     }
    }
   },
@@ -742,16 +775,24 @@
     "2025": {
      "sites": {
       "cff28dfad735446ab65d0d4e57fb9e11": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 1,
+       "observable": 733
       },
       "c45a74e1c61342b9890667b4614aa605": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 0,
+       "observable": 1212
       },
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 1431
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 6,
+       "observable": 1176
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -842,7 +883,10 @@
        "median_hours": null,
        "brier": 5.305848817324221e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1451,
@@ -871,17 +915,25 @@
        "median_hours": null,
        "brier": 2.0154362441298644e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 32
     },
     "2026": {
      "sites": {
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 951
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 17,
+       "observable": 805
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -972,7 +1024,10 @@
        "median_hours": null,
        "brier": 0.008196896824177301,
        "ap": 0.01009970677536757,
-       "auc": 0.4337016574585635
+       "auc": 0.4337016574585635,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1435,
@@ -1001,9 +1056,13 @@
        "median_hours": null,
        "brier": 0.008195663227319608,
        "ap": 0.012952536292529241,
-       "auc": 0.5580110497237569
+       "auc": 0.5580110497237569,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 42
     }
    }
   },
@@ -1390,10 +1449,14 @@
        }
       },
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 1427
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 6,
+       "observable": 1172
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -1484,7 +1547,10 @@
        "median_hours": 73.0,
        "brier": 0.00042144857612647784,
        "ap": 0.005076142131979695,
-       "auc": 0.9258418463866818
+       "auc": 0.9258418463866818,
+       "all_events": 32,
+       "total_missed": 31,
+       "total_recall": 0.03125
       },
       "water": {
        "decisions": 4341,
@@ -1513,17 +1579,25 @@
        "median_hours": 73.0,
        "brier": 0.00040710869777956746,
        "ap": 0.012345679012345678,
-       "auc": 0.9697313658721151
+       "auc": 0.9697313658721151,
+       "all_events": 32,
+       "total_missed": 31,
+       "total_recall": 0.03125
       }
-     }
+     },
+     "events_outside_model": 31
     },
     "2026": {
      "sites": {
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 947
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 17,
+       "observable": 801
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -1614,7 +1688,10 @@
        "median_hours": null,
        "brier": 0.008287998315197645,
        "ap": 0.009402066694535508,
-       "auc": 0.36405959031657353
+       "auc": 0.36405959031657353,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1431,
@@ -1643,9 +1720,13 @@
        "median_hours": null,
        "brier": 0.008270488117306461,
        "ap": 0.029384544982651695,
-       "auc": 0.6219739292364991
+       "auc": 0.6219739292364991,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 42
     }
    }
   },
@@ -1844,16 +1925,24 @@
     "2025": {
      "sites": {
       "cff28dfad735446ab65d0d4e57fb9e11": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 1,
+       "observable": 733
       },
       "c45a74e1c61342b9890667b4614aa605": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 0,
+       "observable": 1216
       },
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 1435
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 6,
+       "observable": 1180
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -1944,7 +2033,10 @@
        "median_hours": null,
        "brier": 6.0934770550994406e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1455,
@@ -1973,17 +2065,25 @@
        "median_hours": null,
        "brier": 2.072392673532579e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 32
     },
     "2026": {
      "sites": {
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 955
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 17,
+       "observable": 809
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -2074,7 +2174,10 @@
        "median_hours": null,
        "brier": 0.008062583190257773,
        "ap": 0.010324813753422642,
-       "auc": 0.45471014492753625
+       "auc": 0.45471014492753625,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1439,
@@ -2103,9 +2206,13 @@
        "median_hours": 26.0,
        "brier": 0.007948809835770834,
        "ap": 0.17843642611683846,
-       "auc": 0.6675724637681159
+       "auc": 0.6675724637681159,
+       "all_events": 45,
+       "total_missed": 44,
+       "total_recall": 0.022222222222222223
       }
-     }
+     },
+     "events_outside_model": 42
     }
    }
   },
@@ -2304,16 +2411,24 @@
     "2025": {
      "sites": {
       "cff28dfad735446ab65d0d4e57fb9e11": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 1,
+       "observable": 733
       },
       "c45a74e1c61342b9890667b4614aa605": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 0,
+       "observable": 1212
       },
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 1431
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 6,
+       "observable": 1176
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -2404,7 +2519,10 @@
        "median_hours": null,
        "brier": 5.356106657832504e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1451,
@@ -2433,17 +2551,25 @@
        "median_hours": null,
        "brier": 1.9833486826565867e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 32
     },
     "2026": {
      "sites": {
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 951
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 17,
+       "observable": 805
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -2534,7 +2660,10 @@
        "median_hours": null,
        "brier": 0.008152940179825551,
        "ap": 0.009916459089917935,
-       "auc": 0.4157509157509158
+       "auc": 0.4157509157509158,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1435,
@@ -2563,9 +2692,13 @@
        "median_hours": null,
        "brier": 0.008142018363405045,
        "ap": 0.018950779937384664,
-       "auc": 0.6153846153846153
+       "auc": 0.6153846153846153,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 42
     }
    }
   },
@@ -2764,16 +2897,24 @@
     "2025": {
      "sites": {
       "cff28dfad735446ab65d0d4e57fb9e11": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 1,
+       "observable": 733
       },
       "c45a74e1c61342b9890667b4614aa605": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 0,
+       "observable": 1208
       },
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 1427
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 6,
+       "observable": 1172
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -2864,7 +3005,10 @@
        "median_hours": null,
        "brier": 5.369757276966961e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1447,
@@ -2893,17 +3037,25 @@
        "median_hours": null,
        "brier": 2.1678604175286367e-05,
        "ap": null,
-       "auc": null
+       "auc": null,
+       "all_events": 32,
+       "total_missed": 32,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 32
     },
     "2026": {
      "sites": {
       "b115e84894a64e24911f1ffb146524c1": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 25,
+       "observable": 947
       },
       "cfc7d0b201cd458ab1c661b29aa4ff84": {
-       "status": "insufficient_training"
+       "status": "insufficient_training",
+       "events": 17,
+       "observable": 801
       },
       "a4a9a88c1229484ab48d9b3df0c9110a": {
        "calendar": {
@@ -2994,7 +3146,10 @@
        "median_hours": null,
        "brier": 0.008236957097586295,
        "ap": 0.010029747622994582,
-       "auc": 0.4092592592592592
+       "auc": 0.4092592592592592,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       },
       "water": {
        "decisions": 1431,
@@ -3023,13 +3178,18 @@
        "median_hours": null,
        "brier": 0.00823544332703595,
        "ap": 0.016007269771442383,
-       "auc": 0.6425925925925925
+       "auc": 0.6425925925925925,
+       "all_events": 45,
+       "total_missed": 45,
+       "total_recall": 0.0
       }
-     }
+     },
+     "events_outside_model": 42
     }
    }
   }
  ],
  "live": false,
- "outcome": "Sustained phycocyanin fluorescence crossing, USGS 32321"
+ "outcome": "Sustained phycocyanin fluorescence crossing, USGS 32321",
+ "extended": false
 }

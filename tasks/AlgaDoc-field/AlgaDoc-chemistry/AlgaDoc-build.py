@@ -237,7 +237,9 @@ def finland():
             m=r['Site_Wide'];station='VESLA:'+str(r['Site_Id'])
             geo,h,lon,lat=cor[station]
             x,y=m['CoordEUREFFIN_WGS84_Long'],m['CoordEUREFFIN_WGS84_Lat']
-            assert (float(x),float(y))==(float(lon),float(lat))
+            if (float(x),float(y))!=(float(lon),float(lat)):
+                skips['FI_VESLA:coordinate_change']+=1
+                continue
             kind='reservoir' if any(t in r['Site'].lower() for t in ('tekoallas','tekojärvi')) else 'basin_unspecified'
             loc=site('FI_VESLA','Finland',station,r['Site'],m['LakeCode'],kind,x,y,geo,radius=m['SiteRadius_m'],expected=h)
             top,bot=r['SampleDepthUpper_m'],r['SampleDepthLower_m']or ''
@@ -271,3 +273,62 @@ def brazil():
         skips['BR_PANGAEA:withhold_pH_series']+=1
         for j,name,u in ((10,'conductivity','µS/cm'),(12,'oxygen_saturation','%'),(13,'dissolved_oxygen','mg/l')):
             measurement(s,rows[0][j],name,r[j],u,method='Eureka Water Probes Manta+35')
+
+def gems():
+    """Use a verified copy of the original data with exact station intersections."""
+    spec={'NH4N':'total_ammoniacal_nitrogen','NH3N':'free_ammonia','TN':'total_nitrogen',
+          'TIN':'total_inorganic_nitrogen','DIN':'dissolved_inorganic_nitrogen',
+          'TDN':'total_dissolved_nitrogen','TON':'total_organic_nitrogen','TKN':'total_kjeldahl_nitrogen',
+          'NO3N':'nitrate','NO2N':'nitrite','NOxN':'nitrite_plus_nitrate','TP':'total_phosphorus',
+          'TIP':'total_inorganic_phosphorus','DIP':'dissolved_inorganic_phosphorus',
+          'DRP':'dissolved_reactive_phosphorus','TDP':'total_dissolved_phosphorus',
+          'O2-Dis-Sat':'oxygen_saturation','O2-Dis':'dissolved_oxygen','EC':'conductivity','pH':'pH'}
+    archive=R/'GFQA.zip'
+    meta=json.loads((R/'gemmeta').read_text())
+    assert 'https://doi.org/'+meta['doi']==URL['GEMS_GFQA'] and meta['metadata']['license']['id']=='cc-by-4.0'
+    with archive.open('rb')as f:assert 'md5:'+hashlib.file_digest(f,'md5').hexdigest()==meta['files'][0]['checksum']
+    with archive.open('rb')as f:sha=hashlib.file_digest(f,'sha256').hexdigest()
+    stamp=dt.datetime.fromtimestamp(archive.stat().st_mtime,dt.timezone.utc).isoformat()
+    inputs['GFQA.zip']=dict(url=URL['GEMS_GFQA'],sha256=sha,size=archive.stat().st_size,fetched_utc=stamp,cache=R.name)
+    st=A['links']()
+    locations={}
+    for names,file,url in H['batches']():
+        checked(C,file)
+        assert inputs[file]['url']==url
+        for k in names:
+            h,country,kind,water,place,x,y=st[k]
+            assert kind in ('Lake station','Reservoir station') and k not in locations
+            row=site('GEMS_GFQA',country,'GEMS:'+k,place,water,kind.split()[0].lower(),x,y,file,folder=C,margin=30)
+            if h and row['hylak_id'] and h!=row['hylak_id']:
+                row.update(hylak_id='',_status='polygon_disagreement')
+            locations[k]=row
+    keys={k.encode() for k in st}
+    with zipfile.ZipFile(archive) as z:
+        params={r[0]:r for r in csv.reader(io.TextIOWrapper(z.open('GEMStat_parameter_metadata.csv'),encoding='latin1'))}
+        assert spec.keys()<=params.keys()
+        for group in A['GFQA']:
+            file=group+'.csv'
+            with z.open(file)as f:
+                next(f)
+                for n,line in enumerate(f,2):
+                    a=line.split(b',',2)
+                    if len(a)!=3 or a[0].strip(b'"')not in keys or a[1].strip(b'"')[:4] not in (b'2023',b'2024',b'2025',b'2026'):continue
+                    r,=csv.reader([line.decode('latin1')])
+                    k,day,clock,depth,code,method,flag,val,u,quality,integrated,note,lic=r
+                    if quality not in ('Good','Fair') or flag not in ('','<') or integrated or note or lic:
+                        skips['GEMS_GFQA:quality_or_flag']+=1;continue
+                    if (k,day)in veneto_days:
+                        skips['GEMS_GFQA:ARPAV_station_day']+=1;continue
+                    if not depth or Decimal(depth)<0:
+                        skips['GEMS_GFQA:missing_depth']+=1;continue
+                    expected={'EC':'µS/cm','pH':'---','O2-Dis-Sat':'%'}.get(code,'mg/l')
+                    assert u==expected and code in spec,(code,u)
+                    s=sample(locations[k],file,n,day,'depth',dec(depth),depth_raw=depth,time=clock,basis='unspecified_noon_may_be_nominal')
+                    measurement(s,code,spec[code],val,u,method='GEMStat '+method,flag=quality+' '+flag if flag else quality,lt=flag=='<')
+
+
+if __name__=='__main__':
+    for source in (taiwan,italy,australia,finland,brazil,gems):
+        source()
+        print(source.__name__,len(candidates),flush=True)
+    finish(ROOT/'AlgaDoc-release')
