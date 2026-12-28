@@ -1,0 +1,91 @@
+{
+  "credit": "Oregon Health Authority, Drinking Water Services. Surface Water Treatment Rule filings by Alderwood Water Dev Co and Breitenbush Hot Springs.",
+  "hydrolakes_matches": 0,
+  "issued": "2026-12-28",
+  "latest": "2026-11-30",
+  "recent_site_days": 5,
+  "records": 1932,
+  "records_with_maximum": 1019,
+  "rights": "Publicly posted regulatory reports. No explicit open reuse license identified. Numeric facts only.",
+  "sha256": "45ab0b148d6c457ab5c1b2deb9ecc35bb1e52eca8c79d045f3cfe6e2280564a5",
+  "systems": {
+    "00304": {
+      "commonest_pressure_triple_days": 246,
+      "days_with_daily_max": 0,
+      "days_with_zero_after_psi": 427,
+      "decisions": {
+        "no_verified_rows": 10,
+        "repeated_sequences": 3,
+        "report_month": 1,
+        "retained": 32
+      },
+      "distinct_days": 913,
+      "distinct_pressure_differences": 15,
+      "distinct_pressure_triples": 15,
+      "excluded_days": {
+        "absent_day_rows": 0,
+        "missing_pressure_pair": 152,
+        "non_numeric": 1,
+        "outside_month": 4,
+        "pressure_mismatch": 150,
+        "repeated_sequences": 152
+      },
+      "first": "2023-07-01",
+      "last": "2026-11-30",
+      "maximum_gap_days": 200,
+      "per_year": {
+        "2023": 184,
+        "2024": 274,
+        "2025": 165,
+        "2026": 290
+      },
+      "records": 913,
+      "report_months": 46,
+      "system": "Alderwood Water Dev Co",
+      "unlisted_months": [
+        "202508"
+      ],
+      "water_source": "Woahink Lake"
+    },
+    "93461": {
+      "commonest_pressure_triple_days": 31,
+      "days_with_daily_max": 1019,
+      "days_with_zero_after_psi": 0,
+      "decisions": {
+        "marked_incomplete": 1,
+        "report_month": 2,
+        "retained": 43
+      },
+      "distinct_days": 1019,
+      "distinct_pressure_differences": 110,
+      "distinct_pressure_triples": 606,
+      "excluded_days": {
+        "absent_day_rows": 0,
+        "missing_pressure_pair": 73,
+        "no_readings": 45,
+        "non_numeric": 28,
+        "outside_month": 6,
+        "pressure_mismatch": 142,
+        "repeated_sequences": 0
+      },
+      "first": "2023-01-01",
+      "last": "2026-11-30",
+      "maximum_gap_days": 56,
+      "per_year": {
+        "2023": 296,
+        "2024": 216,
+        "2025": 255,
+        "2026": 252
+      },
+      "records": 1019,
+      "report_months": 46,
+      "system": "Breitenbush Hot Springs",
+      "unlisted_months": [
+        "202303"
+      ],
+      "water_source": "Breitenbush River"
+    }
+  },
+  "terms": "https://www.oregon.gov/pages/terms-and-conditions.aspx/",
+  "tolerance_psid": 0.02
+}

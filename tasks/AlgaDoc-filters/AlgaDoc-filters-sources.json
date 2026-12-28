@@ -1,0 +1,1237 @@
+{
+  "00304": {
+    "filings": {
+      "202301": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2023-02-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 31
+        },
+        "sha256": "3ee1ead60f2072e3dfedc4703033023743c7ea6c618e2fa103791724f3030151",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202301.pdf"
+      },
+      "202302": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2023-03-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 28
+        },
+        "sha256": "5a74564d74064e8e726bb676410911f0207bd5e56e3cbd30513215b03f8b5c56",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202302.pdf"
+      },
+      "202303": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2023-04-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 31
+        },
+        "sha256": "ab9a928204fc55879aa83f1689f0d690fe78166fdc84f12e345dd11883854999",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202303.pdf"
+      },
+      "202304": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2023-05-09",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 30
+        },
+        "sha256": "54b10d7b3e847c4ca3bfe8ed55306df3e821f3a0552507a263364b1adf618d4e",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202304.pdf"
+      },
+      "202305": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2023-06-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 31
+        },
+        "sha256": "d8e6eaf96a5e32bd94af3b0948089f3b1de9f32650d198a55b537df3ccc3f9b2",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202305.pdf"
+      },
+      "202306": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2023-07-06",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 1,
+          "non_numeric": 1,
+          "pressure_mismatch": 28
+        },
+        "sha256": "f9019640bbffaa7ed6926d8982d6b538b5cc6e5c12b0850158864c7d07dea942",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202306.pdf"
+      },
+      "202307": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-08-04",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "26e7adf80b7650e31d4741ea9c8f13fa5ee5f7af3f0d9670c8e76ad943e159ad",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202307.pdf"
+      },
+      "202308": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-09-08",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "f390e657a220cccf0421062846642504ce4cc432eedebca8071d7d898a52e33a",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202308.pdf"
+      },
+      "202309": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-10-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "13819e53d1fe15a92cb84fb5d4a3d91f841154fa1e844da1984a7d533b714028",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202309.pdf"
+      },
+      "202310": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-11-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "809f5280e4ef21ee0b68e07069a9210fef010d95a8c32a8c7415751eafe995d6",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202310.pdf"
+      },
+      "202311": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-12-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "ef85495b38efc1a59bbd150537bca3b0c75668b6ad8fdc1cb3f6d004658d344d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202311.pdf"
+      },
+      "202312": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-01-05",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "26d6b9dc782ffc3c49c052433c763c593ca2d1f5729c7eda765fd63cf7e5b1b0",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202312.pdf"
+      },
+      "202401": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-02-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "4cc08f687bdcb2b5f26fc31fc5bef8d83e78b6f076026a4f552c1d4717c6d3d8",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202401.pdf"
+      },
+      "202402": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-03-06",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "b28e1abfebb656961f36b0ba2be29aeec9d2467bfe5259ede710cf19cc88c47d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202402.pdf"
+      },
+      "202403": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2024-04-09",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "pressure_mismatch": 31
+        },
+        "sha256": "8e4d6a8ba5d220af635dbf48270cac4296b61a97bd63abeeabff7995721afb9d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202403.pdf"
+      },
+      "202404": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-05-08",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "4c18aa714ee89600df0ad574256ee1fc63a3fe41794643fd862a1e51c86e34e6",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202404.pdf"
+      },
+      "202405": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2024-06-07",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "pressure_mismatch": 31
+        },
+        "sha256": "c8715e467b4fe434adb58a5efd1e0e687b11aa198ccf98b0e9a2052162b4425b",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202405.pdf"
+      },
+      "202406": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2024-07-09",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "pressure_mismatch": 30
+        },
+        "sha256": "976a7e318e3997019f421a7b097aed23cfbeefcb06b51ff383033f7af5baf129",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202406.pdf"
+      },
+      "202407": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-08-05",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "22bf5537bab38d03d0c9e69db10f8d93b4fcccae166409749d4fee6e268ebc21",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202407.pdf"
+      },
+      "202408": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-09-05",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "766132f324e429e74952a7aaf12a1962b237449c86a5d46920f395b344b3c942",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202408.pdf"
+      },
+      "202409": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-10-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "98c7ecfcafff1426c1d99b273f0946364809cab5be5339b518dc2fd85b14a58d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202409.pdf"
+      },
+      "202410": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-11-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "406d7f2bd3d854ad551f2d8d6eb91a2e3759291c3df3fec71f4ac32df4b2a0bb",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202410.pdf"
+      },
+      "202411": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-12-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "50891f0167a9dc23b47fef1323c19fac4eb063aae13fe0be6d528507b3ea7536",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202411.pdf"
+      },
+      "202412": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-01-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "f636f690d83038d2eba7aded0e9b6923bbbca8a4a922fc83e5c75c30fe34c3d4",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202412.pdf"
+      },
+      "202501": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-02-10",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "4b32f25735154994a1b0dd3993f9d2b4755ee633d43fe907ca07acd47bab871c",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202501.pdf"
+      },
+      "202502": {
+        "days": 12,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-03-10",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "repeat_quarantine": [
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-02-18",
+          "2025-02-19",
+          "2025-02-20",
+          "2025-02-21",
+          "2025-02-22",
+          "2025-02-23",
+          "2025-02-24",
+          "2025-02-25",
+          "2025-02-26",
+          "2025-02-27",
+          "2025-02-28"
+        ],
+        "sha256": "df2651e57fab09a691a51386d1e65498fc909d3b1dc94114c15785c66a0a2f51",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202502.pdf"
+      },
+      "202503": {
+        "decision": "report_month",
+        "incomplete": false,
+        "received": "2025-04-08",
+        "sha256": "7096c5fb4be62f6606dccd0caf498ddee02a6ab4272252cfbaf8c2460be3c138",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202503.pdf"
+      },
+      "202504": {
+        "days": 0,
+        "decision": "no_verified_rows",
+        "incomplete": false,
+        "received": "2025-05-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "pressure_mismatch": 30
+        },
+        "sha256": "5e2898155975bee3e0c15d2350c4f8119f5cc50257baeefd16451ef6ffe1a4f9",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202504.pdf"
+      },
+      "202505": {
+        "days": 0,
+        "decision": "repeated_sequences",
+        "incomplete": false,
+        "received": "2025-06-10",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "repeat_quarantine": [
+          "2025-05-01",
+          "2025-05-02",
+          "2025-05-03",
+          "2025-05-04",
+          "2025-05-05",
+          "2025-05-06",
+          "2025-05-07",
+          "2025-05-08",
+          "2025-05-09",
+          "2025-05-10",
+          "2025-05-11",
+          "2025-05-12",
+          "2025-05-13",
+          "2025-05-14",
+          "2025-05-15",
+          "2025-05-16",
+          "2025-05-17",
+          "2025-05-18",
+          "2025-05-19",
+          "2025-05-20",
+          "2025-05-21",
+          "2025-05-22",
+          "2025-05-23",
+          "2025-05-24",
+          "2025-05-25",
+          "2025-05-26",
+          "2025-05-27",
+          "2025-05-28",
+          "2025-05-29",
+          "2025-05-30",
+          "2025-05-31"
+        ],
+        "sha256": "f21248ce2809c8fb404f12c77e6d3b9ced9d19e35d34b531f4833d731b2b6ef8",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202505.pdf"
+      },
+      "202506": {
+        "days": 0,
+        "decision": "repeated_sequences",
+        "incomplete": false,
+        "received": "2025-07-10",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "repeat_quarantine": [
+          "2025-06-01",
+          "2025-06-02",
+          "2025-06-03",
+          "2025-06-04",
+          "2025-06-05",
+          "2025-06-06",
+          "2025-06-07",
+          "2025-06-08",
+          "2025-06-09",
+          "2025-06-10",
+          "2025-06-11",
+          "2025-06-12",
+          "2025-06-13",
+          "2025-06-14",
+          "2025-06-15",
+          "2025-06-16",
+          "2025-06-17",
+          "2025-06-18",
+          "2025-06-19",
+          "2025-06-20",
+          "2025-06-21",
+          "2025-06-22",
+          "2025-06-23",
+          "2025-06-24",
+          "2025-06-25",
+          "2025-06-26",
+          "2025-06-27",
+          "2025-06-28",
+          "2025-06-29",
+          "2025-06-30"
+        ],
+        "sha256": "f8237f8d54d03ae4053a898e264eef190b09bce5a490b15fe03d910aefeb6b72",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202506.pdf"
+      },
+      "202507": {
+        "days": 0,
+        "decision": "repeated_sequences",
+        "incomplete": false,
+        "received": "2025-08-08",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "repeat_quarantine": [
+          "2025-07-01",
+          "2025-07-02",
+          "2025-07-03",
+          "2025-07-04",
+          "2025-07-05",
+          "2025-07-06",
+          "2025-07-07",
+          "2025-07-08",
+          "2025-07-09",
+          "2025-07-10",
+          "2025-07-11",
+          "2025-07-12",
+          "2025-07-13",
+          "2025-07-14",
+          "2025-07-15",
+          "2025-07-16",
+          "2025-07-17",
+          "2025-07-18",
+          "2025-07-19",
+          "2025-07-20",
+          "2025-07-21",
+          "2025-07-22",
+          "2025-07-23",
+          "2025-07-24",
+          "2025-07-25",
+          "2025-07-26",
+          "2025-07-27",
+          "2025-07-28",
+          "2025-07-29",
+          "2025-07-30",
+          "2025-07-31"
+        ],
+        "sha256": "14cb4f121993c3b702e3c94daf633ac4b7f0a28f087f2cbee8783724e4b839b6",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202507.pdf"
+      },
+      "202509": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-10-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "ed2a73483d5920564e2e38f9603c7a030720f294f4a265cbf0397c6d1be7ab68",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202509.pdf"
+      },
+      "202510": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-11-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "839b0cbb53cb5eb9c6106264abe5325d3e66202979779fb3972419ba15654ea4",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202510.pdf"
+      },
+      "202511": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-12-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "outside_month": 1
+        },
+        "sha256": "7ba515a75bced252eafdf90134a679021de228ca12cedbfea4100fd31b9d7c38",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202511.pdf"
+      },
+      "202512": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-01-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "b579c34fd84d83548a5cd679f2756b52b72ea92e00f6a3d00052ed10b2e2b9f3",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202512.pdf"
+      },
+      "202601": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-02-06",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "b323f7867dcfeb99a0ad18bacc6d3cc334151675319d26b5e0e321334834ab03",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202601.pdf"
+      },
+      "202602": {
+        "days": 28,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-03-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "outside_month": 3
+        },
+        "sha256": "41fcf5549d74d8c3d53dd0e08e362c63967bb0d66ad2020ec22dda21833bf522",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202602.pdf"
+      },
+      "202603": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-04-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "56934674e5f3f338cb3ae13aca2faea88a780e8af85309fd0be25ea60404376f",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202603.pdf"
+      },
+      "202604": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-05-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "3f07e85c27696b16be351e56f063a88c34d1a4e5a822c3421a662b1bc4f3aef5",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202604.pdf"
+      },
+      "202605": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-06-05",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "7ea8ce8cfcd0d41967c7ba74a2a7855bd67daec79df880f209d0048780fa4fb4",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202605.pdf"
+      },
+      "202606": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-07-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "eb09822751d4fb94121fbbb3b3c3abf1aa6c6bb587ce6f485bc4f61634899a0c",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202606.pdf"
+      },
+      "202607": {
+        "days": 9,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-08-06",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "repeat_quarantine": [
+          "2026-07-08",
+          "2026-07-09",
+          "2026-07-10",
+          "2026-07-11",
+          "2026-07-12",
+          "2026-07-13",
+          "2026-07-14",
+          "2026-07-15",
+          "2026-07-16",
+          "2026-07-17",
+          "2026-07-18",
+          "2026-07-19",
+          "2026-07-20",
+          "2026-07-21",
+          "2026-07-22",
+          "2026-07-23",
+          "2026-07-24",
+          "2026-07-25",
+          "2026-07-26",
+          "2026-07-27",
+          "2026-07-28",
+          "2026-07-29"
+        ],
+        "sha256": "a87d9dc2da82133cffdf27ce2c34d992caf350eb815b71f53446bab3ad74fbe3",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202607.pdf"
+      },
+      "202608": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-09-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "f18a6d25ee19ce09daca6f351f93a4f32e3f1bc2414f4e930c3728adb356c8ef",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202608.pdf"
+      },
+      "202609": {
+        "days": 8,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-10-06",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "repeat_quarantine": [
+          "2026-09-09",
+          "2026-09-10",
+          "2026-09-11",
+          "2026-09-12",
+          "2026-09-13",
+          "2026-09-14",
+          "2026-09-15",
+          "2026-09-16",
+          "2026-09-17",
+          "2026-09-18",
+          "2026-09-19",
+          "2026-09-20",
+          "2026-09-21",
+          "2026-09-22",
+          "2026-09-23",
+          "2026-09-24",
+          "2026-09-25",
+          "2026-09-26",
+          "2026-09-27",
+          "2026-09-28",
+          "2026-09-29",
+          "2026-09-30"
+        ],
+        "sha256": "d4383aa4ce6cee3895b0bf97c2ff5aba58b2af2ebdcb363db254a15136a9bdf7",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202609.pdf"
+      },
+      "202610": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-11-06",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "c2d92090321a9ffa90c2a3f7dcefd774644c131a14390b7a33b425d51a79e67e",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202610.pdf"
+      },
+      "202611": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-12-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "b7e41e70f85571ef15d1173424a974c37a6b6be07069ad739ec856625c765935",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/00304-A-202611.pdf"
+      }
+    },
+    "index": "https://yourwater.oregon.gov/surface.php?pwsno=00304",
+    "inventory": "https://yourwater.oregon.gov/inventory.php?pwsno=00304"
+  },
+  "93461": {
+    "filings": {
+      "202301": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-02-07",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 2
+        },
+        "sha256": "d2286c93ac46182b86712343743343ef765b30b7ee6200518160c8daf7c60592",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202301.pdf"
+      },
+      "202302": {
+        "days": 25,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-03-07",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 3
+        },
+        "sha256": "4cb816772ce725e9944d090fd54f277a27f4608d966d2a3243292cfae8b68b63",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202302.pdf"
+      },
+      "202304": {
+        "days": 18,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-05-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 12
+        },
+        "sha256": "7f11492e54d15e89067a1f641a49b8d6a4c5fb44bdb943bd49d15a3e13c32886",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202304.pdf"
+      },
+      "202305": {
+        "days": 25,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-06-07",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 6
+        },
+        "sha256": "eb8459cd9e9e71aa8f8bb0cbc8fd921eb100d45b7cad8fdf4febba5c136992aa",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202305.pdf"
+      },
+      "202306": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-07-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 1
+        },
+        "sha256": "6788ab49ce700ae581ceffc8ee5d383f3c8fabac4a01dad0b9e4ef9e95c01766",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202306.pdf"
+      },
+      "202307": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-08-08",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "29113dcf7364289dc212096c4d287a26341bce2deadca8ce7c9d33b27707fcba",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202307.pdf"
+      },
+      "202308": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-09-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 2
+        },
+        "sha256": "6ea0f9ccf6b71579736ec6fb8397198f00d699866a3fccba158e834f830fc584",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202308.pdf"
+      },
+      "202309": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-10-12",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "4b594bfb5a656e772a9b922763d1aa83d179b8db42c4383fbd5155467be438ec",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202309.pdf"
+      },
+      "202310": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-11-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "non_numeric": 2
+        },
+        "sha256": "4c6daf935705e2489ce9342fb7505b6cb72a95d074da37ac106f28bd2103ca4a",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202310.pdf"
+      },
+      "202311": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2023-12-11",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 1
+        },
+        "sha256": "e6b1b046f3bf7d085a83ae27191281751d34f8691292ce7257267b84ac064312",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202311.pdf"
+      },
+      "202312": {
+        "days": 22,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-01-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 9
+        },
+        "sha256": "c94ec1151be39b573b99d81fe9429104b2515355b0765114350e0f71214ef777",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202312.pdf"
+      },
+      "202401": {
+        "days": 22,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-02-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 9
+        },
+        "sha256": "64e4d44e87b0254b142eb2d5f7374a70e251b90372d704dc584c1807da31929d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202401.pdf"
+      },
+      "202402": {
+        "days": 24,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-03-05",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 5,
+          "outside_month": 2
+        },
+        "sha256": "618ecfddbf10eafaf0d27626071a2489099445c716a8180e8a5ff9b7820a336e",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202402.pdf"
+      },
+      "202403": {
+        "days": 28,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-04-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 3
+        },
+        "sha256": "a874cef76aad9bf72fa9366687359ed181a7e49307d1718bfa272244cf72c462",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202403.pdf"
+      },
+      "202404": {
+        "days": 26,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-05-13",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 4
+        },
+        "sha256": "89a843ab8ef11d44699981389a7dd0cbb7bd2b6aeb32c13ff2e39750527b8706",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202404.pdf"
+      },
+      "202405": {
+        "days": 27,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-06-07",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 4
+        },
+        "sha256": "26efaf5546184d7608672c6ede138f9dd8184ba77d46b5ed7ff1f7ec92a7208a",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202405.pdf"
+      },
+      "202406": {
+        "days": 26,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-07-03",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 4
+        },
+        "sha256": "c216ad5e95beaaf6744ae53320cdb613cf8e4c7032ae9749d20b7f1a256dff1a",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202406.pdf"
+      },
+      "202407": {
+        "days": 18,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-08-05",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 5,
+          "pressure_mismatch": 8
+        },
+        "sha256": "4ad4c9fce18906c0415cb85d53b9c556b5aeaf07f4b7c8c189fc59a12d2dfa41",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202407.pdf"
+      },
+      "202408": {
+        "days": 8,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-09-09",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 1,
+          "pressure_mismatch": 22
+        },
+        "sha256": "c7ca6e57a155747b0c2daf8a5e34cea2308654580f2afa8d510ec31bb58d6ff3",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202408.pdf"
+      },
+      "202409": {
+        "days": 6,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-10-04",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "pressure_mismatch": 24
+        },
+        "sha256": "64cc8b5db1863f95e1302f35a20e8e234b54450523fcd593d8119f6108360cd2",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202409.pdf"
+      },
+      "202410": {
+        "days": 4,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-11-05",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 1,
+          "pressure_mismatch": 26
+        },
+        "sha256": "32e1d0cb3858075da7714634a6b037ec783392d7efe6b7799737dbb1aa73b846",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202410.pdf"
+      },
+      "202411": {
+        "days": 24,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2024-12-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 6,
+          "outside_month": 1
+        },
+        "sha256": "f6c9de369c91a30fef51e4d5fdea94a9d625ee29195dcd0d600ca62314be618d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202411.pdf"
+      },
+      "202412": {
+        "days": 3,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-01-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 8,
+          "pressure_mismatch": 20
+        },
+        "sha256": "be7500a54ed8fbdbfe6aaa92bb2e199d4095f161130d5b0bccb0a0f2a515caf7",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202412.pdf"
+      },
+      "202501": {
+        "days": 3,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-02-12",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 6,
+          "pressure_mismatch": 22
+        },
+        "sha256": "6e18c02707708e51778e3113ca8242ef6fad74fbb0e75581065d0455a5be37e6",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202501.pdf"
+      },
+      "202502": {
+        "days": 2,
+        "decision": "retained",
+        "drawing_coordinate_warning": true,
+        "incomplete": false,
+        "received": "2025-03-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 6,
+          "outside_month": 3,
+          "pressure_mismatch": 20
+        },
+        "sha256": "815b0a44480ddfa6a752249131f602905b7387967e8bf3b54ca2d1f618720792",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202502.pdf"
+      },
+      "202503": {
+        "decision": "report_month",
+        "incomplete": false,
+        "received": "2025-04-10",
+        "sha256": "aced93098e23677e515dbf95b0336bd1907be602b47c46c433e4df96b3b50ac3",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202503.pdf"
+      },
+      "202504": {
+        "days": 25,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-05-04",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 5
+        },
+        "sha256": "d82fc20c596d25e0c632cacb1a0cde8ed6e9459a7e916afbacc229f683d66d5b",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202504.pdf"
+      },
+      "202505": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-06-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 1
+        },
+        "sha256": "c3fc5b43a2bbe3fecba65352f7eb1c3fa4901988e195f520e1821631ee5d550a",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202505.pdf"
+      },
+      "202506": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-07-10",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "0ad49d2516913aa802403d19cb0d94635769e2e880006921eb944dac6c750021",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202506.pdf"
+      },
+      "202507": {
+        "days": 25,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-08-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 6
+        },
+        "sha256": "08b2476aefa5fc220ad0afa05554e9d832ed9f286cc2a6e8471260789a7696b6",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202507.pdf"
+      },
+      "202508": {
+        "days": 30,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-09-05",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 1
+        },
+        "sha256": "d851d81441687fe33d4e8b6c949953a21a3f3b5f718646c50d442b41eca0bfeb",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202508.pdf"
+      },
+      "202509": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-10-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 1
+        },
+        "sha256": "19ec87a17a96b5d75aa5d0b0353c6319133a8e7057a4b3910105247981af0f45",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202509.pdf"
+      },
+      "202510": {
+        "days": 28,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-11-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 3
+        },
+        "sha256": "a86a560126e2d2736083e5aa2f1e6c695491dfcd02dec033055621be6bb16a52",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202510.pdf"
+      },
+      "202511": {
+        "days": 27,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2025-12-06",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 3
+        },
+        "sha256": "433cc5a2bc52d59e263c1e9ded7b31122160fc3b99a2c314e7a2f129044018c3",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202511.pdf"
+      },
+      "202512": {
+        "days": 26,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-01-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "missing_pressure_pair": 1,
+          "no_readings": 4
+        },
+        "sha256": "618f0ad666a86430b5beb91550de861332135cbe1d7ecc19241abc38f8361fe3",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202512.pdf"
+      },
+      "202601": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-02-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 2
+        },
+        "sha256": "1342f021a187c63a6ecb09435f456085044f41bb15797ec5509c53f2e10c41b7",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202601.pdf"
+      },
+      "202602": {
+        "days": 28,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-03-09",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "394d4243a2bc464c244b5bc7f72d4202180ee6a2737c731d8df5ba9c149017d8",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202602.pdf"
+      },
+      "202603": {
+        "decision": "report_month",
+        "incomplete": false,
+        "received": "2026-04-10",
+        "sha256": "3054e75cdd645624cd5fab1fb4969eb0f4e8b858e877c7c7b57465c25debaa68",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202603.pdf"
+      },
+      "202604": {
+        "days": 28,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-05-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 2
+        },
+        "sha256": "36a9746acbfdaeaca7f0f9a7c265b513744edd47dcc70d4968e94163d0e4e543",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202604.pdf"
+      },
+      "202605": {
+        "days": 29,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-06-08",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 2
+        },
+        "sha256": "df01269617b64d16f16f90dc92891b7841ffe9ea810a62e32993171c04ae6918",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202605.pdf"
+      },
+      "202606": {
+        "days": 27,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-07-09",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 3
+        },
+        "sha256": "bf590d98652bf7435a7a99c39842e12c203791e3332d0d3634f6a6d9b057570d",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202606.pdf"
+      },
+      "202607": {
+        "days": 28,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-08-02",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 3
+        },
+        "sha256": "fab85769df17e9a0dce61aa75614faed1b2a24924fb63987358508e2f6fcc527",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202607.pdf"
+      },
+      "202608": {
+        "days": 31,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-09-07",
+        "rejected_days": {
+          "absent_day_rows": 0
+        },
+        "sha256": "4704567352c49b6d972496c28ddfc117b1d815e94ff502ae705cffe26297c515",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202608.pdf"
+      },
+      "202609": {
+        "decision": "marked_incomplete",
+        "incomplete": true,
+        "received": "2026-10-04",
+        "sha256": "b16fd04dda3bc033f9c4e5970eb2d06667aa89d245968e1c6848b867dc82f530",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202609.pdf"
+      },
+      "202610": {
+        "days": 27,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-11-09",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 4
+        },
+        "sha256": "3a34bc3ce2cb852b45799298df6644d36831389ac048c78db10c6dcc30eacbfa",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202610.pdf"
+      },
+      "202611": {
+        "days": 25,
+        "decision": "retained",
+        "incomplete": false,
+        "received": "2026-12-10",
+        "rejected_days": {
+          "absent_day_rows": 0,
+          "no_readings": 5
+        },
+        "sha256": "f2981621a7720da5b78ea034779266dc0978f4669a93340cddfa8fe996f6bbe0",
+        "url": "https://yourwater.oregon.gov/docs/op-swtr/93461-A-202611.pdf"
+      }
+    },
+    "index": "https://yourwater.oregon.gov/surface.php?pwsno=93461",
+    "inventory": "https://yourwater.oregon.gov/inventory.php?pwsno=93461"
+  }
+}
