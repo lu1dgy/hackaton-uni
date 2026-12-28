@@ -148,3 +148,13 @@ footer .brand{font-size:29px}
 @media print {
   #timing,#hourTests {display:none}
 }
+#pilot {margin:0 0 32px;padding:16px 0 0}
+#pilot summary {font-size:18px}
+#pilot .pairs {margin-top:12px;align-items:end}
+.pilotButtons {display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+#addShift {background:var(--ink);color:var(--paper)}
+#pilot :disabled {opacity:.55;cursor:default}
+#pilot td {overflow-wrap:anywhere}
+#pilot td:not(:first-child) {min-width:92px}
+@media (max-width:640px) {#pilot .pairs {grid-template-columns:minmax(0,1fr)}}
+@media print {#pilot {display:none}}

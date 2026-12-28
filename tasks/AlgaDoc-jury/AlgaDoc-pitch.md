@@ -1,0 +1,74 @@
+# AlgaDoc · A water check before irrigation
+
+**4 минуты, 445 английских слов.** Цель на репетиции — 3:52 с переключением сценария. Оставьте восемь секунд запаса. Не называйте экономию или предотвращённые засоры без журналов смены.
+
+Откройте [Afek](https://algadoc.vercel.app/AlgaDoc-operator.html?site=afek) и [сравнение расписаний](https://algadoc.vercel.app/AlgaDoc-operator.html#timing) в отдельных вкладках. Резерв без интернета — [AlgaDoc-operator.html](../../design/AlgaDoc-operator.html). Выберите Afek, 120 минут и **6 h drill**. Во время пятого слайда переключите на **1 h drill**, затем вернитесь к презентации. Если экран недоступен, оба исхода есть на слайде. Даты и часы в работающем примере зависят от компьютера. [Регламент по ссылкам организаторов](AlgaDoc-rules.md).
+
+## 00:00–00:20 · The operator
+
+Imagine that the next irrigation cycle starts in six hours. You need two hours to inspect the intake and the filter. If the water changes this morning, will anyone notice in time? That is the question we built AlgaDoc to answer.
+
+## 00:20–00:55 · The documented problem
+
+In northern Israel, Maagrey Asher manages reservoirs of treated wastewater for irrigation. A bloom can clog filters and interrupt delivery to farms. We checked 93 reports across 13 reservoirs. In the 92 with both dates, the median gap was eight days. We do not know when the operator received them. See how the dates at Afek differ even between nutrients and suspended solids. What changed at the intake this morning?
+
+## 00:55–01:25 · The climate scenario
+
+Super El Niño can shift rainfall and heat around the world. The eastern Mediterranean response varies. So we ask what actually happened here. Did the water warm? Did a storm carry nutrients into the reservoir? Did chlorophyll rise above the local seasonal pattern? If the only evidence is an old report, the operator sees the gap and can request a fresh sample.
+
+## 01:25–01:58 · Forecast evidence
+
+Our global atlas separates lakes we can map from lakes we can forecast. We tested whether recent satellite observations improve the probability of high chlorophyll in the week starting fourteen days ahead. On six hundred weekly comparisons across 127 lakes in regions outside training, the model cut probability error by 3.2 percent. This historical test guided model selection. We kept the thirty-day forecast seasonal.
+
+## 01:58–02:36 · Afek, live or offline
+
+Let’s go back to Afek. The operator enters the next irrigation time and the time needed to collect, test and review a sample. At eight, with irrigation at two, a two-hour check leaves four hours to spare. Move irrigation to nine and the same check falls an hour short. That is a scheduling calculation. A local operator still decides what to do under site procedures.
+
+## 02:36–03:21 · Actual readings, simulated shifts
+
+Would the operator actually hear sooner? We replayed hourly fluorescence at a US raw water intake, with a one-hour delivery delay. On June thirteenth, two high readings would have triggered a request at five in the morning. Routine review was at seven. Across eight comparable episodes the median gain was two hours. With four reviews a day it fell to zero. Fifteen of 42 requests were false. We detected a sensor change, and still need to test the benefit at an irrigation reservoir.
+
+## 03:21–03:52 · A measurable pilot
+
+We want one irrigation operator to test AlgaDoc alongside routine checks. Log when each team notices a change, whether the check finishes before irrigation, and how much extra work it takes. Keep high chlorophyll, confirmed blooms, toxin tests and filter blockages separate. The goal is simple. Give the operator enough time to check the intake before farmers need the water.
+
+## Дополнительная минута финала
+
+После шестого слайда откройте таблицу событий Maumelle. Переключите число плановых проверок. Не меняйте одновременно задержку данных.
+
+Here is one example you can verify. On June 13, 2025, the local sensor read 2.19, 2.10 and 2.09 relative fluorescence units. Its reference year was 2023, with a threshold of 2.07. The second reading triggered the simulated request. Only the third confirmed persistence. With daily review, fifteen sustained changes had already faded by the next check, and four lacked complete follow-up. We excluded both groups from the timing comparison. A site with frequent checks may have little to gain from our alerts. This is why we ask about the operator’s schedule before proposing a pilot.
+
+## Questions we expect
+
+**Can you predict a bloom tomorrow?** We do not issue that claim. In a separate hourly phycocyanin experiment, one 24-hour model detected 17 of 27 events but generated 348 false alerts and five we could not verify. We kept it out of operations. The timing comparison detects a change that has already begun.
+
+**Does 3.2% mean accuracy?** It is the relative reduction in the average squared error of a probability. We subtracted the model’s Brier score from the seasonal score and divided by the seasonal score. The comparison used 2022 satellite data in regions outside training, and informed our choice of model. We still need an independent prospective test. The outcome is high chlorophyll over a week, not toxins.
+
+**What is new for operators?** Water and weather dashboards show observations. AlgaDoc connects each dated result to the next irrigation deadline, checks whether the site has enough time for a sample and records the outcome for comparison with routine review.
+
+**Can you identify the algae?** The atlas covers 89 taxa. A catalogue entry does not establish presence at an intake. Only local observations support that claim. Toxins require their own assay and filter obstruction requires operational evidence.
+
+**What if the satellite cannot resolve the reservoir?** Use the dated local tests and the intake checklist. The app leaves the missing evidence visible. A nearby lake cannot substitute for that reservoir.
+
+**How will this help farmers and the environment?** The pilot will record missed irrigation, interruption minutes, repeat trips, and water used for cleaning if metered. We will report those alongside extra checks, including zero benefit.
+
+**What did AI do?** We used ChatGPT and Codex for development, data checks and the pitch. Inspect the dated lab reports, individual USGS events and test results through the links below.
+
+Перед выступлением добавьте в раскрытие остальные инструменты, если команда ими пользовалась.
+
+## Три минуты с ментором
+
+Сначала узнайте роль собеседника. Разговор с ментором учитывайте отдельно от интервью со сменным оператором. Попросите разрешение записать обезличенный ответ. Не подсказывайте цифры из демонстрации.
+
+1. “Tell me about the last time the intake changed before irrigation. Who noticed it, at what time, and what did the crew do?”
+2. “How often do you check the intake? How long does a usable result take? Who can change the irrigation plan?”
+3. Дайте открыть Afek. “When is the latest you could start this check? What would you do if you had one hour left?”
+4. “Which result would justify an extra trip? What false alarm rate would make you stop using the tool? Is there an anonymized log we could compare against?”
+
+Зафиксируйте роль, время проверки, длительность анализа, действие, ошибку при выполнении задания и согласие на цитату. Для подтверждения полезности нужны исходы всех сопоставимых смен, включая дни без сигналов. Интервью подтверждает потребность, а снижение ущерба требует отдельной проверки.
+
+## Проверяемые источники
+
+- [Задача 2.4](https://directrains.com/hackathon/workshop/en/water), [критерии](https://directrains.com/media/hackathon/opening/opening-ceremony.pdf#page=27), [климатический сценарий](https://directrains.com/hackathon/en/el-nino), [условия цветения по EPA](https://www.epa.gov/habs/what-causes-habs).
+- [Отчёты Maagrey Asher](https://maagreyasher.co.il/דוחות-איכות-קולחים/), [измерения USGS](https://waterdata.usgs.gov/monitoring-location/USGS-072632996/), [протокол до расчёта](../AlgaDoc-alerts/AlgaDoc-intake-protocol.md), [проверяемые исходы](../../design/globe/assets/AlgaDoc-intake.json).
+- [Контрольная версия модели](https://github.com/lu1dgy/hackaton-uni/blob/6de2c24/AlgaDoc-results-2026-12-28.md). Перед защитой сверьте с [текущей сборкой](https://algadoc.vercel.app/api/health) и [сводкой экспериментов](https://algadoc.vercel.app/AlgaDoc-benchmarks.json).

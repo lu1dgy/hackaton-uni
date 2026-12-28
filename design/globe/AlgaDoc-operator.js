@@ -189,6 +189,74 @@
    siteChange();
  }).catch(()=>{archive=null;$('reservoir').value='other';siteChange()});
  const grid=(headers,rows)=>'<table><thead><tr>'+headers.map(v=>'<th scope="col">'+escape(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const outcomes={chlorophyll:'Site chlorophyll review level exceeded',bloom:'Bloom confirmed by local assessment',toxin:'Toxin detected in assay',blockage:'Blockage confirmed in filter log'};
+ html('pilotEvidence',Object.entries(outcomes).map(([k,name])=>'<label>'+name+'<select id="evidence-'+k+'">'+option('unknown','Unknown / untested')+option('yes','Yes')+option('no','No')+'</select></label>').join(''));
+ const shifts=[];
+ const shiftInputs=['actualStart','received','routineSeen','reviewDone'];
+ function resetShift(){
+   $('requestState').value='unknown';
+   $('received').disabled=true;
+   $('intakeCode').value='';
+   for(const key of shiftInputs)$(key).value='';
+   for(const key in outcomes)$('evidence-'+key).value='unknown';
+ }
+ $('reservoir').addEventListener('change',resetShift);
+ $('own').addEventListener('change',resetShift);
+ $('requestState').onchange=()=>{
+   $('received').disabled=$('requestState').value!=='received';
+   if($('received').disabled)$('received').value='';
+ };
+ const minutesApart=(a,b)=>a&&b?Math.round((Date.parse(a)-Date.parse(b))/minute):null;
+ function showShifts(){
+   $('exportShifts').disabled=$('undoShift').disabled=shifts.length===0;
+   html('shiftSummary','');
+   if(!shifts.length)return;
+   const paired=shifts.filter(s=>s.timing.routine_minus_request_min!=null);
+   const nPositive=paired.filter(s=>s.timing.routine_minus_request_min>0).length;
+   const known=shifts.filter(s=>s.request!=='unknown'&&s.tests.chlorophyll!=='unknown');
+   const falseCalls=known.filter(s=>s.request==='received'&&s.tests.chlorophyll==='no').length;
+   const missed=known.filter(s=>s.request==='none'&&s.tests.chlorophyll==='yes').length;
+   const rows=shifts.slice(-5).reverse().map(s=>{
+     const t=s.timing.routine_minus_request_min;
+     const m=s.timing.irrigation_minus_completion_min;
+     return [s.site+' · '+s.intake,stamp(Date.parse(s.actualStart)),t==null?'Unknown':t===0?'Same time':duration(Math.abs(t))+(t>0?' earlier':' later'),m==null?'Unknown':m===0?'At start':duration(Math.abs(m))+(m>0?' before':' after')];
+   });
+   html('shiftSummary','<p><b>'+shifts.length+' shifts in this tab.</b> Requests arrived earlier in '+nPositive+' of '+paired.length+' paired detections. In '+known.length+' shifts with a known request status and chlorophyll result, '+falseCalls+' requests had no exceedance and '+missed+' exceedances had no request.</p><div class="table">'+grid(['Last five entries','Irrigation','Request vs routine','Review vs irrigation'],rows)+'</div>');
+ }
+ $('addShift').onclick=()=>{
+   const fail=t=>set('pilotNote',t);
+   const intake=$('intakeCode').value.trim(),request=$('requestState').value;
+   const name=$('siteName').textContent.trim();
+   if(!name||$('reservoir').value==='other'&&!$('own').value.trim()||!intake)return fail('Enter a site and an intake code for this shift.');
+   const times={};
+   for(const k of shiftInputs){
+     const t=readTime(k);
+     if(!$(k).value&&k!=='actualStart'&&!(k==='received'&&request==='received'))times[k]=null;
+     else if(!Number.isFinite(t)||t>Date.now())return fail('Use completed shift times, including the actual start and the time of any received request.');
+     else times[k]=new Date(t).toISOString();
+   }
+   if(times.received&&times.reviewDone&&Date.parse(times.reviewDone)<Date.parse(times.received))return fail('Review completion cannot precede the request it answers.');
+   const key=[name,intake,times.actualStart].map(v=>v.trim().toLowerCase()).join('|');
+   if(shifts.some(s=>s.key===key))return fail('That shift is already in this tab. Undo the last row if it needs correction.');
+   const tests=Object.fromEntries(Object.keys(outcomes).map(k=>[k,$('evidence-'+k).value]));
+   shifts.push({key,site:name,intake,request,...times,tests,timing:{
+     routine_minus_request_min:minutesApart(times.routineSeen,times.received),
+     irrigation_minus_request_min:minutesApart(times.actualStart,times.received),
+     irrigation_minus_completion_min:minutesApart(times.actualStart,times.reviewDone)
+   }});
+   set('pilotNote','Shift added. Review the recorded times below.');
+   showShifts();resetShift();
+ };
+ $('undoShift').onclick=()=>{shifts.pop();showShifts();set('pilotNote','Last entry removed. '+shifts.length+' remaining.')};
+ $('exportShifts').onclick=()=>{
+   if(!shifts.length)return;
+   const file={schema:'AlgaDoc-pilot/1',exported:new Date().toISOString(),time_zone:$('zone').textContent,
+     timestamps:'UTC',source:'operator-entered, unverified',rows:shifts.map(({key,...row})=>row)};
+   const blob=new Blob([JSON.stringify(file,null,2)+'\n'],{type:'application/json'});
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='AlgaDoc-pilot-'+file.exported.slice(0,10)+'.json';
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
  function timing(data){
    const item=data.sites[data.primary],lag=Number($('waitHours').value);
    const stats=item['lag_'+lag],daily=$('routine').value==='daily',r=daily?stats.daily:stats.four;

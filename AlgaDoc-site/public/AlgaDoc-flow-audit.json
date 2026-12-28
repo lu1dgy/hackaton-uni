@@ -1,14 +1,14 @@
 {
  "issued": "2026-12-28",
- "lakes": 21,
+ "lakes": 74,
  "counts": {
   "delft3d-flow": 9,
   "current_values": 880,
   "mitgcm": 1,
-  "simstrat": 16,
-  "thermocline_values": 17666,
+  "simstrat": 71,
+  "thermocline_values": 76829,
   "current_lakes": 10,
-  "thermocline_lakes": 16
+  "thermocline_lakes": 71
  },
  "credit": "Alplakes, Eawag (CC BY 4.0). AlgaDoc aggregated three-hourly model output by UTC date.",
  "source": "https://alplakes-api.eawag.ch/docs",

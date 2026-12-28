@@ -1,0 +1,9 @@
+# AlgaDoc field timing replication
+
+Freeze the original [event and review protocol](AlgaDoc-intake-protocol.md) before inspecting outcomes at other stations. Keep the Maumelle primary result and the original five stations intact. Do not combine this replication with them.
+
+Use all remaining USGS lake stations (site type LK) in the cached 32315 instantaneous RFU catalogue with observations in at least two different calendar years of 2023–26 on the same channel. Apply this criterion to each series using begin/end metadata alone. List exclusions. A one-year channel cannot contribute both a reference year and a later validation period. Fetch all eligible years. Keep channels separate including different depths on one reservoir. Exclude partial downloads and surface them. Keep approved, unqualified, exact-hour nonnegative readings as before. The modified timestamp bounds the data available for the study. It does not establish sensor delivery time.
+
+Report coverage, requests, false requests, unknowns, sustained changes, comparable episodes, returns below threshold before review and missing follow-up for every eligible channel. Show the median paired lead at 07:00 and at four routine reviews, with a one-hour delay, plus the six-hour sensitivity. Summarize cross-site direction by station using the median of its eligible channel medians. Do not pool depths as independent sites. Do not transfer a raw-water result to a treated-effluent intake. Timings are conditional on persistence. They do not establish avoided losses, biological confirmation, or warning before onset.
+
+The replication uses the original evaluator in [AlgaDoc-intake.py](AlgaDoc-intake.py). Do not tune thresholds after seeing the replication. Archive source links, source digests, quality counts and the retained hourly rows.

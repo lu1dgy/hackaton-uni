@@ -4,7 +4,7 @@
   {
    "metric": 1,
    "label": "Water temperature by layer",
-   "lakes": 3555,
+   "lakes": 3557,
    "countries": 128,
    "country_list": [
     "Afghanistan",
@@ -158,7 +158,7 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 3555,
+    "lakes": 3557,
     "countries": 124,
     "start": "1978-05-23",
     "end": "2026-12-23",
@@ -186,7 +186,7 @@
     {
      "key": "satellite",
      "label": "Satellite surface",
-     "lakes": 3455,
+     "lakes": 3447,
      "countries": 123,
      "start": "2002-04-29",
      "end": "2026-12-23"
@@ -553,7 +553,7 @@
   {
    "metric": 7,
    "label": "Turbidity",
-   "lakes": 2774,
+   "lakes": 2901,
    "countries": 125,
    "country_list": [
     "Afghanistan",
@@ -683,8 +683,9 @@
     "Zimbabwe"
    ],
    "start": "1979-11-01",
-   "end": "2026-12-12",
+   "end": "2026-12-25",
    "sources": [
+    "Alplakes · Eawag · Sentinel-2 turbidity (Dogliotti 665)",
     "Alplakes · Eawag · Sentinel-3 turbidity (Binding 754)",
     "Australian Capital Territory · Office of Water",
     "GLORIA",
@@ -696,11 +697,12 @@
     "WQP"
    ],
    "linked": {
-    "lakes": 2774,
+    "lakes": 2901,
     "countries": 123,
     "start": "2002-04-29",
-    "end": "2026-12-12",
+    "end": "2026-12-25",
     "sources": [
+     "Alplakes · Eawag · Sentinel-2 turbidity (Dogliotti 665)",
      "Alplakes · Eawag · Sentinel-3 turbidity (Binding 754)",
      "Australian Capital Territory · Office of Water",
      "GLORIA",
@@ -716,7 +718,7 @@
   {
    "metric": 8,
    "label": "Transparency / Secchi depth",
-   "lakes": 2148,
+   "lakes": 2270,
    "countries": 36,
    "country_list": [
     "Australia",
@@ -757,9 +759,10 @@
     "Vietnam"
    ],
    "start": "1933-10-05",
-   "end": "2026-12-16",
+   "end": "2026-12-25",
    "sources": [
     "ARPAV Base",
+    "Alplakes · Eawag · Sentinel-2 Secchi depth (Z490)",
     "Alplakes · Eawag · Sentinel-3 Secchi depth (Lee)",
     "EPFL LéXPLORE · Secchi",
     "GEISHA",
@@ -776,12 +779,13 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 2148,
+    "lakes": 2270,
     "countries": 29,
     "start": "1933-10-05",
-    "end": "2026-12-16",
+    "end": "2026-12-25",
     "sources": [
      "ARPAV Base",
+     "Alplakes · Eawag · Sentinel-2 Secchi depth (Z490)",
      "Alplakes · Eawag · Sentinel-3 Secchi depth (Lee)",
      "EPFL LéXPLORE · Secchi",
      "GEISHA",
@@ -983,14 +987,17 @@
   {
    "metric": 10,
    "label": "Currents and mixing indicators",
-   "lakes": 42,
-   "countries": 7,
+   "lakes": 95,
+   "countries": 10,
    "country_list": [
     "Australia",
+    "Austria",
     "Finland",
     "France",
+    "Germany",
     "Guatemala",
     "Italy",
+    "Slovenia",
     "Switzerland",
     "United States"
    ],
@@ -1010,8 +1017,8 @@
     "WQP"
    ],
    "linked": {
-    "lakes": 42,
-    "countries": 7,
+    "lakes": 95,
+    "countries": 10,
     "start": "2010-04-14",
     "end": "2026-12-27",
     "sources": [
@@ -1032,8 +1039,8 @@
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 5226,
-   "countries": 128,
+   "lakes": 5372,
+   "countries": 129,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -1128,6 +1135,7 @@
     "Peru",
     "Philippines",
     "Poland",
+    "Portugal",
     "Republic of Congo",
     "Romania",
     "Russia",
@@ -1190,8 +1198,8 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 5226,
-    "countries": 124,
+    "lakes": 5372,
+    "countries": 126,
     "start": "1986-05-20",
     "end": "2026-12-26",
     "sources": [

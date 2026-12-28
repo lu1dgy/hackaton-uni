@@ -18,7 +18,7 @@
  "first": "2020-06-21",
  "last": "2026-12-27",
  "lakes": 37,
- "additional": 9,
+ "additional": 8,
  "metrics": {
   "sd": 275,
   "change_per_day": 142,

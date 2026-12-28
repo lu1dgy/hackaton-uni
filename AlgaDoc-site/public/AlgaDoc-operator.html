@@ -74,6 +74,25 @@
     <small>Checkmarks track tasks only. This plan cannot certify water quality or authorize irrigation.</small>
   </section>
 </div>
+<details id="pilot">
+  <summary>Record a completed shift for a pilot</summary>
+  <p>Use one row per intake and irrigation start, including shifts with no warning. Match a warning to a sample only under your pilot’s agreed site, depth and time window. Record only independent routine reviews. Times use the device’s local time zone.</p>
+  <div class="pairs">
+    <label>Intake code · no personal details<input id="intakeCode" maxlength="32" autocomplete="off" placeholder="Local code"></label>
+    <label>Actual irrigation start<input type="datetime-local" id="actualStart"></label>
+    <label>AlgaDoc review request<select id="requestState">
+      <option value="unknown">Unknown</option><option value="received">Received</option><option value="none">No request</option>
+    </select></label>
+    <label>Request received<input type="datetime-local" id="received" disabled></label>
+    <label>Independent routine detection, if any<input type="datetime-local" id="routineSeen"></label>
+    <label>Review completed, if known<input type="datetime-local" id="reviewDone"></label>
+  </div>
+  <div class="pairs" id="pilotEvidence"></div>
+  <p id="pilotNote" aria-live="polite">No shifts recorded. Blank fields stay unknown.</p>
+  <div class="pilotButtons"><button id="addShift">Add shift</button><button id="exportShifts" disabled>Save JSON</button><button id="undoShift" disabled>Undo last row</button></div>
+  <div id="shiftSummary" aria-live="polite"></div>
+  <small>Kept in this tab until you leave or reload. Save a copy before leaving. No shift data is uploaded. A recorded blockage does not establish its cause.</small>
+</details>
 <section id="timing">
   <div class="eyebrow">03 &nbsp; / &nbsp; Raw water intake · Historical replay</div>
   <h2>Would the shift see a rise sooner?</h2>
