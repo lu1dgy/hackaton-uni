@@ -182,7 +182,7 @@
  $('sample').onchange=sample;
  $('reservoir').onchange=siteChange;
  $('own').oninput=()=>set('siteName',$('own').value.trim()||'Your site');
- load('irrigation').then(async data=>{
+ const siteReady=load('irrigation').then(async data=>{
    if(!Array.isArray(data.reservoirs)||!data.reservoirs.length)throw Error('No records');
    archive=data;
    html('reservoir',data.reservoirs.map(r=>option(r.id,r.name)).join('')+option('other','Other reservoir · enter a site'));
@@ -472,7 +472,7 @@
        r.lead+' h',r.detected+' / '+r.events,r.missed,r.false_alerts,r.unverified,pct(r.precision)]))+'</div>'+
      '<p class="muted">Precision counts only alerts with known outcomes. This exploratory test added earlier sensor history after a smaller first study had too few events.</p>');
  }
- Promise.all([load('intake'),load('schedule').catch(()=>null)]).then(([{timing:data,hourly},schedule])=>{
+ const timingReady=Promise.all([load('intake'),load('schedule').catch(()=>null)]).then(([{timing:data,hourly},schedule])=>{
    const s=data.sites[data.primary];
    const stamp=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:s.timezone});
    html('timingIntro',link(s.url,s.name)+' · '+s.first.slice(0,10)+' to '+s.last.slice(0,10)+'. A real US station provides '+fmt(s.followup_hours)+' hourly observations. The schedule is simulated. This site is separate from the selected reservoir.');
@@ -537,7 +537,7 @@
      '<p class="sources">D + 1 · '+fmt(a.alerts)+' alerts, including '+fmt(a.unverified)+' without a verifiable outcome. The seasonal comparison generated '+fmt(s.alerts)+' alerts and found '+fmt(s.detected)+' transitions.</p>'+
      '<p class="sources">'+link('https://doi.org/10.5281/zenodo.22912781','GLCD250-MOD, Yang et al.')+' · '+link('https://doi.org/10.5281/zenodo.22913019','Additional lakes')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+download(extra?'checks':'alerts','Save evaluation data')+'</p>');
  }
- Promise.all([load('alerts'),load('checks').catch(()=>null)]).then(([data,checks])=>{
+ const checksReady=Promise.all([load('alerts'),load('checks').catch(()=>null)]).then(([data,checks])=>{
    datasets.alerts=data;datasets.checks=checks;
    const extra=checks?option('unseen_cells','New lakes in unseen regions')+option('known_cells','New lakes in training regions'):'';
    set('trialIntro','We tested daily satellite observations in 2023–24 on '+fmt(data.base_lakes)+' original lakes.'+(checks?' We then tested the same model and thresholds on '+fmt(checks.external.eligible_new_lakes)+' additional lakes.':'')+' A transition means chlorophyll rose above its local 2002–16 80th percentile after a day at or below it. This test cannot confirm a bloom or establish hours of warning. It is separate from the selected intake.');
@@ -549,7 +549,7 @@
    performance(data,checks);
    if(checks)supportingTests(checks);
  }).catch(()=>set('trialIntro','Historical results unavailable. No short-term forecast is issued here.'));
- load('ENSO').then(report=>{
+ const climateReady=load('ENSO').then(report=>{
    if(report.schema!=='AlgaDoc-ENSO/1'||report.prediction_input!==false)throw Error('Unexpected comparison');
    datasets.ENSO=report;
    const phaseReport=()=>{
@@ -570,4 +570,15 @@
    $('phaseLead').onchange=phaseReport;
    phaseReport();
  }).catch(()=>set('phaseResults','Matched observations unavailable. No local forecast is inferred from the climate index.'));
+ // A direct presentation link may arrive before its data section is visible.
+ function reveal(){
+   const id=location.hash.slice(1);
+   if(!['pilot','sensorReplay','timing','deadlineStudy','additionalStations','weeklyComparison','enso','performance'].includes(id))return;
+   const target=$(id);
+   if(!target||target.hidden)return;
+   if(target.tagName==='DETAILS')target.open=true;
+   target.scrollIntoView({block:'start'});
+ }
+ window.addEventListener('hashchange',reveal);
+ Promise.allSettled([siteReady,timingReady,checksReady,climateReady,document.fonts.ready]).then(reveal);
 })();

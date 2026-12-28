@@ -10,6 +10,14 @@ Record every eligible irrigation start, including shifts without a warning. Use 
 
 Use one row per site, intake and start. Record the four outcomes separately. A chlorophyll exceedance uses the agreed site threshold. Confirm a bloom only with appropriate local evidence. Enter toxins only from an assay and a blockage only from a maintenance record. Unknown and no are distinct.
 
+## Check historical sensor data before the pilot
+
+[Test a sensor against your shift schedule](https://algadoc.vercel.app/AlgaDoc-operator.html#sensorReplay) runs in the browser. Use **Run the USGS example** to reproduce the raw-water comparison. With the Chicago clock, daily review at 07:00, a one-hour delay and a two-hour check, the 08:00 scenario favours the request on six of eight comparable events. At 14:00, both paths fit all eight. Try four daily reviews. This changes the comparable set to 24 events with zero median advantage. All scenarios use the same intake and archive.
+
+Choose **Save example CSV** for the file format. For a local trial, use a quality-controlled chlorophyll fluorescence channel in RFU with one measurement method and depth. Keep missing hours out of the file. Select the site time zone and document the usual shift and irrigation times before viewing the result. Requests refer to sensor changes already underway. A positive result does not establish the presence of algae. The archive’s first eligible year sets a local threshold. The evaluation uses subsequent years, with no interpolation.
+
+**Save simulation and event times** creates a local JSON report of the assumptions, excluded events and UTC times. Keep it separate from the pilot’s observed shift log. The example data come from [USGS station 072632996](https://waterdata.usgs.gov/monitoring-location/USGS-072632996/). The [comparison protocol](../AlgaDoc-alerts/AlgaDoc-intake-protocol.md) and [deadline study](../AlgaDoc-alerts/AlgaDoc-irrigation-time.md) describe the assumptions. To reproduce the packaging and compare the JavaScript results with the Python analysis, run `python3 -B tasks/AlgaDoc-alerts/AlgaDoc-sensor.py` and `node tests/AlgaDoc-sensor.cjs` from the repository root.
+
 ## Measure effort and cost
 
 If available, enter the time, pressure drop in kPa and concurrent flow in m³/h. Compare pressures only under matched conditions, including flow, equipment and maintenance state. A pressure increase alone cannot identify algae. Enter metered backwash volume in m³, unplanned downtime in minutes and extra trips. Only measured zeroes should be entered as zero. Do not count a shared incident on multiple rows.

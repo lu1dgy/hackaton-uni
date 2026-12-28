@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="AlgaDoc-operator.css">
 </head>
 <body>
-<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><a href="#enso">El Niño ↓</a><button id="print">Print plan</button></nav></header>
+<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><a href="#sensorReplay">Test a sensor ↓</a><a href="#enso">El Niño ↓</a><button id="print">Print plan</button></nav></header>
 <main>
 <div class="title">
   <div><div class="eyebrow">Field Atlas &nbsp;/&nbsp; Operator plan</div><h1>Before irrigation</h1></div>
@@ -157,6 +157,35 @@
   <summary>Did the same rule work at other US stations?</summary>
   <div id="extraText"></div>
 </details>
+<details id="sensorReplay">
+  <summary>Test a sensor against your shift schedule</summary>
+  <p>Replay one hourly chlorophyll fluorescence series from a single sensor and depth. Try the <a href="https://waterdata.usgs.gov/monitoring-location/USGS-072632996/" rel="noreferrer" target="_blank">Lake Maumelle intake</a> or choose a file from your site. The calculation runs in this tab. Your readings stay on this device.</p>
+  <div class="pilotButtons">
+    <button id="sensorDemo">Run the USGS example</button>
+    <button id="sensorCSV" hidden>Save example CSV</button>
+    <button id="sensorReset">Clear readings</button>
+  </div>
+  <label>Local CSV · one approved channel<input id="sensorFile" type="file" accept=".csv,text/csv"></label>
+  <small>Header <code>utc,rfu</code> · example row <code>2023-03-20T06:00:00Z,0.85</code>. Use exact UTC hours and nonnegative readings. Omit missing hours. Do not combine methods, sensors or depths. Up to 100,000 rows and 6 MB.</small>
+  <div class="filters">
+    <label>Site time zone<select id="sensorZone"></select></label>
+    <label>Routine review<select id="sensorReview"></select></label>
+    <label>Assumed data delay<select id="sensorLag"><option value="1">1 hour</option><option value="6">6 hours</option></select></label>
+    <label>Irrigation starts<select id="sensorIrrigation"></select></label>
+    <label>Check time · minutes<input id="sensorMinutes" type="number" min="1" max="1440" step="1" value="120"></label>
+  </div>
+  <div aria-live="polite">
+    <p id="sensorStatus">No series loaded.</p>
+    <div id="sensorResults"></div>
+  </div>
+  <button id="sensorSave" disabled>Save simulation and event times</button>
+  <details>
+    <summary>How to read the results</summary>
+    <p>Use the first past UTC year with at least 720 readings in three or more months and an 80th percentile above the median. Freeze this threshold and evaluate later years only. The threshold describes this sensor’s history.</p>
+    <p>After six consecutive hours at or below the threshold, two consecutive high readings trigger a simulated request. A third high reading confirms persistence. A lower reading gives a false request. A missing reading remains unverified.</p>
+    <p>Both methods use the same delay. Compare only signals that stay high through the reading available at the first routine review. The record ends at the last observed hour. Count missing follow-up separately. The deadline is the first scheduled start after the first high reading becomes available, including an immediate start. A repeated start hour counts once. No alerts are sent.</p>
+  </details>
+</details>
 <section id="hourTests">
   <div class="eyebrow">04 &nbsp; / &nbsp; Short-term forecast · Research only</div>
   <h2>Can we anticipate a new signal?</h2>
@@ -200,4 +229,5 @@
 </main>
 <footer><a class="brand" href="./">AlgaDoc</a><span>Field Atlas &nbsp;/&nbsp; Irrigation planning</span><a href="#top">Back to top ↑</a></footer>
 <script src="AlgaDoc-operator.js"></script>
+<script src="AlgaDoc-sensor.js"></script>
 </body></html>

@@ -172,6 +172,21 @@ footer .brand{font-size:29px}
 #restoreShifts {max-width:420px}
 #shiftDetail {padding:16px 0}
 #shiftDetail select {max-width:490px}
+#sensorReplay{margin:20px 0 38px;padding:10px 0;border-block:1px solid var(--rule);scroll-margin-top:16px}
+#sensorReplay>summary{font-size:19px}
+#sensorReplay code{overflow-wrap:anywhere;font-size:13px}
+#sensorReplay .filters{display:grid;grid-template-columns:1.5fr repeat(4,1fr);align-items:end}
+#sensorReplay .filters label{min-width:0}
+#sensorReplay #sensorFile{max-width:500px}
+#sensorDemo{background:var(--ink);color:var(--paper)}
+#sensorSave:disabled{cursor:default;opacity:.5}
+#sensorStatus{font-weight:600;overflow-wrap:anywhere}
+#sensorResults .timingHero{margin:16px 0}
+#sensorResults .timingHero strong{font-size:clamp(34px,4vw,54px);overflow-wrap:anywhere}
+#sensorResults .tiles{margin-top:24px}
+@media(max-width:990px){#sensorReplay .filters{grid-template-columns:1fr 1fr}#sensorReplay .filters label:first-child{grid-column:1/-1}}
+@media(max-width:480px){#sensorReplay .filters{grid-template-columns:minmax(0,1fr)}}
+@media print{#sensorReplay{display:none}}
 #shiftDetail th {white-space:normal}
 #pilot #shiftDetail .table {margin:10px 0}
 

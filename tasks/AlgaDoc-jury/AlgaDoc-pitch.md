@@ -46,6 +46,8 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 
 **What is new for operators?** Water and weather dashboards show observations. AlgaDoc connects each dated result to the next irrigation deadline, checks whether the site has enough time for a sample and records the outcome for comparison with routine review.
 
+**Can we test our own intake?** Yes. Open [Test a sensor](https://algadoc.vercel.app/AlgaDoc-operator.html#sensorReplay) and run the USGS example. Set the schedule to your site’s routine hours before testing a local file. AlgaDoc replays one channel in the browser without uploading readings. It reports false requests and incomplete records alongside the time gained or lost. The [pilot log](https://algadoc.vercel.app/AlgaDoc-operator.html#pilot) measures what actually happens on subsequent shifts.
+
 **Can you identify the algae?** The atlas covers 89 taxa. A catalogue entry does not establish presence at an intake. Only local observations support that claim. Toxins require their own assay and filter obstruction requires operational evidence.
 
 **What if the satellite cannot resolve the reservoir?** Use the dated local tests and the intake checklist. The app leaves the missing evidence visible. A nearby lake cannot substitute for that reservoir.

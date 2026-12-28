@@ -244,6 +244,52 @@ async function test(browser,width){
    assert.match(await val('phaseResults').innerText(),/8,926/);
    await val('phaseResults').locator('summary').click();
    assert.match(await val('phaseResults').innerText(),/0.09935/);
+   await p.locator('a[href="#sensorReplay"]').click();
+   await val('sensorDemo').click();
+   await p.waitForFunction(()=>document.getElementById('sensorStatus').innerText.includes('USGS 072632996'));
+   assert.match(await val('sensorStatus').innerText(),/21,469 later/);
+   assert.match(await val('sensorResults').innerText(),/120 min earlier\s+Median difference across 8 paired/);
+   assert.deepEqual(await val('sensorResults').locator('.tile strong').allTextContents(),['6 / 8','0 / 8']);
+   await checkWidth();
+   const [sample]=await Promise.all([p.waitForEvent('download'),val('sensorCSV').click()]);
+   const bytes=fs.readFileSync(await sample.path());
+   await sample.delete();
+   assert.equal(bytes.toString().trim().split('\n').length,28236);
+   const requests=[];
+   const capture=req=>requests.push(req.method()+' '+req.resourceType());
+   p.on('request',capture);
+   const input=async buffer=>val('sensorFile').setInputFiles({name:'AlgaDoc-test.csv',mimeType:'text/csv',buffer});
+   await input(bytes);
+   await p.waitForFunction(()=>document.getElementById('sensorStatus').innerText.includes('Local file'));
+   assert.match(await val('sensorResults').innerText(),/Request only · 6/);
+   await val('sensorIrrigation').selectOption('14');
+   assert.deepEqual(await val('sensorResults').locator('.tile strong').allTextContents(),['8 / 8','8 / 8']);
+   await val('sensorReview').selectOption('four');
+   assert.match(await val('sensorResults').innerText(),/Same time\s+Median difference across 24 paired/);
+   await val('sensorMinutes').fill('0');
+   assert.ok(await val('sensorSave').isDisabled());
+   await val('sensorMinutes').fill('120');
+   const [result]=await Promise.all([p.waitForEvent('download'),val('sensorSave').click()]);
+   const report=JSON.parse(fs.readFileSync(await result.path(),'utf8'));
+   await result.delete();
+   assert.equal(report.events.length,42);
+   assert.equal(report.pairs,24);
+   assert.equal(report.settings.zone,'America/Chicago');
+   assert.match(report.source,/unverified/);
+   await input(Buffer.from('utc,rfu\n2024-01-01T00:00:00Z,1\n2024-01-01T00:00:00Z,2\n'));
+   await p.waitForFunction(()=>document.getElementById('sensorStatus').innerText.includes('Duplicate'));
+   assert.equal(await val('sensorResults').innerText(),'');
+   assert.ok(await val('sensorSave').isDisabled());
+   await val('sensorReset').click();
+   p.off('request',capture);
+   assert.deepEqual(requests,[]);
+   await checkWidth();
+   if(width===1360){
+     for(const id of ['weeklyComparison','pilot']){
+       await p.goto(url+'?site=afek&view='+id+'#'+id,{waitUntil:'domcontentloaded'});
+       await p.waitForFunction(id=>document.getElementById(id)?.open&&document.getElementById(id).getBoundingClientRect().top<innerHeight,id);
+     }
+   }
    for(const id of [805,1414]){
      await p.goto(url+'?lake='+id,{waitUntil:'domcontentloaded'});
      await p.waitForFunction(()=>document.getElementById('reservoir')?.value==='atlas');
