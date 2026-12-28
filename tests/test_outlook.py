@@ -13,6 +13,15 @@ from modules.outlook import modelfeatures,updated
 import outlook
 
 class TestAlgaDoc(unittest.TestCase):
+    def test_read_during_refresh(self):
+        from unittest.mock import patch
+        from modules.outlook import live
+        class Busy:
+            def __enter__(self):raise AssertionError('Series view tried to wait for network')
+            def __exit__(self,*args):pass
+        with patch.object(live,'LOCKS',[Busy()]),patch.object(live,'cached',return_value={'checked_at':123}):
+            self.assertEqual(live.refresh(1414,Path('.'))['checked_at'],123)
+
     def test_refresh_aqua_preserves_water_series(self):
         issued=str(utc())
         update={'power':{'issued':issued,'aqua':{str(h):{'air':{}} for h in (14,30)}}}
@@ -315,6 +324,32 @@ class TestAlgaDoc(unittest.TestCase):
                         self.assertNotEqual(layer(r['depth_top_m'],'m',r['depth_bottom_m'],r['sampling']),'shallow')
         layers=read('coverage')['metrics'][0]['layers']
         self.assertEqual(set(a['key']for a in layers),{'satellite','shallow','mixed','deep','unknown'})
+
+    def test_filter_reports_are_aggregate_only(self):
+        item=read('coverage')['metrics'][12]['pressure_reports']
+        self.assertEqual(sum(q['site_days']for q in item['systems']),item['records'])
+        self.assertEqual(item['clogging_labels'],0)
+        self.assertFalse(item['model_input'])
+        self.assertEqual(item['linked_lakes'],0)
+
+    def test_glcd_archive_update_is_separate(self):
+        from unittest.mock import patch
+        report=read('GLCD-history')
+        issued=report['issued']
+        with patch('modules.outlook.forecast.utc',return_value=dt.date.fromisoformat(issued)):
+            sample=evaluate(1414,issued)
+        c=read('support')['counts']
+        for w in sample['glcd_outlook']['windows']:
+            lead=str(w['lead'])
+            r=w['archive_update']
+            self.assertEqual(w['rolling_baseline'],r['season'])
+            self.assertEqual(w['p80'],r['p80'])
+            self.assertLessEqual(r['latest'],'2024-12-31')
+            if not w['primary']:
+                self.assertNotEqual(sample['windows'][int(lead=='30')].get('product'),'GLCD250-MOD')
+            self.assertFalse(report[lead]['cross_product']['enabled'])
+            self.assertEqual(sum(c.get('glcd_2023_'+k+'_'+lead,0) for k in ('primary','additional')),report[lead]['using_post2022'])
+        self.assertNotIn('glcd_outlook',evaluate(1414,'2022-04-04'))
 
     def test_seasonal_archive_age_and_named_sites(self):
         for lake,expected in ((1180,255),(162603,4)):

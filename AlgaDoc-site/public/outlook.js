@@ -191,6 +191,7 @@ const lakeOutlook=(()=>{
    let text='<p>'+count(total-c.unavailable)+' of '+count(total)+' lakes have a forecast for at least one week. '+count(c.both)+' have both. At '+count(c.unavailable)+' lakes there are too few records for a forecast.</p>'+
      (c.observed_since_2023!=null?'<p>Observations since 2023 cover '+count(c.observed_since_2023)+' lakes'+(days!=null?' and '+count(days)+' lake-days':'')+'.</p>':'')+
      '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Weekly water forecasts on the Lakes_cci scale cover '+count(c.property_forecasts)+' lakes. Seasonal temperature references are listed separately at '+count(c.temperature_reference_any||0)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
+     (c.glcd_2023_primary_14!=null?'<p>GLCD data from 2023–24 inform '+count(c.glcd_2023_primary_14)+' primary and '+count(c.glcd_2023_additional_14||0)+' additional seasonal estimates at 14 days. At 30 days the counts are '+count(c.glcd_2023_primary_30||0)+' and '+count(c.glcd_2023_additional_30||0)+'.</p>':'')+
      '<p>Each metric counts lakes with a HydroLAKES ID. Countries may include additional stations.</p>';
    for(const m of book.coverage.metrics){
      const layers=m.metric===1&&m.layers?.length;
@@ -200,13 +201,17 @@ const lakeOutlook=(()=>{
        table(['Layer','Lakes','Countries','Period'],m.layers.map(a=>[esc(a.label),count(a.lakes),count(a.countries),period(a)])):
        '<p>'+esc(m.start)+' – '+esc(m.end)+' · '+m.countries+' countries or territories</p><p>'+use[m.metric-1]+'</p>';
      const linked=m.linked?(m.linked.lakes?'<p>Matched lakes · '+count(m.linked.lakes)+' in '+m.linked.countries+' countries · '+esc(m.linked.start)+' – '+esc(m.linked.end)+'</p>':'<p>No source station is linked to a lake yet.</p>'):'';
-     text+=info(summary,coverage+linked+'<p>'+esc(m.sources.join(' · '))+'</p><small>'+esc(m.country_list.join(', '))+'</small>');
+     const pressure=m.pressure_reports;
+     const operation=pressure?'<h3>Reported pressure differences · Oregon</h3><p>'+count(pressure.records)+' station-days with upstream and downstream pressure in psi. Operators submitted daily forms. No confirmed clogging or backwash events.</p>'+
+       table(['System','Days','Last report'],pressure.systems.map(x=>['<a href="'+esc(x.source)+'" target="_blank" rel="noopener noreferrer">'+esc(x.system)+'</a>',count(x.site_days),esc(x.end)]))+
+       '<small>'+esc(pressure.credit)+' Downstream pressure was reported as zero on '+count(pressure.systems[0].zero_after)+' Alderwood days. Those zeros have no independent confirmation.</small>':'';
+     text+=info(summary,coverage+linked+operation+'<p>'+esc(m.sources.join(' · '))+'</p><small>'+esc(m.country_list.join(', '))+'</small>');
    }
    if(book.regional_archives){
      const a=book.regional_archives;
      text+='<h3>Long-term regional studies</h3><p>'+a['East Africa'].sites+' East African lakes · 2000–2024 changes in chlorophyll, suspended solids and Secchi depth. '+a.Yangtze.sites.toLocaleString('en-US')+' Yangtze lakes and reservoirs · multi-year chlorophyll averages in 1984–2024. Kept separate from daily observations.</p>';
    }
-   if(hosted)text+='<div class="ol-actions"><a class="ol-action" href="/AlgaDoc-coverage.csv" download>Country and lake data</a><a class="ol-action" href="/AlgaDoc-benchmarks.json" download>Model tests</a>'+
+   if(hosted)text+='<div class="ol-actions"><a class="ol-action" href="/AlgaDoc-coverage.csv" download>Country and lake data</a><a class="ol-action" href="/AlgaDoc-history-age.json" download>Tests with archive gaps</a><a class="ol-action" href="/AlgaDoc-chlorophyll.csv" download>Chlorophyll history</a><a class="ol-action" href="/AlgaDoc-GLCD-comparison.csv" download>MODIS comparison</a><a class="ol-action" href="/AlgaDoc-aqua-trial.json" download>Aqua validation</a>'+
      (book.growth?'<a class="ol-action" href="/AlgaDoc-periods.csv" download>Observation periods (CSV)</a><a class="ol-action" href="/AlgaDoc-growth.json" download>Coverage changes (JSON)</a>':'')+'</div>';
    return info('Data coverage and sources',text);
  }
@@ -340,7 +345,7 @@ const lakeOutlook=(()=>{
    let body=l?'<p>Last qualifying Lakes_cci observation · '+l.date+' · '+l.days_old+' days before issue</p>'+table(['Lake mean','Value','Coverage'],[['Chlorophyll-a',fmt(l.chl,2)+' mg/m³',fmt(l.coverage[0],0)+'%'],['Surface temperature',fmt(l.temp)+' °C',fmt(l.coverage[1],0)+'%'],['Turbidity',fmt(l.turbidity)+' NTU',fmt(l.coverage[2],0)+'%']]):'';
    if(v.glcd_outlook){
       const z=v.glcd_outlook;
-      body+='<p>GLCD250-MOD · '+z.days.toLocaleString('en-US')+' qualifying dates · '+z.first+' to '+z.end+'. A separate satellite retrieval with its own threshold.</p>';
+      body+='<p><a href="https://doi.org/'+esc(z.source_doi||'10.5281/zenodo.22912781')+'" target="_blank" rel="noopener noreferrer">GLCD250-MOD</a> · '+z.days.toLocaleString('en-US')+' qualifying dates · '+z.first+' to '+z.end+'. A separate satellite retrieval with its own threshold.</p>';
    }
    if(v.power_history){
       const z=v.power_history,q=z.latest_seven||{};
@@ -396,6 +401,31 @@ const lakeOutlook=(()=>{
    if(e.nla_count)body+='<p>EPA NLA · '+e.nla_count+' historical visits inside the lake. Laboratory flags are preserved in JSON.</p>';
    return body+'<p>Intake flow, filter pressure drop and current toxin levels require local measurements.</p>';
  }
+ function recentChlorophyll(r){
+   const row=r.water_since_2023?.olci?.latest;
+   if(!row||!row[2]||r.replay||row[0]<date(r.issued,-30))return '';
+   const [d,n,total,chl]=row;
+   const used=r.windows.filter(w=>w.mode==='olci');
+   const available=r.windows.some(w=>w.status==='ok');
+   const use=!available?'The archive is too short or sparse for this forecast.':used.length?'An eligible Sentinel-3 observation informs '+used.map(w=>'+'+w.lead+' days').join(' and ')+'.':
+     (n/total<.25?'Below the 25% coverage requirement for modelling.':'Shown for monitoring. No validated adjustment to this forecast.');
+   return '<p class="ol-note"><b>Sentinel-3 · '+dates.format(day(d))+'</b> · chlorophyll-a '+fmt(chl,2)+' mg/m³ across '+n+' of '+total+' interior cells. '+use+(available?' The forecast threshold uses a different satellite product.':'')+'</p>';
+ }
+ function glcdHistory(r){
+   const glcd=r.glcd_outlook,windows=glcd?.windows?.filter(w=>w.archive_update);
+   if(!windows?.length)return '';
+   const rows=windows.map(w=>{
+     const a=w.archive_update;
+     return ['+'+w.lead+' days<small>'+(w.primary?'Primary':'Additional')+'</small>',
+       pct(a.season_before_2023,1),pct(a.season,1),count(a.since_2023_days)+(a.latest?'<small>'+esc(a.latest)+'</small>':'')];
+   });
+   const title=windows.some(w=>!w.primary)?'Second chlorophyll estimate · MODIS':'MODIS seasonal history';
+   return info(title,
+     '<p>GLCD250-MOD · weekly chlorophyll above '+fmt(windows[0].p80,2)+' mg/m³. The columns compare the same seasonal calculation with and without observations from 2023 and 2024.</p>'+
+     table(['Lead','To 2022','To 2024','Added days'],rows)+
+     '<p>Added days fall within 28 calendar days of the target week’s midpoint in earlier years. The date is the last of these observations. Estimates use the local GLCD threshold. Keep the two satellite products separate.</p>',
+     windows.some(w=>!w.primary));
+ }
  function archiveAge(days){
    const audits=days.filter(w=>w.history_check);
    if(!audits.length)return '';
@@ -446,8 +476,8 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
-    archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
-    (r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
+    recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
+    glcdHistory(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
     hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
     opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+

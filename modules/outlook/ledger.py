@@ -9,7 +9,7 @@ from .field import save
 
 LABELS=['Water temperature by layer','Daily NDCI change','Seasonal NDCI anomaly','Spatial NDCI standard deviation',
         'Share of paired area with an optical increase','Weather history','Turbidity','Transparency / Secchi depth',
-        'Water level','Currents and mixing indicators','Chlorophyll-a and local calibration','Toxin tests','Filter telemetry']
+        'Water level','Currents and mixing indicators','Chlorophyll-a and local calibration','Toxin tests','Filter pressure and treatment records']
 CT={'US':'United States','CN':'China','CH':'Switzerland','NL':'Netherlands','JP':'Japan','ES':'Spain','PL':'Poland',
    'NZ':'New Zealand','IT':'Italy','EE':'Estonia','DE':'Germany','AU':'Australia','CA':'Canada','ZA':'South Africa',
    'VN':'Vietnam','BR':'Brazil','UY':'Uruguay','SE':'Sweden','GB':'United Kingdom','FI':'Finland'}
@@ -81,7 +81,7 @@ def run():
         d=load(archive(),i)
         for k in (1,7,11):add(k,'Lakes_cci','satellite lake-days',len(d),iso(d[0,0]),iso(d[-1,0]),i)
     for i,(n,start,end) in read('GLCD-archive').items():
-        add(11,'GLCD250-MOD','satellite model lake-days',n,start,end,i)
+        add(11,'GLCD250-MOD Part 3' if int(i)>2000 else 'GLCD250-MOD','satellite model lake-days',n,start,end,i)
     for i,sensors in read('observation-index').items():
         for k,key,name in [(1,'aqua','MYD11A2'),(11,'olci','Sentinel-3 OLCI')]:
             a=sensors.get(key)
@@ -205,6 +205,15 @@ def run():
     add(10,'NDBC','measured velocity vectors',len(v),v[-1][0],v[0][0],'6','United States','45026')
     model=read('LEOFS')
     for st in model['stations']:add(10,'LEOFS','modeled vectors',len(model['time']),model['time'][0],model['time'][-1],'9','United States',st['id'])
+    reports=json.loads((DATA.parents[2]/'tasks/AlgaDoc-filters/AlgaDoc-filters-audit.json').read_bytes())
+    assert reports['hydrolakes_matches']==0 and sum(v['distinct_days']for v in reports['systems'].values())==reports['records']
+    operations=[]
+    for code,name in [('00304','Alderwood'),('93461','Breitenbush')]:
+        sample=reports['systems'][code]
+        add(13,'Oregon Health Authority · '+name,'reported daily pressure differences · site-days',
+            sample['distinct_days'],sample['first'],sample['last'],c='United States',site=code)
+        operations.append(dict(system=name,site_days=sample['distinct_days'],start=sample['first'],end=sample['last'],
+            zero_after=sample['days_with_zero_after_psi'],source='https://yourwater.oregon.gov/surface.php?pwsno='+code))
     u=read('in-situ-audit')['bristol']
     add(13,'UWE Bristol','ultrafiltration telemetry records',u['records'],u['first'],u['last'],c='United Kingdom',site='Bristol')
     for k,src,typ,c in [('kirkuk','Kirkuk','plant water checks, not filter telemetry','Iraq'),('sand_filter','Mendeley sand filter','filter effluent turbidity days','Unassigned')]:
@@ -227,6 +236,9 @@ def run():
         links=anchored[k]
         s['linked']=dict(lakes=len(ids),countries=len(links['countries']),start=links['first'] if ids else None,
                          end=links['last'] or None,sources=sorted(links['sources']))
+        if k==13:
+            s['pressure_reports']=dict(credit=reports['credit'],rights=reports['rights'],systems=operations,
+                records=reports['records'],linked_lakes=0,clogging_labels=0,model_input=False)
         if k==1:
             s['layers']=[dict(key=key,label=label,lakes=len(layers[key]['lakes']),countries=len(layers[key]['countries']),
                                start=layers[key]['first'],end=layers[key]['last'])for key,label in DEPTHS.items() if key in layers]

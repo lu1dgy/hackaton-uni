@@ -138,6 +138,9 @@ def update(counts,issued,property_ids):
             new_input_dates=summary(pairs_used-pairs(old.get('aqua',{}),before)))
         info['fits']['Aqua_'+h]={k:trial.get(k) for k in ('train','train_lakes','train_input_lake_days','train_dates',
             'train_first','train_last','new_input_lake_days','new_input_lakes','new_catalogue_ids','enabled')}
+        if 'refit' in trial:
+            info['fits']['Aqua_candidate_'+h]={k:trial['refit'].get(k) for k in info['fits']['Aqua_'+h]}
+            info['fits']['Aqua_candidate_'+h]['deployed']=trial['comparison']['replaced']
     for name,(n,r) in fitcounts(DATA).items():
         m,t=base['fit'].get(name,[0,0])
         info['fits'][name]=dict(lakes=n,rows=r,net_lakes=n-m,net_rows=r-t)

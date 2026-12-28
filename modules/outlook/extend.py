@@ -39,8 +39,24 @@ def export(eligible):
     path=CACHE/'extra-geometry.json'
     sites=json.loads(path.read_text()) if path.exists() else {}
     ext={i:s for i,s in sites.items() if i in eligible}
-    save('more-lakes',{i:[*s['meta'],*s['name']]for i,s in ext.items()})
     old=json.loads((CACHE/'interior.json').read_text())
     save('interior',{**old,**{i:s['points']for i,s in ext.items()}})
+    # A verified HydroLAKES link identifies the aggregated NetCDF. Never treat
+    # a station location as a MODIS pixel or change the station refresh grid.
+    fields=read('field-index')
+    optical=read('optical-sites')
+    for key in sorted(set(eligible)-set(ext)-set(read('lakes')),key=int):
+        if int(key)<=2000:continue
+        if key in optical:
+            name,country,y,x=optical[key]
+            kind='optical polygon'
+        elif key in fields:
+            info=fields[key]
+            x,y,name,country=info['x'],info['y'],info['name'],info['country']
+            kind='station location'
+        else:continue
+        assert -180<=x<=180 and -90<=y<=90 and name
+        ext[key]=dict(meta=[y,x,country],name=[name,country,None,None],position_kind=kind)
+    save('more-lakes',{i:[*s['meta'],*s['name']]for i,s in ext.items()})
     return ext
 if __name__=='__main__':run()

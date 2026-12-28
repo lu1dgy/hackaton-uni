@@ -48,7 +48,8 @@ def check():
         support=Counter(map(int,i[d<=ISSUE-9]))
         model=Ridge(alpha=10).fit(m[fit,9:],y[fit])
         control=Ridge(alpha=10).fit(m[fit,9:-3],y[fit])
-        np.testing.assert_allclose(model.coef_,read('aqua-trial')[str(h)]['weights'])
+        published=read('aqua-trial')[str(h)]
+        np.testing.assert_allclose(model.coef_,published['refit']['weights'])
         s=target(ISSUE,h)
         pairs=[]
         with zipfile.ZipFile(DATA/'AlgaDoc-measurements.zip')as obs,zipfile.ZipFile(DATA/'AlgaDoc-POWER.zip')as weather:
@@ -77,7 +78,7 @@ def check():
         ids,blocks,geo,n,y,prior,clim=a[:,:7].T
         assert not set(blocks[geo==1])&set(block[fit])
         assert len(set(ids))==len(a)
-        predicted=np.clip(model.predict(a[:,7:]),-2,45)
+        predicted=np.clip(a[:,7:]@np.asarray(published['weights'])+published['intercept'],-2,45)
         weather=np.clip(control.predict(a[:,7:-3]),-2,45)
         passed=True
         for name,subset in [('test',geo==0),('geographic',geo==1)]:

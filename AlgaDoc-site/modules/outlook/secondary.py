@@ -19,7 +19,7 @@ def look(i,when,windows,coords,power=None):
     a=np.frombuffer(z.read(key),'<f4').reshape(3,-1).T.astype(float)
     a=a[a[:,0]<=when-3]
     if not len(a):return
-    summary=dict(product='GLCD250-MOD',first=iso(a[0,0]),days=len(a),end=iso(a[-1,0]),windows=[])
+    summary=dict(product='GLCD250-MOD',source_doi='10.5281/zenodo.22913019' if int(i)>2000 else '10.5281/zenodo.22912781',first=iso(a[0,0]),days=len(a),end=iso(a[-1,0]),windows=[])
     for w in windows:
         h=w['lead']
         calc=build(a,coords,[when],h,power)
@@ -49,6 +49,12 @@ def look(i,when,windows,coords,power=None):
             obj.update(validation=r,benchmark=r)
         if mode=='power':obj.update(input_date=iso(when-5),input_age=5)
         if candidate is not None:obj['power_trial']=dict(probability=candidate,enabled=bool(wx.get('enabled')))
+        record=read('GLCD-updates').get(key,{}).get(str(h))
+        if record and read('GLCD-history')['issued']==iso(when):
+            if record['season']!=obj['rolling_baseline'] or record['p80']!=obj['p80']:
+                raise RuntimeError('GLCD archive and dated comparison disagree')
+            obj['archive_update']=record
+        obj['primary']=w['status']!='ok'
         summary['windows'].append(obj.copy())
         if w['status']!='ok':
             w.update(obj,status='ok')

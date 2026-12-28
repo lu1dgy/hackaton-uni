@@ -55,15 +55,22 @@ def thermal():
         if daily:out[k]=np.array(daily)
     return out,checked
 
-def glcd():
-    out={}
-    meta={}
+def raw_glcd():
     for p in sorted((CACHE/'modis').glob('*.npz')):
         try:
             with np.load(p,allow_pickle=False) as z:
                 x=z['days'].astype(float)
                 n=int(z['n'])
         except (ValueError,zipfile.BadZipFile,EOFError):continue
+        assert int(p.stem)<=2000
+        yield p.stem,x,n
+    from .part3 import load_days
+    yield from load_days()
+
+def glcd():
+    out={}
+    meta={}
+    for key,x,n in raw_glcd():
         if not len(x):continue
         # Fixed count threshold from historical coverage, independent of the evaluation period.
         ref=x[x[:,0]<day('2017-01-01'),3]
@@ -72,8 +79,8 @@ def glcd():
         selector=x[:,3]>=max(3,math.ceil(cap/10))
         if not selector.any():continue
         x=x[selector]
-        out[p.stem]=np.column_stack((x[:,0],x[:,3],np.full(len(x),cap),x[:,1:3].round(5)))
-        meta[p.stem]=dict(footprint=n,p95=round(cap,2))
+        out[key]=np.column_stack((x[:,0],x[:,3],np.full(len(x),cap),x[:,1:3].round(5)))
+        meta[key]=dict(footprint=n,p95=round(cap,2))
     return out,meta
 
 def coverage(a):

@@ -128,12 +128,15 @@ def temperature(i,pts,newer,stop):
 def refresh(i,root,fetch=False,seconds=48):
     key=str(i)
     if not any(key in read(table)for table in ('lakes','more-lakes','field-index','optical-sites')):return {}
+    # Snapshot writes are atomic. Reading a series must never wait behind a
+    # network refresh of the same lake (or another lake sharing its lock).
+    if not fetch:return cached(i,root)
     with LOCKS[i%len(LOCKS)]:
         state=cached(i,root)
         stamp=state.get('checked_at',0)
         checked=dt.datetime.fromtimestamp(stamp,dt.timezone.utc).date()
         same_day=checked==utc() and state.get('issue_utc',str(checked))==str(utc())
-        if not fetch or (same_day and 0<=time.time()-stamp<state.get('retry',21600)):return state
+        if same_day and 0<=time.time()-stamp<state.get('retry',21600):return state
         pts=read('interior').get(key) or read('station-interior').get(key)
         issued=str(utc())
         base=merge(read('observation-index').get(key,{}),state)

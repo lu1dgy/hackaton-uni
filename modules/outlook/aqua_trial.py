@@ -97,23 +97,45 @@ def fit(rows,supply,h):
     baseline=Ridge(alpha=10).fit(X[train,:-3],y[train])
     pred=np.clip(model.predict(X),-2,45)
     ref=np.clip(baseline.predict(X[:,:-3]),-2,45)
-    q=float(np.quantile(np.abs(pred[dev]-y[dev]),.8,method='higher'))
-    out.update(intercept=model.intercept_,weights=model.coef_.tolist(),q80=q)
-    ok=True
-    for key,mask in [('development',dev),('test',test),('geographic',geo)]:
-        r=score(pred[mask],ref[mask],prev[mask],clim[mask],y[mask],i[mask],b[mask],q)
-        r.update(first=iso(d[mask].min()),last=iso(d[mask].max()))
-        out[key]=r
-        if r['lakes']<15 or r['blocks']<8 or r['mae']>=min(r[k]for k in ['persistence_mae','climate_mae','weather_mae']):ok=False
+    old=json.loads((DATA.parent/'reference/AlgaDoc-Aqua-ecfb1cf.json').read_bytes())[str(h)]
+    prior_pred=np.clip(X@np.array(old['weights'])+old['intercept'],-2,45)
+    subsets=[('development',dev),('test',test),('geographic',geo)]
+    def audit(p):
+        q=float(np.quantile(np.abs(p[dev]-y[dev]),.8,method='higher'))
+        data={'q80':q}
+        ok=True
+        for key,mask in subsets:
+            r=score(p[mask],ref[mask],prev[mask],clim[mask],y[mask],i[mask],b[mask],q)
+            r.update(first=iso(d[mask].min()),last=iso(d[mask].max()))
+            data[key]=r
+            if r['lakes']<15 or r['blocks']<8 or r['mae']>=min(r[k]for k in ['persistence_mae','climate_mae','weather_mae']):ok=False
+        data['enabled']=bool(ok and data['geographic']['gain_ci95'][0]>0)
+        return data
+    trial=audit(pred)
+    reference=audit(prior_pred)
+    paired=score(pred[geo],prior_pred[geo],prev[geo],clim[geo],y[geo],i[geo],b[geo],trial['q80'])
+    better=all(trial[key]['mae']<reference[key]['mae'] for key,_ in subsets) and paired['gain_ci95'][0]>0
+    renew=bool(trial['enabled'] and (not reference['enabled'] or better))
+    out['refit']=dict(**trial,**{k:v for k,v in out.items() if k.startswith(('train','new_'))},
+                    weights=model.coef_.tolist(),intercept=model.intercept_)
+    out['reference_scores']=reference
+    out['comparison']=dict(reference='ecfb1cf',geographic_gain_ci95=paired['gain_ci95'],replaced=renew,
+                           reason='better_on_paired_data' if renew and better else 'only_refit_passed_controls' if renew
+                           else 'retained_reference' if reference['enabled'] else 'both_unavailable')
+    if renew:
+        out.update(intercept=model.intercept_,weights=model.coef_.tolist(),**trial)
+    else:
+        out.update(old)
+        out.update(reference)
+    q=out['q80']
     out['checked_months']=sorted({iso(v-4)[5:7]for v in d[geo]} & {iso(v-4)[5:7]for v in d[test]})
     out['eligible_history']={str(k):n for k,n in Counter(map(int,i)).items()if n>=3}
-    out['enabled']=bool(ok and out['geographic']['gain_ci95'][0]>0)
     supported=Counter(map(int,i))
     issued={}
     if out['enabled']:
         for k,(s,prior,x) in supply.items():
             if supported[int(k)]<3:continue
-            p=float(np.clip(model.predict([x])[0],-2,45))
+            p=float(np.clip(np.dot(out['weights'],x)+out['intercept'],-2,45))
             issued[k]=dict(start=iso(s),end=iso(s+7),issued=str(utc()),input_date=prior[0],input_mean=prior[3],
                         value=round(p,2),interval80=[round(max(-2,p-q),2),round(min(45,p+q),2)],
                         source='MYD11A2 + NASA POWER',unit='°C',lead=h,history=supported[int(k)],season_checked=iso(s+3)[5:7] in out['checked_months'])

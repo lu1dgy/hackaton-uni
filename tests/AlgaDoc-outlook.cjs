@@ -14,11 +14,22 @@ const browserType=process.env.BROWSER||'chrome';
    p.on('pageerror',e=>errors.push(e.message));
    p.on('requestfailed',r=>console.log('request failed',r.url().split('?')[0].slice(0,125),r.failure()?.errorText));
    p.on('console',m=>{if(m.type()==='error')console.log('console',m.text().slice(0,175))});
-   p.on('response',r=>{if(r.status()>=400)console.log('http',r.status(),r.url().split('?')[0].slice(0,98))});
+   p.on('response',r=>{
+     if(r.status()<400)return;
+     const url=new URL(r.url());
+     console.log('http',r.status(),url.pathname.slice(0,98));
+     if(/\/(api|observations)\/outlook$/.test(url.pathname))errors.push('Outlook API HTTP '+r.status());
+   });
    await p.goto(base+'#outlook/1414',{waitUntil:'domcontentloaded',timeout:50000});
    await p.locator('#ol-view article').first().waitFor({timeout:20000});
    assert.equal(await p.locator('#ol-view article').count(),2);
    assert.match(await p.locator('#ol-view').innerText(),/Kinneret/);
+   const view=await p.locator('#ol-view').innerText();
+   if(view.includes('Based on seasonal records'))assert.match(view,/Current accuracy is unknown/);
+   if(view.includes('Second chlorophyll estimate')){
+     assert.match(view,/GLCD250-MOD/);
+     assert.match(view,/Added days/i);
+   }
    assert.ok(await p.locator('#outlook').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
    await shot('outlook');
    if(await p.locator('#ol-map').count()){

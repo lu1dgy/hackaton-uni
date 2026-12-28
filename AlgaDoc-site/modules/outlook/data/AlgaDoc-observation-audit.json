@@ -1,72 +1,72 @@
 {
  "through": "2026-12-28",
- "distinct_lakes": 2849,
- "indexed_lakes": 2841,
+ "distinct_lakes": 3004,
+ "indexed_lakes": 2996,
  "sources": {
   "olci": {
-   "lakes": 1568,
-   "indexed_lakes": 1568,
-   "days": 4149,
+   "lakes": 1932,
+   "indexed_lakes": 1932,
+   "days": 6216,
    "latest": "2026-12-26",
    "last30_lakes": 629,
    "annual": {
     "2024": {
-     "observations": 754,
-     "lakes": 515
+     "observations": 1420,
+     "lakes": 884
     },
     "2025": {
-     "observations": 595,
-     "lakes": 456
+     "observations": 1003,
+     "lakes": 654
     },
     "2026": {
-     "observations": 2023,
-     "lakes": 1012
+     "observations": 2489,
+     "lakes": 1183
     },
     "2023": {
-     "observations": 777,
-     "lakes": 512
+     "observations": 1304,
+     "lakes": 767
     }
    }
   },
   "aqua": {
-   "lakes": 2594,
-   "indexed_lakes": 2590,
-   "days": 20045,
+   "lakes": 2727,
+   "indexed_lakes": 2722,
+   "days": 29769,
    "latest": "2026-12-18",
-   "last30_lakes": 1373,
+   "last30_lakes": 1372,
    "annual": {
-    "2026": {
-     "observations": 7356,
-     "lakes": 2492
-    },
     "2023": {
-     "observations": 4642,
-     "lakes": 1910
+     "observations": 7256,
+     "lakes": 2541
     },
     "2024": {
-     "observations": 5620,
-     "lakes": 1934
+     "observations": 8255,
+     "lakes": 2561
     },
     "2025": {
-     "observations": 2427,
-     "lakes": 1356
+     "observations": 4297,
+     "lakes": 1970
+    },
+    "2026": {
+     "observations": 9961,
+     "lakes": 2643
     }
    }
   },
   "glcd": {
-   "lakes": 593,
-   "indexed_lakes": 586,
-   "days": 56549,
+   "lakes": 693,
+   "indexed_lakes": 686,
+   "days": 66146,
    "latest": "2024-12-31",
    "last30_lakes": 0,
    "annual": {
     "2023": {
-     "observations": 28978,
-     "lakes": 590
+     "observations": 33604,
+     "lakes": 690
     },
     "2024": {
-     "observations": 27571,
-     "lakes": 591
+     "observations": 32542,
+     "lakes": 691
     }
    }
   }

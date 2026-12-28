@@ -6,14 +6,14 @@
  "comparison": "Issue dates differ by one or more days. Catalogue and forecast counts are descriptive, not a skill comparison.",
  "catalogue": {
   "previous": 5914,
-  "current": 7852,
-  "added": 1938,
+  "current": 7892,
+  "added": 1978,
   "removed": 0
  },
  "dates": {
   "current": {
-   "lakes": 4515,
-   "lake_days": 108189,
+   "lakes": 4652,
+   "lake_days": 128780,
    "calendar_dates": 1456,
    "first": "2023-01-01",
    "last": "2026-12-27"
@@ -26,8 +26,8 @@
    "last": "2026-12-27"
   },
   "added": {
-   "lakes": 4096,
-   "lake_days": 48726,
+   "lakes": 4545,
+   "lake_days": 69317,
    "calendar_dates": 1456,
    "first": "2023-01-01",
    "last": "2026-12-27"
@@ -39,7 +39,7 @@
    "first": null,
    "last": null
   },
-  "newly_observed_lakes": 2755
+  "newly_observed_lakes": 2892
  },
  "sources": {
   "GEMS-recent": {
@@ -478,8 +478,8 @@
   },
   "aqua": {
    "current": {
-    "lakes": 2590,
-    "lake_days": 20039,
+    "lakes": 2722,
+    "lake_days": 29762,
     "calendar_dates": 157,
     "first": "2023-01-08",
     "last": "2026-12-18"
@@ -492,9 +492,9 @@
     "last": "2026-12-18"
    },
    "added": {
-    "lakes": 1946,
-    "lake_days": 12190,
-    "calendar_dates": 116,
+    "lakes": 2588,
+    "lake_days": 21913,
+    "calendar_dates": 134,
     "first": "2023-01-08",
     "last": "2026-12-18"
    },
@@ -505,13 +505,13 @@
     "first": null,
     "last": null
    },
-   "newly_observed_lakes": 1346
+   "newly_observed_lakes": 1478
   },
   "glcd": {
    "current": {
-    "lakes": 586,
-    "lake_days": 56535,
-    "calendar_dates": 728,
+    "lakes": 686,
+    "lake_days": 66132,
+    "calendar_dates": 729,
     "first": "2023-01-01",
     "last": "2024-12-31"
    },
@@ -523,11 +523,11 @@
     "last": "2024-12-31"
    },
    "added": {
-    "lakes": 100,
-    "lake_days": 9402,
-    "calendar_dates": 403,
-    "first": "2023-04-30",
-    "last": "2024-11-29"
+    "lakes": 200,
+    "lake_days": 18999,
+    "calendar_dates": 626,
+    "first": "2023-01-02",
+    "last": "2024-12-29"
    },
    "removed": {
     "lakes": 0,
@@ -536,13 +536,13 @@
     "first": null,
     "last": null
    },
-   "newly_observed_lakes": 100
+   "newly_observed_lakes": 200
   },
   "olci": {
    "current": {
-    "lakes": 1568,
-    "lake_days": 4149,
-    "calendar_dates": 159,
+    "lakes": 1932,
+    "lake_days": 6216,
+    "calendar_dates": 235,
     "first": "2023-01-08",
     "last": "2026-12-26"
    },
@@ -554,9 +554,9 @@
     "last": "2026-12-26"
    },
    "added": {
-    "lakes": 1323,
-    "lake_days": 2477,
-    "calendar_dates": 128,
+    "lakes": 1781,
+    "lake_days": 4544,
+    "calendar_dates": 209,
     "first": "2023-01-08",
     "last": "2026-12-26"
    },
@@ -567,7 +567,7 @@
     "first": null,
     "last": null
    },
-   "newly_observed_lakes": 882
+   "newly_observed_lakes": 1246
   },
   "surveys": {
    "current": {
@@ -603,63 +603,63 @@
  },
  "annual": {
   "2023": {
-   "lakes": 3069,
-   "lake_days": 41996,
+   "lakes": 3568,
+   "lake_days": 49405,
    "calendar_dates": 365,
    "first": "2023-01-01",
    "last": "2023-12-31"
   },
   "2024": {
-   "lakes": 3029,
-   "lake_days": 40899,
+   "lakes": 3579,
+   "lake_days": 48773,
    "calendar_dates": 366,
    "first": "2024-01-01",
    "last": "2024-12-31"
   },
   "2025": {
-   "lakes": 2368,
-   "lake_days": 10135,
+   "lakes": 2896,
+   "lake_days": 12392,
    "calendar_dates": 364,
    "first": "2025-01-01",
    "last": "2025-12-31"
   },
   "2026": {
-   "lakes": 3273,
-   "lake_days": 15159,
+   "lakes": 3412,
+   "lake_days": 18210,
    "calendar_dates": 361,
    "first": "2026-01-01",
    "last": "2026-12-27"
   }
  },
  "excluding_levels": {
-  "lakes": 4509,
-  "lake_days": 97489,
-  "calendar_dates": 1322,
+  "lakes": 4651,
+  "lake_days": 118123,
+  "calendar_dates": 1330,
   "first": "2023-01-01",
   "last": "2026-12-27"
  },
  "excluding_station_centres": {
-  "lakes": 3652,
-  "lake_days": 103673,
+  "lakes": 3789,
+  "lake_days": 124281,
   "calendar_dates": 1456,
   "first": "2023-01-01",
   "last": "2026-12-27"
  },
- "new_ids_with_water": 1937,
- "last30_with_forecast": 842,
+ "new_ids_with_water": 1977,
+ "last30_with_forecast": 843,
  "forecasts": {
   "14": {
    "previous": 885,
-   "current": 882,
-   "added": 4,
+   "current": 884,
+   "added": 6,
    "removed": 7,
-   "new_catalogue_ids": 0,
+   "new_catalogue_ids": 1,
    "recent_weather": 0,
    "recent_water": 0,
    "temperature_new_ids": 0,
    "aqua_temperature": {
-    "lakes": 184,
-    "lake_days": 184,
+    "lakes": 193,
+    "lake_days": 193,
     "calendar_dates": 3,
     "first": "2026-12-02",
     "last": "2026-12-18",
@@ -675,16 +675,16 @@
   },
   "30": {
    "previous": 894,
-   "current": 891,
-   "added": 7,
+   "current": 893,
+   "added": 9,
    "removed": 10,
-   "new_catalogue_ids": 0,
+   "new_catalogue_ids": 1,
    "recent_weather": 0,
    "recent_water": 0,
    "temperature_new_ids": 0,
    "aqua_temperature": {
-    "lakes": 183,
-    "lake_days": 183,
+    "lakes": 209,
+    "lake_days": 209,
     "calendar_dates": 3,
     "first": "2026-12-02",
     "last": "2026-12-18",
@@ -712,101 +712,127 @@
    "new_catalogue_ids": 0,
    "enabled": true
   },
+  "Aqua_candidate_14": {
+   "train": 2740,
+   "train_lakes": 358,
+   "train_input_lake_days": 2723,
+   "train_dates": 76,
+   "train_first": "2023-01-08",
+   "train_last": "2024-11-23",
+   "new_input_lake_days": 859,
+   "new_input_lakes": 201,
+   "new_catalogue_ids": 38,
+   "enabled": true,
+   "deployed": false
+  },
   "Aqua_30": {
-   "train": 1431,
-   "train_lakes": 255,
-   "train_input_lake_days": 1408,
-   "train_dates": 59,
+   "train": 1912,
+   "train_lakes": 528,
+   "train_input_lake_days": 1885,
+   "train_dates": 60,
    "train_first": "2023-01-24",
    "train_last": "2024-10-22",
-   "new_input_lake_days": 234,
-   "new_input_lakes": 62,
-   "new_catalogue_ids": 0,
+   "new_input_lake_days": 691,
+   "new_input_lakes": 261,
+   "new_catalogue_ids": 38,
    "enabled": true
   },
+  "Aqua_candidate_30": {
+   "train": 1912,
+   "train_lakes": 528,
+   "train_input_lake_days": 1885,
+   "train_dates": 60,
+   "train_first": "2023-01-24",
+   "train_last": "2024-10-22",
+   "new_input_lake_days": 691,
+   "new_input_lakes": 261,
+   "new_catalogue_ids": 38,
+   "enabled": true,
+   "deployed": true
+  },
   "GLCD_season14": {
-   "lakes": 498,
-   "rows": 38057,
-   "net_lakes": 100,
-   "net_rows": 8177
+   "lakes": 590,
+   "rows": 45709,
+   "net_lakes": 192,
+   "net_rows": 15829
   },
   "GLCD_recent14": {
-   "lakes": 497,
-   "rows": 31434,
-   "net_lakes": 100,
-   "net_rows": 6647
+   "lakes": 589,
+   "rows": 37703,
+   "net_lakes": 192,
+   "net_rows": 12916
   },
   "GLCD_control14": {
-   "lakes": 471,
-   "rows": 36439,
-   "net_lakes": 302,
-   "net_rows": 22117
+   "lakes": 545,
+   "rows": 42103,
+   "net_lakes": 376,
+   "net_rows": 27781
   },
   "GLCD_power14": {
-   "lakes": 471,
-   "rows": 36439,
-   "net_lakes": 302,
-   "net_rows": 22117
+   "lakes": 545,
+   "rows": 42103,
+   "net_lakes": 376,
+   "net_rows": 27781
   },
   "GLCD_season30": {
-   "lakes": 498,
-   "rows": 37932,
-   "net_lakes": 100,
-   "net_rows": 8228
+   "lakes": 590,
+   "rows": 45575,
+   "net_lakes": 192,
+   "net_rows": 15871
   },
   "GLCD_recent30": {
-   "lakes": 496,
-   "rows": 27463,
-   "net_lakes": 100,
-   "net_rows": 5629
+   "lakes": 588,
+   "rows": 32931,
+   "net_lakes": 192,
+   "net_rows": 11097
   },
   "GLCD_control30": {
-   "lakes": 471,
-   "rows": 36326,
-   "net_lakes": 302,
-   "net_rows": 22094
+   "lakes": 545,
+   "rows": 41998,
+   "net_lakes": 376,
+   "net_rows": 27766
   },
   "GLCD_power30": {
-   "lakes": 471,
-   "rows": 36326,
-   "net_lakes": 302,
-   "net_rows": 22094
+   "lakes": 545,
+   "rows": 41998,
+   "net_lakes": 376,
+   "net_rows": 27766
   },
   "Weather_temperature14": {
-   "lakes": 1643,
-   "rows": 190713,
-   "net_lakes": 1073,
-   "net_rows": 107078
+   "lakes": 1737,
+   "rows": 195278,
+   "net_lakes": 1167,
+   "net_rows": 111643
   },
   "Weather_chlorophyll14": {
-   "lakes": 1643,
-   "rows": 190713,
-   "net_lakes": 1073,
-   "net_rows": 107078
+   "lakes": 1737,
+   "rows": 195278,
+   "net_lakes": 1167,
+   "net_rows": 111643
   },
   "Weather_turbidity14": {
-   "lakes": 1643,
-   "rows": 190713,
-   "net_lakes": 1073,
-   "net_rows": 107078
+   "lakes": 1737,
+   "rows": 195278,
+   "net_lakes": 1167,
+   "net_rows": 111643
   },
   "Weather_temperature30": {
-   "lakes": 1643,
-   "rows": 188880,
-   "net_lakes": 1073,
-   "net_rows": 106584
+   "lakes": 1737,
+   "rows": 193495,
+   "net_lakes": 1167,
+   "net_rows": 111199
   },
   "Weather_chlorophyll30": {
-   "lakes": 1643,
-   "rows": 188880,
-   "net_lakes": 1073,
-   "net_rows": 106584
+   "lakes": 1737,
+   "rows": 193495,
+   "net_lakes": 1167,
+   "net_rows": 111199
   },
   "Weather_turbidity30": {
-   "lakes": 1643,
-   "rows": 188880,
-   "net_lakes": 1073,
-   "net_rows": 106584
+   "lakes": 1737,
+   "rows": 193495,
+   "net_lakes": 1167,
+   "net_rows": 111199
   }
  }
 }

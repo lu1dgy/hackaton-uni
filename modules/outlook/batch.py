@@ -94,6 +94,13 @@ def publish(live=False):
             source='Lakes_cci' if i in read('lakes') else 'GLCD250-MOD' if i in read('GLCD-archive') else 'Sentinel-2' if i in read('optical-sites') else 'DAERA' if i in read('test-index') and 'marker' in read('test-index')[i] else 'Field'
             extra.extend([*products,b.get('p80'),source])
             global_rows[i]=details+extra[:4]+extra[-4:]
+            for secondary in (item.get('glcd_outlook')or{}).get('windows',[]):
+                rec=secondary.get('archive_update')
+                if not rec or not rec['since_2023_days']:continue
+                lead=str(secondary['lead'])
+                route='primary' if secondary['primary'] else 'additional'
+                scores['glcd_2023_'+route+'_'+lead]+=1
+                if rec['season']!=rec['season_before_2023']:scores['glcd_2023_changed_'+route+'_'+lead]+=1
             forecasts=item.get('aqua_outlook',[])
             scores['aqua_temperature_any']+=int(bool(forecasts))
             for forecast in forecasts:scores['aqua_temperature_'+str(forecast['lead'])]+=1
