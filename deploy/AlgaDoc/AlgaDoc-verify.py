@@ -128,6 +128,10 @@ def verify(revision, kpi=False):
                        "AlgaDoc-transport.js", "assets/AlgaDoc-transit-observations.json",
                        "AlgaDoc-coastal.js", "AlgaDoc-coastal.css", "AlgaDoc-operator.html",
                        "outlook.css", "assets/AlgaDoc-outlook.json"])
+    if "AlgaDoc-bloom.html" in published:
+        assets.extend(["AlgaDoc-bloom.html", "AlgaDoc-bloom-model.js", "AlgaDoc-bloom-view.js",
+                       "AlgaDoc-bloom.css", "assets/AlgaDoc-bloom.json", "assets/AlgaDoc-bloom-sea.json",
+                       "monitoring.css"])
     if "AlgaDoc-periods.csv" in published:
         assets.extend(["AlgaDoc-periods.csv", "AlgaDoc-growth.json"])
     if kpi:

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgaDoc · Bloom forecast</title>
+<link rel="stylesheet" href="fonts/latin.css">
+<link rel="stylesheet" href="AlgaDoc-bloom.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/AlgaDoc-mark.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/AlgaDoc-mark-180.png">
+</head>
+<body>
+<header><a id="brand" href="./">AlgaDoc</a><nav><a id="world" href="./#outlook">World atlas</a><a id="service" href="./#outlook/intake">Filter review</a><button id="upload">Test my station</button></nav></header>
+<main>
+<section class="intro"><div><div class="kicker">Water treatment / Source water</div><h1>Bloom forecast</h1></div>
+<p id="intro">Explore the chance of a high reading and which algae could account for it. Each station uses its own history.</p></section>
+<details id="custom"><summary>Use local monitoring data</summary>
+<p>One station, depth and method per file. Data stay in this tab. Use confirmed bloom labels from local assessments. Include only dates with known outcomes.</p>
+<form id="uploadForm">
+<label>Station<input id="stationName" required maxlength="90"></label>
+<label>Water type<select id="waterType"><option value="sea">Sea</option><option value="river">River</option><option value="lake">Lake or reservoir</option></select></label>
+<label>Report or source<input id="report" required maxlength="140"></label>
+<label>Start of test period<input type="date" id="split" required></label>
+<label>Local CSV<input id="localFile" type="file" accept=".csv,text/csv" required></label><button>Run local test</button>
+</form>
+<p id="feedback" role="alert"></p>
+<details><summary>CSV format and units</summary>
+<p>Use ascending, unique YYYY-MM-DD dates. The available date is when the entire observation became available. Enter 1 for a confirmed bloom or 0 for a verified negative assessment. Use at least 60 earlier samples, enough for 50 training weeks with at least ten outcomes in each class. Leave later years for testing.</p>
+<p>For composition use taxon codes as columns. Report biomass in µg/L including <b>other</b> for all remaining organisms. Use measured zeroes only. Leave the entire set blank for unknown shares. Remove unused columns and enter only the taxa covered by your survey.</p>
+<div id="formats"></div></details><button id="template">Download CSV template</button></details>
+<div id="controls">
+<label>Station<select id="station" aria-label="Station"></select></label>
+<label>Issue date<select id="issue" aria-label="Issue date"></select></label>
+<div><span>Target week starts in</span><div id="leads" role="group" aria-label="Days ahead"><button data-lead="7">7 days</button><button data-lead="14" aria-pressed="true">14 days</button><button data-lead="30">30 days</button></div></div>
+</div>
+<div id="ocean" hidden><label><input type="checkbox" id="includeOcean"> Compare surface temperature and currents</label><p id="oceanNote" class="detail"></p></div>
+<div id="view" aria-live="polite">Loading local observations…</div>
+<section id="foot"><button id="save" disabled>Download assessment</button><button id="print">Print</button></section>
+</main>
+<script src="AlgaDoc-bloom-model.js"></script>
+<script src="AlgaDoc-bloom-view.js"></script>
+</body></html>
