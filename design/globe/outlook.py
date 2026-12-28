@@ -1,6 +1,6 @@
 """Local AlgaDoc outlook endpoints. A slow image mosaic cannot block the statistical forecast."""
 from pathlib import Path
-import sys,threading,time,math,datetime as dt,json,tempfile
+import os,sys,threading,time,math,datetime as dt,json,tempfile
 from functools import lru_cache
 from urllib.parse import parse_qs
 from concurrent.futures import ThreadPoolExecutor
@@ -69,9 +69,13 @@ def mosaic(i,root):
             if previous.get(field) and not result.get(field):
                 for key in (['thermal'] if field=='thermal' else ['optical','recent','season','seasonal','change_days','change_per_day','grid']):
                     if key in previous: result[key]=previous[key]
+                if field=='optical':
+                    result['optical_retrieved']=previous.get('optical_retrieved',previous.get('retrieved'))
                 result.setdefault('retained',[]).append(field)
     save(root/f'{i}-map.json',result)
-    return dict(state='ready',spatial=result,evidence=evidence(i,f))
+    from modules.outlook.ndci import review
+    ndci=review(i,utc().isoformat(),read('point'),read('optical-history').get(str(i)),read('optical-audit')['as_of'],result)
+    return dict(state='ready',spatial=result,evidence=evidence(i,f),ndci_review=ndci)
 
 def map_request(i,root,start):
     with LOCK:
@@ -145,7 +149,8 @@ def lookup(query,directory,body=None):
                         level=attempt('gauge',lambda:gauge({r['Survey_Date'][:10]:r['Kinneret_Level'] for r in requests.get(LEVEL,timeout=12).json()['result']['records']}))
                         if level:field['gauge']=level
             finally:CONDITIONS.release()
-        result=evaluate(i,date,weather,climate,measurements(i,root),update)
+        result=evaluate(i,date,weather,climate,measurements(i,root),update,
+                        live_enso='refresh' in q or bool(os.getenv('VERCEL')))
         return 200,dict(**result,evidence=field,unavailable=failed)
     except (KeyError,ValueError,TypeError,OverflowError):
         return 400,dict(error='Choose a valid lake ID, coordinates or replay date')

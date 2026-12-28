@@ -1,0 +1,71 @@
+{
+  "schema": "AlgaDoc-enso-test/1",
+  "lag_months": 5,
+  "training": "2002\u20132016",
+  "screening": "2017\u20132020",
+  "test_end": {
+    "Lakes_cci": "2022-12-31",
+    "GLCD250-MOD": "2024-12-31"
+  },
+  "validation_start": "2021-01-01",
+  "sources": {
+    "water": "48a5d7852424006450991d74d12db8fd990ac313a42b4d5ce9d5be6bf054e032",
+    "GLCD": "d88050c925491ed99f003b0a7838d64b8bbc09ced98e1a7c8943bf7b507f62b6",
+    "RONI": "a2d33fd03ffdeddf448f5705db26dda976f821a18df4d9ee94930ce0497cf7de"
+  },
+  "groups": {
+    "Lakes_cci/14": {
+      "fitted": 1409,
+      "screened": 393,
+      "test": {
+        "weeks": 23958,
+        "years": 2,
+        "baseline_brier": 0.13597398,
+        "brier": 0.14088258,
+        "wins": 0
+      },
+      "passed": false,
+      "enabled": 0
+    },
+    "Lakes_cci/30": {
+      "fitted": 1409,
+      "screened": 400,
+      "test": {
+        "weeks": 23951,
+        "years": 2,
+        "baseline_brier": 0.13595211,
+        "brier": 0.14182301,
+        "wins": 0
+      },
+      "passed": false,
+      "enabled": 0
+    },
+    "GLCD250-MOD/14": {
+      "fitted": 2776,
+      "screened": 988,
+      "test": {
+        "weeks": 78970,
+        "years": 4,
+        "baseline_brier": 0.12263725,
+        "brier": 0.12531275,
+        "wins": 0
+      },
+      "passed": false,
+      "enabled": 0
+    },
+    "GLCD250-MOD/30": {
+      "fitted": 2776,
+      "screened": 985,
+      "test": {
+        "weeks": 77538,
+        "years": 4,
+        "baseline_brier": 0.12275348,
+        "brier": 0.12552091,
+        "wins": 0
+      },
+      "passed": false,
+      "enabled": 0
+    }
+  },
+  "models_sha256": "d1ed2fa8394604ef8270f40af016381ea03f7fa65f6c64cf0a1e9b0089d35b29"
+}

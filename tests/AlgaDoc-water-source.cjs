@@ -49,7 +49,7 @@ async function run(){
    async function open(lat){
      if(await page.locator('#back').isVisible())await click('#back');
      await page.fill('#query',lat+', 35.59');
-     await click('#matches button');
+     await page.getByRole('button',{name:/^Open coordinates/}).click();
      await page.waitForFunction(lat=>chosen?.y===lat&&chosen?.x===35.59,lat);
    }
    async function check(lat,status,state,reason,stage,number,pattern){

@@ -17,11 +17,72 @@ window.satelliteHistory = (() => {
   const label = time => new Date(time).toLocaleDateString('en-GB', {
     day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
   });
-  const stamp = time => label(time) + ' · ' + time.slice(11,16) + ' UTC';
+  const stamp = time => label(time) + ' · ' + new Date(time).toISOString().slice(11,16) + ' UTC';
   const signed = value => value.toFixed(5).replace('-', '−');
   const count = (n, label) => n.toLocaleString('en-US') + ' ' + label + (n === 1 ? '' : 's');
   let box, sites, point, archive, rows, coords, selected;
   let serial = 0, timer, bundled, apiReady, linked;
+
+  function instant(value) {
+    // An unzoned timestamp cannot establish what was known at a UTC cutoff.
+    if (typeof value !== 'string' || !/T.*(?:Z|[+-]\d\d:\d\d)$/.test(value)) return NaN;
+    // AlgaDoc logs microseconds. Date.parse alone truncates a receipt just after midnight.
+    const extra = /\.\d{3}(\d{1,3})/.exec(value);
+    return Date.parse(value) + (extra ? Number('0.' + extra[1]) : 0);
+  }
+
+  function median(values) {
+    values.sort((a,b) => a-b);
+    const middle = Math.floor(values.length / 2);
+    return values.length % 2 ? values[middle] : (values[middle-1] + values[middle]) / 2;
+  }
+
+  function localChange(days, cutoff, selectedDay) {
+    const grouped = new Map();
+    for (const row of days) {
+      if (row.area_m2 !== 10000 || row.total_pixels !== 25 ||
+          !Number.isInteger(row.valid_pixels) || row.valid_pixels < 20 || row.valid_pixels > 25 ||
+          !Number.isFinite(row.ndci) || Math.abs(row.ndci) > 1) continue;
+      const observed = instant(row.observed_at), received = instant(row.available_at);
+      if (!(observed < cutoff && observed <= received && received <= cutoff)) continue;
+      const date = Math.floor(observed / day);
+      if (!grouped.has(date)) grouped.set(date, []);
+      grouped.get(date).push(row.ndci);
+    }
+    const latest = Math.max(...grouped.keys());
+    if (selectedDay != null && latest !== selectedDay)
+      return {gap:'No usable reading for the selected day had a confirmed receipt by this time.'};
+    if (!grouped.size) return {gap:'No usable reading with a confirmed receipt time.'};
+    if (Math.floor(cutoff / day) - latest > 21)
+      return {gap:'The last usable reading on ' + label(latest*day) + ' is over 21 days old.'};
+    const prior = [];
+    for (const [date,values] of grouped) {
+      if (date < latest && date >= latest-45) prior.push(median(values));
+    }
+    if (prior.length < 2)
+      return {gap:'This comparison needs two earlier days of observations within 45 days. ' +
+        (prior.length ? 'Only one is available.' : 'None are available.')};
+    const value = median(grouped.get(latest)), reference = median(prior);
+    return {date:latest*day, value, reference, n:prior.length, delta:Number((value-reference).toFixed(8))};
+  }
+
+  function showChange(row) {
+    const now = Date.now(), selectedDay = Math.floor(instant(row.observed_at) / day);
+    const past = selectedDay < Math.floor(instant(archive.days.at(-1).observed_at) / day) && (selectedDay+1)*day <= now;
+    const cutoff = past ? (selectedDay+1)*day : now;
+    // Use the whole point archive even if the chart starts in January.
+    const change = localChange(archive.days, cutoff, past ? selectedDay : null);
+    const review = !past && change.delta >= .05;
+    el('change').classList.toggle('sh-review',review);
+    el('basis').textContent = past ? 'Archive at 00:00 UTC on ' + label(cutoff) : 'Latest local change · ' + label(now) + ' UTC';
+    el('delta').textContent = change.gap ? '' : (change.delta > 0 ? '+' : '') +
+      change.delta.toFixed(6).replace('-', '−') + ' NDCI';
+    el('baseline').textContent = change.gap ||
+      ('On ' + label(change.date) + ' the daily NDCI was ' + signed(change.value) +
+       '. The median over ' + count(change.n,'earlier day') + ' in the preceding 45 days was ' +
+       change.reference.toFixed(6).replace('-', '−') + '.');
+    el('review').textContent = review ? 'Review this point. NDCI rose by at least 0.05.' : '';
+  }
 
   function create() {
     box = document.createElement('dialog');
@@ -66,6 +127,11 @@ window.satelliteHistory = (() => {
             <span id="sh-capture"></span> <a id="sh-scene" target="_blank" rel="noopener">Scene ↗</a>
             <span id="sh-first"></span>
           </div>
+          <section id="sh-change" aria-live="polite" aria-labelledby="sh-basis">
+            <div class="sh-row"><strong id="sh-basis"></strong><span id="sh-delta"></span></div>
+            <p id="sh-baseline"></p>
+            <p id="sh-review"></p>
+          </section>
         </div>
         <details id="sh-months">
           <summary>Monthly coverage &amp; gaps</summary>
@@ -131,6 +197,8 @@ window.satelliteHistory = (() => {
         <p>Contains modified Copernicus Sentinel-2 data. The water mask must cover 7 × 7 pixels. At least 20 of the central 25 pixels must yield a valid index.</p>
         <p>Each rejected scene counts once. Land or vegetation takes priority over cloud or shadow.</p>
         <p>“First received” is when AlgaDoc obtained the sample. The year filter applies to the chart and CSV downloads.</p>
+        <p>The latest comparison uses readings received by now. Select an earlier date to see what AlgaDoc had received by the next UTC midnight. Each day carries equal weight, including days outside the year filter.</p>
+        <p>A local NDCI increase of 0.05 prompts a review here only. It does not change forecasts or send alerts.</p>
       </details>`;
     document.body.append(box);
     el('close').onclick = () => box.close();
@@ -503,7 +571,9 @@ window.satelliteHistory = (() => {
     el('dot').setAttribute('cy',y+'%');
     el('value').textContent = signed(row.ndci);
     el('capture').textContent = stamp(row.observed_at) + ' · ' + row.valid_pixels + '/' + row.total_pixels + ' pixels';
-    el('first').textContent = 'First received ' + stamp(row.available_at);
+    el('first').textContent = instant(row.available_at) >= instant(row.observed_at) && instant(row.available_at) <= Date.now()
+      ? 'First received ' + stamp(row.available_at) : 'Receipt time unconfirmed';
+    showChange(row);
     el('scene').hidden = !/^https:\/\//.test(row.source);
     el('scene').href = el('scene').hidden ? '' : row.source;
     el('scene').title = row.scene_id;

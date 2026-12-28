@@ -1,0 +1,1958 @@
+{
+  "schema": "AlgaDoc-enso-olci/1",
+  "lake_id": 1414,
+  "lake": "Kinneret / Tiberias",
+  "target": "Weekly Lakes_cci chlorophyll-a median above the 2002–2016 local daily P80",
+  "p80_mg_m3": 9.62,
+  "minimum_target_days": 2,
+  "cci_delay_days": 1458,
+  "olci_age_days": [
+    3,
+    30
+  ],
+  "roni_lag_months": 5,
+  "primary": "fresh_olci / 2022",
+  "comparison": "2021 reported separately. Frozen lag_trial inputs overlap the local extract.",
+  "limitations": [
+    "Retrospective product versions and simulated availability. Previously examined years.",
+    "A scene can support multiple issues. Weeks are not independent climate episodes.",
+    "No warm RONI values in either year of paired results. No inference about El Niño."
+  ],
+  "local_columns": [
+    "date",
+    "valid",
+    "total",
+    "chl",
+    "sd",
+    "median",
+    "tsm",
+    "tsm_sd",
+    "tsm_median"
+  ],
+  "local_olci": [
+    [
+      "2020-12-10",
+      140.0,
+      160.0,
+      2.09585,
+      0.4713,
+      2.06519,
+      3.21349,
+      1.21792,
+      2.96784
+    ],
+    [
+      "2020-12-26",
+      122.0,
+      160.0,
+      2.02055,
+      0.55564,
+      1.92072,
+      2.72798,
+      1.27183,
+      2.38755
+    ],
+    [
+      "2020-12-31",
+      114.0,
+      160.0,
+      1.017,
+      0.17418,
+      1.0,
+      0.54271,
+      0.19924,
+      0.48422
+    ],
+    [
+      "2021-01-10",
+      123.0,
+      160.0,
+      0.75833,
+      0.20731,
+      0.7482,
+      0.65024,
+      0.32486,
+      0.53986
+    ],
+    [
+      "2021-02-11",
+      151.0,
+      160.0,
+      2.53742,
+      0.38529,
+      2.47572,
+      2.64799,
+      1.03738,
+      2.30253
+    ],
+    [
+      "2021-02-27",
+      29.0,
+      160.0,
+      4.99848,
+      0.42184,
+      5.11283,
+      3.58421,
+      0.95077,
+      3.5578
+    ],
+    [
+      "2021-05-15",
+      46.0,
+      160.0,
+      3.93508,
+      0.21663,
+      3.8254,
+      2.91593,
+      0.1064,
+      2.91135
+    ],
+    [
+      "2021-06-15",
+      45.0,
+      160.0,
+      4.0628,
+      0.3121,
+      3.96666,
+      3.37456,
+      0.34045,
+      3.29952
+    ],
+    [
+      "2021-06-21",
+      31.0,
+      160.0,
+      4.10816,
+      0.28298,
+      3.96666,
+      3.04336,
+      0.22929,
+      3.03538
+    ],
+    [
+      "2021-07-29",
+      134.0,
+      160.0,
+      4.19579,
+      0.27726,
+      4.11314,
+      2.7719,
+      0.24336,
+      2.79239
+    ],
+    [
+      "2021-08-17",
+      131.0,
+      160.0,
+      4.19182,
+      0.20282,
+      4.26502,
+      3.66224,
+      0.1723,
+      3.58663
+    ],
+    [
+      "2021-09-22",
+      20.0,
+      160.0,
+      4.60961,
+      0.2529,
+      4.58582,
+      5.24016,
+      1.168,
+      4.90534
+    ],
+    [
+      "2021-10-22",
+      143.0,
+      160.0,
+      5.14597,
+      0.14056,
+      5.11283,
+      3.97395,
+      1.36874,
+      3.44008
+    ],
+    [
+      "2021-11-08",
+      135.0,
+      160.0,
+      5.1548,
+      0.33322,
+      5.11283,
+      4.21185,
+      1.52896,
+      3.58663
+    ],
+    [
+      "2021-12-27",
+      89.0,
+      160.0,
+      5.68224,
+      0.77702,
+      5.4974,
+      5.09298,
+      1.58817,
+      5.22098
+    ],
+    [
+      "2021-12-31",
+      28.0,
+      160.0,
+      9.90223,
+      3.70341,
+      9.47061,
+      4.76489,
+      1.71915,
+      4.7049
+    ],
+    [
+      "2022-01-08",
+      81.0,
+      160.0,
+      8.01104,
+      1.53688,
+      7.90019,
+      5.64991,
+      1.6822,
+      5.6753
+    ],
+    [
+      "2022-02-13",
+      92.0,
+      160.0,
+      5.3435,
+      0.45655,
+      5.4974,
+      5.12444,
+      1.73708,
+      5.22098
+    ],
+    [
+      "2022-03-16",
+      58.0,
+      160.0,
+      3.65074,
+      0.44264,
+      3.5578,
+      1.62483,
+      0.46571,
+      1.49349
+    ],
+    [
+      "2022-05-18",
+      142.0,
+      160.0,
+      4.75864,
+      0.14695,
+      4.75516,
+      4.37058,
+      1.40045,
+      3.89873
+    ],
+    [
+      "2022-06-18",
+      66.0,
+      160.0,
+      4.62706,
+      0.28345,
+      4.58582,
+      4.08173,
+      0.65764,
+      3.89873
+    ],
+    [
+      "2022-08-31",
+      39.0,
+      160.0,
+      4.23603,
+      0.15039,
+      4.26502,
+      3.6082,
+      0.27436,
+      3.58663
+    ],
+    [
+      "2022-11-19",
+      124.0,
+      160.0,
+      4.82341,
+      0.32046,
+      4.93075,
+      3.11247,
+      1.03145,
+      2.91135
+    ],
+    [
+      "2022-11-20",
+      123.0,
+      160.0,
+      5.51228,
+      0.57106,
+      5.4974,
+      6.89667,
+      1.46315,
+      7.28952
+    ],
+    [
+      "2022-11-23",
+      114.0,
+      160.0,
+      5.21077,
+      0.21378,
+      5.30163,
+      4.58104,
+      1.5217,
+      4.41854
+    ],
+    [
+      "2022-11-28",
+      23.0,
+      160.0,
+      9.95585,
+      1.57818,
+      10.18296,
+      16.50877,
+      2.40497,
+      16.79058
+    ],
+    [
+      "2022-12-18",
+      147.0,
+      160.0,
+      5.36767,
+      0.37679,
+      5.30163,
+      5.56884,
+      1.17562,
+      5.6753
+    ],
+    [
+      "2022-12-20",
+      109.0,
+      160.0,
+      4.94981,
+      0.511,
+      4.93075,
+      3.41339,
+      1.12424,
+      3.16469
+    ],
+    [
+      "2022-12-27",
+      152.0,
+      160.0,
+      4.65034,
+      0.32491,
+      4.75516,
+      3.07073,
+      1.03811,
+      2.79239
+    ],
+    [
+      "2022-12-30",
+      95.0,
+      160.0,
+      4.77024,
+      1.11064,
+      4.75516,
+      3.43943,
+      1.56334,
+      2.91135
+    ]
+  ],
+  "fresh_olci": {
+    "2022": [
+      {
+        "lead_days": 14,
+        "weeks": 21,
+        "scenes": 7,
+        "events": 3,
+        "roni_c": [
+          -1.2,
+          -0.8
+        ],
+        "brier_olci": 0.33497823,
+        "brier_olci_enso": 0.27790185,
+        "coverage": {
+          "issued": 50,
+          "insufficient_target_days": 4,
+          "no_eligible_olci": 25
+        },
+        "rows": [
+          {
+            "issued": "2022-01-02",
+            "scene": "2021-12-27",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-01-16",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.46277,
+            "candidate": 0.33471
+          },
+          {
+            "issued": "2022-01-16",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-01-30",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.6148,
+            "candidate": 0.48245
+          },
+          {
+            "issued": "2022-01-23",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-06",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.73684,
+            "candidate": 0.62054
+          },
+          {
+            "issued": "2022-01-30",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-13",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.76623,
+            "candidate": 0.65687
+          },
+          {
+            "issued": "2022-02-27",
+            "scene": "2022-02-13",
+            "roni_month": "2021-09",
+            "roni_c": -0.9,
+            "target_start": "2022-03-13",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.86107,
+            "candidate": 0.77193
+          },
+          {
+            "issued": "2022-03-06",
+            "scene": "2022-02-13",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-03-20",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.8829,
+            "candidate": 0.78258
+          },
+          {
+            "issued": "2022-03-13",
+            "scene": "2022-02-13",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-03-27",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.88549,
+            "candidate": 0.78685
+          },
+          {
+            "issued": "2022-03-27",
+            "scene": "2022-03-16",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-04-10",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.8364,
+            "candidate": 0.7802
+          },
+          {
+            "issued": "2022-04-03",
+            "scene": "2022-03-16",
+            "roni_month": "2021-11",
+            "roni_c": -1.2,
+            "target_start": "2022-04-17",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.77637,
+            "candidate": 0.69985
+          },
+          {
+            "issued": "2022-04-10",
+            "scene": "2022-03-16",
+            "roni_month": "2021-11",
+            "roni_c": -1.2,
+            "target_start": "2022-04-24",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.74353,
+            "candidate": 0.66069
+          },
+          {
+            "issued": "2022-05-22",
+            "scene": "2022-05-18",
+            "roni_month": "2021-12",
+            "roni_c": -1.2,
+            "target_start": "2022-06-05",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.29436,
+            "candidate": 0.21886
+          },
+          {
+            "issued": "2022-05-29",
+            "scene": "2022-05-18",
+            "roni_month": "2021-12",
+            "roni_c": -1.2,
+            "target_start": "2022-06-12",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.26755,
+            "candidate": 0.197
+          },
+          {
+            "issued": "2022-06-05",
+            "scene": "2022-05-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-06-19",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.20776,
+            "candidate": 0.14976
+          },
+          {
+            "issued": "2022-06-12",
+            "scene": "2022-05-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-06-26",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.14835,
+            "candidate": 0.10474
+          },
+          {
+            "issued": "2022-06-26",
+            "scene": "2022-06-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-07-10",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.1127,
+            "candidate": 0.06265
+          },
+          {
+            "issued": "2022-07-03",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-07-17",
+            "days": 7,
+            "exceeded": 0,
+            "olci": 0.12434,
+            "candidate": 0.07307
+          },
+          {
+            "issued": "2022-07-10",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-07-24",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.15247,
+            "candidate": 0.0908
+          },
+          {
+            "issued": "2022-07-17",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-07-31",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.17219,
+            "candidate": 0.10352
+          },
+          {
+            "issued": "2022-11-27",
+            "scene": "2022-11-23",
+            "roni_month": "2022-06",
+            "roni_c": -0.9,
+            "target_start": "2022-12-11",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.40726,
+            "candidate": 0.29949
+          },
+          {
+            "issued": "2022-12-04",
+            "scene": "2022-11-23",
+            "roni_month": "2022-07",
+            "roni_c": -0.9,
+            "target_start": "2022-12-18",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.35153,
+            "candidate": 0.25223
+          },
+          {
+            "issued": "2022-12-11",
+            "scene": "2022-11-23",
+            "roni_month": "2022-07",
+            "roni_c": -0.9,
+            "target_start": "2022-12-25",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.39468,
+            "candidate": 0.28862
+          }
+        ]
+      },
+      {
+        "lead_days": 30,
+        "weeks": 20,
+        "scenes": 6,
+        "events": 1,
+        "roni_c": [
+          -1.2,
+          -0.8
+        ],
+        "brier_olci": 0.34947315,
+        "brier_olci_enso": 0.27710306,
+        "coverage": {
+          "issued": 47,
+          "insufficient_target_days": 2,
+          "no_eligible_olci": 25
+        },
+        "rows": [
+          {
+            "issued": "2022-01-02",
+            "scene": "2021-12-27",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-01",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.65902,
+            "candidate": 0.52886
+          },
+          {
+            "issued": "2022-01-09",
+            "scene": "2021-12-27",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-08",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.74889,
+            "candidate": 0.63398
+          },
+          {
+            "issued": "2022-01-16",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-15",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.78646,
+            "candidate": 0.68143
+          },
+          {
+            "issued": "2022-01-23",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-22",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.80976,
+            "candidate": 0.71199
+          },
+          {
+            "issued": "2022-01-30",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-03-01",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.83199,
+            "candidate": 0.74201
+          },
+          {
+            "issued": "2022-02-20",
+            "scene": "2022-02-13",
+            "roni_month": "2021-09",
+            "roni_c": -0.9,
+            "target_start": "2022-03-22",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.85341,
+            "candidate": 0.75957
+          },
+          {
+            "issued": "2022-02-27",
+            "scene": "2022-02-13",
+            "roni_month": "2021-09",
+            "roni_c": -0.9,
+            "target_start": "2022-03-29",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.86597,
+            "candidate": 0.82461
+          },
+          {
+            "issued": "2022-03-06",
+            "scene": "2022-02-13",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-04-05",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.85021,
+            "candidate": 0.79376
+          },
+          {
+            "issued": "2022-03-13",
+            "scene": "2022-02-13",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-04-12",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.79572,
+            "candidate": 0.72536
+          },
+          {
+            "issued": "2022-03-20",
+            "scene": "2022-03-16",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-04-19",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.72068,
+            "candidate": 0.63629
+          },
+          {
+            "issued": "2022-03-27",
+            "scene": "2022-03-16",
+            "roni_month": "2021-10",
+            "roni_c": -1.1,
+            "target_start": "2022-04-26",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.70757,
+            "candidate": 0.6213
+          },
+          {
+            "issued": "2022-04-03",
+            "scene": "2022-03-16",
+            "roni_month": "2021-11",
+            "roni_c": -1.2,
+            "target_start": "2022-05-03",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.66249,
+            "candidate": 0.56231
+          },
+          {
+            "issued": "2022-05-22",
+            "scene": "2022-05-18",
+            "roni_month": "2021-12",
+            "roni_c": -1.2,
+            "target_start": "2022-06-21",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.17694,
+            "candidate": 0.12335
+          },
+          {
+            "issued": "2022-05-29",
+            "scene": "2022-05-18",
+            "roni_month": "2021-12",
+            "roni_c": -1.2,
+            "target_start": "2022-06-28",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.13268,
+            "candidate": 0.0741
+          },
+          {
+            "issued": "2022-06-05",
+            "scene": "2022-05-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-07-05",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.14318,
+            "candidate": 0.08039
+          },
+          {
+            "issued": "2022-06-12",
+            "scene": "2022-05-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-07-12",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.11329,
+            "candidate": 0.06265
+          },
+          {
+            "issued": "2022-06-26",
+            "scene": "2022-06-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-07-26",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.13638,
+            "candidate": 0.07631
+          },
+          {
+            "issued": "2022-07-03",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-08-02",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.15407,
+            "candidate": 0.09138
+          },
+          {
+            "issued": "2022-07-10",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-08-09",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.2141,
+            "candidate": 0.13076
+          },
+          {
+            "issued": "2022-07-17",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-08-16",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.24914,
+            "candidate": 0.15484
+          }
+        ]
+      }
+    ],
+    "2021": [
+      {
+        "lead_days": 14,
+        "weeks": 26,
+        "scenes": 9,
+        "events": 9,
+        "roni_c": [
+          -1.4,
+          -0.6
+        ],
+        "brier_olci": 0.24031962,
+        "brier_olci_enso": 0.24726349,
+        "coverage": {
+          "issued": 49,
+          "insufficient_target_days": 5,
+          "no_eligible_olci": 18
+        },
+        "rows": [
+          {
+            "issued": "2021-01-03",
+            "scene": "2020-12-31",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-01-17",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.1672,
+            "candidate": 0.10495
+          },
+          {
+            "issued": "2021-01-17",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-01-31",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.32146,
+            "candidate": 0.21673
+          },
+          {
+            "issued": "2021-01-24",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-07",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.4671,
+            "candidate": 0.3386
+          },
+          {
+            "issued": "2021-01-31",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-14",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.56765,
+            "candidate": 0.43402
+          },
+          {
+            "issued": "2021-02-07",
+            "scene": "2021-01-10",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-02-21",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.64806,
+            "candidate": 0.45113
+          },
+          {
+            "issued": "2021-02-14",
+            "scene": "2021-02-11",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-02-28",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.67344,
+            "candidate": 0.4793
+          },
+          {
+            "issued": "2021-02-21",
+            "scene": "2021-02-11",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-03-07",
+            "days": 3,
+            "exceeded": 1,
+            "olci": 0.70206,
+            "candidate": 0.51262
+          },
+          {
+            "issued": "2021-02-28",
+            "scene": "2021-02-11",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-03-14",
+            "days": 2,
+            "exceeded": 1,
+            "olci": 0.76262,
+            "candidate": 0.58915
+          },
+          {
+            "issued": "2021-05-23",
+            "scene": "2021-05-15",
+            "roni_month": "2020-12",
+            "roni_c": -1.4,
+            "target_start": "2021-06-06",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.30439,
+            "candidate": 0.21571
+          },
+          {
+            "issued": "2021-05-30",
+            "scene": "2021-05-15",
+            "roni_month": "2020-12",
+            "roni_c": -1.4,
+            "target_start": "2021-06-13",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.36227,
+            "candidate": 0.2631
+          },
+          {
+            "issued": "2021-06-06",
+            "scene": "2021-05-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-06-20",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.21146,
+            "candidate": 0.14838
+          },
+          {
+            "issued": "2021-06-13",
+            "scene": "2021-05-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-06-27",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.12748,
+            "candidate": 0.0867
+          },
+          {
+            "issued": "2021-06-20",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-04",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.1269,
+            "candidate": 0.0676
+          },
+          {
+            "issued": "2021-06-27",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-11",
+            "days": 7,
+            "exceeded": 0,
+            "olci": 0.12378,
+            "candidate": 0.06583
+          },
+          {
+            "issued": "2021-07-04",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-07-18",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.11346,
+            "candidate": 0.0631
+          },
+          {
+            "issued": "2021-07-11",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-07-25",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.08246,
+            "candidate": 0.04516
+          },
+          {
+            "issued": "2021-08-01",
+            "scene": "2021-07-29",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-08-15",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.12658,
+            "candidate": 0.07446
+          },
+          {
+            "issued": "2021-08-08",
+            "scene": "2021-07-29",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-08-22",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.13141,
+            "candidate": 0.07748
+          },
+          {
+            "issued": "2021-08-15",
+            "scene": "2021-07-29",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-08-29",
+            "days": 7,
+            "exceeded": 1,
+            "olci": 0.13967,
+            "candidate": 0.08268
+          },
+          {
+            "issued": "2021-08-22",
+            "scene": "2021-08-17",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-09-05",
+            "days": 6,
+            "exceeded": 1,
+            "olci": 0.16736,
+            "candidate": 0.10038
+          },
+          {
+            "issued": "2021-08-29",
+            "scene": "2021-08-17",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-09-12",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.18267,
+            "candidate": 0.11038
+          },
+          {
+            "issued": "2021-09-05",
+            "scene": "2021-08-17",
+            "roni_month": "2021-04",
+            "roni_c": -0.9,
+            "target_start": "2021-09-19",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.25963,
+            "candidate": 0.17808
+          },
+          {
+            "issued": "2021-09-12",
+            "scene": "2021-08-17",
+            "roni_month": "2021-04",
+            "roni_c": -0.9,
+            "target_start": "2021-09-26",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.26394,
+            "candidate": 0.18137
+          },
+          {
+            "issued": "2021-10-31",
+            "scene": "2021-10-22",
+            "roni_month": "2021-05",
+            "roni_c": -0.7,
+            "target_start": "2021-11-14",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.30628,
+            "candidate": 0.23387
+          },
+          {
+            "issued": "2021-11-07",
+            "scene": "2021-10-22",
+            "roni_month": "2021-06",
+            "roni_c": -0.6,
+            "target_start": "2021-11-21",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.33368,
+            "candidate": 0.2674
+          },
+          {
+            "issued": "2021-11-21",
+            "scene": "2021-11-08",
+            "roni_month": "2021-06",
+            "roni_c": -0.6,
+            "target_start": "2021-12-05",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.26475,
+            "candidate": 0.20789
+          }
+        ]
+      },
+      {
+        "lead_days": 30,
+        "weeks": 25,
+        "scenes": 9,
+        "events": 7,
+        "roni_c": [
+          -1.4,
+          -0.6
+        ],
+        "brier_olci": 0.23089839,
+        "brier_olci_enso": 0.23206187,
+        "coverage": {
+          "issued": 47,
+          "insufficient_target_days": 4,
+          "no_eligible_olci": 18
+        },
+        "rows": [
+          {
+            "issued": "2021-01-10",
+            "scene": "2020-12-31",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-09",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.52452,
+            "candidate": 0.3905
+          },
+          {
+            "issued": "2021-01-17",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-16",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.56466,
+            "candidate": 0.42965
+          },
+          {
+            "issued": "2021-01-24",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-23",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.57993,
+            "candidate": 0.445
+          },
+          {
+            "issued": "2021-01-31",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-03-02",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.62071,
+            "candidate": 0.4873
+          },
+          {
+            "issued": "2021-02-07",
+            "scene": "2021-01-10",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-03-09",
+            "days": 2,
+            "exceeded": 1,
+            "olci": 0.65258,
+            "candidate": 0.45397
+          },
+          {
+            "issued": "2021-02-14",
+            "scene": "2021-02-11",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-03-16",
+            "days": 3,
+            "exceeded": 1,
+            "olci": 0.68999,
+            "candidate": 0.49626
+          },
+          {
+            "issued": "2021-02-28",
+            "scene": "2021-02-11",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-03-30",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.71364,
+            "candidate": 0.61994
+          },
+          {
+            "issued": "2021-03-07",
+            "scene": "2021-02-11",
+            "roni_month": "2020-10",
+            "roni_c": -1.4,
+            "target_start": "2021-04-06",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.68562,
+            "candidate": 0.57083
+          },
+          {
+            "issued": "2021-05-23",
+            "scene": "2021-05-15",
+            "roni_month": "2020-12",
+            "roni_c": -1.4,
+            "target_start": "2021-06-22",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.10254,
+            "candidate": 0.06514
+          },
+          {
+            "issued": "2021-05-30",
+            "scene": "2021-05-15",
+            "roni_month": "2020-12",
+            "roni_c": -1.4,
+            "target_start": "2021-06-29",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.1004,
+            "candidate": 0.0498
+          },
+          {
+            "issued": "2021-06-06",
+            "scene": "2021-05-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-06",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.09727,
+            "candidate": 0.0507
+          },
+          {
+            "issued": "2021-06-13",
+            "scene": "2021-05-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-13",
+            "days": 7,
+            "exceeded": 0,
+            "olci": 0.09589,
+            "candidate": 0.04994
+          },
+          {
+            "issued": "2021-06-20",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-20",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.0965,
+            "candidate": 0.05028
+          },
+          {
+            "issued": "2021-06-27",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-27",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.11538,
+            "candidate": 0.06072
+          },
+          {
+            "issued": "2021-07-04",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-08-03",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.09002,
+            "candidate": 0.04921
+          },
+          {
+            "issued": "2021-07-11",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-08-10",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.09525,
+            "candidate": 0.0522
+          },
+          {
+            "issued": "2021-08-01",
+            "scene": "2021-07-29",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-08-31",
+            "days": 6,
+            "exceeded": 1,
+            "olci": 0.11811,
+            "candidate": 0.06886
+          },
+          {
+            "issued": "2021-08-08",
+            "scene": "2021-07-29",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-09-07",
+            "days": 6,
+            "exceeded": 1,
+            "olci": 0.11028,
+            "candidate": 0.06406
+          },
+          {
+            "issued": "2021-08-15",
+            "scene": "2021-07-29",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-09-14",
+            "days": 6,
+            "exceeded": 1,
+            "olci": 0.12703,
+            "candidate": 0.07437
+          },
+          {
+            "issued": "2021-08-22",
+            "scene": "2021-08-17",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-09-21",
+            "days": 3,
+            "exceeded": 1,
+            "olci": 0.11388,
+            "candidate": 0.06626
+          },
+          {
+            "issued": "2021-08-29",
+            "scene": "2021-08-17",
+            "roni_month": "2021-03",
+            "roni_c": -1.1,
+            "target_start": "2021-09-28",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.12937,
+            "candidate": 0.07327
+          },
+          {
+            "issued": "2021-09-05",
+            "scene": "2021-08-17",
+            "roni_month": "2021-04",
+            "roni_c": -0.9,
+            "target_start": "2021-10-05",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.13834,
+            "candidate": 0.08743
+          },
+          {
+            "issued": "2021-09-12",
+            "scene": "2021-08-17",
+            "roni_month": "2021-04",
+            "roni_c": -0.9,
+            "target_start": "2021-10-12",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.15593,
+            "candidate": 0.0993
+          },
+          {
+            "issued": "2021-11-07",
+            "scene": "2021-10-22",
+            "roni_month": "2021-06",
+            "roni_c": -0.6,
+            "target_start": "2021-12-07",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.11332,
+            "candidate": 0.08306
+          },
+          {
+            "issued": "2021-11-21",
+            "scene": "2021-11-08",
+            "roni_month": "2021-06",
+            "roni_c": -0.6,
+            "target_start": "2021-12-21",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.20267,
+            "candidate": 0.15267
+          }
+        ]
+      }
+    ]
+  },
+  "frozen_lag_trial": {
+    "2022": [
+      {
+        "lead_days": 14,
+        "weeks": 11,
+        "scenes": 4,
+        "events": 1,
+        "roni_c": [
+          -1.2,
+          -0.8
+        ],
+        "brier_olci": 0.15998043,
+        "brier_olci_enso": 0.10689317,
+        "coverage": {
+          "issued": 50,
+          "insufficient_target_days": 2,
+          "no_eligible_olci": 37
+        },
+        "rows": [
+          {
+            "issued": "2022-01-02",
+            "scene": "2021-12-27",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-01-16",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.46277,
+            "candidate": 0.33471
+          },
+          {
+            "issued": "2022-01-16",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-01-30",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.6148,
+            "candidate": 0.48245
+          },
+          {
+            "issued": "2022-01-23",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-06",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.73684,
+            "candidate": 0.62054
+          },
+          {
+            "issued": "2022-01-30",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-13",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.76623,
+            "candidate": 0.65687
+          },
+          {
+            "issued": "2022-06-26",
+            "scene": "2022-06-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-07-10",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.1127,
+            "candidate": 0.06265
+          },
+          {
+            "issued": "2022-07-03",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-07-17",
+            "days": 7,
+            "exceeded": 0,
+            "olci": 0.12434,
+            "candidate": 0.07307
+          },
+          {
+            "issued": "2022-07-10",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-07-24",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.15247,
+            "candidate": 0.0908
+          },
+          {
+            "issued": "2022-07-17",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-07-31",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.17219,
+            "candidate": 0.10352
+          },
+          {
+            "issued": "2022-11-27",
+            "scene": "2022-11-19",
+            "roni_month": "2022-06",
+            "roni_c": -0.9,
+            "target_start": "2022-12-11",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.4005,
+            "candidate": 0.29363
+          },
+          {
+            "issued": "2022-12-04",
+            "scene": "2022-11-19",
+            "roni_month": "2022-07",
+            "roni_c": -0.9,
+            "target_start": "2022-12-18",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.34522,
+            "candidate": 0.24703
+          },
+          {
+            "issued": "2022-12-11",
+            "scene": "2022-11-19",
+            "roni_month": "2022-07",
+            "roni_c": -0.9,
+            "target_start": "2022-12-25",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.38814,
+            "candidate": 0.28302
+          }
+        ]
+      },
+      {
+        "lead_days": 30,
+        "weeks": 9,
+        "scenes": 3,
+        "events": 1,
+        "roni_c": [
+          -1.2,
+          -0.8
+        ],
+        "brier_olci": 0.2904498,
+        "brier_olci_enso": 0.22119623,
+        "coverage": {
+          "issued": 47,
+          "insufficient_target_days": 1,
+          "no_eligible_olci": 37
+        },
+        "rows": [
+          {
+            "issued": "2022-01-02",
+            "scene": "2021-12-27",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-01",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.65902,
+            "candidate": 0.52886
+          },
+          {
+            "issued": "2022-01-09",
+            "scene": "2021-12-27",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-08",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.74889,
+            "candidate": 0.63398
+          },
+          {
+            "issued": "2022-01-16",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-15",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.78646,
+            "candidate": 0.68143
+          },
+          {
+            "issued": "2022-01-23",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-02-22",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.80976,
+            "candidate": 0.71199
+          },
+          {
+            "issued": "2022-01-30",
+            "scene": "2022-01-08",
+            "roni_month": "2021-08",
+            "roni_c": -0.8,
+            "target_start": "2022-03-01",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.83199,
+            "candidate": 0.74201
+          },
+          {
+            "issued": "2022-06-26",
+            "scene": "2022-06-18",
+            "roni_month": "2022-01",
+            "roni_c": -1.2,
+            "target_start": "2022-07-26",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.13638,
+            "candidate": 0.07631
+          },
+          {
+            "issued": "2022-07-03",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-08-02",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.15407,
+            "candidate": 0.09138
+          },
+          {
+            "issued": "2022-07-10",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-08-09",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.2141,
+            "candidate": 0.13076
+          },
+          {
+            "issued": "2022-07-17",
+            "scene": "2022-06-18",
+            "roni_month": "2022-02",
+            "roni_c": -1.1,
+            "target_start": "2022-08-16",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.24914,
+            "candidate": 0.15484
+          }
+        ]
+      }
+    ],
+    "2021": [
+      {
+        "lead_days": 14,
+        "weeks": 9,
+        "scenes": 3,
+        "events": 1,
+        "roni_c": [
+          -1.3,
+          -0.8
+        ],
+        "brier_olci": 0.13531806,
+        "brier_olci_enso": 0.10069488,
+        "coverage": {
+          "issued": 49,
+          "insufficient_target_days": 1,
+          "no_eligible_olci": 39
+        },
+        "rows": [
+          {
+            "issued": "2021-01-03",
+            "scene": "2020-12-26",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-01-17",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.19297,
+            "candidate": 0.12254
+          },
+          {
+            "issued": "2021-01-17",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-01-31",
+            "days": 2,
+            "exceeded": 0,
+            "olci": 0.32146,
+            "candidate": 0.21673
+          },
+          {
+            "issued": "2021-01-24",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-07",
+            "days": 4,
+            "exceeded": 1,
+            "olci": 0.4671,
+            "candidate": 0.3386
+          },
+          {
+            "issued": "2021-01-31",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-14",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.56765,
+            "candidate": 0.43402
+          },
+          {
+            "issued": "2021-02-07",
+            "scene": "2021-01-10",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-02-21",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.64806,
+            "candidate": 0.45113
+          },
+          {
+            "issued": "2021-06-20",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-04",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.1269,
+            "candidate": 0.0676
+          },
+          {
+            "issued": "2021-06-27",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-11",
+            "days": 7,
+            "exceeded": 0,
+            "olci": 0.12378,
+            "candidate": 0.06583
+          },
+          {
+            "issued": "2021-07-04",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-07-18",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.11346,
+            "candidate": 0.0631
+          },
+          {
+            "issued": "2021-07-11",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-07-25",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.08246,
+            "candidate": 0.04516
+          }
+        ]
+      },
+      {
+        "lead_days": 30,
+        "weeks": 9,
+        "scenes": 3,
+        "events": 2,
+        "roni_c": [
+          -1.3,
+          -0.8
+        ],
+        "brier_olci": 0.15611738,
+        "brier_olci_enso": 0.14152169,
+        "coverage": {
+          "issued": 47,
+          "insufficient_target_days": 1,
+          "no_eligible_olci": 37
+        },
+        "rows": [
+          {
+            "issued": "2021-01-10",
+            "scene": "2020-12-26",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-09",
+            "days": 5,
+            "exceeded": 1,
+            "olci": 0.54821,
+            "candidate": 0.4134
+          },
+          {
+            "issued": "2021-01-17",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-16",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.56466,
+            "candidate": 0.42965
+          },
+          {
+            "issued": "2021-01-24",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-02-23",
+            "days": 5,
+            "exceeded": 0,
+            "olci": 0.57993,
+            "candidate": 0.445
+          },
+          {
+            "issued": "2021-01-31",
+            "scene": "2021-01-10",
+            "roni_month": "2020-08",
+            "roni_c": -0.8,
+            "target_start": "2021-03-02",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.62071,
+            "candidate": 0.4873
+          },
+          {
+            "issued": "2021-02-07",
+            "scene": "2021-01-10",
+            "roni_month": "2020-09",
+            "roni_c": -1.2,
+            "target_start": "2021-03-09",
+            "days": 2,
+            "exceeded": 1,
+            "olci": 0.65258,
+            "candidate": 0.45397
+          },
+          {
+            "issued": "2021-06-20",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-20",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.0965,
+            "candidate": 0.05028
+          },
+          {
+            "issued": "2021-06-27",
+            "scene": "2021-06-15",
+            "roni_month": "2021-01",
+            "roni_c": -1.3,
+            "target_start": "2021-07-27",
+            "days": 4,
+            "exceeded": 0,
+            "olci": 0.11538,
+            "candidate": 0.06072
+          },
+          {
+            "issued": "2021-07-04",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-08-03",
+            "days": 6,
+            "exceeded": 0,
+            "olci": 0.09002,
+            "candidate": 0.04921
+          },
+          {
+            "issued": "2021-07-11",
+            "scene": "2021-06-15",
+            "roni_month": "2021-02",
+            "roni_c": -1.2,
+            "target_start": "2021-08-10",
+            "days": 3,
+            "exceeded": 0,
+            "olci": 0.09525,
+            "candidate": 0.0522
+          }
+        ]
+      }
+    ]
+  }
+}

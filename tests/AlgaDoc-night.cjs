@@ -40,7 +40,7 @@ async function main(){
   const click=s=>page.locator(s).click();
   async function point(lat,lon){
     await page.fill('#query',lat+', '+lon);
-    await click('#matches button');
+    await page.getByRole('button',{name:/^Open coordinates/}).click();
     await page.waitForFunction(([lat,lon])=>chosen?.y===lat&&chosen?.x===lon,[lat,lon]);
     await page.waitForFunction(()=>document.querySelector('#statusMode').textContent==='Model',null,{timeout:120000});
     const info=await page.evaluate(()=>{

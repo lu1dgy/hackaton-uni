@@ -53,6 +53,10 @@
 #satellite-history .sh-meta {margin:8px 0 12px}
 #sh-scene {white-space:nowrap}
 #sh-first {display:block}
+#sh-change {border-top:1px solid var(--sh-rule); padding:4px 0}
+#sh-basis {font-weight:550}
+#sh-delta {font:500 15px/1.5 var(--mono)}
+#satellite-history #sh-review,.sh-review #sh-delta {color:var(--sh-copper); font-weight:550}
 #satellite-history p:empty {display:none}
 #satellite-history a {color:var(--sh-ink); text-underline-offset:2px}
 #satellite-history details {border-top:1px solid var(--sh-rule)}

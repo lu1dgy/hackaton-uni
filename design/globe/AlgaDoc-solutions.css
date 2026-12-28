@@ -1,0 +1,48 @@
+/* Field Atlas · lake management */
+#outlook #ol-solutions{
+ margin:18px 0 20px;padding:0 clamp(14px,2.5vw,23px);overflow-wrap:anywhere;
+ border:1px solid var(--line);border-left:3px solid var(--leaf);border-radius:8px;
+ background:color-mix(in srgb,var(--leaf) 4%,var(--surface));scroll-margin-top:8px;
+}
+#outlook #ol-solutions>summary{padding:17px 0;gap:10px}
+#ol-solutions .sol-header{display:grid;gap:5px;flex:1;min-width:0}
+#ol-solutions .sol-title{color:var(--leaf);font:12px/1.5 var(--mono)}
+#ol-solutions .sol-header strong{font:500 clamp(22px,3.2vw,30px)/1.14 var(--ser);letter-spacing:-.025em}
+#ol-solutions .sol-why{font:400 14px/1.45 var(--sans);color:var(--dim);max-width:70ch}
+#ol-solutions .sol-toggle{font-size:14px;color:var(--leaf)}
+#ol-solutions[open] .sol-toggle span{display:none}
+#ol-solutions[open] .sol-toggle:after{content:'Close'}
+#outlook #ol-solutions .sol-context{font:12px/1.5 var(--mono);color:var(--leaf);margin:0 0 8px}
+#ol-solutions .sol-observations ul{
+ margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--dim)
+}
+#ol-solutions .sol-observations li{padding-left:15px;position:relative}
+#ol-solutions .sol-observations li:before{content:'';position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--leaf)}
+#outlook #ol-solutions .sol-links{font-size:13px;margin-top:10px}
+#ol-solutions .sol-options{margin:16px 0 0}
+#ol-solutions [data-option]{display:grid;grid-template-columns:minmax(180px,29%) 1fr;gap:12px 24px;padding:16px 0;border-top:1px solid var(--line)}
+#ol-solutions .sol-name{display:flex;gap:10px;align-items:flex-start}
+#ol-solutions .sol-name svg{width:23px;flex:none;color:var(--dim);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;fill:none;stroke:currentColor}
+#ol-solutions .sol-name span{display:block;margin-top:4px;font-size:13px;color:var(--dim)}
+#ol-solutions [data-status=candidate] .sol-name :is(svg,span),
+#ol-solutions [data-status=investigate] .sol-name :is(svg,span){color:var(--leaf);font-weight:600}
+#ol-solutions [data-status=hold] .sol-name span{color:var(--amber)}
+#outlook #ol-solutions [data-option] p{margin:0;color:var(--text)}
+#outlook #ol-solutions [data-option] small{margin:6px 0 0}
+#outlook #ol-solutions .sol-note{color:var(--amber);font-size:13px;margin:0 0 14px}
+#outlook #ol-solutions details>summary{font-size:15px;color:var(--leaf)}
+#ol-solutions .sol-meta{display:grid;gap:16px;grid-template-columns:1fr 2fr;margin:16px 0}
+#ol-solutions .sol-meta label{display:grid;gap:5px;min-width:0}
+#ol-solutions .sol-questions label{display:grid;align-items:center;grid-template-columns:1fr minmax(220px,36%);gap:8px 20px;padding:10px 0;border-top:1px solid var(--line)}
+#ol-solutions .sol-meta :is(input,select),#ol-solutions select{width:100%;box-sizing:border-box}
+#ol-solutions label{font-size:14px}
+#ol-solutions .sol-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#ol-solutions .sol-actions button:first-child{background:var(--leaf);color:var(--surface)}
+#outlook #ol-solutions .sol-edited{color:var(--leaf)}
+@media(max-width:720px){
+ #ol-solutions [data-option],#ol-solutions .sol-questions label,#ol-solutions .sol-meta{grid-template-columns:minmax(0,1fr)}
+ #ol-solutions .sol-toggle{display:none}
+ #ol-solutions .sol-name span{margin-top:1px}
+ #outlook #ol-solutions>summary{align-items:baseline}
+ #outlook #ol-solutions :is(select,input){font-size:16px}
+}

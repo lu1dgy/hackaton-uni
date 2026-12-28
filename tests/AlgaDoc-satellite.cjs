@@ -83,7 +83,7 @@ async function main() {
     const [log] = await Promise.all([page.waitForEvent('download'),click('#sh-log')]);
     assert.equal((await fs.readFile(await log.path(),'utf8')).trim().split('\n').length,station.scenes.length+1);
     await click('#sh-months summary');
-    await click('#sh-weekly summary');
+    await click('#sh-weekly > summary');
     assert.match(await page.textContent('#sh-overlap'),/55\/77/);
     await page.selectOption('#sh-event','2018-01-04');
     assert.equal(await page.textContent('#sh-biomass'),'0');
@@ -104,7 +104,7 @@ async function main() {
     await shot('tahoe');
     await click('#sh-close');
     await page.fill('#query','32.82058, 35.58735');
-    await click('#matches button');
+    await page.getByRole('button',{name:/^Open coordinates/}).click();
     await click('[data-view=history]');
     await click('#satelliteArchive');
     await page.waitForSelector('#sh-plot circle');
@@ -138,7 +138,7 @@ async function main() {
     assert.equal((await api('lat=31.25&lon=34.8')).archive.days.length,0);
     await click('#sh-close');
     await page.fill('#query','-12.04, 34.5');
-    await click('#matches button');
+    await page.getByRole('button',{name:/^Open coordinates/}).click();
     await click('[data-view=history]');
     await click('#satelliteArchive');
     await page.waitForSelector('#sh-start');

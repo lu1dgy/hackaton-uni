@@ -678,7 +678,7 @@ class TestAlgaDoc(unittest.TestCase):
             rows=list(csv.DictReader(f))
         c=read('support')['counts']
         self.assertEqual(len(rows),len({r['hydrolakes']for r in rows}))
-        self.assertEqual(len(rows),c['fresh_any']+c['season_only']+c['unavailable'])
+        self.assertEqual(len(rows),c['fresh_any']+c['season_only']+c.get('enso_without_recent',0)+c['unavailable'])
         self.assertEqual(c['both'],sum(1 for r in rows if r['p14'] and r['p30']))
         for r in rows:
             for h in ('14','30'):

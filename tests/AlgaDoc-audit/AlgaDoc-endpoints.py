@@ -29,6 +29,8 @@ def audit(folder):
     with (SITE / 'public/AlgaDoc-outlook.csv').open(encoding='utf-8-sig') as stream:
         lakes = list(csv.DictReader(stream))
     issued = dt.date.fromisoformat(lakes[0]['issue_UTC'])
+    atlas = json.loads((SITE/'public/assets/AlgaDoc-outlook.json').read_bytes())
+    reviews = {**atlas['ndci_reviews'], **{k:r['ndci_review'] for k,r in atlas['examples'].items() if 'ndci_review' in r}}
     counts = forecast.read('support')['counts']
     check(outlook.enabled, 'Forecast data missing from bundle')
     # Reproduce the dated release even if another UTC day has begun.
@@ -46,6 +48,16 @@ def audit(folder):
             check(code == 200 and result['lake_id'] == i, f'HTTP {code}')
             check(result['issued'] == str(issued), 'Wrong date')
             json.dumps(result, allow_nan=False)
+            review = result.get('ndci_review')
+            check(review == reviews.get(str(i)), 'Mismatch between API and portable Sentinel-2 comparison')
+            if review:
+                check(not review['model_input'], 'Optical comparison must remain independent')
+                lake = review.get('lake')
+                if lake:
+                    report['ndci_' + lake['status']] += 1
+                for point in review['stations']:
+                    report['point_' + point['comparison']['status']] += 1
+                    check('samples' not in point, 'Unnecessary raw point records')
             windows = result['windows']
             c = result.get('olci_comparison', {})
             chosen = c.get('screened')
@@ -67,6 +79,25 @@ def audit(folder):
                     check(all(d < chosen['date'] for v in seasons for d in v['dates']), 'Future reference')
                     check(c['reference_median'] == round(median(v['median'] for v in seasons), 6), 'Season weighting')
             check([w['lead'] for w in windows] == [14, 30], 'Missing horizons')
+            check(result['enso'] == atlas['enso'], 'NOAA release mismatch')
+            check(result['enso']['month'] == row['roni_month'], 'RONI centre')
+            cell, *estimates = atlas['enso_windows'][str(i)]
+            weather = atlas['enso_cells'][cell]
+            for j, window in enumerate(windows):
+                e = window['enso']
+                check(e['weather'] == weather[j % len(weather)], 'POWER cell mismatch')
+                check(e['status'] == row['enso_status'+str(window['lead'])], 'ENSO status')
+                if estimates[j] is not None:
+                    check(estimates[j] == {k:v for k,v in e.items() if k != 'weather'}, 'ENSO portable forecast')
+                else:
+                    check(e['status']=='no_forecast' and e['candidate'] is None, 'Spurious ENSO estimate')
+                for field, suffix in [('baseline', '_without_enso'), ('candidate', '_enso_scenario')]:
+                    number = row['p'+str(window['lead'])+suffix]
+                    check(e[field] == (float(number) if number else None), 'ENSO export mismatch')
+                check(window.get('probability') == e['candidate' if e['applied'] else 'baseline'], 'Unverified correction')
+            report['enso_weather_any'] += any(w['enso']['weather'] and w['enso']['weather']['air_delta_c'] is not None for w in windows)
+            report['enso_candidate_any'] += any(w['enso']['candidate'] is not None for w in windows)
+            report['enso_applied_any'] += any(w['enso']['applied'] for w in windows)
             for window in windows:
                 h = str(window['lead'])
                 check(window['status'] == row['status' + h], f'Status +{h}')
@@ -94,6 +125,8 @@ def audit(folder):
     print(json.dumps(dict(issued=str(issued), lakes=len(seen), counts=report,
                           errors=len(failures), examples=failures[:10]), ensure_ascii=False))
     check(not failures, 'Invalid lake responses')
+    for label in ('enso_candidate_any','enso_weather_any','enso_applied_any'):
+        check(report[label] == counts[label], 'ENSO total mismatch')
     check(report['aqua_outlook'] == counts.get('aqua_temperature_any', 0), 'Aqua total mismatch')
 
 

@@ -6,6 +6,7 @@ from .spatial import from_cache,lake
 from .sources import meteo
 from .evidence import evidence
 from .archive import load
+from .enso import Portable, CSV_HEADER, csv_fields
 
 SITES=(1414,9,78,1261,1282,792,11,16)
 ASSETS=DATA.parents[2]/'design/globe/assets'
@@ -43,6 +44,34 @@ def snapshots(date,live=False):
         row['evidence']=evidence(i,feature)
         examples[i]=row
     return examples
+
+def add_ndci(payload):
+    """Include stations and lake medians offline even for lakes without a full example."""
+    from .ndci import attach
+    points = read('point')
+    optical = read('optical-history')
+    archive_date = read('optical-audit')['as_of']
+    examples = {str(i): item for i, item in payload['examples'].items()}
+    ids = set(optical) | {str(p['lake_id']) for p in points.values()} | set(examples)
+    reviews = {}
+    for key in sorted(ids & payload['catalogue'].keys(), key=int):
+        row = examples.get(key) or dict(lake_id=int(key), issued=payload['issued'])
+        spatial = row.get('spatial')
+        if not spatial and (DATA/f'AlgaDoc-spatial-{key}.json').is_file():
+            spatial = read(f'spatial-{key}')
+        attach(row, points, optical.get(key), archive_date, spatial)
+        if key not in examples and 'ndci_review' in row:
+            reviews[key] = row['ndci_review']
+    payload['ndci_reviews'] = reviews
+
+
+def save_atlas(payload):
+    from .solutions import build as build_solutions
+    add_ndci(payload)
+    solutions=build_solutions(payload['issued'],payload['catalogue'])
+    (ASSETS/'AlgaDoc-solutions.json').write_text(json.dumps(solutions,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
+    (ASSETS/'AlgaDoc-outlook.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))
+
 
 def publish(live=False):
     date=utc().isoformat()
@@ -99,12 +128,17 @@ def publish(live=False):
         raise ValueError('Dated records have no verified catalogue coordinates')
     global_rows={}
     scores=Counter(temperature_14=0,temperature_30=0,temperature_reference_14=0,temperature_reference_30=0)
+    climate=Portable()
+    scores['enso_groups_worse']=sum(
+        bool(r['test'] and r['test']['brier']>r['test']['baseline_brier'])
+        for r in read('enso-test')['groups'].values())
     temperatures={14:set(),30:set()}
     with (DATA/'AlgaDoc-outlook.csv').open('w',encoding='utf-8-sig',newline='') as f:
-        writer=csv.writer(f)
-        writer.writerow(['hydrolakes','name','country','lat','lon','raw_days','quality_days','issue_UTC','baseline_p80_mg_m3','week14_start','week14_end','p14','status14','week30_start','week30_end','p30','status30','last_joint_CCI_day','mode14','input14','mode30','input30','last_OLCI','last_Aqua','last_GLCD','last_in_situ_turbidity','product14','product30','reference_p80_day30','history_source'])
+        writer=csv.writer(f,lineterminator='\n')
+        writer.writerow(['hydrolakes','name','country','lat','lon','raw_days','quality_days','issue_UTC','baseline_p80_mg_m3','week14_start','week14_end','p14','status14','week30_start','week30_end','p30','status30','last_joint_CCI_day','mode14','input14','mode30','input30','last_OLCI','last_Aqua','last_GLCD','last_in_situ_turbidity','product14','product30','reference_p80_day30','history_source',*CSV_HEADER])
         for i,meta in index.items():
             item=evaluate(int(i),date)
+            climate.add(item,scores)
             a,b=item['windows']
             name,country,*_=names.get(i,[None,meta[2]])
             if i=='1414': name='Kinneret / Tiberias'
@@ -135,7 +169,10 @@ def publish(live=False):
             for w in (a,b):
                 if 'temperature_reference' in w:scores['temperature_reference_'+str(w['lead'])]+=1
             scores['fresh_any']+=int(any(w.get('input_date')for w in (a,b)))
-            scores['season_only']+=int(any(w.get('mode')=='season'for w in (a,b)) and not any(w.get('input_date')for w in (a,b)))
+            has_recent=any(w.get('input_date') for w in (a,b))
+            has_enso=any(w['enso']['applied'] for w in (a,b))
+            scores['season_only']+=int(any(w.get('mode')=='season' for w in (a,b)) and not (has_recent or has_enso))
+            scores['enso_without_recent']+=int(has_enso and not has_recent)
             scores['unavailable']+=int(all(w['status']!='ok' for w in (a,b)))
             for w in (a,b):
                 for prop in w.get('water_forecasts',{}):
@@ -143,7 +180,7 @@ def publish(live=False):
                     scores[prop+'_'+str(w['lead'])]+=1
             scores['water_used']+=int(any(w.get('mode') in ('olci','aqua','glcd','recent') for w in (a,b)))
             scores['property_forecasts']+=int(any(w.get('water_forecasts') for w in (a,b)))
-            writer.writerow([i,*details[:6],date,p80,a['start'],a['end'],details[7],details[9],b['start'],b['end'],details[8],details[10],last,*extra])
+            writer.writerow([i,*details[:6],date,p80,a['start'],a['end'],details[7],details[9],b['start'],b['end'],details[8],details[10],last,*extra,*csv_fields(item)])
             for w in [a,b]:
                 if w['status']=='ok':scores[str(w['lead'])+'_'+w.get('product','Lakes_cci')]+=1
             scores['both']+=int(a['status']==b['status']=='ok')
@@ -156,10 +193,15 @@ def publish(live=False):
     print(scores)
     (DATA/'AlgaDoc-support.json').write_text(json.dumps(dict(issued=date,counts=scores),indent=2))
     payload=dict(issued=date,counts=scores,catalogue=global_rows,examples=snapshots(date,live),monitoring=read("observation-audit"),coverage=read("coverage"),regional=read("regions"),field_audit=read("in-situ-audit")["bristol"])
+    payload.update(climate.export(date))
     payload.update(taxon_by_lake=dated['lakes'],taxon_coverage=dated['totals'],plant_sources=dated['plant_sources'])
     payload.update(growth=growth,regional_archives=read('surveys'),victoria=read('Victoria-audit'))
-    (ASSETS/'AlgaDoc-outlook.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))
+    save_atlas(payload)
+
 
 if __name__=='__main__':
     import sys
-    publish('--live' in sys.argv)
+    if sys.argv[1:] == ['--ndci-only']:
+        save_atlas(json.loads((ASSETS/'AlgaDoc-outlook.json').read_bytes()))
+    else:
+        publish('--live' in sys.argv)

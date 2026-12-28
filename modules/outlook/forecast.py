@@ -9,6 +9,8 @@ from .archive import day,iso,load
 from .score import predict
 from .spatial import utc
 from .prepare import held
+from .ndci import attach as attach_ndci
+from .enso import attach as attach_enso
 
 @lru_cache(80)
 def read(name):
@@ -76,7 +78,7 @@ def olci_history(i):
     key='olci/'+str(i)
     return json.loads(z.read(key)) if key in z.NameToInfo else []
 
-def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
+def evaluate(i,date,weather=None,climate=None,spatial=None,update=None,*,live_enso=False):
     date=str(date)
     when=day(date)
     if not day('2021-01-01')<=when<=day(utc().isoformat()):raise ValueError('Issue date outside supported range')
@@ -90,6 +92,8 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
         result['latest_water']=dict(date=iso(row[0]),days_old=int(when-row[0]),chl=row[1],temp=row[2],turbidity=row[3],sd=row[4:7].tolist(),coverage=row[7:].tolist())
         result['history_days']=len(history)
     result['replay']=when<day(utc().isoformat())
+    if result['replay']:
+        spatial=None
     live_power=(update or {}).get('power') or {}
     if live_power.get('issued')!=date or result['replay']:live_power={}
     anomaly=None
@@ -293,8 +297,7 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
             if not end:continue
             reference=read('history-age')[product][str(w['lead'])]
             w['history_check']=dict(**reference,last_archive_day=end,age_days=when-day(end),live_score=None)
-    if i==1414 and not result['replay']:
-        point=read('point').get('kinneret-tal-a')
-        if point and point['issued']==date:result['station_ndci']=point
+    attach_enso(result, live=live_enso)
+    attach_ndci(result,read('point'),read('optical-history').get(str(i)),read('optical-audit')['as_of'],spatial)
     if spatial:result['spatial']=spatial
     return result

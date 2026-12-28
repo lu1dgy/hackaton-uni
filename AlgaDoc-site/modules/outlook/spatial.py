@@ -135,7 +135,7 @@ def reduce_frames(g,frames,temps,old=()):
         return [round(float(x),5) for x in np.nanpercentile(a,[10,50,90])]
     def summary(frame):
         date,x,aux,c,s=frame
-        return dict(date=date,p10_p50_p90=stat(x),sd=round(float(np.nanstd(x)),5),aux_median=stat(aux)[1],coverage=round(c,4),scenes=s)
+        return dict(date=date,cells=int(np.isfinite(x).sum()),p10_p50_p90=stat(x),sd=round(float(np.nanstd(x)),5),aux_median=stat(aux)[1],coverage=round(c,4),scenes=s)
     result=dict(sensor='Sentinel-2 L2A',grid=list(g['mask'].shape),area_km2=g['area'],
                 optical=list(map(summary,frames)),thermal=list(map(summary,temps)),seasonal=list(map(summary,old)))
     if len(frames)<2:return result
