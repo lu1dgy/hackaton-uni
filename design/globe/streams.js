@@ -121,7 +121,8 @@ const streams=(()=>{
      if(!riskEnabled&&isFollowing(s)&&latest&&previous[0]&&Date.parse(latest.observed_at)>Date.parse(previous[0].observed_at)){
        const id=key(s)+'/'+latest.observed_at;
        if(!state.updates.some(e=>e.id===id)){
-         update={id,site:pack(s),sample:latest};
+         // Group by arrival of the update. The image may have been captured days earlier.
+         update={id,site:pack(s),sample:latest,asOf:block.available_at||new Date().toISOString()};
          state.updates=[update,...state.updates].slice(0,50);
        }
      }
@@ -296,7 +297,7 @@ const streams=(()=>{
        const latest=[...incoming,...state.updates].sort((a,b)=>Date.parse(b.asOf||b.sample?.observed_at)-Date.parse(a.asOf||a.sample?.observed_at)).slice(0,50);
        if(latest.some(e=>!known.has(e.id))){
          state.updates=latest;changed=true;
-         if(isReady)monitor.notify(incoming[0]);
+         if(isReady)monitor.notify(latest.filter(e=>!known.has(e.id)));
        }
      }
      if(changed)save();

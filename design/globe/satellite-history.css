@@ -125,3 +125,19 @@
 #satellite-history #sh-results {margin:6px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--sh-rule); color:var(--sh-sub); font-size:13px}
 #satellite-history #sh-results p {margin:3px 0}
 #satellite-history #sh-conditions {color:var(--sh-ink)}
+#sh-plot path {fill:#007478; stroke:var(--sh-paper); stroke-width:1.4}
+#sh-area {margin:8px 0 13px; border-block:1px solid var(--sh-rule); background:#113c3108; padding:2px 12px 1px}
+#sh-area-date,#sh-area small {font:12px/1.45 var(--mono); color:var(--sh-sub)}
+#sh-area .sh-values {display:grid; grid-template-columns:1fr 1.12fr 1fr; gap:7px; margin:10px 0 8px}
+#sh-area .sh-values span {font-size:13px; font-weight:550}
+#sh-area .sh-values b {display:block; font:500 clamp(14px,3.5vw,22px)/1.35 var(--mono); letter-spacing:-.045em}
+#sh-area .sh-values div:nth-child(2) {color:#006c70}
+#sh-area .sh-values div:last-child {color:var(--sh-copper)}
+#satellite-history #sh-area-note {font-size:12px}
+#satellite-history #sh-summary {text-decoration:underline; text-underline-offset:3px; font-size:13px}
+@media(max-width:480px) {
+  #sh-area {padding-inline:6px}
+  #sh-area .sh-values {gap:3px}
+  #sh-area .sh-values span {font-size:11px}
+  #sh-area .sh-values small {font:11px/1.4 var(--sans)}
+}

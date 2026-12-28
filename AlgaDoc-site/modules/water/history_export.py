@@ -1,5 +1,6 @@
 """AlgaDoc · portable, offline view of completed Sentinel-2 history exports."""
 import csv
+import gzip
 import hashlib
 import json
 from collections import Counter
@@ -91,6 +92,59 @@ def locate(lat, lon):
             return path.parent
 
 
+SUMMARY = ROOT / "AlgaDoc-summary.csv"
+OPTICAL = ROOT.parents[1] / "outlook/data"
+
+
+def survey_id(site):
+    """A numeric reservoir name by itself does not establish a HydroLAKES ID."""
+    if not SUMMARY.is_file():
+        return None
+    with SUMMARY.open(encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["site_id"] != site["site_id"]:
+                continue
+            if (row["reservoir_id"] != site["reservoir_id"] or row["open_water_confirmed"] != "yes"
+                    or any(float(row[k]) != float(site[k]) for k in ("lat", "lon"))):
+                raise ValueError("Station does not match the open-water survey")
+            return int(row["reservoir_id"])
+    return None
+
+
+def lake_context(result):
+    """Retrospective same-day comparison only. Never supply these rows to the forecast."""
+    site = result["site"]
+    lake_id = survey_id(site)
+    if lake_id is not None:
+        result["survey_csv"] = SUMMARY.read_text(encoding="utf-8-sig")
+    else:
+        depths = ATLAS.with_name("depths.json")
+        if depths.is_file():
+            lake_id = json.loads(depths.read_bytes()).get(site["reservoir_id"], {}).get("Hylak_id")
+    source = OPTICAL / "AlgaDoc-optical-history.json.gz"
+    audit = OPTICAL / "AlgaDoc-optical-audit.json"
+    if not lake_id or not source.is_file() or not audit.is_file():
+        return
+    with gzip.open(source) as f:
+        lake = json.load(f).get(str(lake_id))
+    if not lake:
+        return
+    x1, y1, x2, y2 = lake["bounds"]
+    if (lake["hydrolakes"] != lake_id or not x1 <= site["lon"] <= x2 or not y1 <= site["lat"] <= y2):
+        raise ValueError("Point and optical history do not match")
+    metadata = json.loads(audit.read_bytes())
+    dates = {r["observed_at"][:10] for r in result["days"]}
+    matches = {}
+    for row in lake["days"]:
+        stamp = row["date"]
+        if (stamp not in dates or stamp > metadata["as_of"] or row["cells"] < 20
+                or not 0.1 <= row["coverage"] <= 1 or not -1 <= row["ndci_median"] <= 1):
+            continue
+        matches[stamp] = {k: row[k] for k in ("ndci_median", "cells", "coverage", "scenes")}
+    result["lake_context"] = dict(lake_id=lake_id, name=lake["name"], as_of=metadata["as_of"],
+                                  source=metadata["source"], matches=matches)
+
+
 def archive(path):
     """Build from the portable files only. Omit stale joins after changes."""
     manifest = json.loads((path / "AlgaDoc-manifest.json").read_bytes())
@@ -146,6 +200,7 @@ def archive(path):
                        ("mean_air_temp_c", "mean_wind_m_s", "sum_precip_mm", "mean_shortwave_w_m2")}}
                 for r in read_csv(path / "AlgaDoc-weekly-weather-at-scenes.csv") if r["window_hours"] == "168"}
             result["weekly"] = joined
+    lake_context(result)
     return result
 
 

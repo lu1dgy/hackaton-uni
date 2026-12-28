@@ -27,6 +27,21 @@ header{z-index:5}
 .event small{font:10px/1.5 var(--mono);letter-spacing:.01em;text-transform:uppercase;color:var(--tone)}
 .event>span:last-child>span{display:block;font-size:13px;line-height:1.4;color:var(--sub);margin-top:6px}
 .event.unread:after{content:'';position:absolute;right:0;top:24px;width:6px;height:6px;border-radius:50%;background:var(--tone)}
+#messages{overflow-wrap:anywhere}
+.event-group{border-top:1px solid var(--edge)}
+.event-group summary{position:relative;list-style:none;cursor:pointer;padding:16px 22px 16px 0;font-size:13px;color:var(--sub)}
+.event-group summary::-webkit-details-marker{display:none}
+.event-group summary:after{content:'';position:absolute;top:22px;right:4px;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.event-group[open] summary:after{transform:rotate(225deg)}
+.event-group summary b{display:block;font-size:16px;font-weight:500;color:var(--text)}
+.event-group summary small{font:11px/1.5 var(--mono);margin:5px 0}
+.event-group summary strong{display:inline-block;color:var(--tone);font-size:12px;font-weight:600;margin-left:10px}
+.event-group .event{padding:11px 12px 11px 4px}
+.event-group .event.unread:after{top:19px}
+.event-group summary:hover b,.event-group .event:hover,.event-group .event:focus-visible{color:var(--hint)}
+.event-group .event:hover{background:var(--hover)}
+#inbox .alert-study{display:block;padding:13px 0 10px;border-top:1px solid var(--edge);font-size:13px;color:var(--sub);text-decoration:none}
+#inbox .alert-study:hover,#inbox .alert-study:focus-visible{color:var(--hint);text-decoration:underline;text-underline-offset:3px}
 .square{width:10px;height:10px;background:var(--text);margin:6px}
 .tabs{gap:clamp(15px,1.55vw,26px);border-bottom:1px solid var(--edge)}
 .tabs button{position:relative;font-size:14px;color:var(--sub);padding:11px 0;font-weight:500;gap:5px;white-space:nowrap}

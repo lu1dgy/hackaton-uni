@@ -1,0 +1,4 @@
+﻿site_id,reservoir_id,lat,lon,start_utc,end_utc,checked_days,open_water_confirmed,usable_days,days_without_catalogued_scenes,days_with_scenes_but_no_usable_sample,scenes_checked,filtered_scenes,filtered_percent,filtered_cloud,filtered_land,filtered_insufficient_pixels,filtered_other,read_errors,provider_coverage_errors,latest_observed_at_utc,latest_ndci,previous_observed_at_utc,previous_ndci
+malawi-open,18,-12.04,34.5,2026-11-01,2026-12-27,57,yes,9,43,5,14,5,35.7,5,0,0,0,0,0,2026-12-20T08:03:27.048000Z,0.22449,2026-12-03T08:03:30.961000Z,0.00772
+titicaca-open,78,-15.8815,-69.3538,2026-11-01,2026-12-27,57,yes,14,40,3,17,3,17.6,3,0,0,0,0,0,2026-12-26T14:57:22.332000Z,-0.00605,2026-12-23T14:57:18.948000Z,-0.00716
+garda-open,1282,45.6032,10.6713,2026-11-01,2026-12-27,57,yes,7,28,22,34,27,79.4,20,0,7,0,0,0,2026-12-26T10:28:11.218000Z,-0.18585,2026-12-25T10:18:12.148000Z,-0.07286

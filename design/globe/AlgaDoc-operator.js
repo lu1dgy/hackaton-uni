@@ -646,15 +646,25 @@
    $('phaseLead').onchange=phaseReport;
    phaseReport();
  }).catch(()=>set('phaseResults','Matched observations unavailable. No local forecast is inferred from the climate index.'));
+ const stationReady=load('station-alerts').then(data=>{
+   datasets['station-alerts']=data;
+   AlgaDocStationAlerts.mount(data);
+   html('stationSources',link(data.source,'USGS stations')+' · '+download('station-alerts','Save replay data'));
+   $('stationLoading').hidden=true;
+   $('stationExperiment').hidden=$('modelExperiment').hidden=false;
+ }).catch(()=>{
+   set('stationLoading','Station replay unavailable.');
+   $('modelExperiment').before('Model comparison unavailable.');
+ });
  // A direct presentation link may arrive before its data section is visible.
  function reveal(){
    const id=location.hash.slice(1);
-   if(!['pilot','sensorReplay','timing','deadlineStudy','additionalStations','weeklyComparison','enso','performance'].includes(id))return;
+   if(!['pilot','sensorReplay','timing','deadlineStudy','additionalStations','weeklyComparison','enso','performance','hourTests','stationAlerts','modelComparison'].includes(id))return;
    const target=$(id);
    if(!target||target.hidden)return;
    if(target.tagName==='DETAILS')target.open=true;
    target.scrollIntoView({block:'start'});
  }
  window.addEventListener('hashchange',reveal);
- Promise.allSettled([siteReady,timingReady,checksReady,climateReady,document.fonts.ready]).then(reveal);
+ Promise.allSettled([siteReady,timingReady,checksReady,climateReady,stationReady,document.fonts.ready]).then(reveal);
 })();

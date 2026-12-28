@@ -10,6 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from modules.outlook import point
+from modules.water import history_export
 from modules.outlook.archive import day
 from modules.outlook.ndci import as_utc, station_comparison
 
@@ -97,6 +98,38 @@ class StationImport(unittest.TestCase):
                 point.bind_station(site, dict(site, lake_id=345), {'area': {'Hylak_id': 3}}, {})
             with self.assertRaises(ValueError):
                 point.bind_station(site, dict(site, lake_id=345), {}, {'area': [[[1,1], [1,2], [2,2], [1,1]]]})
+
+    def test_open_water_snapshots_and_utc_availability(self):
+        issued = as_utc('2026-12-28T00:00:00Z')
+        points = point.build('2026-12-28')
+        with history_export.SUMMARY.open(encoding='utf-8-sig') as f:
+            summary = {r['site_id']: r for r in csv.DictReader(f)}
+        for name, lake, days, pairs, delta in [
+            ('malawi-open', 18, 9, 1, 0.20061),
+            ('titicaca-open', 78, 14, 6, 0.00111),
+            ('garda-open', 1282, 7, 3, -0.11299),
+        ]:
+            with self.subTest(name=name):
+                data = history_export.archive(point.ROOT / name)
+                record, survey = points[name], summary[name]
+                area = data['lake_context']
+                self.assertEqual((record['lake_id'], area['lake_id']), (lake, lake))
+                self.assertEqual((record['days'], record['weekly']), (0, []))
+                self.assertEqual(len(data['days']), days)
+                self.assertEqual(int(survey['usable_days']), days)
+                self.assertEqual(int(survey['scenes_checked']), len(data['scenes']))
+                self.assertEqual(float(survey['latest_ndci']), data['days'][-1]['ndci'])
+                self.assertEqual(len(area['matches']), pairs)
+                by_date = {r['observed_at'][:10]: r['scene_id'] for r in data['days']}
+                for date, row in area['matches'].items():
+                    self.assertIn(by_date[date], row['scenes'])
+                    self.assertGreaterEqual(row['coverage'], 0.1)
+                self.assertNotIn('lake_id', data['site'])  # Backfill keeps its four original keys.
+                with self.assertRaises(ValueError):
+                    history_export.survey_id(dict(data['site'], lat=data['site']['lat']+0.001))
+                self.assertEqual(station_comparison(record['samples'], issued)['status'], 'no_available_days')
+                comparison = station_comparison(record['samples'], issued+dt.timedelta(days=1))
+                self.assertEqual((comparison['days'], comparison['delta']), (days, delta))
 
     def test_archived_points_and_simulated_results_are_separate(self):
         points = point.build('2026-12-28')

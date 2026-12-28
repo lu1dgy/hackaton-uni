@@ -1,0 +1,71 @@
+{
+  "site": {
+    "reservoir_id": "1282",
+    "site_id": "garda-open",
+    "lat": 45.6032,
+    "lon": 10.6713
+  },
+  "start": "2026-11-01",
+  "end": "2026-12-27",
+  "checked_at": "2026-12-28T07:33:21.762816Z",
+  "algorithm": "ndci-v1",
+  "mode": "retrospective",
+  "source": "Copernicus Sentinel-2 L2A · Earth Search C1 · Microsoft Planetary Computer · Earth Search L2A",
+  "providers": [
+    "c1",
+    "planetary",
+    "earth"
+  ],
+  "collections": {
+    "c1": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+    "planetary": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
+    "earth": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a"
+  },
+  "provider_coverage": {
+    "c1": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-12-27"
+      }
+    ],
+    "planetary": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-12-27"
+      }
+    ],
+    "earth": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-12-27"
+      }
+    ]
+  },
+  "catalogue_items": {
+    "c1": 34,
+    "planetary": 34,
+    "earth": 34
+  },
+  "coverage": [
+    {
+      "start": "2026-11-01",
+      "end": "2026-12-27"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "calendar_days": 57,
+    "checked_days": 57,
+    "usable_days": 7,
+    "candidates": 34,
+    "usable": 7,
+    "filtered": 27,
+    "read_error": 0,
+    "cloud": 20,
+    "land": 0,
+    "other": 0,
+    "insufficient_pixels": 7
+  },
+  "first_observed_at": "2026-11-05T10:18:19.602000Z",
+  "last_observed_at": "2026-12-26T10:28:11.218000Z"
+}

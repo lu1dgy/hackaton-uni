@@ -7,6 +7,7 @@
 <title>AlgaDoc · Before irrigation</title>
 <link rel="stylesheet" href="fonts/latin.css">
 <link rel="stylesheet" href="AlgaDoc-operator.css">
+<link rel="stylesheet" href="AlgaDoc-station-alerts.css">
 </head>
 <body>
 <header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><a href="#sensorReplay">Test a sensor ↓</a><button id="print">Print plan</button></nav></header>
@@ -199,6 +200,7 @@
   <div class="eyebrow">04 &nbsp; / &nbsp; Short-term forecast · Research only</div>
   <h2>Can we anticipate a new signal?</h2>
   <p>In a separate USGS test we forecast rises in phycocyanin fluorescence. The false alert count is too high for operational use. No alarms are sent from this experiment.</p>
+  <p class="study-links"><a href="#stationAlerts">Replay grouped alerts ↓</a><a href="#modelComparison">Compare models ↓</a></p>
   <div class="filters">
     <label>Test year<select id="testYear"><option>2026</option><option>2025</option></select></label>
     <label>Assumed delay<select id="testLag"><option value="1">One hour</option><option value="6">Six hours</option></select></label>
@@ -206,6 +208,47 @@
   </div>
   <div id="hourReport" aria-live="polite"></div>
   <small>Every six hours, estimate whether a sustained rise will begin in the six-hour window starting at the stated lead. Missing follow-up stays unverified. The same events can appear at different horizons. Do not add the rows.</small>
+</section>
+<section id="stationAlerts" class="station-study" aria-labelledby="stationHeading">
+  <div class="eyebrow">04a &nbsp; / &nbsp; Station alerts · Historical replay</div>
+  <h2 id="stationHeading">What changes when alerts share a card?</h2>
+  <p>Replay historical forecasts of rising phycocyanin fluorescence at US stations. Each station’s first alert opens a card. Updates keep their own time and outcome. This replay sends no notifications.</p>
+  <p id="stationLoading" role="status">Loading station records…</p>
+  <div id="stationExperiment" hidden>
+    <div class="filters">
+      <label>Grouping interval<select id="stationInterval">
+        <option value="24">24 hours</option><option value="18">18 hours</option>
+        <option value="12">12 hours</option><option value="0">No grouping</option>
+      </select></label>
+      <label>Test period<select id="stationYear"><option value="all">2025–26</option><option>2025</option><option>2026</option></select></label>
+      <label>Station<select id="stationFilter"><option value="all">All stations with alerts</option></select></label>
+    </div>
+    <div id="stationStats" aria-live="polite"></div>
+    <div id="stationExample">
+      <label>Inspect a card · first alert in UTC<select id="stationCard"></select></label>
+      <div id="stationTimeline" aria-live="polite"></div>
+    </div>
+    <small>USGS 32321 · Phycocyanin fluorescence. Logistic regression at its training P90 threshold, 24-hour lead and one-hour reporting delay. The replay resets each year. An update counts only at its own issue time. Reading and response times are unknown.</small>
+    <p class="study-links"><a href="#modelComparison">Compare models ↓</a><span id="stationSources"></span></p>
+  </div>
+</section>
+<section id="modelComparison" class="station-study" aria-labelledby="modelHeading">
+  <div class="eyebrow">04b &nbsp; / &nbsp; Model comparison · Held-out stations</div>
+  <h2 id="modelHeading">Which model detects more rises?</h2>
+  <p>For each lead time, both models get the same number of alerts. The bars show how many sustained rises in phycocyanin fluorescence each model predicted at the US stations tested.</p>
+  <div id="modelExperiment" hidden>
+    <div class="filters">
+      <label>Test period<select id="modelYear"><option value="all">2025–26</option><option>2025</option><option>2026</option></select></label>
+      <label>Assumed reporting delay<select id="modelLag"><option value="1">One hour</option><option value="6">Six hours</option></select></label>
+    </div>
+    <div id="modelBars" aria-live="polite"></div>
+    <details><summary>How the comparison works</summary>
+      <p>Models trained through 2024, excluding each test station and its water body. Logistic regression used 14 inputs. XGBoost used 39, including changes over the last 6 to 72 hours. Both predict a six-hour window. A signal in one window may also appear at another lead time.</p>
+      <p>Each model ranks all eligible forecasts across stations for a whole test year. We keep as many as the original logistic model flagged above its training P90 threshold, including alerts without follow-up. This ranking requires the whole year, so its detections can differ from the fixed-threshold replay above.</p>
+      <p>Both years had been studied previously. These results describe the US stations tested. They do not establish bloom onset, toxin levels or the accuracy of the atlas’s weekly chlorophyll estimates.</p>
+    </details>
+    <p class="study-links"><a href="#stationAlerts">Replay grouped alerts ↑</a><a href="#hourTests">Fixed thresholds ↑</a></p>
+  </div>
 </section>
 <section id="performance">
   <div class="eyebrow">05 &nbsp; / &nbsp; Satellite test</div>
@@ -237,6 +280,8 @@
 </details>
 </main>
 <footer><a class="brand" href="./">AlgaDoc</a><span>Field Atlas &nbsp;/&nbsp; Irrigation planning</span><a href="#top">Back to top ↑</a></footer>
+<script src="AlgaDoc-alert-groups.js"></script>
+<script src="AlgaDoc-station-alerts.js"></script>
 <script src="AlgaDoc-operator.js"></script>
 <script src="AlgaDoc-sensor.js"></script>
 </body></html>

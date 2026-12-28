@@ -141,17 +141,18 @@ async function main() {
     await page.getByRole('button',{name:/^Open coordinates/}).click();
     await click('[data-view=history]');
     await click('#satelliteArchive');
-    await page.waitForSelector('#sh-start');
+    await page.waitForSelector('#sh-area');
+    assert.equal(await page.locator('#sh-date option').count(),site('malawi-open').days.length);
     await submit('2026-12-20');
     await page.waitForSelector('#sh-plot circle');
     const lake = (await api('lat=-12.04&lon=34.5')).archive;
-    assert.equal(lake.days.length,1);
-    assert.equal(lake.days[0].observed_at.slice(0,10),'2026-12-20');
+    assert.deepEqual(lake.days,site('malawi-open').days);
+    assert.equal(lake.days.at(-1).observed_at.slice(0,10),'2026-12-20');
     assert.equal(lake.weekly,undefined);
     await submit('2026-12-20');
     assert.deepEqual((await api('lat=-12.04&lon=34.5')).archive.days,lake.days);
     await shot('malawi');
-    console.log('Recovery, coordinate isolation, new point and repeat passed',lake.days[0].scene_id);
+    console.log('Recovery, coordinate isolation, saved point and repeat passed',lake.days.at(-1).scene_id);
     assert.deepEqual(errors,[]);
   } catch(e) {
     if(page && !page.isClosed()) {

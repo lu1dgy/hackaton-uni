@@ -388,20 +388,21 @@ const lakeOutlook=(()=>{
    const gap=c=>c.status==='stale'?'Last image on '+esc(c.day)+' is over '+review.max_age_days+' days old.':
      c.status==='insufficient_history'?'Image on '+esc(c.day)+' · '+c.prior_days+' of '+review.min_days+' earlier days required in the previous '+review.window_days+' days.':
      'No usable image with confirmed availability by this date.';
+   const historyLink=(site,i)=>site&&!r.replay&&window.satelliteHistory?'<button type="button" class="ol-action" data-station="'+i+'">Point history</button>':'';
    if(!ok){
-     const gaps=series.map(({site,c})=>'<p><b>'+esc(site?.name||'Lake area')+'</b> · '+gap(c)+'</p>').join('');
-     return info(title+' · insufficient data',gaps);
+     const gaps=series.map(({site,c,i})=>'<p><b>'+esc(site?.name||'Lake area')+'</b> · '+gap(c)+' '+historyLink(site,i)+'</p>').join('');
+     return info(title+' · insufficient data',gaps,!!review.stations.length);
    }
    const method=[];
    const rows=series.map(({site,c,i})=>{
      const name=site?esc(site.name)+' · 100 × 100 m':'Observed lake area';
-     if(c.status!=='ok')return '<p class="ol-ndci-gap">'+name+' · '+gap(c)+'</p>';
+     if(c.status!=='ok')return '<p class="ol-ndci-gap">'+name+' · '+gap(c)+' '+historyLink(site,i)+'</p>';
      const stamp=dates.format(day(c.day));
      const scope=site?fmt(site.lat,5)+'°, '+fmt(site.lon,5)+'°':pct(c.coverage,1)+' coverage';
      const seen=site?'All readings received by '+esc(c.available_at.slice(0,10))+' UTC.':
        'Minimum area coverage '+pct(c.min_coverage,1)+'. Archive available by '+esc(c.held_by_date)+' UTC. Sampled locations can vary between dates.';
      method.push('<p><b>'+name+'</b> · '+seen+' Earlier days · '+c.prior_dates.map(esc).join(', ')+'.</p>');
-     const link=site&&!r.replay&&window.satelliteHistory?'<button type="button" class="ol-action" data-station="'+i+'">Point history</button>':'';
+     const link=historyLink(site,i);
      return '<section class="ol-ndci"><div><h3>'+name+'</h3><small>'+stamp+' · '+scope+'</small></div>'+
        '<dl>'+fields('Latest NDCI',value(c.ndci))+fields('Median · '+c.prior_days+' days',value(c.prior_median))+
        fields('Change','<span class="'+(c.flag?'ol-warn':'')+'">'+(c.delta>0?'+':'')+value(c.delta)+'</span>')+'</dl>'+

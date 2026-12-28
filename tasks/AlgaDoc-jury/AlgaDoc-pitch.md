@@ -40,7 +40,9 @@ Here is one example you can verify. On June 13, 2025, the local sensor read 2.19
 
 ## Questions we expect
 
-**Can you predict a bloom tomorrow?** We do not issue that claim. In a separate hourly phycocyanin experiment, one 24-hour model detected 17 of 27 events but generated 348 false alerts and five we could not verify. We kept it out of operations. The timing comparison detects a change that has already begun.
+**Why keep repeat alerts?** [At Lynchburg Reservoir](https://algadoc.vercel.app/AlgaDoc-operator.html#stationAlerts), the morning forecast was wrong. The evening update caught the rise. We grouped 1,127 simulated alerts into 468 cards. Muting updates would have lost 18 of 36 detections. Grouping leaves the false forecasts visible. [Model comparison](https://algadoc.vercel.app/AlgaDoc-operator.html#modelComparison) · [Speaker notes](AlgaDoc-station-alerts.md)
+
+**Can you predict a bloom tomorrow?** We do not issue that claim. In a separate hourly phycocyanin experiment, our 24-hour model detected 17 of 27 events in 2026 but generated 348 false alerts and five we could not verify. We kept it out of operations. The timing comparison detects a change that has already begun.
 
 **What do the 4.0% and 4.2% measure?** They measure the relative reduction in the average squared error of a probability at two lead times. We subtracted the model’s Brier score from the seasonal score and divided by the seasonal score. The comparison used 2022 satellite data in regions outside training, and informed our choice of model. We still need an independent prospective test. The outcome is high chlorophyll over a week. A toxin result requires a separate assay.
 

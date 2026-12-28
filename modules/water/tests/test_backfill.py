@@ -1,5 +1,6 @@
 """AlgaDoc · deterministic catalogue, raster, incremental and offline regressions."""
 import json
+import shutil
 import tempfile
 import unittest
 from contextlib import redirect_stdout
@@ -218,6 +219,19 @@ class Backfill(unittest.TestCase):
 
 
 class SavedArchives(unittest.TestCase):
+    def test_open_water_backfill_preserves_first_receipts_and_area_matches(self):
+        with tempfile.TemporaryDirectory() as work, redirect_stdout(StringIO()), patch.object(b, "search", return_value=[]):
+            for name in ("malawi-open", "titicaca-open", "garda-open"):
+                folder = Path(work) / name
+                shutil.copytree(h.ROOT / name, folder)
+                before = h.archive(folder)
+                missing = date.fromisoformat(before["start"]) - timedelta(days=1)
+                self.assertTrue(b.extract(before["site"], missing, missing, folder, workers=1))
+                after = h.archive(folder)
+                self.assertEqual(after["start"], str(missing))
+                for key in ("days", "site", "lake_context", "survey_csv"):
+                    self.assertEqual(after[key], before[key])
+
     def test_control_keeps_original_timestamps_and_separate_locations(self):
         original = {r["scene_id"]: r["available_at"] for r in original_rows(CONTROL) if r["status"] == "usable"}
         control = h.archive(CONTROL)

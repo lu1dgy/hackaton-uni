@@ -8,7 +8,10 @@ window.satelliteHistory = (() => {
   const presets = [
     {id:'kinneret-tal-a', name:'Lake Kinneret · Station A', lat:32.82058, lon:35.58735},
     {id:'kinneret-control', name:'Lake Kinneret · C1 control', lat:32.82, lon:35.59},
-    {id:'tahoe', name:'Lake Tahoe · USA', lat:39.095, lon:-120.04}
+    {id:'tahoe', name:'Lake Tahoe · USA', lat:39.095, lon:-120.04},
+    {id:'malawi-open', name:'Lake Malawi · Open water', lat:-12.04, lon:34.5},
+    {id:'titicaca-open', name:'Lake Titicaca · Open water', lat:-15.8815, lon:-69.3538},
+    {id:'garda-open', name:'Lake Garda · Open water', lat:45.6032, lon:10.6713}
   ];
   const el = id => document.getElementById('sh-' + id);
   const same = (a,b) => a.lat === b.lat && a.lon === b.lon;
@@ -84,6 +87,31 @@ window.satelliteHistory = (() => {
     el('review').textContent = review ? 'Review this point. NDCI rose by at least 0.05.' : '';
   }
 
+  // This is a retrospective spatial contrast, independent of the as-of trend below.
+  function sameDay(row) {
+    const lake = archive.lake_context, now = Date.now();
+    const observed = instant(row.observed_at), received = instant(row.available_at);
+    if (!lake || !(observed <= received && received <= now && lake.as_of <= iso(now))) return;
+    return lake.matches[iso(observed)];
+  }
+
+  function showArea(row) {
+    const lake = archive.lake_context, sample = sameDay(row);
+    el('area').hidden = !lake;
+    if (!lake) return;
+    el('area-date').textContent = label(row.observed_at) + ' · UTC';
+    el('area-point').textContent = signed(row.ndci);
+    el('area-lake').textContent = sample ? sample.ndci_median.toFixed(6).replace('-', '−') : '—';
+    el('area-cover').textContent = sample ? (100*sample.coverage).toFixed(1) + '% coverage' : 'No match';
+    el('area-diff').textContent = sample ? (row.ndci > sample.ndci_median ? '+' : '') +
+      (row.ndci-sample.ndci_median).toFixed(6).replace('-', '−') : '—';
+    el('area-note').textContent = sample ?
+      lake.source + ' · ' + count(sample.cells,'water cell') + ' · ' +
+      (sample.scenes.includes(row.scene_id) ? 'Shared scene' : 'Same UTC date') + ' · HydroLAKES ' + lake.lake_id :
+      'No usable area median paired with this point on this UTC date. Other dates are excluded.';
+    el('area-scenes').textContent = sample ? 'Area scenes · ' + sample.scenes.join(' · ') : '';
+  }
+
   function create() {
     box = document.createElement('dialog');
     box.id = 'satellite-history';
@@ -127,6 +155,15 @@ window.satelliteHistory = (() => {
             <span id="sh-capture"></span> <a id="sh-scene" target="_blank" rel="noopener">Scene ↗</a>
             <span id="sh-first"></span>
           </div>
+          <section id="sh-area" aria-label="Point and observed lake area on the same day" aria-live="polite" hidden>
+            <div class="sh-row"><strong>Same-day NDCI · point vs observed lake area</strong><span id="sh-area-date"></span></div>
+            <div class="sh-values">
+              <div><span>● Point</span><b id="sh-area-point"></b><small>100 × 100 m</small></div>
+              <div><span>◆ Area median</span><b id="sh-area-lake"></b><small id="sh-area-cover"></small></div>
+              <div><span>Difference</span><b id="sh-area-diff"></b><small>Point − area</small></div>
+            </div>
+            <p id="sh-area-note"></p>
+          </section>
           <section id="sh-change" aria-live="polite" aria-labelledby="sh-basis">
             <div class="sh-row"><strong id="sh-basis"></strong><span id="sh-delta"></span></div>
             <p id="sh-baseline"></p>
@@ -142,6 +179,7 @@ window.satelliteHistory = (() => {
           <div id="sh-results" aria-live="polite"></div>
           <p id="sh-extent"></p>
           <p id="sh-quality"></p>
+          <button id="sh-summary" hidden>Three open-water sites · Nov–Dec 2026 (CSV)</button>
           <div class="sh-table">
             <table>
               <thead><tr><th>Month</th><th>Days<br>checked</th><th>Usable<br>days</th><th>Scenes</th><th>Filtered</th><th>Read<br>errors</th></tr></thead>
@@ -193,6 +231,8 @@ window.satelliteHistory = (() => {
       <details>
         <summary>Method &amp; sources</summary>
         <p id="sh-origin"></p>
+        <p id="sh-area-method"></p>
+        <p id="sh-area-scenes"></p>
         <p>Each dot marks the last usable scene of a UTC day. Gaps indicate missing readings. The archive is separate from Live assessments.</p>
         <p>Contains modified Copernicus Sentinel-2 data. The water mask must cover 7 × 7 pixels. At least 20 of the central 25 pixels must yield a valid index.</p>
         <p>Each rejected scene counts once. Land or vegetation takes priority over cloud or shadow.</p>
@@ -231,6 +271,7 @@ window.satelliteHistory = (() => {
     el('plot').onpointermove = event => { if (event.buttons === 1) pick(event); };
     el('download').onclick = () => download(false);
     el('log').onclick = () => download(true);
+    el('summary').onclick = () => saveCsv('AlgaDoc-summary.csv', '\ufeff'+archive.survey_csv);
     el('inspect').onchange = () => {
       const date = el('inspect').value;
       const i = rows.findIndex(r => r.observed_at.startsWith(date + 'T'));
@@ -380,6 +421,10 @@ window.satelliteHistory = (() => {
     el('year').hidden = years.length < 2;
     el('origin').textContent = data.source + ' · ' + data.algorithm +
       (data.checked_at ? ' · Checked ' + stamp(data.checked_at) : '');
+    el('summary').hidden = !data.survey_csv;
+    el('area-method').textContent = data.lake_context ?
+      'Diamonds show the median over the observed part of this lake on the same UTC day. At least 20 water cells and 10% coverage are required. The point may share a scene with the area estimate. This retrospective comparison uses the archive dated ' +
+      data.lake_context.as_of + '. It does not measure a change over time.' : '';
     el('body').hidden = false;
     draw();
     const requested=linked&&location.hash.match(/^#satellite\/kinneret-tal-a\/(\d{4}-\d{2}-\d{2})$/);
@@ -416,6 +461,14 @@ window.satelliteHistory = (() => {
       'Readings on ' + rows.length.toLocaleString('en-US') + ' of ' + count(days,'day')) +
       (errors ? ' · ' + count(errors,'read error') : '');
     const gaps = [];
+    if (archive.lake_context && rows.length) {
+      const pairs = rows.filter(sameDay).length;
+      gaps.push(pairs + ' of ' + rows.length + ' dates with an area median');
+      if (archive.scenes && !unchecked && !errors) {
+        const seen = new Set(archive.scenes.filter(r=>r.observed_at.startsWith(year)).map(r=>r.observed_at.slice(0,10)));
+        gaps.push(count(days-seen.size,'day') + ' without a scene', count(seen.size-rows.length,'day') + ' filtered out');
+      }
+    }
     if (unchecked > 0) gaps.push(count(checked,'day') + ' checked · ' + count(unchecked,'day') + ' with partial or no coverage');
     const failures = archive.errors.filter(e => e.start <= end && e.end >= start);
     if (failures.length) gaps.push('Catalogue unavailable · ' + failures.map(e =>
@@ -520,7 +573,7 @@ window.satelliteHistory = (() => {
 
   function clearSeries() {
     rows = coords = [];
-    for (const id of ['date','axis','plot','ticks','capture','first','value']) el(id).replaceChildren();
+    for (const id of ['date','axis','plot','ticks','capture','first','value','area-scenes']) el(id).replaceChildren();
     el('plot').removeAttribute('aria-label');
     el('scene').removeAttribute('href');
     el('scene').removeAttribute('title');
@@ -528,11 +581,14 @@ window.satelliteHistory = (() => {
 
   function plot(start,end) {
     const times = rows.map(r => Date.parse(r.observed_at));
-    const values = rows.map(r => r.ndci);
+    const medians = rows.map(r => sameDay(r)?.ndci_median);
+    const values = rows.map(r => r.ndci).concat(medians.filter(Number.isFinite));
     const first = Date.parse(start), span = Date.parse(end) + day - first;
     const lo = Math.floor(Math.min(...values)*100)/100;
     const hi = Math.max(lo+.01, Math.ceil(Math.max(...values)*100)/100);
-    coords = times.map((t,i) => [100*(t-first)/span, 100*(hi-values[i])/(hi-lo)]);
+    const yFor = v => 100*(hi-v)/(hi-lo);
+    coords = times.map((t,i) => [100*(t-first)/span, yFor(values[i]),
+      Number.isFinite(medians[i]) ? yFor(medians[i]) : null]);
     el('axis').innerHTML = [hi,(hi+lo)/2,lo].map(v => '<span>' + v.toFixed(3).replace('-', '−') + '</span>').join('');
     const ticks = new Set([first, first+(span-day)/2, first+span-day].map(label));
     el('ticks').innerHTML = Array.from(ticks,t => '<span>' + t + '</span>').join('');
@@ -542,6 +598,7 @@ window.satelliteHistory = (() => {
       label(times[0]) + ' and ' + label(times.at(-1)) + '. Use the date menu to read each value.');
     graph.innerHTML = [0,50,100].map(y => `<line x1="0" y1="${y}%" x2="100%" y2="${y}%"/>`).join('') +
       coords.map(([x,y]) => `<circle cx="${x}%" cy="${y}%" r="${radius}"/>`).join('') +
+      coords.map(([x,,y]) => y == null ? '' : '<svg x="'+x+'%" y="'+y+'%" width="1" height="1" overflow="visible"><path d="M0 -5 5 0 0 5 -5 0Z"/></svg>').join('') +
       '<line id="sh-guide" y1="0" y2="100%"/><circle id="sh-dot" r="5"/>';
     el('date').replaceChildren(...times.map((t,i) => new Option(label(t),i)));
     show(rows.length-1);
@@ -550,8 +607,9 @@ window.satelliteHistory = (() => {
   function pick(event) {
     const b = el('plot').getBoundingClientRect();
     let nearest = Infinity, index;
-    coords.forEach(([x,y],i) => {
-      const d = Math.hypot(event.clientX-b.left-x*b.width/100, event.clientY-b.top-y*b.height/100);
+    coords.forEach(([x,y,area],i) => {
+      const distance = v => Math.hypot(event.clientX-b.left-x*b.width/100, event.clientY-b.top-v*b.height/100);
+      const d = area == null ? distance(y) : Math.min(distance(y),distance(area));
       if (d < nearest) {nearest = d; index = i;}
     });
     show(index);
@@ -573,6 +631,7 @@ window.satelliteHistory = (() => {
     el('capture').textContent = stamp(row.observed_at) + ' · ' + row.valid_pixels + '/' + row.total_pixels + ' pixels';
     el('first').textContent = instant(row.available_at) >= instant(row.observed_at) && instant(row.available_at) <= Date.now()
       ? 'First received ' + stamp(row.available_at) : 'Receipt time unconfirmed';
+    showArea(row);
     showChange(row);
     el('scene').hidden = !/^https:\/\//.test(row.source);
     el('scene').href = el('scene').hidden ? '' : row.source;
@@ -626,10 +685,23 @@ window.satelliteHistory = (() => {
     if (log) fields.push('algorithm','status','reason','scl_classes');
     const data = log ? archive.scenes.filter(r => r.observed_at.startsWith(el('year').value)) : rows;
     const quote = value => '"' + String(value ?? '').replaceAll('"','""') + '"';
-    const csv = data.map(r => fields.map(k => quote(archive.site[k] ?? r[k])).join(','));
+    const lake = !log && archive.lake_context;
+    if (lake) fields.push('hydrolakes_id','area_ndci_median','area_coverage','area_cells','area_scenes','area_archive_date','point_minus_area');
+    const csv = data.map(r => {
+      const match = lake && sameDay(r);
+      const extra = lake ? {hydrolakes_id:lake.lake_id, area_ndci_median:match?.ndci_median, area_coverage:match?.coverage,
+        area_cells:match?.cells, area_scenes:match?.scenes.join('|'), area_archive_date:lake.as_of,
+        point_minus_area:match ? (r.ndci-match.ndci_median).toFixed(6) : ''} : {};
+      return fields.map(k => quote(archive.site[k] ?? r[k] ?? extra[k])).join(',');
+    });
+    const name = 'AlgaDoc-' + (log ? 'scenes-' : 'water-') + archive.site.site_id + (el('year').value ? '-' + el('year').value : '') + '.csv';
+    saveCsv(name,[fields.join(','),...csv,''].join('\r\n'));
+  }
+
+  function saveCsv(name,contents) {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([[fields.join(','),...csv,''].join('\r\n')],{type:'text/csv;charset=utf-8'}));
-    a.download = 'AlgaDoc-' + (log ? 'scenes-' : 'water-') + archive.site.site_id + (el('year').value ? '-' + el('year').value : '') + '.csv';
+    a.href = URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href),1000);
   }

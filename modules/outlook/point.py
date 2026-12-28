@@ -6,6 +6,7 @@ from statistics import median
 
 import numpy as np
 
+from ..water.history_export import survey_id
 from .archive import DATA, EPOCH, day, iso
 from .evidence import inside
 from .features import HORIZONS, phase
@@ -57,7 +58,7 @@ def bind_station(station, manifest, lakes, shorelines):
     if identity(manifest) != station:
         raise ValueError('Station coordinates or identifiers differ from manifest')
     key = station['reservoir_id']
-    mapped = lakes.get(key, {}).get('Hylak_id')
+    mapped = lakes.get(key, {}).get('Hylak_id') or survey_id(station)
     lake_id = manifest.get('lake_id', mapped)
     if type(lake_id) is not int or lake_id <= 0 or (mapped is not None and mapped != lake_id):
         raise ValueError(f'Missing or inconsistent HydroLAKES ID for {key}')

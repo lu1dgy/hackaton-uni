@@ -192,29 +192,83 @@ const monitor=(()=>{
    }
    return entries;
  }
+ // Old satellite messages did not store a separate arrival time.
+ const eventDate=e=>e.asOf||e.sample?.observed_at;
+ const eventTime=e=>Date.parse(eventDate(e));
+ const unreadEvent=e=>!state.read.includes(e.id);
+ function eventButton(e,grouped=false){
+   const b=document.createElement('button'),real=!!e.sample,k=e.status||'unknown';
+   b.className='event';b.dataset.state=k;b.dataset.eventId=e.id;
+   b.classList.toggle('unread',unreadEvent(e));
+   const desc=real?'New satellite sample':(e.previous&&kinds[e.previous]?kinds[e.previous].label+' → ':'')+kinds[k].label+(e.live?' · Model':' · Demo');
+   const reason=real?'NDCI '+num(e.sample.value,5)+(e.asOf?' · Image '+stamp(e.sample.observed_at)+' UTC':''):e.reason;
+   b.innerHTML='<span class="event-icon">'+(real?'<span class="square"></span>':glyph(k))+'</span><span>'+
+     (grouped?'':'<b>'+esc(stationUI.name(e.site))+'</b>')+
+     '<small>'+(unreadEvent(e)?'<span class="sr-only">Unread · </span>':'')+desc+' · '+esc(stamp(eventDate(e)))+' UTC</small>'+
+     '<span>'+esc(reason)+'</span>'+(e.quality?'<small>Data quality · '+esc(e.quality.level)+'</small>':'')+'</span>';
+   b.onclick=()=>{
+     if(unreadEvent(e))state.read.push(e.id);
+     streams.save();inbox();
+     if(e.live&&state.demo)setMode(false);
+     visit(e.site,real?{sample:e.sample}:{i:e.i});
+   };
+   return b;
+ }
+ function eventGroup(items){
+   const group=document.createElement('details'),summary=document.createElement('summary');
+   const latest=items.at(-1),newItems=items.filter(unreadEvent);
+   const urgent=newItems.some(e=>e.status==='priority');
+   const lastLabel=latest.sample?'Satellite sample':kinds[latest.status].label;
+   group.className='event-group';
+   group.dataset.firstId=items[0].id;
+   group.dataset.state=urgent?'priority':latest.status||'unknown';
+   summary.innerHTML='<b>'+esc(stationUI.name(latest.site))+'</b><small>Latest · '+lastLabel+' · '+
+     esc(stamp(eventDate(latest)))+' UTC</small><span>'+items.length+' updates · 24 h</span>'+
+     (newItems.length?'<strong>'+newItems.length+' unread'+(urgent?' · Priority':'')+'</strong>':'');
+   group.append(summary);
+   for(const item of [...items].reverse())group.append(eventButton(item,true));
+   return group;
+ }
  function inbox(){
-   const list=events(),unread=list.filter(e=>!state.read.includes(e.id)).length;
+   const list=events(),unread=list.filter(unreadEvent).length;
+   // Storage is newest first. Keep delivery order for events sharing a timestamp.
+   const cards=AlgaDocAlertGroups.group(list.reverse(),e=>state.demo?e.id:streams.key(e.site),eventTime);
+   cards.sort((a,b)=>eventTime(b.items.at(-1))-eventTime(a.items.at(-1)));
    $('bell').querySelector('i').hidden=!unread;
    $('bell').setAttribute('aria-label','Notifications, '+unread+' unread');
    $('dismissAll').hidden=!unread;
-   $('messages').replaceChildren();
-   for(const e of list){
-     const b=document.createElement('button'),real=!!e.sample,k=e.status||'unknown';
-     b.className='event';b.dataset.state=k;
-     b.classList.toggle('unread',!state.read.includes(e.id));
-     const desc=real?'New satellite sample':(e.previous&&kinds[e.previous]?kinds[e.previous].label+' → ':'')+kinds[k].label+(e.live?' · Model':' · Demo');
-     b.innerHTML='<span class="event-icon">'+(real?'<span class="square"></span>':glyph(k))+'</span><span><b>'+esc(stationUI.name(e.site))+'</b><small>'+desc+' · '+esc(stamp(real?e.sample.observed_at:e.asOf))+' UTC</small><span>'+esc(real?'NDCI '+num(e.sample.value,5):e.reason)+'</span>'+(e.quality?'<small>Data quality · '+esc(e.quality.level)+'</small>':'')+'</span>';
-     b.onclick=()=>{
-       if(!state.read.includes(e.id))state.read.push(e.id);
-       streams.save();inbox();
-       if(e.live&&state.demo)setMode(false);
-       visit(e.site,real?{sample:e.sample}:{i:e.i});
-     };
-     $('messages').append(b);
+   const messages=$('messages');
+   const opened=new Set([...messages.querySelectorAll('details[open]')].map(d=>d.dataset.firstId));
+   const focus=document.activeElement;
+   messages.replaceChildren();
+   for(const {items} of cards){
+     const node=items.length===1?eventButton(items[0]):eventGroup(items);
+     if(opened.has(items[0].id))node.open=true;
+     messages.append(node);
+   }
+   // Incoming updates should not remove the operator's keyboard focus.
+   if(focus?.dataset.eventId){
+     const row=[...messages.querySelectorAll('button')].find(b=>b.dataset.eventId===focus.dataset.eventId);
+     if(row?.closest('details'))row.closest('details').open=true;
+     row?.focus({preventScroll:true});
+   }else if(focus?.parentElement?.dataset.firstId){
+     [...messages.querySelectorAll('details')].find(d=>d.dataset.firstId===focus.parentElement.dataset.firstId)?.querySelector('summary').focus({preventScroll:true});
    }
    if(!list.length)$('messages').innerHTML='<p class="empty">'+(state.following.length?'No alerts yet.':'Follow a point to receive alerts.')+'</p>';
+   return cards;
  }
- function notify(e){inbox();if(!state.demo)toast(e.site.name+' · '+(e.live?kinds[e.status].label+' · Model':'New satellite sample'))}
+ function notify(incoming){
+   const cards=inbox();
+   if(state.demo)return;
+   const updates=[].concat(incoming),ids=new Set(updates.map(e=>e.id));
+   // A delayed message can predate an already announced card.
+   const first=new Set(cards.filter(c=>c.items.every(e=>ids.has(e.id))).map(c=>c.items[0].id));
+   // A new Priority assessment always breaks through, even during an open window.
+   const fresh=updates.filter(e=>first.has(e.id)||e.status==='priority');
+   const e=fresh.find(e=>e.status==='priority')||fresh[0];
+   if(e)toast(stationUI.name(e.site)+' · '+(e.live?kinds[e.status].label+' · Model':'New satellite sample')+
+     (fresh.length>1?' +'+(fresh.length-1):''));
+ }
  function compare(){
    const sites=mine?ordered():data;
    const root=$('compareBody');
