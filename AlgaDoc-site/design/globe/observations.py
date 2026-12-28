@@ -270,12 +270,12 @@ def input_block(kind, req):
             PENDING.pop(token).set_result(response)
 
 
-def assessment(req):
+def assessment(req, *, include_inputs=False):
     if not status()["risk"]:
         return 503, dict(error="No live risk provider configured.")
     # Share only concurrent requests for this exact point. Completed decisions
     # are never cached here, so the next assessment gets a fresh cutoff.
-    token = ("risk", req["reservoir_id"], req["lat"], req["lon"], req["horizon_hours"],
+    token = ("risk", include_inputs, req["reservoir_id"], req["lat"], req["lon"], req["horizon_hours"],
              utc(req["as_of"]).replace(minute=0, second=0, microsecond=0))
     with LOCK:
         pending = PENDING.get(token)
@@ -291,7 +291,7 @@ def assessment(req):
 
     response = 502, dict(error="Assessment unavailable.")
     try:
-        response = _assess(req)
+        response = _assess(req, include_inputs=include_inputs)
         return response
     finally:
         with LOCK:
@@ -304,7 +304,7 @@ def _weather_outage(code, block):
     return code == 504 or (code == 502 and block.get("source_unavailable") is True)
 
 
-def _assess(req):
+def _assess(req, *, include_inputs=False):
     try:
         with ThreadPoolExecutor(max_workers=2) as pool:
             inputs = {k: pool.submit(input_block, k, req) for k in ("weather", "water")}
@@ -363,9 +363,15 @@ def _assess(req):
         # actual timestamp and schedule a retry independently of validity.
         if unknown:
             risk["recheck_at"] = (assessed + timedelta(seconds=TTL["weather"])).isoformat().replace("+00:00", "Z")
-        return 200, dict(risk, **request, weather_mode=weather_mode,
-                         input_times={"weather": weather["available_at"] if weather else None,
-                                      "water": blocks["water"]["available_at"]})
+        card = dict(risk, **request, weather_mode=weather_mode,
+                    input_times={"weather": weather["available_at"] if weather else None,
+                                 "water": blocks["water"]["available_at"]})
+        if include_inputs:
+            # Serverless requests can hit different caches. Return exactly the validated
+            # readings used above, including the replacement forecast on an hour rollover.
+            card["inputs"] = {k: dict(v, limitation=_source_note(v["limitation"]))
+                              for k, v in blocks.items()}
+        return 200, card
     except subprocess.TimeoutExpired:
         return 504, dict(error="Risk provider timed out.")
     except PROVIDER_ERRORS:
@@ -430,7 +436,7 @@ def _quality_notes(card, quality):
     return list(dict.fromkeys(messages))
 
 
-def lookup(kind, query):
+def lookup(kind, query, *, include_inputs=False):
     try:
         req = point(query, require_id=kind == "risk")
     except ValueError:
@@ -438,7 +444,7 @@ def lookup(kind, query):
     if kind == "history":
         return 200, dict(observations=STORE.history(req["lat"], req["lon"]) if STORE else [])
     if kind == "risk":
-        code, result = assessment(req)
+        code, result = assessment(req, include_inputs=include_inputs)
         quality = result.get("data_quality")
         if isinstance(quality, dict) and quality.get("limitations"):
             result = dict(result, data_quality=dict(quality, limitations=_quality_notes(result, quality)))

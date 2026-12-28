@@ -43,6 +43,7 @@ def route(path,auth=None):
     if op in ('health','index','status'):
         flags=observations.status()
         if not water:flags.update(water=False,risk=False)
+        flags['risk_snapshot']=flags['risk']
         return 200,dict(**flags,service='AlgaDoc',version='outlook-14',dated_taxa=read('dated-taxa')['totals'],revision=os.getenv('VERCEL_GIT_COMMIT_SHA','')[:12],
                       alpine=read('alpine'),hydrology=read('hydrology'),optical=read('optical-audit'),field_samples=read('station-import'),
                       reference_taxa=len(json.loads((BASE/'modules/risk/species.json').read_text())),
@@ -69,6 +70,9 @@ def route(path,auth=None):
     if op in ('weather','water','history','risk'):
         if op in ('water','risk') and not water:
             return 503,dict(error='Raster service unavailable')
+        if op=='risk' and params.count(('snapshot','1'))==1:
+            query=urlencode([(k,v) for k,v in params if k!='route' and (k,v)!=('snapshot','1')])
+            return observations.lookup(op,query,include_inputs=True)
         return observations.lookup(op,qs)
     if op=='scenes':
         try:

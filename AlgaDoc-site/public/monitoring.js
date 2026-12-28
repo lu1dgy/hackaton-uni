@@ -108,6 +108,13 @@ const monitor=(()=>{
    const title='Last sample · '+esc(stamp(date))+' UTC';
    return '<time class="badge plain" datetime="'+esc(date)+'" title="'+title+'" aria-label="'+title+'">'+day(date)+'</time>';
  }
+ function colourPin(pin,s,a){
+   const status=label(s,a);
+   pin.dataset.state=a.status;
+   pin.style.setProperty('--tone',kinds[a.status].ink);
+   pin.setAttribute('aria-description',status);
+   pin.title=s.name+' · '+status+(simulated(s)?' · Simulation':'');
+ }
  function index(){
    const marked=new Map(state.marks.map(m=>[streams.reservoir(m.site),m.site]));
    for(const s of state.following)marked.delete(streams.reservoir(s));
@@ -121,9 +128,8 @@ const monitor=(()=>{
    const saved=ordered();
    for(const s of data){
      const a=assessment(s);
-     s.pin.dataset.state=a.status;
+     colourPin(s.pin,s,a);
      s.pin.classList.toggle('saved',streams.isFollowing(s));
-     s.pin.title=s.name+' · '+label(s,a)+(simulated(s)?' · Simulation':'');
      s.item.querySelector('.go,.badge')?.remove();s.item.insertAdjacentHTML('beforeend',badge(s));
      s.item.classList.toggle('saved',streams.isFollowing(s));
    }
@@ -151,8 +157,8 @@ const monitor=(()=>{
      const pin=document.createElement('button');
      pin.className='pin saved';pin.hidden=true;
      const a=assessment(s);
-     pin.dataset.state=a.live?a.status:'neutral';
-     pin.title=s.name+' · '+formatPoint(s.x,s.y,4)+(a.live?' · '+label(s,a):'');
+     colourPin(pin,s,a);
+     pin.title+=' · '+formatPoint(s.x,s.y,4);
      pin.innerHTML='<i></i><span class="stem"></span><span class="flag"></span>';
      pin.querySelector('.flag').textContent=s.name;
      pin.onclick=()=>visit(s);pin.setAttribute('aria-label','Fly to '+s.name);
@@ -464,12 +470,12 @@ const monitor=(()=>{
    if(target?.marks)fieldTools.open('saved');
  }
  function changed(s,type){
-   fieldTools.changed(s,type);stationUI.changed(s);
+   fieldTools.changed(s,type==='snapshot'?'water':type);stationUI.changed(s);
    if(chosen&&streams.key(chosen)===streams.key(s)){
-     if(view===type||!type||type==='risk'||view==='overview'||view==='history'&&type==='water')display();
+     if(view===type||!type||type==='risk'||type==='snapshot'||view==='overview'||view==='history'&&type==='water')display();
      else if(type==='water')$('station').dataset.on=streams.samples(s).length?'yes':'no';
    }
-   if(type==='water'||type==='risk'){
+   if(type==='water'||type==='risk'||type==='snapshot'){
      if(mine||!state.demo)index();
      if($('comparison').open)compare();
    }

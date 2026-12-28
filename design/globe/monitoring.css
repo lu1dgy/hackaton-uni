@@ -68,11 +68,6 @@ header{z-index:5}
 .badge{margin-left:auto;font-size:13px;color:var(--tone);gap:5px;white-space:nowrap}
 .badge svg{width:17px;height:17px;stroke-width:1.7px}
 .badge.plain{color:var(--sub);font:12px var(--mono)}
-#pins .pin{--tone:#234f51}
-#pins .pin[data-state=routine]{--tone:#50ae87}
-#pins .pin[data-state=priority]{--tone:#f5604b}
-#pins .pin[data-state=watch]{--tone:#efa73e}
-#pins .pin[data-state=unknown]{--tone:#708390}
 #pins .pin i{background:var(--tone);box-shadow:0 0 0 1px #123535d0,0 0 12px var(--tone)}
 #pins .pin.saved i{outline:1px solid #fffaef;outline-offset:3px}
 #pins .pin .flag{max-width:200px;text-overflow:ellipsis;overflow:hidden}

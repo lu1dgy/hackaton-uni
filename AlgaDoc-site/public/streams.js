@@ -11,7 +11,8 @@ const streams=(()=>{
  const local=location.protocol!=='file:'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname);
  const reservoir=s=>data.find(d=>d.lakeId&&d.lakeId===s.lakeId)?.id||s.reservoir_id||(s.lakeId?'hydrolakes-'+s.lakeId:'point@'+point(s.x,s.y));
  const query=s=>'?lat='+s.y.toFixed(6)+'&lon='+s.x.toFixed(6)+'&reservoir_id='+encodeURIComponent(reservoir(s));
- let riskEnabled=false;
+ let riskEnabled=false,snapshots=false;
+ const useSnapshot=s=>snapshots&&!!(s.lakeId||s.rings?.length);
  let service=false,loaded=false,timer;
  const state={marks:[],actions:[],following:[],read:[],updates:[],saved:{},demo:false};
  const validPoint=s=>s&&Number.isFinite(s.x)&&Math.abs(s.x)<=180&&Number.isFinite(s.y)&&Math.abs(s.y)<=90;
@@ -112,7 +113,7 @@ const streams=(()=>{
    state.updates=[update,...state.updates].slice(0,50);
    return update;
  }
- function receive(s,type,block){
+ function receive(s,type,block,saveNow=true){
    const r=get(s);
    let update;
    if(type==='water'){
@@ -136,31 +137,67 @@ const streams=(()=>{
      },Math.min(2147483600,Math.max(0,expiry(block)-Date.now()+50)));
    }
    r[type]=block;
-   if(isFollowing(s)){remember(s);save()}
+   if(saveNow&&isFollowing(s)){remember(s);save()}
    if(update)monitor.notify(update);
+ }
+ function checkBlock(s,type,block){
+   if((block.mode!=='live'&&!(type==='weather'&&block.mode==='archive'))||
+      !validPoint({x:block.lon,y:block.lat})||point(block.lon,block.lat)!==point(s.x,s.y)||
+      (block.reservoir_id&&block.reservoir_id!==reservoir(s))||
+      (type==='risk'?!(expiry(block)>Date.now()&&['watch','routine','priority','unknown'].includes(block.status)&&Array.isArray(block.reasons))
+        :!Array.isArray(block[type==='water'?'observations':'forecast'])))throw new Error('Mismatched observation');
+   if(type==='water')block.observations=block.observations.filter(o=>o.metric==='ndci'&&o.unit==='1'&&Number.isFinite(o.value));
+ }
+ function acceptInputs(s,block){
+   const {water,weather}=block.inputs;
+   const missing=block.weather_mode==='unavailable';
+   if(missing&&(weather!=null||block.input_times?.weather!==null))throw new Error('Unexpected forecast');
+   const checked=Date.now(),asOf=Date.parse(block.as_of);
+   for(const [type,input] of missing?[['water',water]]:[['water',water],['weather',weather]]){
+     checkBlock(s,type,input);
+     if(input.reservoir_id!==reservoir(s)||!(Date.parse(input.available_at)<=asOf))throw new Error('Invalid station input');
+     input.checked=checked;
+   }
+   if(block.reservoir_id!==reservoir(s)||!matches(block,{water,weather,failed:{weather:missing}}))
+     throw new Error('Assessment inputs differ');
+   // Commit only after verifying both readings. A partial response must never colour a different lake.
+   const r=get(s);
+   delete block.inputs;
+   r.failed.water=false;delete r.problem.water;
+   r.failed.weather=missing?checked:false;delete r.problem.weather;
+   if(missing){
+     if(r.weather)r.weather={...r.weather,mode:'archive',checked:0};
+   }else receive(s,'weather',weather,false);
+   receive(s,'water',water,false);
  }
  async function request(s,type,force=false,background=false){
    const r=get(s),id=key(s)+'/'+type;
    if(!service||!navigator.onLine||active.has(id))return;
-   const oldHour=type==='weather'&&(Date.parse(r.weather?.forecast?.[0]?.for_time)<=Date.now()||
+   const snapshot=type==='risk'&&snapshots;
+   const oldHour=(type==='weather'||snapshot)&&(Date.parse(r.weather?.forecast?.[0]?.for_time)<=Date.now()||
       r.weather?.mode==='live'&&Date.now()-Date.parse(r.weather.available_at)>=900000);
+   if(snapshot&&!force&&!oldHour&&currentRisk(s)){
+     const ttl=r.failed.weather||r.weather?.mode==='archive'?30000:r.water?.source_status==='degraded'?300000:600000;
+     if(Date.now()-r.risk.checked<ttl)return;
+   }
    const ttl=type==='water'?(r.water?.source_status==='degraded'?300:1800):r.weather?.mode==='archive'?30:600;
    if(!force&&type!=='risk'&&!oldHour&&!r.failed[type]&&Date.now()-(r[type]?.checked||0)<ttl*1000)return;
    if(!force&&r.failed[type]&&Date.now()-r.failed[type]<30000)return;
    const ctrl=new AbortController();
-   const job={ctrl,s,started:false,background};
+   const job={ctrl,s,started:false,background,snapshot};
    active.set(id,job);r.busy[type]=true;r.failed[type]=false;delete r.problem[type];
+   if(snapshot)r.busy.water=r.busy.weather=true;
    let limit,release;
    const slot=new Promise(resolve=>release=resolve);
    try{
      // Ignore brief visits. Once the server starts a lookup, let it populate
      // the point cache. Aborting the browser alone cannot free a raster worker.
-     if(!force)await pause(type==='water'?550:220);
+     if(!force&&!(snapshot&&background))await pause(type==='water'?550:220);
      while(!ctrl.signal.aborted&&inflight[type].size>=capacity[type])await Promise.race(inflight[type]);
      if(ctrl.signal.aborted||!navigator.onLine)return;
      job.started=true;inflight[type].add(slot);
      limit=setTimeout(()=>ctrl.abort('timeout'),type==='weather'?30000:100000);
-     const url='/observations/'+type+query(s);
+     const url='/observations/'+type+query(s)+(snapshot?'&snapshot=1':'');
      let response;
      for(let attempt=0;attempt<5;attempt++){
        response=await fetch(url,{signal:ctrl.signal,cache:'no-store'});
@@ -178,13 +215,8 @@ const streams=(()=>{
      }
      const block=await response.json();
      if(ctrl.signal.aborted||!navigator.onLine)return;
-     if((block.mode!=='live'&&!(type==='weather'&&block.mode==='archive'))||!validPoint({x:block.lon,y:block.lat})||point(block.lon,block.lat)!==point(s.x,s.y)||
-        (block.reservoir_id&&block.reservoir_id!==reservoir(s))||
-        (type==='risk'?!(expiry(block)>Date.now()&&['watch','routine','priority','unknown'].includes(block.status)&&Array.isArray(block.reasons))
-          :!Array.isArray(block[type==='water'?'observations':'forecast'])))throw new Error('Mismatched observation');
-     // The panel and comparisons are calibrated for unitless NDCI.
-     // Other metrics remain available to the server and its risk provider.
-     if(type==='water')block.observations=block.observations.filter(o=>o.metric==='ndci'&&o.unit==='1'&&Number.isFinite(o.value));
+     checkBlock(s,type,block);
+     if(snapshot)acceptInputs(s,block);
      if(type==='risk'&&!matches(block,r)){
        // A new forecast can arrive while a satellite query crosses the hour.
        // Re-read both server caches before displaying or notifying.
@@ -206,9 +238,14 @@ const streams=(()=>{
      clearTimeout(limit);inflight[type].delete(slot);release();
      if(active.get(id)?.ctrl===ctrl){
        active.delete(id);r.busy[type]=false;
+       if(snapshot)r.busy.water=r.busy.weather=false;
        if(type!=='risk')assess(s,true);
-       monitor.changed(s,type);
-       if(type==='weather'&&(r.failed.weather||r.weather?.mode==='archive')&&navigator.onLine){
+       monitor.changed(s,snapshot?'snapshot':type);
+       if(snapshot&&r.failed.risk&&navigator.onLine){
+         // Keep the individual charts usable if the assessment service is down.
+         await Promise.all(['weather','water'].map(k=>request(s,k,force,background)));
+       }
+       if((type==='weather'||snapshot)&&(r.failed.weather||r.weather?.mode==='archive')&&navigator.onLine){
          clearTimeout(r.weatherRetry);
          r.weatherRetry=setTimeout(()=>{
            if(isFollowing(s)||chosen&&key(chosen)===key(s))refresh(s,'weather');
@@ -231,24 +268,26 @@ const streams=(()=>{
  }
  function assess(s,force=false){
    // An unmapped coordinate may be sea or land. Lake thresholds do not apply.
-   if(!s.lakeId&&!s.rings?.length)return;
+   if(snapshots||!s.lakeId&&!s.rings?.length)return;
    const r=get(s);
    if(riskEnabled&&!r.busy.weather&&!r.busy.water&&!r.failed.water&&r.water?.mode==='live'&&
       (r.weather?.checked||r.failed.weather)&&(force||!currentRisk(s)))return request(s,'risk',force);
  }
  function refresh(s,type,force=false){
    if(!s||!loaded)return;
+   if(useSnapshot(s))return request(s,'risk',force);
    if(!type||type==='weather')request(s,'weather',force);
    if(!type||type==='water')request(s,'water',force);
    assess(s);
  }
  function cancelOthers(site){
-   for(const [id,{ctrl,s,started,background}] of active)if(!started&&!background&&(!site||key(s)!==key(site))&&!isFollowing(s)){
+   for(const [id,{ctrl,s,started,background,snapshot}] of active)if(!started&&!background&&(!site||key(s)!==key(site))&&!isFollowing(s)){
      ctrl.abort();active.delete(id);
      get(s).busy[id.split('/').pop()]=false;
+     if(snapshot)get(s).busy.water=get(s).busy.weather=false;
    }
  }
- // One background lake at a time leaves a server slot free for the current selection.
+ // Keep the split provider serial. Bundled stations use the risk request limit.
  let polling=false,again=false;
  async function poll(){
    if(!service||!navigator.onLine)return;
@@ -259,12 +298,19 @@ const streams=(()=>{
    polling=true;
    try{
      const queue=new Map([...state.following,...(!state.demo&&!document.hidden?data:[])].map(s=>[key(s),origin(s)]));
-     for(const s of queue.values()){
-       if(!navigator.onLine)break;
-       if(chosen&&key(chosen)===key(s)||!isFollowing(s)&&(document.hidden||state.demo||!s.item))continue;
-       await Promise.all(['weather','water'].map(k=>request(s,k,false,true)));
-       await assess(s);
-     }
+     const pending=queue.values();
+     const worker=async()=>{
+       for(const s of pending){
+         if(!navigator.onLine)break;
+         if(chosen&&key(chosen)===key(s)||!isFollowing(s)&&(document.hidden||state.demo||!s.item))continue;
+         if(useSnapshot(s))await request(s,'risk',false,true);
+         else{
+           await Promise.all(['weather','water'].map(k=>request(s,k,false,true)));
+           await assess(s);
+         }
+       }
+     };
+     await Promise.all(Array.from({length:snapshots?capacity.risk:1},worker));
    }finally{
      polling=false;
      if(again){again=false;setTimeout(poll,0)}
@@ -310,9 +356,10 @@ const streams=(()=>{
      const response=await fetch('/observations/status',{cache:'no-store',signal:AbortSignal.timeout(window.AlgaDocHosted?18000:2500)});
      const flags=response.ok?await response.json():{};
      service=flags.enabled===true;riskEnabled=flags.risk===true;
-   }catch{service=false}
+     snapshots=riskEnabled&&flags.risk_snapshot===true;
+   }catch{service=snapshots=false}
    if(chosen){refresh(chosen);monitor.changed(chosen)}
-   clearTimeout(timer);timer=setTimeout(poll,1200);
+   clearTimeout(timer);timer=setTimeout(poll,snapshots?0:1200);
  }
  async function init(rows){
    for(const r of rows)archive.set(point(r.request.lon,r.request.lat),r);

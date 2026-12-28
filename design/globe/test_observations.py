@@ -80,6 +80,28 @@ class ObservationTests(unittest.TestCase):
         self.assertTrue((api.STORE.path.parent / "weather").is_dir())
         self.assertEqual(satellite.cache_path().parent, api.STORE.path.parent)
 
+    def test_assessment_snapshot_has_exact_inputs_and_leaves_legacy_response_unchanged(self):
+        code, card = api.lookup("risk", self.query, include_inputs=True)
+        self.assertEqual(code, 200, card)
+        for kind in ("water", "weather"):
+            block = card["inputs"][kind]
+            self.assertEqual(card["input_times"][kind], block["available_at"])
+            self.assertEqual(block, api.lookup(kind, self.query)[1])
+            for field in ("lat", "lon", "reservoir_id"):
+                self.assertEqual(card[field], block[field])
+        self.assertNotIn("inputs", api.lookup("risk", self.query)[1])
+        self.search.assert_called_once()
+        self.forecast.assert_called_once()
+
+    def test_snapshot_keeps_valid_water_when_weather_is_unavailable(self):
+        self.forecast.side_effect = WeatherProviderError("Offline")
+        code, card = api.lookup("risk", self.query, include_inputs=True)
+        self.assertEqual(code, 200, card)
+        self.assertEqual(card["weather_mode"], "unavailable")
+        self.assertIsNone(card["input_times"]["weather"])
+        self.assertEqual(set(card["inputs"]), {"water"})
+        self.assertEqual(card["input_times"]["water"], card["inputs"]["water"]["available_at"])
+
     def test_english_notes_from_legacy_sources_and_cache(self):
         old = "Получено 23 из 24 часов прогноза. Отсутствуют значения (2); пропуски оставлены null."
         self.override["weather"] = {"limitation": old}
