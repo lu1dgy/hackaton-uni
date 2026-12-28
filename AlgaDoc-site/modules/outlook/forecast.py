@@ -67,6 +67,15 @@ def pct(score):
 def archive():
     return zipfile.ZipFile(DATA/'AlgaDoc-water.zip')
 
+@lru_cache(1)
+def water_observations():
+    return zipfile.ZipFile(DATA/'AlgaDoc-measurements.zip')
+
+def olci_history(i):
+    z=water_observations()
+    key='olci/'+str(i)
+    return json.loads(z.read(key)) if key in z.NameToInfo else []
+
 def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
     date=str(date)
     when=day(date)
@@ -87,9 +96,11 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
     if not result['replay']:
         anomaly=live_power.get('anomaly') or read('power-anomalies').get(str(i),{}).get(date)
         from .live import merge
-        from .updated import apply
+        from .updated import apply,olci_comparison
         obs0=read('observation-index').get(str(i),{})
         result['water_since_2023']=merge(obs0,update or {})
+        recent=olci_comparison(when,result['water_since_2023'].get('olci',{}),lambda:olci_history(i))
+        if recent:result['olci_comparison']=recent
         result['field_since_2023']=read('stations').get(str(i),{})
         result['source_checks']={k:v[str(i)]for k,v in read('agreements').items() if str(i) in v}
         if (DATA/'AlgaDoc-insitu.json.gz').is_file():

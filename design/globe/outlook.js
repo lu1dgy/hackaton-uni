@@ -532,12 +532,32 @@ const lakeOutlook=(()=>{
  function recentChlorophyll(r){
    const row=r.water_since_2023?.olci?.latest;
    if(!row||!row[2]||r.replay||row[0]<date(r.issued,-30))return '';
-   const [d,n,total,chl]=row;
+   const [d,n,total,chl]=row,c=r.olci_comparison,s=c?.screened;
    const used=r.windows.filter(w=>w.mode==='olci');
    const available=r.windows.some(w=>w.status==='ok');
-   const use=!available?'The archive is too short or sparse for this forecast.':used.length?'An eligible Sentinel-3 observation informs '+used.map(w=>'+'+w.lead+' days').join(' and ')+'.':
-     (n/total<.25?'Below the 25% coverage requirement for modelling.':'Shown for monitoring. No validated adjustment to this forecast.');
-   return '<p class="ol-note"><b>Sentinel-3 · '+dates.format(day(d))+'</b> · chlorophyll-a '+fmt(chl,2)+' mg/m³ across '+n+' of '+total+' interior cells. '+use+(available?' The forecast threshold uses a different satellite product.':'')+'</p>';
+   const check={low_coverage:'Too few valid cells for the model.',within_processing_delay:'Inside the three-day processing window.',optical_range:'Outside the model’s chlorophyll range.'};
+   const use=!available?'The archive is too short or sparse for this forecast.':used.length?
+     'Forecast input · '+used.map(w=>'+'+w.lead+' days uses '+dates.format(day(w.input_date))).join(' · ')+'.':
+     'The forecast does not use Sentinel-3 chlorophyll.';
+   const summary='<p class="ol-note"><b>Sentinel-3 · '+dates.format(day(d))+'</b> · chlorophyll-a '+fmt(chl,2)+' mg/m³ across '+n+' of '+total+' interior cells. '+
+     (check[c?.latest_check]?check[c.latest_check]+' ':'')+use+'</p>';
+   if(!s)return summary;
+   const delta=v=>(v>0?'+':'')+fmt(v,3);
+   const sample=(label,v)=>[label+'<small>'+dates.format(day(v.date))+'</small>',fmt(v.mean,2),fmt(v.sd,2),v.valid+' / '+v.total];
+   const samples=[sample('Screened',s)];
+   if(c.previous)samples.push(sample('Earlier',c.previous));
+   const days=c.reference.reduce((sum,a)=>sum+a.dates.length,0);
+   const rate=c.previous?delta(c.change_per_day)+' mg/m³ per day over '+c.elapsed_days+(c.elapsed_days===1?' day.':' days.'):
+     'No earlier qualifying observation in the previous 14 days.';
+   const seasonal=c.reference_median==null?'Seasonal comparison unavailable. It requires four dates across at least two prior seasons.':
+     'Difference from the seasonal median of '+fmt(c.reference_median,2)+' mg/m³ · '+delta(c.difference)+' mg/m³. Each season carries equal weight.';
+   const detail=table(['Observation','Mean','Spatial SD','Cells'],samples)+
+     '<p>Chlorophyll a in mg/m³. '+rate+' '+seasonal+'</p>'+
+     '<small>Earlier seasons · '+days+' qualifying dates within 30 days of each of the last three anniversaries.'+
+     (days?' '+c.reference.map(a=>a.center.slice(0,4)+' · '+a.dates.length).join(' / ')+'.':'')+'</small>'+
+     '<p>We use scenes at least three days old with at least three valid cells and 25% coverage. The sampled cells can change between dates. A difference in means can reflect cloud cover or location.</p>'+
+     '<small>These comparisons use Sentinel-3 OLCI on its own scale. They do not adjust the weekly probability or identify a bloom at the intake.</small>';
+   return summary+info('Compare Sentinel-3 readings',detail);
  }
  function glcdHistory(r){
    const glcd=r.glcd_outlook,windows=glcd?.windows?.filter(w=>w.archive_update);

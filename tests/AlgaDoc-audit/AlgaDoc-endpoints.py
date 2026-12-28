@@ -4,6 +4,7 @@ import csv
 import datetime as dt
 import json
 import os
+from statistics import median
 from pathlib import Path
 import sys
 import tempfile
@@ -46,6 +47,25 @@ def audit(folder):
             check(result['issued'] == str(issued), 'Wrong date')
             json.dumps(result, allow_nan=False)
             windows = result['windows']
+            c = result.get('olci_comparison', {})
+            chosen = c.get('screened')
+            if chosen:
+                report['olci_screened'] += 1
+                latest = result['water_since_2023']['olci']['latest']
+                report['olci_different_date'] += chosen['date'] != latest[0]
+                age = (issued - dt.date.fromisoformat(chosen['date'])).days
+                check(3 <= age <= 30 and chosen['valid'] >= max(3, chosen['total']/4), 'Screened sample')
+                if 'previous' in c:
+                    report['olci_rate'] += 1
+                    gap = (dt.date.fromisoformat(chosen['date']) - dt.date.fromisoformat(c['previous']['date'])).days
+                    check(1 <= gap <= 14 and gap == c['elapsed_days'], 'Observation gap')
+                    check(c['change_per_day'] == round((chosen['mean']-c['previous']['mean'])/gap, 6), 'Mean change')
+                if 'reference_median' in c:
+                    report['olci_season'] += 1
+                    seasons = c['reference']
+                    check(len(seasons) >= 2 and sum(len(v['dates']) for v in seasons) >= 4, 'Season support')
+                    check(all(d < chosen['date'] for v in seasons for d in v['dates']), 'Future reference')
+                    check(c['reference_median'] == round(median(v['median'] for v in seasons), 6), 'Season weighting')
             check([w['lead'] for w in windows] == [14, 30], 'Missing horizons')
             for window in windows:
                 h = str(window['lead'])
@@ -53,6 +73,9 @@ def audit(folder):
                 expected = float(row['p' + h]) if row['p' + h] else None
                 actual = window.get('probability')
                 check(actual == expected, f'Probability +{h}: {actual} vs {expected}')
+                if window.get('mode') == 'olci':
+                    check(chosen and (chosen['date'], chosen['mean'], chosen['valid']) ==
+                          (window['input_date'], window['input_mean'], window['input_n']), 'Sensor attribution')
             for field in ('aqua_outlook', 'level_tracks', 'paired_depths', 'optical_history'):
                 report[field] += bool(result.get(field))
             # A partial refresh with no usable air values must leave the archived forecast intact.

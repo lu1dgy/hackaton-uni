@@ -42,6 +42,47 @@ def current(sensor,when,record):
         if eligibility(sensor,when,row)=='ok':return row
     return None
 
+def olci_comparison(when,record,read_history):
+    """Compare screened OLCI sample means only. Different dates may sample different cells."""
+    from datetime import date
+    from statistics import median
+    latest=record.get('latest')
+    if not latest or not 0<=when-day(latest[0])<=MAX_AGE:return None
+    context=dict(latest_check=eligibility('olci',when,latest),unit='mg/m³',
+                 product='Sentinel-3 OLCI CHL_NN',matched_cells=False,comparison_enters_forecast=False)
+    chosen=current('olci',when,record)
+    if not chosen:return context
+    def point(row):
+        return dict(date=row[0],valid=row[1],total=row[2],mean=row[3],sd=row[4],
+                    scene=row[9] if len(row)>9 else None)
+    context['screened']=point(chosen)
+    anchor=date.fromisoformat(chosen[0])
+    # A live observation may have better coverage than an archived row on the same date.
+    rows={}
+    for row in [*read_history(),*record.get('tail',[])]:
+        if row[0]>=chosen[0] or row[0]<'2023-01-01' or row[2]!=chosen[2]:continue
+        if not .01<=row[3]<=300 or not max(3,.25*row[2])<=row[1]<=row[2]:continue
+        if row[0] not in rows or rows[row[0]][1]<row[1]:rows[row[0]]=row
+    if rows:
+        prior=rows[max(rows)]
+        elapsed=day(chosen[0])-day(prior[0])
+        if elapsed<=14:
+            context.update(previous=point(prior),elapsed_days=elapsed,
+                           change_per_day=round((chosen[3]-prior[3])/elapsed,6))
+    seasons=[]
+    for offset in range(1,4):
+        try:center=anchor.replace(year=anchor.year-offset)
+        except ValueError:center=anchor.replace(year=anchor.year-offset,day=28)
+        subset=sorted(k for k in rows if abs((date.fromisoformat(k)-center).days)<=30)
+        if subset:
+            seasons.append(dict(center=center.isoformat(),dates=subset,median=median(rows[k][3] for k in subset)))
+    context['reference']=seasons
+    # Equal weight per season. This is a descriptive difference, with no classification threshold.
+    if len(seasons)>=2 and sum(len(v['dates']) for v in seasons)>=4:
+        baseline=median(v['median'] for v in seasons)
+        context.update(reference_median=round(baseline,6),difference=round(chosen[3]-baseline,6))
+    return context
+
 def apply(transfer,obs,features,when,window):
     """No selection on predicted risk. Use the eligible source ranked first on development data."""
     h=str(window['lead'])

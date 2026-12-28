@@ -13,6 +13,41 @@ from modules.outlook import modelfeatures,updated
 import outlook
 
 class TestAlgaDoc(unittest.TestCase):
+    def test_olci_comparison_is_past_only_and_season_balanced(self):
+        # Synthetic means. Dates near the same anniversary are one season even across New Year.
+        def row(d,v,n=8,total=10):return [d,n,total,v,0.25]
+        when=day('2026-01-05')
+        chosen=row('2025-12-31',9)
+        record=dict(latest=row('2026-01-01',20,2),tail=[row('2025-12-29',5),chosen,row('2026-01-01',20,2)])
+        history=[row('2024-12-12',1),row('2024-12-23',2),row('2025-01-03',3),row('2023-12-31',10),
+                 row('2023-12-28',30,2),row('2024-11-30',80),row('2025-12-30',33,9,12),
+                 row('2025-12-29',18,4),row('2026-01-07',50),row('2026-12-31',80)]
+        c=updated.olci_comparison(when,record,lambda:history)
+        self.assertEqual(c['latest_check'],'low_coverage')
+        self.assertEqual(c['screened']['date'],chosen[0])
+        self.assertEqual((c['previous']['mean'],c['elapsed_days'],c['change_per_day']),(5,2,2))
+        self.assertEqual([v['median'] for v in c['reference']],[2,10])
+        self.assertEqual((c['reference_median'],c['difference']),(6,3))
+        self.assertFalse(c['comparison_enters_forecast'])
+        self.assertNotIn('difference',updated.olci_comparison(when,record,lambda:history[:3]))
+        self.assertIsNone(updated.olci_comparison(when+31,record,lambda:self.fail('read stale archive')))
+        near=row('2026-01-04',7)
+        self.assertEqual(updated.olci_comparison(when,dict(latest=near),lambda:self.fail('read early archive'))['latest_check'],'within_processing_delay')
+        leap=updated.olci_comparison(day('2024-03-04'),dict(latest=row('2024-02-29',2)),
+                                     lambda:[row('2023-02-28',1),row('2024-02-14',1)])
+        self.assertEqual(leap['reference'][0]['center'],'2023-02-28')
+        self.assertNotIn('change_per_day',leap)
+
+    def test_olci_evidence_matches_applied_input(self):
+        r=evaluate(1414,str(utc()))
+        c=r.get('olci_comparison',{})
+        for w in r['windows']:
+            if w.get('mode')=='olci':
+                self.assertEqual(c['screened']['date'],w['input_date'])
+                self.assertEqual(c['screened']['mean'],w['input_mean'])
+                self.assertEqual(c['screened']['valid'],w['input_n'])
+        self.assertNotIn('olci_comparison',evaluate(1414,'2022-06-05'))
+
     def test_olci_transfer_replays_its_own_weights_at_operational_archive_age(self):
         lag=read('lag-test')
         self.assertEqual(lag['cci_gap'],1458)
