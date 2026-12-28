@@ -17,7 +17,11 @@ MANIFEST = "AlgaDoc-inputs.json"
 GROUPS = {
     "observations": """olci/**/*.json olci/**/*.json.gz temp/**/*.json temp/**/*.json.gz
         modis/*.npz processed-*.json ndci/* frame*_* p[0-9]* field-points/*.json
-        field-points/*.gz shore/*.gz extra-geometry.json interior.json names.json""",
+        field-points/*.gz shore/*.gz extra-geometry.json interior.json names.json
+        AlgaDoc-hydrodynamics/links.json AlgaDoc-hydrodynamics/remotesensing.json
+        AlgaDoc-hydrodynamics/schema.json AlgaDoc-hydrodynamics/satellite_metadata.json
+        AlgaDoc-hydrodynamics/scenes/**/*.json AlgaDoc-hydrodynamics/coast/*.json
+        AlgaDoc-hydrodynamics/modelled/**/*.json""",
     "weather": "power/*.npz era5/*.gz now_*.gz ec46_*.gz",
     "stations": """wqp/*.csv.gz wqp/*.zip wqp/station-link.json on0 geneva.mat genheat.mat
         genvel rusvel ndcurrent klevel nowcast.nc stone.tar.gz erie.tar.gz nla22_*.csv
@@ -27,7 +31,10 @@ GROUPS = {
         vic7.web victoria.xlsx china.xlsx new*.xlsx new*.csv zenMOD2 Readme_part2.md""",
     "training": "matrix.npy glcd-matrix*/*.npy modstudy.npy",
     "monitoring": "environment/*.csv environment/*.json environment/*.gz",
-    "parallel": """AlgaDoc-field/AlgaDoc-*.json AlgaDoc-field/AlgaDoc-*.csv
+    "parallel": """AlgaDoc-field/AlgaDoc-*.json AlgaDoc-field/AlgaDoc-*.csv AlgaDoc-field/AlgaDoc-*.tab
+        AlgaDoc-global3/ready/*.npz AlgaDoc-global3/ready/AlgaDoc-manifest.json AlgaDoc-global3/AlgaDoc-zen3.json
+        AlgaDoc-optical/AlgaDoc-stage2/lakes/*/AlgaDoc-polygon.json AlgaDoc-optical/AlgaDoc-stage2/lakes/*/AlgaDoc-*.json.gz
+        AlgaDoc-optical/AlgaDoc-stage4/AlgaDoc-stations-*.json.gz
         AlgaDoc-field/AlgaDoc-*.npz AlgaDoc-field/AlgaDoc-*.xlsx AlgaDoc-field/AlgaDoc-*.bin
         AlgaDoc-field/AlgaDoc-v2-tana.zip AlgaDoc-levels/AlgaDoc-lake*.txt
         AlgaDoc-levels/AlgaDoc-WATER-MONITOR.*.xlsx AlgaDoc-mixing/AlgaDoc-*.json

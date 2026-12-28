@@ -485,13 +485,13 @@ header{z-index:5}
  #credits,#byline{font-size:11px}
  #atlas:has(#detail:not([hidden])) #shade{background:linear-gradient(90deg,var(--page),rgba(var(--base),.94) 34%,transparent 65%),linear-gradient(0deg,var(--page),transparent 20%,transparent 82%,var(--page))}
 }
-@media(max-width:559px) and (max-height:540px){
- #index{max-height:calc(61% - var(--foot))}
- #index:focus-within{max-height:calc(100% - 62px - var(--foot));background:var(--page)}
- #index:focus-within #openForecasts{display:none}
+@media(max-width:559px) and (max-height:440px){
+ #index{overflow:auto;overscroll-behavior:contain}
+ #index :is(#matches,#following,#list){min-height:var(--item-height)}
 }
 
-/* Keep both operator routes in the same footprint as the atlas navigation. */
+/* Keep the routes in flow during focus changes. Moving the search panel
+   between pointerdown and pointerup can send a tap to a different lake. */
 #forecastRoutes{display:flex;align-items:stretch;gap:7px;flex:none;margin-top:clamp(8px,2vh,24px)}
 #forecastRoutes #openForecasts,#openIrrigation{display:flex;align-items:center;justify-content:center;flex:1;gap:6px;min-width:0;margin:0;padding:12px 3px;border-radius:8px;text-decoration:none;font:500 clamp(12px,1.05vw,15px) var(--sans);white-space:nowrap}
 #forecastRoutes #openForecasts small,#forecastRoutes #openForecasts svg:last-child{display:none}
@@ -499,4 +499,3 @@ header{z-index:5}
 #openIrrigation:hover{background:var(--hover)}
 @media(max-height:760px),(max-width:790px){#forecastRoutes{margin-top:7px}#forecastRoutes #openForecasts,#openIrrigation{padding:9px 3px;font-size:13px}}
 @media(max-width:380px){#openIrrigation span,#forecastRoutes #openForecasts svg:first-child{display:none}}
-@media(max-width:790px){#index:has(#query:focus) #forecastRoutes{display:none}}

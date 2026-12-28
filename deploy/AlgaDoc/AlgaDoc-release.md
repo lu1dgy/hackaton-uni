@@ -38,6 +38,18 @@ git diff --cached --stat
 git lfs pull --include='AlgaDoc-archive/**' --exclude=''
 python3 -B deploy/AlgaDoc/AlgaDoc-snapshot.py
 python3 -B deploy/AlgaDoc/AlgaDoc-snapshot.py --restore "$HOME/AlgaDoc-restored"
+python3 -B deploy/AlgaDoc/AlgaDoc-check-restored.py "$HOME/AlgaDoc-restored"
+```
+
+Последняя проверка сопоставляет восстановленные файлы с контрольными суммами Sentinel-2, реестром полевых проб и геометрии, исходниками Alplakes и матрицами GLCD Part 3. Она также проверяет, что архив содержит все опубликованные ряды GLCD Part 3. Отдельные продукты имеют разные даты окончания наблюдений.
+
+Чтобы обновить научные входы, укажите новый каталог вне репозитория. Команда обновления сохраняет ранее зафиксированные файлы, которые уже отсутствуют в рабочем кэше. До установки восстановите подготовленные группы в новый каталог и проверьте их. Команда установки сверяет исходный манифест и останавливается, если в архивах появились другие изменения.
+
+```sh
+python3 -B deploy/AlgaDoc/AlgaDoc-refresh-inputs.py "$HOME/AlgaDoc-next"
+python3 -B deploy/AlgaDoc/AlgaDoc-snapshot.py --folder "$HOME/AlgaDoc-next" --restore "$HOME/AlgaDoc-next-check"
+python3 -B deploy/AlgaDoc/AlgaDoc-check-restored.py "$HOME/AlgaDoc-next-check"
+python3 -B deploy/AlgaDoc/AlgaDoc-refresh-inputs.py --install "$HOME/AlgaDoc-next"
 ```
 
 Снимок содержит подкаталоги `research/` и `parallel/` из локального кэша AlgaDoc. Для восстановления использовался Python 3.11. Сверяйте контрольные суммы перед использованием. Снимок фиксирует наборы на дату коммита, а новые загрузки и рабочие журналы остаются на компьютере до следующего сохранения. Данные для публикации отбирает `build.py`.

@@ -10,17 +10,19 @@ m=runpy.run_path(str(Path(__file__).with_name('AlgaDoc-snapshot.py')))
 ROOT,CACHE,ARCHIVE,MANIFEST=(m[k] for k in ('ROOT','CACHE','ARCHIVE','MANIFEST'))
 GROUPS=('observations','training','weather','parallel')
 OP='AlgaDoc-optical/'
-OPTICAL=' '.join(OP+p for p in (
+PARALLEL=' '.join(OP+p for p in (
     'lakes/*/AlgaDoc-polygon.json','lakes/*/AlgaDoc-*.json.gz',
     'AlgaDoc-stage2/lakes/*/AlgaDoc-polygon.json','AlgaDoc-stage2/lakes/*/AlgaDoc-*.json.gz',
-    'AlgaDoc-stage4/AlgaDoc-stations-*.json.gz','AlgaDoc-queue.json','AlgaDoc-transfer.json'))
+    'AlgaDoc-stage4/AlgaDoc-stations-*.json.gz','AlgaDoc-queue.json','AlgaDoc-transfer.json'))+"""
+    AlgaDoc-field/AlgaDoc-*.tab AlgaDoc-field/AlgaDoc-*.csv AlgaDoc-field/AlgaDoc-*.json
+    AlgaDoc-global3/ready/*.npz AlgaDoc-global3/ready/AlgaDoc-manifest.json AlgaDoc-global3/AlgaDoc-zen3.json"""
 def git(*args):
     return subprocess.check_output(['git',*args],cwd=ROOT)
 
 
 def current(group):
     base=CACHE/('parallel' if group=='parallel'else 'research')
-    rules=OPTICAL if group=='parallel' else m['GROUPS'][group]
+    rules=PARALLEL if group=='parallel' else m['GROUPS'][group]
     good={}
     for pattern in rules.split():
         for p in base.glob(pattern):

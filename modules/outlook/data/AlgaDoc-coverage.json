@@ -1130,7 +1130,7 @@
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 5563,
+   "lakes": 5567,
    "countries": 133,
    "country_list": [
     "Afghanistan",
@@ -1293,7 +1293,7 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 5563,
+    "lakes": 5567,
     "countries": 130,
     "start": "1986-05-20",
     "end": "2026-12-26",

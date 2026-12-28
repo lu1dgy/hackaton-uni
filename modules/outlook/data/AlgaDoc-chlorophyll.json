@@ -2,17 +2,17 @@
  "issued": "2026-12-28",
  "scope": "Unique lake and date in the released chlorophyll-a series. Satellite, field and approximate station locations remain separate. Dates do not imply equivalence or publication by that date. Counts exclude undated summaries, optical indices, temperature, levels and non-chlorophyll samples.",
  "all": {
-  "lakes": 5192,
-  "lake_days": 458441,
-  "calendar_dates": 1353,
+  "lakes": 5202,
+  "lake_days": 459821,
+  "calendar_dates": 1355,
   "first": "2023-01-01",
   "last": "2026-12-26",
   "countries": 129
  },
  "without_station_centres": {
-  "lakes": 4604,
-  "lake_days": 455577,
-  "calendar_dates": 1340,
+  "lakes": 4614,
+  "lake_days": 456957,
+  "calendar_dates": 1342,
   "first": "2023-01-01",
   "last": "2026-12-26",
   "countries": 127
@@ -27,12 +27,12 @@
  },
  "sources": {
   "olci": {
-   "lakes": 2557,
-   "lake_days": 19720,
-   "calendar_dates": 518,
+   "lakes": 2575,
+   "lake_days": 21637,
+   "calendar_dates": 551,
    "first": "2023-01-08",
    "last": "2026-12-26",
-   "countries": 116
+   "countries": 117
   },
   "glcd": {
    "lakes": 3503,
@@ -93,51 +93,51 @@
  },
  "annual": {
   "2023": {
-   "lakes": 4513,
-   "lake_days": 221604,
+   "lakes": 4535,
+   "lake_days": 221921,
    "calendar_dates": 365,
    "first": "2023-01-01",
    "last": "2023-12-31",
-   "countries": 125
+   "countries": 126
   },
   "2024": {
-   "lakes": 4470,
-   "lake_days": 220591,
+   "lakes": 4488,
+   "lake_days": 220826,
    "calendar_dates": 366,
    "first": "2024-01-01",
    "last": "2024-12-31",
    "countries": 127
   },
   "2025": {
-   "lakes": 2558,
-   "lake_days": 7485,
-   "calendar_dates": 315,
+   "lakes": 2660,
+   "lake_days": 8047,
+   "calendar_dates": 317,
    "first": "2025-01-08",
    "last": "2025-12-30",
-   "countries": 108
+   "countries": 111
   },
   "2026": {
-   "lakes": 2629,
-   "lake_days": 8761,
+   "lakes": 2666,
+   "lake_days": 9027,
    "calendar_dates": 307,
    "first": "2026-01-07",
    "last": "2026-12-26",
-   "countries": 105
+   "countries": 106
   }
  },
  "olci_screen": {
   "scope": "At least 3 cells and 25% of sampled grid. Chlorophyll-a 0.01\u2013300 mg/m3. Operational age 3\u201330 days. No cross-product transfer implied.",
   "all": {
-   "lakes": 2357,
-   "lake_days": 14986,
-   "calendar_dates": 514,
+   "lakes": 2386,
+   "lake_days": 16478,
+   "calendar_dates": 547,
    "first": "2023-01-08",
    "last": "2026-12-26",
    "countries": 114
   },
   "current_lakes": 530
  },
- "no_record": 3703,
+ "no_record": 3693,
  "continuous_months": 1,
  "horizons": {
   "14": {

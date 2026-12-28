@@ -25,14 +25,14 @@
     "sha256": "1c6c6edd803bd429dc03dc7e935823dd82c83cacdce636cfa18cd158ae05cf0b"
   },
   "AlgaDoc-observations.tar.gz": {
-    "bytes": 44905728,
-    "files": 6766,
-    "sha256": "3fa454f1c713573c75d2fbd97a8fb8eaaa3328129ffd9f42fd913432878c0eb5"
+    "bytes": 142002218,
+    "files": 50795,
+    "sha256": "8c6c9a56495e3d598bd825c095a175ee72f76f84bf5d9821ab841007e4512a1a"
   },
   "AlgaDoc-parallel.tar.gz": {
-    "bytes": 151120787,
-    "files": 849,
-    "sha256": "6754dfd837105f221a0270d95b52bc1451d90f58f2809bda9261dc51953a8484"
+    "bytes": 245941032,
+    "files": 3749,
+    "sha256": "132ee4eadca9f99c476ddadffe70d19eabbcf7ff8ecd4a85423c0723ac1b8e39"
   },
   "AlgaDoc-reference.tar.gz": {
     "bytes": 285467386,
@@ -45,13 +45,13 @@
     "sha256": "f6dcc1978332d4fea71a6388d1b3f873151a953832f735ad147aba6997f4ea20"
   },
   "AlgaDoc-training.tar.gz": {
-    "bytes": 98040298,
-    "files": 1070,
-    "sha256": "3368e1ef2a8f1e6cb7e3fe7abb8b9b2152369eea19e2c3aac3f0bc7ead9c8371"
+    "bytes": 268967407,
+    "files": 3806,
+    "sha256": "cf8af8cbe9b2da231d76d22886dd29c87bbac26c4e0e38e2f0664a98731df5e2"
   },
   "AlgaDoc-weather.tar.gz": {
-    "bytes": 151445485,
-    "files": 2421,
-    "sha256": "2f94db485713d32c4f0a0d77b1c4644f54d00156c94e64326a59288ee3284bc9"
+    "bytes": 217996181,
+    "files": 4226,
+    "sha256": "74b1705f60f2cd3ccf9e66dfbc7b56edbfd1b40d8a66fed662c445bd01049b0f"
   }
 }

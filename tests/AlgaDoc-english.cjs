@@ -64,12 +64,30 @@ async function run(browser, width, height) {
   await shot('taxon');
   await page.locator('#ol-close').click();
   await page.locator('#loading').waitFor({state:'hidden'});
+  if (width < 600) {
+    await page.setViewportSize({width:320,height:480});
+    await page.locator('#query').fill('כנרת');
+    await page.locator('#clear').tap({timeout:5000});
+    assert.equal(await page.locator('#query').inputValue(),'');
+    await page.locator('#list button').first().tap({timeout:5000});
+    await page.locator('#back').click();
+    await page.setViewportSize({width,height});
+  }
   await page.locator('#query').fill('Кинерет');
   await page.locator('#matches .site').first().waitFor();
   assert.match(await page.locator('#matches').innerText(),/Lake Kinneret/);
   await checkPage(page);
   await page.locator('#clear').click();
-  await page.locator('#list button').first().click();
+  assert.equal(await page.locator('#query').inputValue(),'');
+  assert.ok(await page.locator('#list button').first().isVisible());
+  assert.ok(await page.locator('#matches').isHidden());
+  if (width < 600) {
+    await page.locator('#query').fill('Кинерет');
+    await page.locator('#matches .site').first().tap();
+    assert.match(await page.locator('#name').innerText(),/Kinneret/);
+  } else {
+    await page.locator('#list button').first().click();
+  }
   await page.locator('#stationLink').click();
   const name = page.locator('#pointName');
   await name.fill('');
