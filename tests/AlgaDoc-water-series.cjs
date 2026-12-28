@@ -13,6 +13,7 @@ const base=process.argv[2]||'http://127.0.0.1:8137/';
      await p.goto(base+'#outlook/1261',{waitUntil:'domcontentloaded'});
      await p.getByText('Alplakes satellite estimates',{exact:true}).waitFor({state:'attached'});
      const v=p.locator('#ol-view');
+     await p.locator('#ol-observations > summary').click();
      const currents=v.getByText('Modelled currents and stratification',{exact:true});
      await currents.click();
      assert.match(await v.innerText(),/Grid cell at/);

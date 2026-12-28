@@ -13,7 +13,17 @@ async function check(browser,width){
  const q=k=>p.locator('#'+k),read=k=>q(k).innerText();
  const fits=async()=>assert(await p.evaluate(()=>document.body.scrollWidth<=window.innerWidth+1),'Page overflow '+width);
  try{
-  await p.goto(base);await q('openBloom').click();await q('show').waitFor();
+  await p.clock.setFixedTime(new Date(require('../design/globe/assets/AlgaDoc-bloom.json').asOf+'T09:00:00Z'));
+  await p.goto(base);await q('openBloom').click();await q('reading').waitFor();
+  const lake=await read('reading');
+  assert.match(lake,/Lake Kinneret/);assert.doesNotMatch(lake,/2012|replay/i);
+  assert.match(lake,/Current species are unknown/);
+  assert.equal(await q('issue').isVisible(),false);
+  assert.equal(await q('show').count(),0);
+  assert.equal(await p.locator('#taxon option').count(),Object.keys(names).length);
+  assert.equal(await p.locator('#reading .ab-grid strong').count(),2);
+  await fits();
+  await q('archive').click();await q('show').waitFor();
   assert(await read('reading').then(t=>t.includes('97%')&&t.includes('93%')&&!t.includes('96%')));
   const download=async()=>{
    const d=p.waitForEvent('download');await q('save').click();
@@ -23,7 +33,11 @@ async function check(browser,width){
   await q('show').click();assert.match(await read('reading'),/96%/);assert.equal((await download()).estimate.observed.date,'2012-04-15');
   await p.selectOption('#station','hamp10');assert.match(await read('reading'),/75%/);
   await q('show').click();assert.match(await read('reading'),/Pseudo-nitzschia pungens/);
+  await p.getByText('Model accuracy',{exact:true}).click();
   assert.match(await read('view'),/19 of 50/);
+  await q('current').click();assert.match(await read('reading'),/No current estimate/);
+  assert.equal(await q('show').count(),0);
+  await q('seeArchive').click();
   for(const st of stations){
     await p.selectOption('#station',st.id);
     for(const h of [7,14,30]){
@@ -35,7 +49,8 @@ async function check(browser,width){
   }
   await p.goto(pageURL+'?site=boca&lead=14');await q('reading').waitFor();
   assert.match(await read('reading'),/Research estimate/);assert.equal(await q('show').count(),0);
-  await q('includeOcean').check();assert.match(await read('reading'),/HYCOM replay/);
+  await q('archive').click();await q('includeOcean').check();assert.match(await read('reading'),/HYCOM replay/);
+  await p.getByText('Model accuracy',{exact:true}).click();
   assert.match(await read('view'),/Matched weeks only/);
   assert((await download()).estimate.gridDate);
   await p.selectOption('#station','pier');await q('includeOcean').click();
@@ -48,8 +63,8 @@ async function check(browser,width){
   await p.goto(pageURL+'?upload=1');await q('localFile').waitFor();assert(!await q('reading').isVisible());
   await q('stationName').fill('Local <b>Station</b>');await q('report').fill('Operator log');await q('split').fill('2023-01-01');
   const csv=async rows=>{await q('localFile').setInputFiles({name:'AlgaDoc-local.csv',mimeType:'text/csv',buffer:Buffer.from(rows.join('\n'))});await p.locator('#uploadForm button').click()};
-  // Load the face used by italic species names before checking for network calls during import.
-  await p.evaluate(async()=>{await document.fonts.load('italic 500 21px Newsreader');await document.fonts.ready});
+  // Load the faces used by species names and issue dates before checking for network calls during import.
+  await p.evaluate(async()=>{await document.fonts.load('italic 500 21px Newsreader');await document.fonts.load('13px "IBM Plex Mono"');await document.fonts.ready});
   const n=calls.length;
   await csv(['date,available,bloom','2022-01-01,2021-02-02,0']);await p.locator('#feedback:not(:empty)').waitFor();
   const records=['date,available,bloom,water,F01,other'];

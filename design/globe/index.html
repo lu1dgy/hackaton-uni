@@ -31,6 +31,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <link rel="stylesheet" href="AlgaDoc-solutions.css">
 <link rel="stylesheet" href="AlgaDoc-coastal.css">
 <link rel="stylesheet" href="AlgaDoc-intake.css">
+<link rel="stylesheet" href="AlgaDoc-controls.css">
 </head>
 <body data-theme="dusk">
 <main id="atlas">
@@ -108,17 +109,18 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <button data-view="history">History</button>
 </nav>
 <section id="obs">
+<div id="algaeBrief" aria-live="polite" hidden></div>
+<button id="openOutlook" type="button" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
+<span>Lake outlook</span><small>Details &amp; sources</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+</button>
+
 <div class="row"><strong id="status"></strong><span class="mono" id="statusMode"></span></div>
 <p id="reason" aria-live="polite"></p>
 <p id="advice"></p>
-<details hidden id="evidence"></details>
 <div id="times" class="mono timebar" role="group" aria-label="Demo on December 27, 2026 UTC"><span>27 Dec UTC</span><button>08:00</button><button>09:00</button><button>10:00</button></div>
-<div id="quicklook"></div>
+<details id="pointReadings"><summary>Point measurements</summary><div id="quicklook"></div><div hidden id="evidence"></div></details>
 <button id="coastHere" type="button" aria-haspopup="dialog" hidden>Check coastal waters here <span>→</span></button>
-<button id="openOutlook" type="button" aria-haspopup="dialog">
-<svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
-<span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
-</button>
 <button id="stationLink" hidden><span></span><small></small><small id="windBrief" hidden></small></button>
 </section>
 <section id="readings" hidden></section>
@@ -201,6 +203,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <script src="intake-wind.js"></script>
 <script src="weather-history.js"></script>
 <script src="satellite-history.js"></script>
+<script src="AlgaDoc-algae.js"></script>
 <script src="monitoring.js"></script>
 <script src="taxa.js?lang=en"></script>
 <script src="AlgaDoc-solutions.js"></script>

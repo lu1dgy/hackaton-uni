@@ -6,6 +6,7 @@
 <title>AlgaDoc · Bloom forecast</title>
 <link rel="stylesheet" href="fonts/latin.css">
 <link rel="stylesheet" href="AlgaDoc-bloom.css">
+<link rel="stylesheet" href="AlgaDoc-controls.css">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/AlgaDoc-mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/AlgaDoc-mark-180.png">
@@ -13,8 +14,10 @@
 <body>
 <header><a id="brand" href="./">AlgaDoc</a><nav><a id="world" href="./#outlook">World atlas</a><a id="service" href="./#outlook/intake">Filter review</a><button id="upload">Test my station</button></nav></header>
 <main>
-<section class="intro"><div><div class="kicker">Water treatment / Source water</div><h1>Bloom forecast</h1></div>
-<p id="intro">Explore the chance of a high reading and which algae could account for it. Each station uses its own history.</p></section>
+<section class="intro"><h1>Bloom forecast</h1>
+<div id="modes" role="group" aria-label="Forecast or historical samples">
+<button id="current" aria-pressed="true">Forecast</button>
+<button id="archive" aria-pressed="false">Sample archive</button></div></section>
 <details id="custom"><summary>Use local monitoring data</summary>
 <p>One station, depth and method per file. Data stay in this tab. Use confirmed bloom labels from local assessments. Include only dates with known outcomes.</p>
 <form id="uploadForm">
@@ -30,14 +33,15 @@
 <p>For composition use taxon codes as columns. Report biomass in µg/L including <b>other</b> for all remaining organisms. Use measured zeroes only. Leave the entire set blank for unknown shares. Remove unused columns and enter only the taxa covered by your survey.</p>
 <div id="formats"></div></details><button id="template">Download CSV template</button></details>
 <div id="controls">
-<label>Station<select id="station" aria-label="Station"></select></label>
-<label>Issue date<select id="issue" aria-label="Issue date"></select></label>
-<div><span>Target week starts in</span><div id="leads" role="group" aria-label="Days ahead"><button data-lead="7">7 days</button><button data-lead="14" aria-pressed="true">14 days</button><button data-lead="30">30 days</button></div></div>
+<label>Location<select id="station" aria-label="Location"></select></label>
+<label hidden id="archiveDate">Historical issue date<select id="issue" aria-label="Issue date"></select></label>
+<div id="leadControl" hidden><span>Target week starts in</span><div id="leads" role="group" aria-label="Days ahead"><button data-lead="7">7 days</button><button data-lead="14" aria-pressed="true">14 days</button><button data-lead="30">30 days</button></div></div>
 </div>
 <div id="ocean" hidden><label><input type="checkbox" id="includeOcean"> Compare surface temperature and currents</label><p id="oceanNote" class="detail"></p></div>
 <div id="view" aria-live="polite">Loading local observations…</div>
 <section id="foot"><button id="save" disabled>Download assessment</button><button id="print">Print</button></section>
 </main>
 <script src="AlgaDoc-bloom-model.js"></script>
+<script src="AlgaDoc-algae.js"></script>
 <script src="AlgaDoc-bloom-view.js"></script>
 </body></html>

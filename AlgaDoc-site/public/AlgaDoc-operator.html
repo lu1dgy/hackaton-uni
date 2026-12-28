@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>AlgaDoc · Before irrigation</title>
+<title>AlgaDoc · Reservoir checks</title>
 <link rel="stylesheet" href="fonts/latin.css">
 <link rel="stylesheet" href="AlgaDoc-operator.css">
 <link rel="stylesheet" href="AlgaDoc-station-alerts.css">
+<link rel="stylesheet" href="AlgaDoc-controls.css">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/AlgaDoc-mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/AlgaDoc-mark-180.png">
 </head>
-<body>
+<body class="operator">
 <header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><a href="#sensorReplay">Test a sensor ↓</a><button id="print">Print plan</button></nav></header>
 <main>
 <div class="title">
-  <div><div class="eyebrow">Field Atlas &nbsp;/&nbsp; Operator plan</div><h1>Before irrigation</h1></div>
+  <div><div class="eyebrow">Sampling plan</div><h1>Reservoir checks</h1></div>
   <div class="location"><label for="reservoir">Reservoir or site</label><select id="reservoir"><option value="other">Other reservoir · enter a site</option></select><input id="own" maxlength="80" placeholder="Site name" aria-label="Site name" hidden><small id="archiveNote">Checking the report archive…</small></div>
 </div>
 <section class="plan" aria-label="Time available for a water check">
@@ -31,7 +32,7 @@
     <p id="next"></p>
   </div>
   <div class="controls">
-    <div class="quick"><button id="normal">6 h drill</button><button id="short">1 h drill</button></div>
+    <div class="quick"><button id="normal">6 h example</button><button id="short">1 h example</button></div>
     <label for="irrigation">Next irrigation · <span id="zone"></span></label><input type="datetime-local" id="irrigation" required>
     <label for="turn">Time to collect, test and review (min)</label><input id="turn" type="number" min="1" required step="1" inputmode="numeric" value="120">
     <small>Use your own turnaround time. The margin is a scheduling calculation, independent of the forecast.</small>
@@ -116,6 +117,7 @@
   <div id="shiftSummary" aria-live="polite"></div>
   <small>Kept in this tab until you leave or reload. Save a copy before leaving. No shift data is uploaded. A recorded blockage does not establish its cause.</small>
 </details>
+<details class="study"><summary>Alert timing and past events</summary>
 <section id="timing">
   <div class="eyebrow">03 &nbsp; / &nbsp; Raw water intake · Historical replay</div>
   <h2>Would the shift see a rise sooner?</h2>
@@ -167,6 +169,7 @@
     <div id="stationDetails"></div>
   </details>
 </section>
+</details>
 <details id="additionalStations" hidden>
   <summary>Did the same rule work at other US stations?</summary>
   <div id="extraText"></div>
@@ -200,6 +203,7 @@
     <p>Both methods use the same delay. Compare only signals that stay high through the reading available at the first routine review. The record ends at the last observed hour. Count missing follow-up separately. The deadline is the first scheduled start after the first high reading becomes available, including an immediate start. A repeated start hour counts once. No alerts are sent.</p>
   </details>
 </details>
+<details class="study"><summary>Hourly forecasts</summary>
 <section id="hourTests">
   <div class="eyebrow">04 &nbsp; / &nbsp; Short-term forecast · Research only</div>
   <h2>Can we anticipate a new signal?</h2>
@@ -213,6 +217,8 @@
   <div id="hourReport" aria-live="polite"></div>
   <small>Every six hours, estimate whether a sustained rise will begin in the six-hour window starting at the stated lead. Missing follow-up stays unverified. The same events can appear at different horizons. Do not add the rows.</small>
 </section>
+</details>
+<details class="study"><summary>Station alerts</summary>
 <section id="stationAlerts" class="station-study" aria-labelledby="stationHeading">
   <div class="eyebrow">04a &nbsp; / &nbsp; Station alerts · Historical replay</div>
   <h2 id="stationHeading">What changes when alerts share a card?</h2>
@@ -236,6 +242,8 @@
     <p class="study-links"><a href="#modelComparison">Compare models ↓</a><span id="stationSources"></span></p>
   </div>
 </section>
+</details>
+<details class="study"><summary>Compare alert models</summary>
 <section id="modelComparison" class="station-study" aria-labelledby="modelHeading">
   <div class="eyebrow">04b &nbsp; / &nbsp; Model comparison · Held-out stations</div>
   <h2 id="modelHeading">Which model detects more rises?</h2>
@@ -254,12 +262,15 @@
     <p class="study-links"><a href="#stationAlerts">Replay grouped alerts ↑</a><a href="#hourTests">Fixed thresholds ↑</a></p>
   </div>
 </section>
+</details>
+<details class="study"><summary>Forecast performance</summary>
 <section id="performance">
   <div class="eyebrow">05 &nbsp; / &nbsp; Satellite test</div>
   <h2>How early was the signal?</h2>
   <p id="trialIntro">Loading the independent evaluation…</p>
   <div id="trialOptions"></div><div id="trialData"></div>
 </section>
+</details>
 <details id="weeklyComparison" hidden>
   <summary>Did satellite readings improve the weekly forecast?</summary>
   <div id="weeklyData"></div>

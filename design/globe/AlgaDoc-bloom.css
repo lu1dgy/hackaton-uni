@@ -112,3 +112,70 @@ td:first-child{padding-left:0}
 #oceanNote{margin-left:29px}
 .importing #view,.importing #controls,.importing #foot{display:none}
 @media(max-width:620px){.head span{font-size:11px;display:block;margin-top:6px}}
+
+/* Current conditions and dated station replays have separate controls. */
+.intro{align-items:center;gap:15px}
+h1{margin:0;font-size:clamp(40px,5vw,64px)}
+#modes{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;width:fit-content}
+#modes button{background:transparent;border:none;color:var(--dim);border-radius:8px;min-height:38px}
+#modes button[aria-pressed=true]{color:var(--leaf);background:var(--sea)}
+#modes #archive[aria-pressed=true]{color:var(--gold)}
+#modes button:hover{color:var(--ivory)}
+#controls[data-mode=lake]{grid-template-columns:minmax(0,490px)}
+#controls[data-mode=station]{grid-template-columns:minmax(0,490px) minmax(255px,300px)}
+#reading{min-height:0;border:1px solid #284449;border-radius:14px}
+.lake-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:24px 0}
+.lake-species{border-left:1px solid var(--line);padding-left:40px}
+.species{display:flex;gap:8px;justify-content:space-between;align-items:baseline;margin-top:12px;flex-wrap:wrap}
+.species i{font:italic 500 clamp(19px,1.9vw,25px)/1.15 var(--ser);overflow-wrap:anywhere}
+.species span{font-size:14px;color:var(--leaf);font-variant-numeric:tabular-nums}
+.lake-species p{margin:15px 0 0}
+.lake-observation{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;padding-top:18px}
+.lake-observation span:last-child{margin-left:auto;color:var(--dim);font-size:14px}
+#reading .ab-grid{margin:15px 0 0}
+#reading .ab-grid>div+div{padding-left:28px}
+#reading .ab-grid strong{font:500 clamp(42px,5.1vw,65px)/1 var(--ser);letter-spacing:-.04em;margin:9px 0 0}
+#reading .ab-grid span,#reading .ab-grid small{font-size:15px}
+#readout{margin:4px 0 8px}
+#view details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px}
+#view summary::-webkit-details-marker{display:none}
+#view details summary::after{content:'+';color:var(--leaf);font-size:19px;line-height:1}
+#view details[open]>summary::after{content:'−'}
+#view details summary:hover{color:var(--leaf)}
+#foot{flex-wrap:wrap}
+#view .block{gap:16px 5%}
+#upload{background:transparent;color:var(--leaf)}
+@media(max-width:920px){
+ .intro{display:flex;flex-wrap:wrap}
+ #controls[data-mode=station]>div{grid-column:auto}
+ .lake-grid{gap:21px}
+ .lake-species{padding-left:21px}
+ #reading .ab-grid>div+div{padding-left:16px}
+}
+@media(max-width:700px){
+ .lake-grid,#controls[data-mode=station]{grid-template-columns:minmax(0,1fr)}
+ .lake-grid{margin:16px 0}
+ .lake-species{border-left:none;border-top:1px solid var(--line);padding:16px 0 0}
+ #reading .ab-grid span,#reading .ab-grid small{font-size:14px}
+ .lake-observation{font-size:14px;padding-top:14px}
+ .lake-observation span:last-child{margin:0}
+}
+@media(max-width:620px){
+ main{padding:21px 0 32px}
+ .intro{margin-bottom:15px}
+ #modes{width:100%}
+ #modes button{flex:1;font-size:14px;padding:6px}
+ #controls{margin:12px 0 16px;gap:9px}
+ #controls #leads button{padding-inline:6px}
+ header{padding:15px 0 10px}
+ nav{gap:10px 14px;flex-wrap:wrap;margin-top:9px}
+ #upload{padding:6px 8px}
+ #reading{padding:19px 16px}
+ #reading h3{font-size:17px;margin-bottom:0}
+ #reading .ab-grid{margin:9px 0 0}
+ .species{gap:6px;margin-top:10px}
+ .lake-grid{gap:15px}
+ #readout{font-size:14px;padding-bottom:4px}
+ #foot button{padding-inline:9px;font-size:14px}
+}
+@media print{#modes{display:none}}

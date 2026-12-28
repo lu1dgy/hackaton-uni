@@ -55,6 +55,7 @@ async function check(browser,width){
   const panel=page.locator('#ol-enso'),result=panel.locator('#ol-enso-results');
   const primary=page.locator('.ol-pair .ol-num');
   const warm=panel.locator('[data-enso=warm]');
+  await page.locator('#ol-climate > summary').click();
   await panel.locator(':scope > summary').click();
   assert.match(await panel.innerText(),/Jun.*Aug 2026.*\+1\.4 °C/);
   assert.match(await panel.innerText(),/Sept?.*Nov 2026.*\+2\.2 °C/);

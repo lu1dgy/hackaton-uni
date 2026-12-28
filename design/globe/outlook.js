@@ -275,11 +275,9 @@ const lakeOutlook=(()=>{
    const total=Object.keys(book.catalogue).length;
    const lakes=[1414,9,78,16,1261,792,1698,1361,1591,982,759,1282,1301,117,102,870].filter(i=>book.catalogue[i]).map(i=>[i,book.catalogue[i]]);
    el('view').innerHTML='<div class="ol-heading"><h2 class="ol-title">Chlorophyll outlook</h2>'+issued(book.issued)+'</div>'+
-    '<p class="ol-intro">Chance that weekly chlorophyll-a exceeds the lake’s historical 80th percentile. Each week starts 14 or 30 days after issue.</p>'+
-    '<p class="ol-intro">Select a lake to compare bloom management options using its local evidence.</p>'+
-    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-bloom.html">Bloom forecast ↗</a> &nbsp; Check high readings and species shares at monitored stations in seas, rivers and lakes.</p>'+
-    '<div id="ol-river"></div>'+
+    '<p class="ol-intro">Chance of high chlorophyll in each lake. Select a lake for dates, measurements and local thresholds.</p>'+
     '<div id="ol-list">'+lakeRows(lakes)+'</div><small class="ol-caption">— &nbsp; No forecast for that week</small>'+
+    '<p class="ol-links"><a href="AlgaDoc-bloom.html">Bloom forecast by location ↗</a></p><div id="ol-river"></div>'+
     inventory(total)+taxonReference.panel()+(hosted?'<div class="ol-actions"><a href="/AlgaDoc-outlook.csv" download class="ol-action">Download forecasts (CSV)</a></div>':'');
    taxonReference.connect(null);
    window.AlgaDocIntake?.mount(el('river'),{type:'river',name:'Independent assessment'});
@@ -893,20 +891,34 @@ const lakeOutlook=(()=>{
    const scope='<p>HydroLAKES ID '+r.lake_id+(row?.[4]?' · '+count(row[5])+' of '+count(row[4])+' days met the data requirements':'')+'</p>';
    const sources='<small>Shahvaran et al. / ESA Lakes_cci v2.1 · HydroLAKES · Copernicus Sentinel-2 · USGS Landsat · ECMWF via Open-Meteo</small>';
    const definition='<p>Each week uses the median of available daily satellite estimates. The threshold is the 80th percentile of this lake’s daily chlorophyll-a in 2002–2016.</p>';
+   const prev=el('view').dataset.context===context?new Set([...el('view').querySelectorAll('details.ol-group[open]')].map(e=>e.id)):new Set();
+   el('view').dataset.context=context;
+   const group=(id,label,body)=>body?'<details class="ol-group" id="ol-'+id+'"'+(prev.has('ol-'+id)?' open':'')+'><summary>'+label+'</summary>'+body+'</details>':'';
+   const stationLink=Number(r.lake_id)===1414&&!r.replay?'<a href="AlgaDoc-bloom.html?site=kinneret">Algae and past samples ↗</a>':'';
+   const chl=r.olci_comparison?.screened;
+   const last=!r.replay&&Number.isFinite(chl?.mean)&&chl.date>=date(r.issued,-30)&&chl.date<=r.issued?
+     '<span>Sentinel-3 · '+dates.format(day(chl.date))+' &nbsp; <b>'+fmt(chl.mean,2)+' mg/m³</b></span>':'';
+   const replay=server?'<div class="ol-replay"><label>Historical issue date <input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'"></label>'+button('replay','Replay')+'</div>':'';
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1,levelFor(r,w))).join('')+'</div>')+
-    (Number(r.lake_id)===1414?'<p class="ol-intro"><a class="ol-action" href="AlgaDoc-bloom.html?site=kinneret">Explore bloom composition ↗</a> &nbsp; Station A historical replay · 9 named taxa and remaining biomass.</p>':'<p class="ol-intro">No local species forecast in this archive. <a class="ol-action" href="AlgaDoc-bloom.html?upload=1">Test a station record ↗</a></p>')+
-    (solutions?.shell()||'')+
-    (r.replay?'':'<div id="ol-intake"></div>')+
-    ensoPanel.render(r,context)+levelForecast(r,context)+recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
-    ndciReview(r)+glcdHistory(r)+fieldContext(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
-    hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
-    (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
-    waterContext(r)+opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
-    (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):'')+taxonReference.panel()+
-    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Reservoir sampling plan ↗</a></p>')+
-    '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
+    (last||stationLink?'<div class="ol-snapshot">'+last+stationLink+'</div>':'')+
+    archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">A lake-wide estimate cannot confirm a bloom, identify toxins or predict filter blockage at an intake.</p>':'')+
+    fieldContext(r)+(solutions?.shell()||'')+
+    (r.replay?'':'<div id="ol-intake"></div>')+taxonReference.panel()+
+    group('observations','Water measurements and history',
+      recentChlorophyll(r)+(r.replay?'':waterTimeline(r))+hydrology(r)+temperatureLayers(r.temperature_layers)+waterContext(r))+
+    group('imagery','Satellite imagery and trends',ndciReview(r)+
+      (r.replay||r.summaryOnly?'':info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
+      opticalHistory(r.optical_history)+glcdHistory(r)+aquaTable(r.aqua_outlook))+
+    group('climate','Weather, climate and water level',
+      (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r)))+ensoPanel.render(r,context)+levelForecast(r,context)+propertyTable(r.windows))+
+    group('methods','Sources and forecast accuracy',scope+measurements(r)+sources+
+      (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):''))+
+    (replay?group('archive','Historical replay',replay):'')+
+    (r.replay?'':'<div class="ol-links"><a id="ol-plan" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Reservoir sampling plan ↗</a>'+
+      (stationLink?'':'<a href="AlgaDoc-bloom.html?upload=1">Test a station record ↗</a>')+'</div>')+
+    '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast'):'')+'</div>'+
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
    const assessment=solutions?.connect(el('solutions'),r,previousSolutions);
    if(el('intake')&&window.AlgaDocIntake){
@@ -937,6 +949,7 @@ const lakeOutlook=(()=>{
      location.hash==='#outlook/'+r.lake_id+'/enso'&&!climate?el('enso'):null;
    if(linkedPanel){
      const panel=linkedPanel;
+     el('climate').open=true;
      panel.open=true;
      requestAnimationFrame(()=>{
        if(panel.isConnected&&panel.open)dialog.scrollTop+=panel.getBoundingClientRect().top-dialog.querySelector('.ol-bar').getBoundingClientRect().bottom-12;
@@ -1124,7 +1137,7 @@ const lakeOutlook=(()=>{
    el('view').textContent='Loading AlgaDoc data…';
    try{
      const key='assets/AlgaDoc-outlook.json';
-     book=book||window.atlasFiles?.[key]||await (await fetch(key)).json();
+     book=book||window.atlasFiles?.[key]||await (typeof AlgaDocAlgae==='undefined'?fetch(key).then(r=>r.json()):AlgaDocAlgae.load('outlook'));
      if(!dialog.open)return;
      updatePlaceholder();
      if(s)loadSite(s);else overview();

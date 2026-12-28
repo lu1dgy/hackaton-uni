@@ -8,16 +8,12 @@
  const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>';
  const detail=(label,html)=>'<details><summary>'+label+'</summary>'+html+'</details>';
  const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
- const file=async path=>{
-   if(window.atlasFiles?.[path])return window.atlasFiles[path];
-   const r=await fetch(path);if(!r.ok)throw Error('Station data unavailable.'); return r.json();
- };
  const download=(content,name,type)=>{
    const href=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');
    a.href=href;a.download='AlgaDoc-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(href),5000);
  };
  const params=new URLSearchParams(location.search);
- const [book,taxa,ocean]=await Promise.all([file('assets/AlgaDoc-bloom.json'),file('assets/AlgaDoc-taxa.json'),file('assets/AlgaDoc-bloom-sea.json').catch(()=>({}))]);
+ const [book,taxa,ocean]=await Promise.all([AlgaDocAlgae.load('bloom'),AlgaDocAlgae.load('taxa'),AlgaDocAlgae.load('bloom-sea').catch(()=>({}))]);
  const names=Object.fromEntries(Object.entries(taxa).map(([k,v])=>[k,v.name]));
  if(Object.entries(book.names).some(([k,v])=>names[k]!==v))throw Error('Station archive and taxon catalogue differ. Refresh both files.');
  const series=new Map(book.stations.map(s=>[s.id,s]));
@@ -26,23 +22,40 @@
  const stations=$('station'),issues=$('issue'),view=$('view');
  let lead=[7,14,30].includes(+params.get('lead'))?+params.get('lead'):14;
  let s,run,cut,report,grid,revealed=false;
+ let archive=params.get('archive')==='1'||params.has('issue')||params.get('ocean')==='1',revision=0;
  const label=k=>k==='other'?'Other taxa':names[k];
  const newest=()=>new Date().toISOString().slice(0,10);
  const digits=x=>Number.isFinite(x)?x.toFixed(3):'—';
  const fine=x=>Number.isFinite(x)?x.toFixed(6):'—';
- function stationsMenu(){
+ // Available stations are determined from actual dated measurements and out-of-sample checks.
+ const eligibility=new Map();
+ function eligible(r){
+   if(r.lakeId||r.confirmed)return true;
+   if(!eligibility.has(r.id)){
+     const age=m.day(newest())-m.day(r.rows.at(-1)[0]);
+     const ok=age>=0&&age<=21&&book.asOf<=newest()&&[14,7,30].some(h=>{
+       try{const trial=m.run(r,names,h,book.asOf);return m.canEstimate(trial.stats)&&!!trial.predict(book.asOf)}
+       catch{return false}
+     });
+     eligibility.set(r.id,ok);
+   }
+   return eligibility.get(r.id);
+ }
+ function stationsMenu(selected){
    stations.replaceChildren();
-   for(const k of ['sea','river','lake']){
+   for(const k of ['lake','sea','river']){
      const g=document.createElement('optgroup');g.label=medium[k];
-     for(const r of series.values())if(r.medium===k)g.append(new Option(r.name+' · '+r.area,r.id));
-     stations.append(g);
+     for(const r of series.values())if(r.medium===k&&(archive||r.id===selected||eligible(r))){
+       g.append(new Option(r.name+' · '+(!archive&&r.lakeId?r.area.split(', ').at(-1):r.area),r.id));
+     }
+     if(g.children.length)stations.append(g);
    }
  }
  function feature(key){
    return m.features[key]||({age:['Sample age','days'],level:['Previous reading',''],seasonSin:['Season (sine)',''],seasonCos:['Season (cosine)','']})[key]||[label(key.slice(6)),'share'];
  }
  function profile(code){
-   const t=taxa[code],has=run.codes.includes(code)||s.species===code;
+   const t=taxa[code],has=s.columns.includes(code)||s.species===code;
    const measures=Object.entries(t.size||{}).map(([k,[lo,hi,,src]])=>{
      const span=lo==null||hi==null?'Range unavailable':num(lo)+'–'+num(hi)+' µm';
      return [esc(k.replaceAll('_',' ')),span,t.sources?.[src]?link(t.sources[src],src):'—'];
@@ -51,6 +64,51 @@
      '<p class="'+(has?'':'amber')+'">'+(has?'Measured in this station series.':'No species-specific measurements in this series. Local presence is unknown.')+'</p>'+
      '<p>'+esc(t.shape)+'</p>'+(measures.length?table(['Dimension','Reference range','Source'],measures):'<p>No reference dimensions available.</p>')+
      '<p>Reference dimensions vary by life stage. Colony size, aggregates and site conditions can change filter behaviour.</p>';
+ }
+ function reference(){
+   return detail('Taxon reference · '+Object.keys(names).length+' entries','<p>Reference traits describe the organism. Check the local record for evidence of its presence.</p><label>Taxon<select id="taxon"></select></label><div id="profile"></div>');
+ }
+ function bindTaxa(first){
+   for(const [k,v] of Object.entries(names))$('taxon').append(new Option(k+' · '+v,k));
+   $('taxon').value=first||Object.keys(names)[0];$('taxon').onchange=()=>profile($('taxon').value);profile($('taxon').value);
+ }
+ function sourceCredits(){
+   if(s.id!=='kinneret')return '';
+   return detail('Station A data credits','<p>AlgaDoc joined daily GEISHA records provided by the Forest Ecosystem Monitoring Cooperative under '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'. Some zeroes are absences filled by the data providers.</p><p>'+link(s.url,'Zohary et al. (2014), biomass')+' · '+link(s.url.replace('phytoplankton-data','raw-sonde-data'),'Imberger and Marti (2014), temperature')+' · '+link(s.url.replace('phytoplankton-data','raw-nutrient-data'),'Beei-Shlevin et al. (2021), chemistry')+' · '+link(s.url.replace('phytoplankton-data','daily-weather-data'),'Ziv et al. (2014), weather')+'</p>');
+ }
+ function unavailable(reason){
+   view.innerHTML='<section id="reading" class="empty"><h2>'+esc(s.name)+'</h2><p>No current estimate. '+esc(reason)+'</p><button id="seeArchive">View past samples</button></section>';
+   $('seeArchive').onclick=()=>changeMode(true);
+ }
+ async function lakeForecast(key){
+   view.textContent='Checking satellite observations…';
+   const v=await AlgaDocAlgae.lake(s).catch(()=>null);
+   if(key!==revision)return;
+   if(!v?.hasForecast){unavailable('The satellite record has no usable forecast for these weeks.');return}
+   const p=v.past,l=v.latest,threshold=Number.isFinite(v.threshold)?' above '+num(v.threshold)+' mg/m³':' above the local threshold';
+   const species=p?'<div class="kicker">'+esc(AlgaDocAlgae.seasonLabel(p))+'</div>'+
+     p.items.map(t=>'<div class="species"><i>'+esc(t.name)+'</i><span>'+t.n+' / '+p.n+'</span></div>').join('')+
+     '<p class="detail">Counts show how often each taxon appeared in past samples. Current species are unknown.</p>':'<p>No local species counts available.</p>';
+   const observation=l?'<div class="lake-observation"><span>Latest satellite reading</span><b>'+AlgaDocAlgae.amount(l.value)+' mg/m³</b><span>Sentinel-3 · '+when(l.date)+'</span></div>':'';
+   const provenance=(l?'<p>Sentinel-3 OLCI · '+l.valid+' of '+l.total+' pixels passed screening on '+when(l.date)+'.</p>':'')+
+     '<p>Each percentage is the chance that the weekly median chlorophyll-a exceeds the local 80th percentile. The reference period is 2002–2016. Source · ESA Lakes_cci.</p>'+
+     (p?'<p>'+esc(s.area)+' · '+link(p.url,p.source)+' · '+esc(p.month)+' observations from '+when(p.first)+' to '+when(p.last)+'. The two names shown are the most frequently recorded among the taxa tracked here.</p>':'')+sourceCredits();
+   view.innerHTML='<section id="reading" class="lake-reading"><div class="head"><h2>'+esc(s.name)+'</h2><span>Issued '+when(v.issued)+'</span></div>'+
+     '<div class="lake-grid"><div><h3>Chance of high chlorophyll</h3><div class="ab-grid">'+AlgaDocAlgae.metrics(v)+'</div></div>'+
+     '<div class="lake-species">'+species+'</div></div>'+observation+'</section>'+
+     '<div id="readout"><p>Weekly chlorophyll-a'+threshold+' can indicate increased algal growth. A local sample is needed to confirm a bloom.</p></div>'+
+     detail('Measurements and sources',provenance)+reference();
+   bindTaxa(p?.items[0]?.code);
+   report={product:'AlgaDoc',type:'lake-chlorophyll',lake:s.name,...v};
+   $('save').disabled=false;
+ }
+ function changeMode(next){
+   const current=stations.value;
+   archive=next;
+   $('includeOcean').checked=false;
+   stationsMenu(current);
+   stations.value=current;
+   reload();
  }
  function draw(){
    revealed=false;render();
@@ -73,17 +131,17 @@
    const bar=({k,v})=>'<div class="taxon"><i>'+esc(label(k))+'</i><b>'+esc(pct(v))+'</b><div class="track"><span style="width:'+100*v+'%"></span></div></div>';
    const cards=vals=>list(vals).slice(0,2).filter(o=>o.v>0).map(bar).join('');
    const guide='<p>Request a sample at the intake depth. Compare the counts with filter pressure and backwash logs.</p>';
-   let reading='',methods='',coverage='',first=s.species||codes[0];
+   let reading='',analysis='',methods='',coverage='',first=s.species||codes[0];
    if(a){
      const mix=a.composition,ranking=mix?list(mix.values):[];
      first=ranking.find(r=>r.k!=='other')?.k||first;
      const validation=obs?'<div class="kicker amber">Lab or sensor record</div><p>Check the first measurement in the target week.</p><button id="show">Reveal sample</button>':
-       '<div class="kicker amber">Awaiting a sample</div>'+guide;
+       '<div class="kicker">Latest sample · '+when(a.sample,false)+'</div><p class="name">'+(s.confirmed?(a.signal?'Bloom':'No bloom'):num(a.signal)+' '+s.unit)+'</p><p class="detail">'+threshold+'</p>';
      const actual=obs&&revealed?'<div class="kicker amber">'+when(obs.date)+' · '+(obs.high?'High':'Below or at limit')+'</div>'+
        '<p><b>'+(s.confirmed?(obs.high?'Confirmed bloom':'No bloom'):num(obs.value)+' '+s.unit)+'</b></p>'+
        (obs.shares?cards(obs.shares):'<p>Species shares unavailable.</p>'):validation;
      const composition=mix?'<div class="kicker">'+(s.confirmed?'If a bloom occurs':'If high')+' · '+basis+'</div>'+cards(mix.values):
-       '<div class="kicker">Species coverage</div>'+(s.species?'<p class="name">'+esc(names[s.species])+'</p><p>Single-species monitoring. Community shares are unknown.</p>':'<p>No composition estimate.</p><p class="detail">Local counts or biomass by taxon are needed for enough high samples.</p>');
+       '<div class="kicker">Species coverage</div>'+(s.species?'<p class="name">'+esc(names[s.species])+'</p><p>Only this species is monitored here.</p>':'<p>No composition estimate.</p><p class="detail">Local counts or biomass by taxon are needed for enough high samples.</p>');
      reading='<section id="reading"><div class="head"><h2>'+esc(s.name)+'</h2><span>'+(grid?'HYCOM replay':obs?'Historical replay':'Research estimate')+' · '+when(a.issue)+' · +'+lead+' days</span></div><div class="grid">'+
        '<div class="cell"><div class="kicker">'+kind+'</div><strong class="value">'+esc(pct(a.probability))+'</strong><p>'+when(a.start,false)+' – '+when(a.end)+'</p><p class="detail">Season alone '+esc(pct(a.season))+'</p></div>'+
        '<div class="cell">'+composition+'</div><div class="cell observed">'+actual+'</div></div></section>';
@@ -92,13 +150,15 @@
      const field=f=>signal(f.key)??(f.value==null?'Missing':f.key.startsWith('share_')?esc(pct(f.value)):num(f.value,3)+' '+feature(f.key)[1]);
      const effect=f=>f.contribution===null?'Context only':f.value==null?'Mean input':(f.contribution>0?'+':'')+digits(f.contribution);
      const why=reasons.slice(0,3).map(f=>esc(feature(f.key)[0])+' '+(f.contribution>0?'↑':'↓')).join(' · ');
-     reading+='<div id="readout"><p><b>'+esc(s.area)+' · '+esc(s.description)+'</b></p><p>'+threshold+' '+describe+' The target is the first measured sample in this week.</p>'+
-       '<p class="detail">Last input on '+when(a.sample)+' · '+(s.confirmed?(a.signal?'Bloom':'No bloom'):num(a.signal)+' '+s.unit)+'. '+(a.signal>run.threshold?'The previous reading was already high. ':'The previous reading was at or below the limit. ')+(obs&&revealed?'<button class="text" id="toggle">Hide sample</button>':'')+'</p></div>'+
+     reading+='<div id="readout"><p>'+(obs?threshold+' '+describe:'The estimate applies to the first sample in this week. Confirm conditions at the intake before changing filter operations.')+
+       (obs&&revealed?' <button class="text" id="toggle">Hide sample</button>':'')+'</p></div>';
+     analysis='<p>'+esc(s.area)+' · '+esc(s.description)+'</p>'+
+       '<p>Last input on '+when(a.sample)+' · '+(s.confirmed?(a.signal?'Bloom':'No bloom'):num(a.signal)+' '+s.unit)+'. '+describe+'</p>'+
        '<div class="block"><div><h3>Why this estimate</h3><p><b>'+why+'</b></p><p>Arrows show the strongest effects relative to average inputs in the training period. They describe associations only.</p></div>'+
        '<div><h3>At the treatment plant</h3>'+guide+'<p>Filter blockage and service intervals need independent checks at the plant.</p></div></div>';
      methods=detail('Inputs and data gaps',(grid?'<p>Offshore inputs on '+when(a.gridDate)+' at 12 UTC · '+link(grid.url,grid.source)+' · grid centre '+grid.coords.join(', ')+' · '+grid.km+' km from the station. The analysis is assumed available after three days. Surface flow may differ from intake flow.</p>':'')+table(['Factor','Last reading','Training weeks','Effect'],a.factors.map(f=>[esc(feature(f.key)[0]),field(f),num(f.n,0),effect(f)]))+
        '<p>Effects are additive changes in log odds from the fitted model. The previous reading enters on a log scale. Missing values use the training mean. Context-only readings had too little training history or variation.</p>'+
-       '<p>Unavailable channels at this station include '+Object.keys(m.features).filter(k=>!s.columns.includes(k)&&!grid?.columns.includes(k)).map(k=>m.features[k][0].toLowerCase()).join(', ')||'none'+'.</p>');
+       '<p>Unavailable channels at this station include '+(Object.keys(m.features).filter(k=>!s.columns.includes(k)&&!grid?.columns.includes(k)).map(k=>m.features[k][0].toLowerCase()).join(', ')||'none')+'.</p>');
      if(mix){
        const seen=obs?.shares&&revealed;
        coverage=detail('All measured taxa and shares',table(['Taxon','If high',...(seen?['Sample']:[])],ranking.map(({k,v})=>[esc(k==='other'?'Other taxa':k+' · '+label(k)),esc(pct(v)),...(seen?[esc(pct(obs.shares[codes.indexOf(k)]))]:[])]))+
@@ -119,24 +179,30 @@
      '<p>No verified ranking for this station and forecast window.</p>')+
      '<p>'+esc(s.notes)+'</p></div></div>';
    const siteInfo='<p class="detail">'+source+extra+(grid?' · '+link(grid.url,'HYCOM GOFS 3.1'):'')+' · '+num(s.rows.length)+' records · '+when(s.rows[0][0])+' – '+when(s.rows.at(-1)[0])+'</p>';
-   view.innerHTML=reading+(!a?'<h2>No matched weeks</h2>':'')+siteInfo+(missing?'<p class="amber">As of '+when(cut)+' · '+missing+' '+(a?'Showing a historical replay.':'')+'</p>':'')+check+transitions+coverage+methods+
-     detail('Taxon reference · '+Object.keys(names).length+' entries','<p>Reference traits apply to the organism. Each station has its own record of occurrence.</p><label>Taxon<select id="taxon"></select></label><div id="profile"></div>')+
-     (s.id==='kinneret'?detail('Station A data credits','<p>AlgaDoc joined and aggregated daily GEISHA records provided by the Forest Ecosystem Monitoring Cooperative under '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'. Taxon zeroes include absences filled by the data providers.</p><p>'+link(s.url,'Zohary et al. (2014), biomass')+' · '+link(s.url.replace('phytoplankton-data','raw-sonde-data'),'Imberger and Marti (2014), temperature')+' · '+link(s.url.replace('phytoplankton-data','raw-nutrient-data'),'Beei-Shlevin et al. (2021), chemistry')+' · '+link(s.url.replace('phytoplankton-data','daily-weather-data'),'Ziv et al. (2014), weather')+'</p>'):'')+
-     detail('How the forecast works','<p>For each issue, AlgaDoc uses the latest available sample within 21 days. '+(s.confirmed?'Release dates come from your file.':'A two-day reporting delay is assumed. Actual laboratory and weather publication times may differ.')+' The station model is a regularized logistic regression. The seasonal comparison uses only the time of year. Weekly tests start on Mondays after the training period. Missing outcomes stay unscored.</p><p>The archive snapshot is dated '+when(cut)+'. A new research estimate requires at least 30 matched test weeks, at least five events in each class and a lower Brier score than season alone. These screening criteria do not establish reliability. The result is for planning local sampling. It cannot establish toxicity or water safety.</p>')+
-     '<p class="detail">Explore a replay · <a href="?site=kinneret&issue=2012-03-26&lead=14">Lake Kinneret</a> · <a href="?site=hamp10&issue=2012-08-06&lead=14">Sainte-Flavie</a> · <a href="?site=freeport&issue=2023-03-13&lead=14">Sacramento River</a> · <a href="?site=boca&lead=14">Boca Grande Pier</a></p>';
+   view.innerHTML=reading+(!a?'<h2>No matched weeks</h2>':'')+coverage+
+     detail('Why this estimate',analysis+methods)+
+     detail('Model accuracy',check+transitions)+reference()+
+     detail('Data and sources',siteInfo+sourceCredits()+
+     detail('How the forecast works','<p>For each issue, AlgaDoc uses the latest available sample within 21 days. '+(s.confirmed?'Release dates come from your file.':'A two-day reporting delay is assumed. Actual laboratory and weather publication times may differ.')+' The station model is a regularized logistic regression. The seasonal comparison uses only the time of year. Weekly tests start on Mondays after the training period. Missing outcomes stay unscored.</p><p>The archive snapshot is dated '+when(cut)+'. A new research estimate requires at least 30 matched test weeks, at least five events in each class and a lower Brier score than season alone. These screening criteria do not establish reliability. The result is for planning local sampling. It cannot establish toxicity or water safety.</p>'));
    for(const id of ['show','toggle'])if($(id))$(id).onclick=()=>{revealed=!revealed;render()};
-   for(const [k,v] of Object.entries(names))$('taxon').append(new Option(k+' · '+v,k));
-   $('taxon').value=first||Object.keys(names)[0];$('taxon').onchange=()=>profile($('taxon').value);profile($('taxon').value);
+   bindTaxa(first);
  }
  function reload(wanted){
+   const key=++revision;
    issues.replaceChildren();$('save').disabled=true;report=null;
    s=series.get(stations.value);cut=s.confirmed?newest():book.asOf;
+   $('current').setAttribute('aria-pressed',!archive);
+   $('archive').setAttribute('aria-pressed',archive);
+   $('archiveDate').hidden=!archive;$('leadControl').hidden=!archive&&!!s.lakeId;
+   $('controls').dataset.mode=archive?'archive':s.lakeId?'lake':'station';
+   $('ocean').hidden=!archive||!s.species;
+   if(!archive&&s.lakeId){lakeForecast(key);return}
    for(const b of document.querySelectorAll('[data-lead]'))b.setAttribute('aria-pressed',+b.dataset.lead===lead);
    try{
      const trial=ocean[s.id];
-     $('ocean').hidden=!s.species;
+
      $('includeOcean').disabled=!trial;
-     grid=$('includeOcean').checked?trial:null;
+     grid=archive&&$('includeOcean').checked?trial:null;
      $('oceanNote').textContent='Separate historical test using the nearest wet HYCOM grid point, December 2018 to August 2024. The main estimate uses a longer local record.';
      if(!trial&&s.species)$('oceanNote').textContent='The independent current archive is unavailable.';
      if(grid){
@@ -150,8 +216,13 @@
      }
      if(!grid)run=m.run(s,names,lead,cut);
      const z=run.stats;
-     if(run.predict(cut)&&m.canEstimate(z))issues.append(new Option('Estimate · '+when(cut),cut));
-     for(const date of [...run.dates].reverse())issues.append(new Option('Replay · '+when(date),date));
+     if(!archive){
+       const latest=cut<=newest()&&run.predict(cut);
+       if(!latest||m.day(newest())-m.day(latest.sample)>21){unavailable('No sample available from the last 21 days.');return}
+       if(!m.canEstimate(z)){unavailable('The local model has insufficient validation for this week.');return}
+       issues.append(new Option(when(cut),cut));draw();return;
+     }
+     for(const date of [...run.dates].reverse())issues.append(new Option(when(date),date));
      if(!wanted)wanted=starting[s.id];
      if([...issues.options].some(o=>o.value===wanted))issues.value=wanted;
      else if(wanted&&issues.options.length){
@@ -163,9 +234,11 @@
    }catch(e){view.textContent=e.message}
  }
  for(const b of document.querySelectorAll('[data-lead]'))b.onclick=()=>{lead=+b.dataset.lead;reload(issues.value)};
+ $('archive').onclick=()=>{if(!archive)changeMode(true)};
+ $('current').onclick=()=>{if(archive)changeMode(false)};
  stations.onchange=()=>{$('includeOcean').checked=false;reload()};issues.onchange=draw;
  $('includeOcean').onchange=()=>reload(issues.value);
- $('save').onclick=()=>{if(report)download(JSON.stringify(report,null,2),'assessment-'+s.id+'-'+issues.value+'-'+lead+'d.json','application/json')};
+ $('save').onclick=()=>{if(report)download(JSON.stringify(report,null,2),'assessment-'+s.id+'-'+(report.type==='lake-chlorophyll'?report.issued:issues.value+'-'+lead+'d')+'.json','application/json')};
  $('print').onclick=()=>window.print();
  $('upload').onclick=()=>{$('custom').open=!$('custom').open;if($('custom').open)$('stationName').focus()};
  $('template').onclick=()=>download(['date','available','bloom',...Object.keys(m.features),...Object.keys(names),'other'].join(',')+'\n','station.csv','text/csv');
@@ -175,10 +248,11 @@
    try{
      const f=$('localFile').files[0];if(!f||f.size>12000000)throw Error('Choose a CSV smaller than 12 MB.');
      const custom=m.fromCSV(await f.text(),names,$('waterType').value,$('stationName').value,$('split').value,$('report').value,newest());
-     m.run(custom,names,lead,newest());series.set(custom.id,custom);stationsMenu();stations.value=custom.id;$('includeOcean').checked=false;reload();$('custom').open=false;document.body.classList.remove('importing');
+     m.run(custom,names,lead,newest());series.set(custom.id,custom);archive=true;stationsMenu();stations.value=custom.id;$('includeOcean').checked=false;reload();$('custom').open=false;document.body.classList.remove('importing');
    }catch(err){$('feedback').textContent=err.message}
  };
- stationsMenu();stations.value=series.has(params.get('site'))?params.get('site'):'kinneret';
+ const initial=series.has(params.get('site'))?params.get('site'):'kinneret';
+ stationsMenu(initial);stations.value=initial;
  $('includeOcean').checked=params.get('ocean')==='1';reload(params.get('issue'));
  if(params.has('upload')){
    $('custom').open=true;document.body.classList.add('importing');

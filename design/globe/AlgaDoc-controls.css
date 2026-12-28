@@ -1,0 +1,159 @@
+/* One control treatment for atlas, forecast and reservoir pages. */
+body{--menu-bg:#102129;--menu-fg:#f7f4e9;--menu-accent:#8be1bf;--menu-rule:#344850}
+body[data-theme=paper],body.operator{--menu-bg:#fffdf4;--menu-fg:#123b32;--menu-accent:#126146;--menu-rule:#c0cec3}
+:where(button,input,select,textarea,summary,fieldset,label,dialog,nav,article,section,form){min-inline-size:0}
+:where(button,select,summary,label,dialog a,p){overflow-wrap:anywhere}
+:where(button,select,input,textarea,summary,a):focus-visible{outline:2px solid var(--hint,#edb46a);outline-offset:2px}
+body select:not([multiple]){
+ max-width:100%;min-width:0;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;
+ border-radius:8px;transition:border-color .15s,background-color .15s
+}
+body select:not([multiple]):is(:focus-visible,:hover){border-color:currentColor}
+body select option{color:var(--menu-fg);background:var(--menu-bg)}
+@supports (appearance:base-select){
+ body select:not([multiple]),body select:not([multiple])::picker(select){appearance:base-select}
+ body select:not([multiple]){align-items:center;gap:8px;justify-content:space-between}
+ select::picker-icon{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:translateY(-2px) rotate(45deg);margin-inline:4px;flex:none}
+ select:open::picker-icon{transform:translateY(2px) rotate(225deg)}
+ select::picker(select){
+  box-sizing:border-box;inline-size:clamp(210px,anchor-size(width),calc(100dvw - 24px));max-inline-size:calc(100dvw - 24px);
+  max-block-size:min(48dvh,375px);margin-block:5px;padding:5px;
+  background:var(--menu-bg);color:var(--menu-fg);border:1px solid var(--menu-rule);border-radius:12px;
+  box-shadow:0 12px 32px #0004;scrollbar-width:thin;overflow:auto;overscroll-behavior:contain;
+  font:14px/1.4 'DM Sans',sans-serif;text-transform:none;letter-spacing:normal
+ }
+ body select:not([multiple]) option{
+  display:flex;gap:8px;align-items:center;white-space:normal;overflow-wrap:anywhere;
+  color:var(--menu-fg);cursor:pointer;padding:10px;min-height:40px;border-radius:7px;background:transparent;font:inherit
+ }
+ body select:not([multiple]) option:is(:focus,:hover,:checked){background:color-mix(in srgb,var(--menu-accent) 12%,transparent);color:var(--menu-accent)}
+ body select option::checkmark{order:1;margin-inline-start:auto;color:var(--menu-accent)}
+ body select optgroup{font-size:13px;color:var(--menu-accent);padding:5px}
+ body select option:disabled{cursor:default;opacity:.55}
+}
+@media (pointer:coarse){
+ body select:not([multiple]){font-size:16px;min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* Size the three routes against the side panel itself, including short landscape screens. */
+#forecastRoutes{display:grid;grid-template-columns:1fr .72fr 1.18fr;container-type:inline-size}
+#forecastRoutes :is(#openCoast,#openForecasts,#openBloom){
+ min-width:0;white-space:normal;text-align:center;line-height:1.18;gap:5px;
+ padding:9px 4px;font-size:clamp(12px,4cqi,15px);text-wrap:balance;min-height:40px
+}
+@container (max-width:360px){
+ #forecastRoutes #openForecasts svg:first-child,#forecastRoutes #openCoast svg,#forecastRoutes #openBloom span{display:none}
+}
+#dimensions{min-width:0;max-width:100%}
+#dimensions .row{flex-wrap:wrap;gap:2px 6px}
+#dimensions .row>span:last-child{margin-inline-start:auto}
+@media(min-width:801px){#atlas #detail{bottom:clamp(56px,8.6vh,105px)}}
+@media(min-width:560px) and (max-height:540px){#atlas #detail{bottom:42px}#atlas:not(.map-only) #layers{bottom:max(39px,10%)}}
+
+/* The lake-wide outlook has its own date. Point alerts below it use their own observations. */
+#algaeBrief{line-height:1.35;color:var(--text);font-size:14px;user-select:text;font-variant-numeric:tabular-nums}
+.ab-heading,.ab-observation{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 8px}
+.ab-heading b{font-size:18px;font-weight:550;letter-spacing:-.03em}
+.ab-heading span,.ab-grid small,.ab-record span{font-size:12px;color:var(--sub,var(--dim))}
+#algaeBrief p{color:var(--sub);margin:2px 0 0;font-size:14px}
+.ab-grid{margin:13px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.ab-grid>div{display:grid;grid-template-rows:auto auto 1fr;gap:2px;align-items:start}
+.ab-grid>div+div{border-left:1px solid var(--edge,var(--line));padding-left:16px}
+.ab-grid strong{font-size:32px;line-height:1.12;font-weight:500;color:var(--mint,var(--leaf));letter-spacing:-.04em}
+.ab-grid span,.ab-observation span{font-size:13px;color:var(--sub,var(--dim))}
+.ab-observation{padding:9px 0;border-top:1px solid var(--edge)}
+.ab-observation strong{font-weight:500}
+.ab-record{display:grid;gap:1px;margin-bottom:10px}
+.ab-record i{font-size:14px;overflow-wrap:anywhere}
+#algaeBrief .ab-gap{font-size:13px;margin-bottom:10px}
+#detail #openOutlook{margin:0 0 13px;border:1px solid var(--edge);background:var(--hover);border-radius:8px;padding:10px;gap:7px;font-size:14px;white-space:normal;text-align:left}
+#detail #openOutlook:hover{border-color:var(--mint)}
+#openOutlook small{font-size:12px;text-align:right}
+#detail #openOutlook svg{flex-shrink:0}
+#statusMode:not(:empty)::before{content:'Point · '}
+#obs:has(#status[data-state=routine]) #advice{display:none}
+#pointReadings>summary{display:flex;justify-content:space-between;cursor:pointer;color:var(--sub);font-size:13px;padding:10px 0}
+#pointReadings>summary::-webkit-details-marker{display:none}
+#pointReadings>summary:after{content:'+'}
+#pointReadings[open]>summary:after{content:'−'}
+#pointReadings>summary:hover{color:var(--text)}
+#pointReadings #quicklook .summary{min-width:0;overflow-wrap:anywhere}
+#pointReadings #quicklook .summary strong{font-size:clamp(13px,1.4vw,18px);white-space:normal}
+@media(max-height:800px),(max-width:900px){
+ .ab-heading b{font-size:16px}
+ .ab-grid{margin:8px 0}
+ .ab-grid strong{font-size:27px}
+ .ab-observation{padding:7px 0}
+ .ab-record{margin-bottom:8px}
+ #detail #openOutlook{padding:8px;margin-bottom:9px}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #algaeBrief .ab-grid{margin:8px 0}
+ .ab-grid strong{font-size:27px}
+ .ab-observation{padding:6px 0}
+ .ab-record{margin-bottom:7px}
+ #detail #openOutlook{margin-bottom:9px}
+}
+@media(min-width:560px) and (max-width:950px) and (max-height:540px){
+ #detail #openOutlook small{display:none}
+ #detail #openOutlook{justify-content:center}
+ #algaeBrief .ab-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+ #algaeBrief .ab-grid>div+div{padding-left:8px}
+ .ab-grid small,.ab-heading span{font-size:11px}
+ .ab-heading b{font-size:14px}
+}
+@supports (appearance:base-select){
+ body select:not([multiple]){display:inline-flex!important;vertical-align:middle;max-inline-size:100%;min-inline-size:0;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+ body select:not([multiple]):not([hidden]){height:auto;min-height:42px;padding-block:9px}
+ body select[hidden]:not([multiple]){display:none!important}
+}
+#coastal .co-content .co-tools{display:grid;grid-template-columns:minmax(0,250px) max-content}
+#coastal #co-pick{min-width:0;white-space:nowrap}
+#coastal .co-tools #co-sites{max-width:100%;min-width:0}
+#detail{padding-bottom:16px;scroll-padding-block:12px 18px}
+#detail[data-more]{mask-image:linear-gradient(#000 calc(100% - 23px),transparent)}
+.ab-species summary{display:flex;gap:7px;align-items:center;min-height:28px;cursor:pointer;list-style:none}
+.ab-species summary::-webkit-details-marker{display:none}
+.ab-species summary i{margin-right:auto}
+.ab-species summary small{font-size:12px;color:var(--sub);white-space:nowrap}
+.ab-species summary:after{content:'';width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 4px 3px;color:var(--sub);flex:none}
+.ab-species[open] summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.ab-species:is(:hover,[open]) summary{color:var(--mint)}
+#algaeBrief .ab-profile{padding:3px 0 7px 12px;border-left:2px solid var(--mint);margin:3px 0 7px}
+#algaeBrief .ab-profile p{font-size:13px;line-height:1.45}
+#algaeBrief .ab-profile p+p{margin-top:7px}
+.ab-profile b{color:var(--text);font-weight:500}
+.ab-profile a{color:var(--mint);text-underline-offset:2px}
+@media(pointer:coarse){.ab-species summary{min-height:34px}}
+#layers button{white-space:nowrap;flex-shrink:0}
+@media(min-width:560px) and (max-height:540px){
+ #atlas:not(.map-only) #layers{width:max-content;max-width:min(58vw,calc(100% - var(--panel) - var(--pad) * 3));overflow-x:auto;scrollbar-width:thin}
+ #atlas:not(.map-only) #layers button{padding-inline:clamp(3px,.53vw,6px);font-size:clamp(10px,1.6vw,12px)}
+ #detail[data-view=overview] #coords{display:none}
+}
+@media(min-width:560px) and (max-height:380px){
+ #detail[data-view=overview] #name{font-size:26px;margin:1px 0 3px}
+ #detail[data-view=overview] .place-nav{margin-bottom:3px}
+ #detail[data-view=overview] #views button{padding:5px 0}
+ #detail[data-view=overview] #obs{padding-top:6px}
+ #detail .ab-grid{margin:5px 0}
+ #detail .ab-grid strong{font-size:23px}
+}
+@media(max-width:800px) and (max-height:635px) and ((max-width:559px) or (min-height:541px)){
+ #atlas:not(.map-only,.readout,[data-tool]):has(#detail:not([hidden])) #mapTools{bottom:calc(var(--sheet) + 146px);gap:4px}
+ #atlas:not(.map-only,.readout,[data-tool]):has(#detail:not([hidden])) #controls{bottom:calc(var(--sheet) + 47px)}
+ #atlas:not(.map-only) #mapTools button,#atlas:not(.map-only) #controls button{height:29px;width:30px}
+}
+@media(max-width:800px) and (min-height:786px){
+ #detail[data-view=overview] #coords{display:none}
+ #detail[data-view=overview] #name{margin-bottom:3px}
+ #algaeBrief .ab-record{margin-bottom:5px}
+}
+@media(min-width:801px) and (max-width:1050px) and (min-height:541px){
+ #atlas:not(.map-only) #layers{bottom:max(69px,8%)}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #detail #openOutlook small{display:none}
+ #detail #openOutlook svg:last-child{margin-left:auto}
+}

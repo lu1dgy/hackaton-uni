@@ -3,6 +3,12 @@
 // from their sources and never acquire a risk category based on the NDCI value.
 const monitor=(()=>{
  const state=streams.state;
+ // Fade the scroll edge only when there is more to read. Leave the final control fully visible.
+ const side=document.getElementById('detail');
+ const edge=()=>side.toggleAttribute('data-more',side.scrollHeight-side.scrollTop>side.clientHeight+2);
+ const resize=new ResizeObserver(edge);
+ for(const item of [side,...side.children])resize.observe(item);
+ side.addEventListener('scroll',edge,{passive:true});
  const kinds={
    routine:{label:'Routine',number:1,ink:'#7ad7aa',shape:'<circle cx="12" cy="12" r="8"/><path d="m8.5 12 2.4 2.4 4.8-5"/>'},
    watch:{label:'Watch',number:2,ink:'#f2bc6f',shape:'<path d="m12 2 10 10-10 10L2 12Z M12 8v5m0 3v.1"/>'},
@@ -301,13 +307,17 @@ const monitor=(()=>{
    const archived=r.weather?.mode==='archive'||r.failed.weather||!streams.service;
    const old=archived&&Date.now()-Date.parse(r.weather?.available_at)>6*3600000;
    const first=old?null:r.weather?.forecast?.find(o=>Date.parse(o.for_time)>Date.now()),latest=r.water?.observations[0];
+   AlgaDocAlgae.show(s);
    $('status').innerHTML=glyph(a.status)+label(s,a);$('status').dataset.state=a.status;
    $('statusMode').textContent=sim?'Simulation':a.live?'Model':'';
    $('reason').textContent=a.reason;
    $('advice').textContent=!s.rings.length?'No mapped lake here. Lake alerts are off.':a.action;
    $('openOutlook').hidden=!s.rings.length;
    $('coastHere').hidden=location.protocol==='file:'||!!s.rings.length||Math.abs(s.y)>85;
-   $('reason').hidden=!a.reason;
+   const reason=$('reason');
+   reason.hidden=!a.reason;
+   // Keep raw optical indices behind the local quality disclosure for live readings.
+   if(!a.live)$('advice').before(reason);
    $('advice').hidden=!$('advice').textContent;
    const details=$('evidence'),q=a.quality;
    details.hidden=!a.live;
@@ -320,10 +330,11 @@ const monitor=(()=>{
      const coverage=q?'Weather coverage '+num(q.weather_coverage,0)+'%'+(missing?' · gaps in '+missing:''):'';
      const period=a.validUntil?'Valid until '+stamp(a.validUntil):'Next check '+stamp(a.recheckAt);
      const extra=a.reasons.filter(reason=>reason!==a.reason).join(' ');
-     details.innerHTML='<summary>'+esc(summary)+'</summary>'+
+     details.innerHTML='<strong>'+esc(summary)+'</strong>'+
        (q?'<p>'+esc(images)+'<br>'+esc(coverage)+'</p>':'')+
        (extra?'<p>'+esc(extra)+'</p>':'')+'<p>'+esc(a.limitation)+'</p><p>Assessed '+esc(stamp(a.asOf))+' UTC<br>'+esc(period)+' UTC</p>';
    }
+   if(a.live)details.prepend(reason);
    $('times').hidden=!sim;
    const brief=(tab,title,stat,sub)=>'<button class="summary" data-open="'+tab+'"><small>'+title+'</small><strong>'+esc(stat)+'</strong><small>'+esc(sub)+'</small></button>';
    const empty=kind=>r.busy[kind]?'Loading…':r.failed[kind]?'Unavailable':'No data';
@@ -439,10 +450,10 @@ const monitor=(()=>{
  function open(s){
    closeMenus();$('toast').hidden=true;
    streams.cancelOthers(s);
-   if(!s){pendingOpen=null;$('atlas').classList.remove('readout');return}
+   if(!s){AlgaDocAlgae.show(null);pendingOpen=null;$('atlas').classList.remove('readout');return}
    const target=pendingOpen?.key===streams.key(s)?pendingOpen:null;
    pendingOpen=null;
-   $('dimensions').open=$('evidence').open=false;
+   $('pointReadings').open=$('dimensions').open=false;
    showStatus=true;hour=0;
    view=target?.sample?'water':'overview';selectedDate=target?.sample?.observed_at||null;
    if(target?.sample&&!streams.samples(s).some(o=>o.observed_at===selectedDate))streams.get(s).past.push(target.sample);

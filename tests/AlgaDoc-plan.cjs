@@ -26,6 +26,7 @@ async function test(browser,width){
    await p.goto(base+'#outlook/1414',{waitUntil:'domcontentloaded'});
    await p.waitForFunction(()=>document.querySelector('.ol-num')?.textContent==='12%');
    const linkToSamples=p.getByText('Compare Sentinel-3 readings',{exact:true});
+   await p.locator('#ol-observations > summary').click();
    await linkToSamples.click();
    const body=await linkToSamples.locator('..').innerText();
    assert.match(body,/Spatial SD/);

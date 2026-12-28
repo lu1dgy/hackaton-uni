@@ -22,6 +22,7 @@ async function check(browser,width,id){
  });
  try{
    await page.goto(base+'#outlook/'+id,{waitUntil:'domcontentloaded'});
+   await page.locator('#ol-observations > summary').click();
    const item=page.getByText('Nutrients and water exchange',{exact:true});
    await item.waitFor();
    const panel=item.locator('..');
@@ -42,7 +43,7 @@ async function check(browser,width,id){
      if(id!==75)assert.match(await body.innerText(),/Station & depth/i);
    }
    assert.ok(await page.locator('#outlook').evaluate(n=>n.scrollWidth<=n.clientWidth+2));
-   await page.getByRole('link',{name:/Plan a check before irrigation/}).click();
+   await page.getByRole('link',{name:/Reservoir sampling plan/}).click();
    await page.waitForFunction(()=>document.getElementById('reservoir')?.value==='atlas');
    assert.ok((await page.locator('#archiveNote').innerText()).includes(String(id)));
    if(id===177138)assert.match(await page.locator('#summary').innerText(),/No 14-day/);
