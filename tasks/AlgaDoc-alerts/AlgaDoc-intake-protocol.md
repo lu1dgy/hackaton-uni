@@ -1,0 +1,15 @@
+# AlgaDoc · Early review versus a scheduled reading
+
+Protocol fixed before inspecting the event labels in the independent USGS 32315 relative chlorophyll fluorescence archive. The files were downloaded earlier. Raw water intake is a monitoring use case, not proof of transfer to a treated-effluent reservoir.
+
+## Design
+
+Use all series in the five-station 32315 collection. Keep sensors and depths separate. Primary example is the named [Lake Maumelle raw water intake](https://waterdata.usgs.gov/monitoring-location/USGS-072632996/). Other stations show sensitivity to geography and instrumentation. Keep exact-hour UTC readings with Approved status, no qualifiers and finite nonnegative RFU. Never fill gaps. Same series only, first full calendar year with at least 720 valid hours across at least three months and a strictly positive P80 minus median, through 2025. Freeze that year’s P80. Report subsequent observations through 27 December 2026. Publish coverage, including series with no evaluable follow-up.
+
+The marker is six consecutive readings at or below local P80 followed by three strictly above. An automatic review request uses the first two high readings, fires once at the second and is delivered one hour later. Repeat with a six-hour delay. A third reading at or below threshold means a false request, a missing third reading means unverified. Every confirmed marker necessarily triggered a request. This is detection of an ongoing sensor change. It is not a forecast of its onset. No biology, toxins, mechanical failures, alert delivery or savings are inferred.
+
+## Realistic limits on the comparison
+
+Compare to reading the latest available sensor value once per day at 07:00 in each station's local time zone. Both paths use the same assumed delivery delay. The routine check can flag even a single high reading. For each sustained marker, take the first scheduled review at or after availability of the first high sample. Compare only if every reading from onset through that review’s data time was observed and high. Count a return to normal before review separately and missing follow-up as unknown. Include zero differences and negative differences. A scheduled review can beat the automated request. Drop no inconvenient outcomes.
+
+Report median paired minutes, quartiles, count of pairs, counts earlier, tied and later, plus pairs with a margin of at least two hours for an illustrative check before the next routine review. The latter is a scheduling exercise. Irrigation timing is unknown. Repeat at 01, 07, 13 and 19 local time with four checks daily, and for all 24 fixed local daily hours as a sensitivity analysis. For daylight saving transitions evaluate actual UTC hours mapped to the local clock. Do not optimize the schedule, threshold or outcome for the results. Treat the paired subset as conditional on persistence. These are simulated review times on real measurements. No operating routine or time saved by a real shift is known. Before operational use, log concurrent independent routine observations, warning receipt, review completion, local decisions and filter outcomes.
