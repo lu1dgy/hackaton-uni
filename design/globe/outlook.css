@@ -249,3 +249,19 @@ body[data-theme=paper] #outlook{
 #outlook .ol-group>summary:focus-visible{outline-offset:-2px}
 #outlook #ol-solutions:not([open]) .sol-why{display:none}
 #outlook #ol-solutions:not([open]) .sol-header strong{font-size:clamp(21px,2.5vw,25px)}
+
+#outlook .ol-outcome{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:13px 0 9px}
+#outlook .ol-outcome .ol-num{margin:0}
+#outlook .ol-verdict{font-size:15px;font-weight:500}
+#outlook .ol-accuracy{color:var(--dim);font-size:13px}
+#ol-algae .ab-conditional{border:0;padding-top:3px;--cols:minmax(0,1fr) minmax(34px,14%) minmax(34px,14%) 12px}
+#ol-algae .ab-table-head span{font-size:14px}
+#ol-algae .ab-species{border:none;padding:0}
+#ol-algae .ab-species summary{display:grid;gap:6px;padding:6px 0}
+#ol-algae .ab-species i{font-size:16px}
+#ol-algae .ab-definition,#ol-algae .ab-support{font-size:13px}
+#ol-algae .ab-profile p{margin:4px 0 10px;color:var(--dim);font-size:14px}
+@media(max-width:545px){
+ #outlook .ol-outcome{flex-direction:column;align-items:start}
+ #outlook .ol-accuracy{font-size:12px}
+}

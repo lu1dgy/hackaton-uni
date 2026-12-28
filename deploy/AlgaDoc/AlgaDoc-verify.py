@@ -130,6 +130,8 @@ def verify(revision, kpi=False):
                        "outlook.css", "assets/AlgaDoc-outlook.json"])
     if "AlgaDoc-algae.js" in published:
         assets.extend(["AlgaDoc-algae.js", "AlgaDoc-controls.css"])
+    if "AlgaDoc-bloom-evidence.json" in git("ls-tree","--name-only",sha+":AlgaDoc-site/public/assets").decode().splitlines():
+        assets.append("assets/AlgaDoc-bloom-evidence.json")
     if "AlgaDoc-bloom.html" in published:
         assets.extend(["AlgaDoc-bloom.html", "AlgaDoc-bloom-model.js", "AlgaDoc-bloom-view.js",
                        "AlgaDoc-bloom.css", "assets/AlgaDoc-bloom.json", "assets/AlgaDoc-bloom-sea.json",
