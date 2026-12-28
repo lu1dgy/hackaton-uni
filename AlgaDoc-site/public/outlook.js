@@ -628,7 +628,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
-    (r.replay?'':'<p><a class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
+    (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
     recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
     glcdHistory(r)+fieldContext(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
     hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
@@ -656,6 +656,20 @@ const lakeOutlook=(()=>{
    };
    if(el('water-records'))el('water-records').onclick=()=>waterRecords(r,serial);
    if(el('series'))el('series').onclick=()=>seriesView(r,serial);
+   // Carry only the public weekly estimates on the screen, never intake coordinates or user input.
+   // A refreshed card can differ from the last published atlas on the same issue date.
+   if(el('plan')&&server&&!r.summaryOnly&&!r.replay){
+     const href=el('plan').href;
+     el('plan').onclick=e=>{
+       const time=Date.now();
+       try{
+         const windows=r.windows.map(({lead,status,mode,product,input_date,probability,p80})=>
+           ({lead,status,mode,product:product||'Lakes_cci',input_date,probability,p80}));
+         sessionStorage.setItem('AlgaDoc.weekly',JSON.stringify({time,id:String(r.lake_id),issued:r.issued,windows}));
+         e.currentTarget.href=href+'&card='+time;
+       }catch{e.currentTarget.href=href+'&card=unavailable'}
+     };
+   }
    el('save').onclick=()=>{
      const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));
      const a=document.createElement('a');a.href=url;a.download='AlgaDoc-'+r.lake_id+'-'+r.issued+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);

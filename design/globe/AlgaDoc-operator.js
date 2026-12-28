@@ -32,6 +32,33 @@
  let example,archive,site,atlas;
  const params=new URLSearchParams(location.search);
  const lake=params.get('lake');
+ function fromCard(row,issued){
+   if(!params.has('card'))return null;
+   try{
+     const card=JSON.parse(sessionStorage.getItem('AlgaDoc.weekly'));
+     const age=Date.now()-card.time;
+     if(card.id!==lake||!Number.isSafeInteger(card.time)||String(card.time)!==params.get('card')||
+        age<0||age>10*minute||card.issued!==new Date().toISOString().slice(0,10)||card.issued<issued||
+        !Array.isArray(card.windows)||card.windows.length!==2)return null;
+     const projected=row.slice();
+     for(const [j,w] of card.windows.entries()){
+       if(w.lead!==[14,30][j]||!['ok','no_history','sparse_season','insufficient_reference'].includes(w.status))return null;
+       if(w.status==='ok'){
+         if(!Number.isFinite(w.probability)||w.probability<0||w.probability>1||!Number.isFinite(w.p80)||w.p80<=0||
+           !['season','olci','power','atmosphere','recent','glcd','aqua'].includes(w.mode)||
+           !['Lakes_cci','GLCD250-MOD'].includes(w.product))return null;
+         if(w.input_date!=null&&(!/^\d{4}-\d{2}-\d{2}$/.test(w.input_date)||w.input_date>card.issued))return null;
+       }
+       projected[7+j]=w.probability;
+       projected[9+j]=w.status;
+       projected[12+2*j]=w.mode;
+       projected[13+2*j]=w.input_date;
+       projected[16+j]=w.product;
+       projected[j===0?6:18]=w.p80;
+     }
+     return {row:projected,issued:card.issued,card:true};
+   }catch{return null}
+ }
  function atlasSelection(){
    if(!atlas)return;
    set('archiveNote','HydroLAKES '+lake+' · '+(atlas.row[1]||'Location on file'));
@@ -39,7 +66,9 @@
    const map=location.protocol==='file:'?(window.AlgaDocAtlasFile||'AlgaDoc.html'):'./';
    let note='<p><a href="'+map+'#outlook/'+lake+'">Return to this water body ↗</a></p>';
    const row=atlas.row;
-   note+='<p>Atlas snapshot issued '+escape(atlas.issued)+'. Each probability refers to a week of elevated chlorophyll a across the lake.</p>';
+   if(params.has('card')&&!atlas.card)note+='<p class="lag">The open card could not be restored. This saved forecast may differ from your last refresh.</p>';
+   note+='<p>'+(atlas.card?'From your atlas card · issued ':'Atlas snapshot issued ')+escape(atlas.issued)+'. Each probability refers to a week of elevated chlorophyll a across the lake.</p>';
+   if(atlas.issued<new Date().toISOString().slice(0,10))note+='<p class="lag">This snapshot predates today. Check the atlas for an updated forecast.</p>';
    for(const [j,lead] of [14,30].entries()){
      const p=row[7+j],mode=row[12+2*j],observed=escape(row[13+2*j]);
      if(row[9+j]!=='ok'||!Number.isFinite(p)){
@@ -48,9 +77,12 @@
      }
      const start=new Date(Date.parse(atlas.issued+'T00:00:00Z')+lead*86400000).toISOString().slice(0,10);
      const source=mode==='olci'?'Sentinel-3 observation '+observed+'.':
-       ['power','atmosphere'].includes(mode)?'Seasonal history and NASA POWER weather through '+observed+'. No recent water reading entered this estimate.':'Seasonal estimate.';
+       ['power','atmosphere'].includes(mode)?'Seasonal history and NASA POWER weather through '+observed+'. No recent water reading entered this estimate.':
+       mode==='season'?'Seasonal estimate.':({recent:'Lakes_cci',glcd:'GLCD',aqua:'Aqua'}[mode]||'Water observation')+(observed?' · '+observed:'')+'.';
      const value=p<.01?'&lt;1%':p>.99?'&gt;99%':pct(p);
-     note+='<p><b>+'+lead+' days · '+value+'</b> for the week starting '+start+'<br>'+escape(row[16+j])+' · '+source+
+     const threshold=j?(row[18]??row[6]):row[6];
+     note+='<p><b>+'+lead+' days · '+value+'</b> for the week starting '+start+'<br>'+escape(row[16+j])+
+       (Number.isFinite(threshold)?' · weekly median above '+fmt(threshold,2)+' mg/m³':'')+' · '+source+
        (p===0&&mode==='season'?' No exceedance in the seasonal sample. Risk remains possible.':'')+
        (p===1&&mode==='season'?' Every seasonal sample exceeded the threshold. The outcome is still uncertain.':'')+'</p>';
    }
@@ -190,7 +222,7 @@
      const book=await load('outlook');
      const row=book.catalogue[lake];
      if(row){
-       atlas={row,title:row[0]||'Lake '+lake,issued:book.issued};
+       atlas={row,title:row[0]||'Lake '+lake,issued:book.issued,...fromCard(row,book.issued)};
        $('reservoir').insertAdjacentHTML('afterbegin',option('atlas',atlas.title+' · World atlas'));
      }
    }

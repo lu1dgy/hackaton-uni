@@ -49,7 +49,7 @@ def station_checks(src,checks,out):
              training_used=0,reason='Sparse local matchups. Dates and spatial scales differ.',**counts)
 
 def import_series():
-    src=DATA.parents[2]/'tasks/AlgaDoc-optical/AlgaDoc-stage4/AlgaDoc-optical-history.json.gz'
+    src=DATA.parents[2]/'tasks/AlgaDoc-optical/AlgaDoc-stage4/AlgaDoc-final/AlgaDoc-optical-history.json.gz'
     checks=json.loads((src.parent/'AlgaDoc-checksums.json').read_bytes())
     raw=src.read_bytes()
     assert digest(raw)==checks[src.name]

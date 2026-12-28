@@ -1,0 +1,1 @@
+{"sensor":"Sentinel-2 L2A","grid":[178,200],"area_km2":90.14,"optical":[{"date":"2026-12-26","p10_p50_p90":[0.02711,0.05498,0.08116],"sd":0.02192,"aux_median":-0.34859,"coverage":0.9997,"scenes":["S2B_T42RUQ_20261226T061251_L2A"]}],"thermal":[],"seasonal":[],"retrieved":"2026-12-28","purpose":"verified optical archive"}

@@ -5,9 +5,9 @@
     "temperature_30": 0,
     "temperature_reference_14": 838,
     "temperature_reference_30": 840,
-    "aqua_temperature_any": 1316,
-    "aqua_temperature_14": 1313,
-    "aqua_temperature_30": 1304,
+    "aqua_temperature_any": 1319,
+    "aqua_temperature_14": 1317,
+    "aqua_temperature_30": 1307,
     "temperature_reference_any": 895,
     "fresh_any": 727,
     "season_only": 698,
@@ -41,9 +41,9 @@
     "14_no_history": 3066,
     "30_no_history": 3073,
     "quality_le30": 1619,
-    "quality_since_2023": 5781,
+    "quality_since_2023": 5812,
     "station_centre_only": 1000,
     "water_le30": 1623,
-    "observed_since_2023": 5781
+    "observed_since_2023": 5812
   }
 }

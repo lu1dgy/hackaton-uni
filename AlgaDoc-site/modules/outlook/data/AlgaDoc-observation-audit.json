@@ -1,54 +1,54 @@
 {
  "through": "2026-12-28",
- "distinct_lakes": 4326,
- "indexed_lakes": 4318,
+ "distinct_lakes": 4357,
+ "indexed_lakes": 4349,
  "sources": {
   "olci": {
-   "lakes": 2468,
-   "indexed_lakes": 2468,
-   "days": 15532,
+   "lakes": 2557,
+   "indexed_lakes": 2557,
+   "days": 19720,
    "latest": "2026-12-26",
    "last30_lakes": 642,
    "annual": {
+    "2023": {
+     "observations": 5106,
+     "lakes": 1884
+    },
     "2024": {
-     "observations": 3980,
-     "lakes": 1778
+     "observations": 4893,
+     "lakes": 1926
     },
     "2025": {
-     "observations": 3169,
-     "lakes": 1527
+     "observations": 4093,
+     "lakes": 1739
     },
     "2026": {
-     "observations": 4296,
-     "lakes": 1582
-    },
-    "2023": {
-     "observations": 4087,
-     "lakes": 1683
+     "observations": 5628,
+     "lakes": 1883
     }
    }
   },
   "aqua": {
    "lakes": 2734,
    "indexed_lakes": 2729,
-   "days": 99465,
+   "days": 152161,
    "latest": "2026-12-18",
    "last30_lakes": 1361,
    "annual": {
     "2025": {
-     "observations": 15542,
-     "lakes": 2632
+     "observations": 22068,
+     "lakes": 2646
     },
     "2026": {
-     "observations": 30332,
-     "lakes": 2722
+     "observations": 45034,
+     "lakes": 2723
     },
     "2023": {
-     "observations": 26114,
-     "lakes": 2603
+     "observations": 41816,
+     "lakes": 2605
     },
     "2024": {
-     "observations": 27477,
+     "observations": 43243,
      "lakes": 2647
     }
    }

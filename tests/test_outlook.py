@@ -343,6 +343,9 @@ class TestAlgaDoc(unittest.TestCase):
         r=evaluate(805,str(utc()))
         self.assertEqual(len(r['paired_depths']),80)
         self.assertIn('station_location',r)
+        self.assertEqual(r['station_location'],dict(station='21VASWCB-4AROA022.52',datum='NAD83',lat=36.5692,lon=-78.3456))
+        self.assertEqual(r['additional_site'][:2],read('more-lakes')['805'][:2])
+        self.assertNotEqual(r['additional_site'][:2],[r['station_location'][k] for k in ('lat','lon')])
         # John H. Kerr Reservoir now has a GLCD history. Distinguish that
         # independent series from the 80 temperature profiles at WQP sites.
         from unittest.mock import patch

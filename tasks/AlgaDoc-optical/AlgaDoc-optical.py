@@ -271,6 +271,9 @@ def inputs(i, paths, cutoff, issues, hashes):
         issue(geom[0], exc)
         return None, {}, []
     days, sources, publication, resolutions, qa = {}, {}, {}, {}, {}
+    # Dated research exports overlap by design. Validate every frame first, then
+    # retain the original acquisition set for that day. Never mix grids or tiles.
+    snapshots, overlaps = set(), []
     for p in paths:
         if p in geom:
             continue
@@ -299,7 +302,20 @@ def inputs(i, paths, cutoff, issues, hashes):
             try:
                 row = validate(g, f, cutoff, key)
                 d = row[0]
+                origin = relative(p)
+                if p.parent == RAW/'ndci':
+                    check((origin,d) not in snapshots, 'duplicate_in_one_snapshot')
+                    snapshots.add((origin,d))
                 if d in days:
+                    pattern = rf'research/ndci/{i}_\d{{4}}-\d{{2}}-\d{{2}}'
+                    if re.fullmatch(pattern, sources[d]) and re.fullmatch(pattern, origin):
+                        earlier, later = DAY(sources[d][-10:]), DAY(origin[-10:])
+                        check(earlier < later <= cutoff, 'invalid_snapshot_order')
+                        check(set(row[4]) & set(days[d][4]), 'unrelated_scene_sets')
+                        overlaps.append(dict(date=d,kept=sources[d],alternate=origin,
+                            retained_coverage=days[d][3],alternate_coverage=row[3],
+                            alternate_scenes=list(row[4])))
+                        continue
                     issue(p, 'duplicate_keep_best_coverage', d)
                     if days[d][3] >= row[3]:
                         continue
@@ -314,6 +330,8 @@ def inputs(i, paths, cutoff, issues, hashes):
         issue(None, 'incompatible_sampling')
         return None, {}, []
     frames = [days[d] for d in sorted(days)]
+    if overlaps:
+        desc['overlapping_exports'] = overlaps
     desc.update(hydrolakes=i, polygon=relative(geom[0]), grid_validation='recorded' if frames and None not in resolutions.values() else 'reconstructed',
                 reflectance_m=next(iter(resolutions.values()), None),
                 days=[], gaps=[] if frames else ['no_valid_frames'])

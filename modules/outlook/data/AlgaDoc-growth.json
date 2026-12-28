@@ -12,8 +12,8 @@
  },
  "dates": {
   "current": {
-   "lakes": 5781,
-   "lake_days": 600903,
+   "lakes": 5812,
+   "lake_days": 649316,
    "calendar_dates": 1457,
    "first": "2023-01-01",
    "last": "2026-12-27"
@@ -26,8 +26,8 @@
    "last": "2026-12-27"
   },
   "added": {
-   "lakes": 5728,
-   "lake_days": 541440,
+   "lakes": 5759,
+   "lake_days": 589853,
    "calendar_dates": 1457,
    "first": "2023-01-01",
    "last": "2026-12-27"
@@ -39,7 +39,7 @@
    "first": null,
    "last": null
   },
-  "newly_observed_lakes": 4021
+  "newly_observed_lakes": 4052
  },
  "sources": {
   "Alplakes ST": {
@@ -323,9 +323,9 @@
   },
   "Sentinel-2": {
    "current": {
-    "lakes": 43,
-    "lake_days": 335,
-    "calendar_dates": 186,
+    "lakes": 101,
+    "lake_days": 700,
+    "calendar_dates": 220,
     "first": "2023-05-22",
     "last": "2026-12-27"
    },
@@ -337,9 +337,9 @@
     "last": "2026-12-27"
    },
    "added": {
-    "lakes": 35,
-    "lake_days": 281,
-    "calendar_dates": 176,
+    "lakes": 93,
+    "lake_days": 646,
+    "calendar_dates": 215,
     "first": "2023-05-22",
     "last": "2026-12-27"
    },
@@ -350,7 +350,7 @@
     "first": null,
     "last": null
    },
-   "newly_observed_lakes": 35
+   "newly_observed_lakes": 93
   },
   "Station Australia": {
    "current": {
@@ -758,7 +758,7 @@
   "aqua": {
    "current": {
     "lakes": 2729,
-    "lake_days": 99413,
+    "lake_days": 152109,
     "calendar_dates": 162,
     "first": "2023-01-08",
     "last": "2026-12-18"
@@ -772,7 +772,7 @@
    },
    "added": {
     "lakes": 2729,
-    "lake_days": 91564,
+    "lake_days": 144260,
     "calendar_dates": 162,
     "first": "2023-01-08",
     "last": "2026-12-18"
@@ -819,9 +819,9 @@
   },
   "olci": {
    "current": {
-    "lakes": 2468,
-    "lake_days": 15532,
-    "calendar_dates": 476,
+    "lakes": 2557,
+    "lake_days": 19720,
+    "calendar_dates": 518,
     "first": "2023-01-08",
     "last": "2026-12-26"
    },
@@ -833,9 +833,9 @@
     "last": "2026-12-26"
    },
    "added": {
-    "lakes": 2446,
-    "lake_days": 13860,
-    "calendar_dates": 461,
+    "lakes": 2542,
+    "lake_days": 18048,
+    "calendar_dates": 503,
     "first": "2023-01-08",
     "last": "2026-12-26"
    },
@@ -846,7 +846,7 @@
     "first": null,
     "last": null
    },
-   "newly_observed_lakes": 1782
+   "newly_observed_lakes": 1871
   },
   "surveys": {
    "current": {
@@ -882,44 +882,44 @@
  },
  "annual": {
   "2023": {
-   "lakes": 5172,
-   "lake_days": 250983,
+   "lakes": 5203,
+   "lake_days": 263539,
    "calendar_dates": 365,
    "first": "2023-01-01",
    "last": "2023-12-31"
   },
   "2024": {
-   "lakes": 4778,
-   "lake_days": 248820,
+   "lakes": 4800,
+   "lake_days": 261387,
    "calendar_dates": 366,
    "first": "2024-01-01",
    "last": "2024-12-31"
   },
   "2025": {
-   "lakes": 3724,
-   "lake_days": 42240,
+   "lakes": 3753,
+   "lake_days": 49660,
    "calendar_dates": 365,
    "first": "2025-01-01",
    "last": "2025-12-31"
   },
   "2026": {
-   "lakes": 3715,
-   "lake_days": 58860,
+   "lakes": 3750,
+   "lake_days": 74730,
    "calendar_dates": 361,
    "first": "2026-01-01",
    "last": "2026-12-27"
   }
  },
  "excluding_levels": {
-  "lakes": 5781,
-  "lake_days": 591848,
+  "lakes": 5812,
+  "lake_days": 640405,
   "calendar_dates": 1457,
   "first": "2023-01-01",
   "last": "2026-12-27"
  },
  "excluding_station_centres": {
-  "lakes": 4781,
-  "lake_days": 593835,
+  "lakes": 4812,
+  "lake_days": 642255,
   "calendar_dates": 1457,
   "first": "2023-01-01",
   "last": "2026-12-27"
@@ -937,8 +937,8 @@
    "recent_water": 417,
    "temperature_new_ids": 0,
    "aqua_temperature": {
-    "lakes": 1313,
-    "lake_days": 1313,
+    "lakes": 1317,
+    "lake_days": 1317,
     "calendar_dates": 3,
     "first": "2026-12-02",
     "last": "2026-12-18",
@@ -962,8 +962,8 @@
    "recent_water": 421,
    "temperature_new_ids": 0,
    "aqua_temperature": {
-    "lakes": 1304,
-    "lake_days": 1304,
+    "lakes": 1307,
+    "lake_days": 1307,
     "calendar_dates": 3,
     "first": "2026-12-02",
     "last": "2026-12-18",
@@ -992,14 +992,14 @@
    "enabled": true
   },
   "Aqua_candidate_14": {
-   "train": 29828,
-   "train_lakes": 1963,
-   "train_input_lake_days": 27667,
+   "train": 52757,
+   "train_lakes": 1968,
+   "train_input_lake_days": 46699,
    "train_dates": 84,
    "train_first": "2023-01-08",
    "train_last": "2024-11-23",
-   "new_input_lake_days": 25830,
-   "new_input_lakes": 958,
+   "new_input_lake_days": 44862,
+   "new_input_lakes": 963,
    "new_catalogue_ids": 57,
    "enabled": true,
    "deployed": false
@@ -1017,15 +1017,15 @@
    "enabled": true
   },
   "Aqua_candidate_30": {
-   "train": 23146,
-   "train_lakes": 1937,
-   "train_input_lake_days": 20990,
+   "train": 46604,
+   "train_lakes": 1943,
+   "train_input_lake_days": 40583,
    "train_dates": 80,
    "train_first": "2023-01-08",
    "train_last": "2024-11-07",
-   "new_input_lake_days": 19175,
-   "new_input_lakes": 945,
-   "new_catalogue_ids": 56,
+   "new_input_lake_days": 38768,
+   "new_input_lakes": 951,
+   "new_catalogue_ids": 57,
    "enabled": true,
    "deployed": false
   },

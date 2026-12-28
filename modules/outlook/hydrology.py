@@ -30,8 +30,11 @@ def profiles():
             assert abs(r['delta_c']-(r['upper_c']-r['lower_c']))<1e-5
             records.append((i,r['date'],r['country']))
         a.sort(key=lambda r:(r['date'],r['time_local'],r['station']))
-        if i in known:continue
-        assert i=='805'
+        # The registry identifies a sampling station, independent of the satellite
+        # catalogue. Rebuilding after a lake is added must preserve its station.
+        if i!='805':
+            assert i in known, 'Profile series needs a validated location'
+            continue
         import shapely
         geometry=json.loads(gzip.decompress((CACHE/'shore/glcd-800.json.gz').read_bytes()))
         assert not geometry.get('exceededTransferLimit') and geometry['spatialReference']['wkid']==4326
@@ -40,7 +43,8 @@ def profiles():
         for poly in polygons:shapely.prepare(poly)
         for x,y in set((r['lon'],r['lat'])for r in a):
             assert sum(p.contains(shapely.Point(x,y))for p in polygons)%2==1
-        ref=next(r for r in a if r['lat']==36.5692 and r['lon']==-78.3456)
+        ref=next(r for r in a if r['station']=='21VASWCB-4AROA022.52')
+        assert (ref['lat'],ref['lon'],ref['datum'])==(36.5692,-78.3456,'NAD83')
         extra[i]=[ref['lat'],ref['lon'],ref['country'],'John H. Kerr Reservoir',ref['station'],ref['datum']]
     meta=summary(records,sha)
     save('contrasts',obj)
