@@ -1,0 +1,82 @@
+{
+ "captured_utc": "2026-12-28T01:22:57.672027+00:00",
+ "checked_per_lake_aucs": 187,
+ "coverage_rows": 150,
+ "crosscheck": [
+  {
+   "individual_days": 201,
+   "lead": 14,
+   "panel": "CCI",
+   "reference_and_windows": 2472,
+   "selected_ids": 24,
+   "truncated": 324
+  },
+  {
+   "individual_days": 79,
+   "lead": 14,
+   "panel": "GLCD",
+   "reference_and_windows": 2472,
+   "selected_ids": 24,
+   "truncated": 336
+  },
+  {
+   "individual_days": 74,
+   "lead": 14,
+   "panel": "NEW",
+   "reference_and_windows": 2472,
+   "selected_ids": 24,
+   "truncated": 348
+  },
+  {
+   "individual_days": 175,
+   "lead": 30,
+   "panel": "CCI",
+   "reference_and_windows": 2400,
+   "selected_ids": 24,
+   "truncated": 339
+  },
+  {
+   "individual_days": 101,
+   "lead": 30,
+   "panel": "GLCD",
+   "reference_and_windows": 2424,
+   "selected_ids": 24,
+   "truncated": 342
+  },
+  {
+   "individual_days": 93,
+   "lead": 30,
+   "panel": "NEW",
+   "reference_and_windows": 2424,
+   "selected_ids": 24,
+   "truncated": 354
+  }
+ ],
+ "direct_weighted_bootstraps": 10,
+ "kpi_rows": 888,
+ "numpy": "2.4.6",
+ "published_brier": 10,
+ "published_probabilities": 1773,
+ "python": "3.11.2",
+ "sha256": {
+  "AlgaDoc-GLCD-age727.csv": "12626c62b577b73e85be2e244c1553370b110ab0537f3fd7bc5a0aa04bb1bb0a",
+  "AlgaDoc-anniversary.csv": "63a8f70179bce401f64cdd088a8e8f3b1c2886ae2bd621ddae9c0cbbb78af8e5",
+  "AlgaDoc-benchmark-parity.csv": "5a33469109a8fea599f68ec918ccf25f5515a4ceee85e6d4700e4e13ea5a73d1",
+  "AlgaDoc-by-lake.csv": "394792b9cf6ad72dcde1697c47176dde39086020360ee7abb0b0c769a437a572",
+  "AlgaDoc-calendar.npz": "2f1f08f6c5f255e8f92dc707a37ca547a6ddd60aea8cc2806ff459ed9ecbf63c",
+  "AlgaDoc-calendar.py": "04c41f33b7bc8a9b79b3630bb2323dde01bef6f14ad5350bc29a41f8f4f556f7",
+  "AlgaDoc-coverage.py": "a133951e69d7b6933d7db57da96abcd26dc21cb077e115bcdddfeec584ce2317",
+  "AlgaDoc-current.csv": "3be7dd018489c63711bb0fed74797ca1fb4d4683976dca0242a8a474c7ba6798",
+  "AlgaDoc-export.py": "2d71113a3fd95fed2d6694fed932856a94f787e85ca645661915ad816b5d60de",
+  "AlgaDoc-freeze.py": "f887a6e68fa9572ed7b05e8f17de2b6b38429e0fddfc524b1625431845e18775",
+  "AlgaDoc-inputs.json": "afab6f21df9a1ca43f84aff23bbacd8c662597996a7be9f0ae5eb90a35b5de64",
+  "AlgaDoc-kpi.csv": "547d514598a61cf93c387adbaeffc7c81dc9d984df4e264e768e5ce6c69a8d1f",
+  "AlgaDoc-post-2022.csv": "8e69fd60a82bc557d19dcc27a7ced518db4cbfc8f139ed6d5c16262fe499e2cc",
+  "AlgaDoc-protocol.md": "db5e04970c853b3611160da1b33525aff34e38308786cbee5027f522cf031cc6",
+  "AlgaDoc-run.sh": "e1df0f22caf019ad8c3d41f084f83abb65c3621a1e1f677ecd99527f1b508b05",
+  "AlgaDoc-score.py": "3b526bd19876c133bfb6f5b3a3dabf1df850d1b3b93cc5abc31f4738396178d6",
+  "AlgaDoc-summary.json": "5e4ce838f0394fabc2da8b79ed0c02b65f67248b91251fda11bc8cbfe8fba70b",
+  "AlgaDoc-verify.py": "41e5a4961c952d7b6071aee37d74378a302ac59a480b88fba2d18aa2b0cb764d"
+ },
+ "sklearn": "1.7.2"
+}
