@@ -1,0 +1,504 @@
+{
+  "sources": {
+    "2022-01-22": {
+      "created": "2024-01-24",
+      "tracking_id": "bfb8ae3d-8085-4703-b7df-e0894c934fb4",
+      "version": "v2.1.0",
+      "units": "mg.m-3",
+      "native_chunks": [
+        1,
+        1440,
+        2880
+      ],
+      "lat_dtype": "float64",
+      "lon_dtype": "float64",
+      "first_lat_step": 0.008333333333339965,
+      "first_lon_step": 0.008333333333325754,
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v2.1/merged_product/2022/01/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220122-fv2.1.0.nc",
+      "total_bytes": 99807174,
+      "blocks": [
+        [
+          0,
+          800000,
+          "1b7b8769ac1e074a9604bce852ac3f3fc7b5b5274ba413231e9ee343af4be66d"
+        ],
+        [
+          865507,
+          4608,
+          "dfed8dc95f3fa42ec84fe644d486253c9756e49e071d131e3705bf863f560476"
+        ],
+        [
+          8513810,
+          19775,
+          "f31f291712c02ee09e25399da484c84b439b6d4faae36afe30ce19ce074d8efd"
+        ],
+        [
+          20917328,
+          55159,
+          "7742b023cc8bdb85fff55c203fb2464977e75e0e09fbb1db2f236d3bf2f612b9"
+        ],
+        [
+          26793952,
+          26709,
+          "c0d6fb5d4c9c5c4c466eebc6bc682e0256a4ae7133d61d11cc71ed675725c24d"
+        ],
+        [
+          39945487,
+          42301,
+          "90186db08de329a9070cdfd782b8413c599d98165ce0c59b18c513b2fa8203d7"
+        ],
+        [
+          40213821,
+          27445,
+          "d18e3cf488b5ae219baf3c814019fa15297b33e7a75108161fa2e9d8d9718f99"
+        ],
+        [
+          53716370,
+          18227,
+          "394fc88ce3a839688ec1710d5b40091298cc748e0720cbf1919bb8e74e331911"
+        ],
+        [
+          77483524,
+          52629,
+          "6b0f792fa01f0ce73faae2aaece9ee9ac8f26b28bede662c447d3bc98b2619bc"
+        ],
+        [
+          78440419,
+          17349,
+          "a89d9e1e9002607f147a1ba4c38260f61cd08d9fdecc8f65fa3827d632b33ac3"
+        ],
+        [
+          85173099,
+          4608,
+          "471f818e45e24b918c160f545e8eedb5b5d639d16cb181a9016ba69262cdb2e0"
+        ],
+        [
+          94487549,
+          4608,
+          "6d12f41daa329721b2ecc2209b9c01e58272f8de02d574d409cd6945196c63bf"
+        ],
+        [
+          94497329,
+          4608,
+          "65a898abad02e19bee7b1482726ee5256e1b516f3785473928d5cb4b6fbb81fb"
+        ],
+        [
+          94534783,
+          4608,
+          "c60726e0ec0fe577fc83c4e4073ce010900b9ae81c0d96baf59753871a2cb7cd"
+        ],
+        [
+          95075365,
+          4608,
+          "74f5cb7e9b49d59a1c8f798d79fac869e74f79d5f8318b9d30d56f491244491d"
+        ],
+        [
+          99805040,
+          2134,
+          "fd03000a2daaee41f69c1981fdda2859e71819156d49916a9516fd84b42045b1"
+        ]
+      ]
+    },
+    "2022-04-10": {
+      "created": "2024-01-24",
+      "tracking_id": "3e401bfa-356d-4928-a703-da54c7de0639",
+      "version": "v2.1.0",
+      "units": "mg.m-3",
+      "native_chunks": [
+        1,
+        1440,
+        2880
+      ],
+      "lat_dtype": "float64",
+      "lon_dtype": "float64",
+      "first_lat_step": 0.008333333333339965,
+      "first_lon_step": 0.008333333333325754,
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v2.1/merged_product/2022/04/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220410-fv2.1.0.nc",
+      "total_bytes": 162227664,
+      "blocks": [
+        [
+          0,
+          800000,
+          "d79655250f0c4e0634ffd0acddf60a7ae1bcba60ef68dd2caa015f3c9dce371f"
+        ],
+        [
+          865507,
+          4608,
+          "83f374a3c36f58f4062cd5cc65c5e3b8f85f7292ff1654ff14d8fe8306d7fd9a"
+        ],
+        [
+          7815421,
+          43348,
+          "0dc838f5473f02af34379b8cb85f2c2f32bd5e026f885fa1fcbdaca1d717cf42"
+        ],
+        [
+          21044312,
+          36638,
+          "9d51a74329f3fcb6e929b8543837eedc34983b0c08b3ad5df2033a4e3cdc700a"
+        ],
+        [
+          25725373,
+          247868,
+          "1d5df6a64826a208267cd5fda1f42a06b3be83639a82b6a6ca2a84fa14bb93dd"
+        ],
+        [
+          32512287,
+          39536,
+          "5381c78b767896d72686273c052c4fc42b5e06635edc845d1237c208a52e8131"
+        ],
+        [
+          80959938,
+          52399,
+          "e6ef9997f200cfed9c57e35c87de84786ec5b9ffc1f00af40ae352f57d81f745"
+        ],
+        [
+          91176488,
+          36397,
+          "c39ffbec86e778572594d82256f08703706fdc47557403d77a936fef3840ee24"
+        ],
+        [
+          121517410,
+          22588,
+          "e94024b5fed11ce6a1102cd98724f101943571d64e20c882ed90a340916303fd"
+        ],
+        [
+          126795288,
+          20387,
+          "4663652129eba2199f90eeaa7df5eff101a7f8a56f78b606755352af22eac71f"
+        ],
+        [
+          134409398,
+          4608,
+          "9c74dfa1a1164229011d332060f45e4326bbb49277cbec42a4f6c107433e1c27"
+        ],
+        [
+          150120370,
+          4608,
+          "0fe3391d6a9b2911b718d8b19ac367219c053e06adc611523cc5420328e7cb31"
+        ],
+        [
+          155435861,
+          4608,
+          "d9853e7bd9bbc8d4e8e3320a68ee018cef7930f7bed027b160181f0c4e1d429e"
+        ],
+        [
+          155784644,
+          4608,
+          "98de2e7ffad977418a190e6e8a19be60c65ad05b6616c099c82118558b963ab0"
+        ],
+        [
+          155822098,
+          4608,
+          "b7e4368917a1095690e07b97401529a3b5ff07e842e67fc1b3f5737ea28a8d48"
+        ],
+        [
+          156362680,
+          4608,
+          "3d91cef54298de0571c9f8cbf25e6d93439d52a67a1e667ec4958854991b9cdc"
+        ],
+        [
+          162225530,
+          2134,
+          "ed39d7c7ee74ec31c666d1780730a1f10fc3d68a5e0551fec16bd761d9fff8c1"
+        ]
+      ]
+    },
+    "2022-07-25": {
+      "created": "2024-01-24",
+      "tracking_id": "6420d0b8-f0db-4b9b-9dea-c1cbe30ff281",
+      "version": "v2.1.0",
+      "units": "mg.m-3",
+      "native_chunks": [
+        1,
+        1440,
+        2880
+      ],
+      "lat_dtype": "float64",
+      "lon_dtype": "float64",
+      "first_lat_step": 0.008333333333339965,
+      "first_lon_step": 0.008333333333325754,
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v2.1/merged_product/2022/07/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220725-fv2.1.0.nc",
+      "total_bytes": 257001073,
+      "blocks": [
+        [
+          0,
+          800000,
+          "379bdd05b02a8ea5b5b3d5a5fc654a86c3317729146c5230a75851964e37f5ff"
+        ],
+        [
+          865507,
+          4608,
+          "029aff37adfa81d7b471de0ebb20adcad0ad480c875a73053d3a7f57b0af150e"
+        ],
+        [
+          4405773,
+          35456,
+          "6e66582a01fb0d4502a8d409d4bd8fc6ca65fc4801c218072beaacd59d86ec39"
+        ],
+        [
+          4828079,
+          42699,
+          "7e10f15e63b416cefb21ebfc37b6536d1e3af184999f3433cf4cb20be22eec0d"
+        ],
+        [
+          91797690,
+          34068,
+          "3678bd1ca142b05a102e9c3fd79fb529cff74b8cf36f648cf6ac669f531a9ec1"
+        ],
+        [
+          120266563,
+          59561,
+          "ac10fab2a4d676d3d51f38813e31891fa4edafc5cf24506750f9fab5a50774a2"
+        ],
+        [
+          120426567,
+          16711,
+          "547199b33be55c3efd7565d032cf65e3be299d71fc77115f4274947ef4efbe56"
+        ],
+        [
+          163192210,
+          303499,
+          "8a15ee046a789c8b92e2eeb929320d482bf5c2069afface14e85f0be1e4cf54d"
+        ],
+        [
+          185711383,
+          4608,
+          "0d7ddf5f52a6c4d1d0f526ad1a24597978f4ab805b78406bd9321ada0a073435"
+        ],
+        [
+          195771253,
+          4608,
+          "4ede3b37af5dc019e4b1732f73f406fe9d01c059d68a51b8cfd98f9f364064cd"
+        ],
+        [
+          197530956,
+          20282,
+          "417e4208d774fd81414580ff809c6ac90b30fe363eac02d2c920359d44503656"
+        ],
+        [
+          223601201,
+          61031,
+          "4743e5e4d3a1b1466fc58efd308794c149cf9a073e6f169fc60f7bbeb821bac6"
+        ],
+        [
+          223853531,
+          4608,
+          "1bcb1c04833d260015470d93d74f95c5c8320cb6b4c949c3ced2f08717866542"
+        ],
+        [
+          248613827,
+          4608,
+          "cfb64de738a1ceb56de52e6774034cb9ac240214c7de55e2f5c87e95809d86bb"
+        ],
+        [
+          248623607,
+          4608,
+          "984058276b15f9e0cf042003261f8ec89e3470df66ebaaadc7bcc2480943fb33"
+        ],
+        [
+          248661061,
+          4608,
+          "478cfacc8c7faa2228a7d0c9d8b74537ad1cd66fcb612902fb6e88623ef350c5"
+        ],
+        [
+          249201643,
+          4608,
+          "f82b865ef3e173675027854ed8562faaab5d18d706fdcf2296eafa6e293381f8"
+        ],
+        [
+          256998939,
+          2134,
+          "809bdda188d617712002889cf574d5dd837125daf0de3215788683f2db749ce1"
+        ]
+      ]
+    },
+    "2022-10-06": {
+      "created": "2024-01-24",
+      "tracking_id": "cbd3599a-f736-4efc-9abb-f494fa9f1970",
+      "version": "v2.1.0",
+      "units": "mg.m-3",
+      "native_chunks": [
+        1,
+        1440,
+        2880
+      ],
+      "lat_dtype": "float64",
+      "lon_dtype": "float64",
+      "first_lat_step": 0.008333333333339965,
+      "first_lon_step": 0.008333333333325754,
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v2.1/merged_product/2022/10/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20221006-fv2.1.0.nc",
+      "total_bytes": 190010094,
+      "blocks": [
+        [
+          0,
+          800000,
+          "70748483657dfd8910967e2b93e50c30d54525de67628278342cdb79e43b53a3"
+        ],
+        [
+          865507,
+          4608,
+          "e4ae605c68d6ba965e8ca80cb416392db3a00b4b6eca30896e55eff7159900ae"
+        ],
+        [
+          14073941,
+          30270,
+          "b8b0259f4dc6e899acf7c6946bf3be087ef50e800f0e755cac40e2a7a6ec05c4"
+        ],
+        [
+          42098636,
+          55966,
+          "5c75a8d7194a44f5322f2800277b695ca708506483db13d6b4ea326ff0203b6e"
+        ],
+        [
+          110671624,
+          64541,
+          "aa68d3a67b329cc1bdd8b9e0b2ddc284e1e12e75c24e35dd0fdfcb0a00b18d74"
+        ],
+        [
+          122386763,
+          55418,
+          "568058489d7f7033481a4a2d2ea98f950f151f43dd45444731e6f76baad3a096"
+        ],
+        [
+          134573856,
+          4608,
+          "814d15843580c466484db9b9a9e06e01d3e601df4cdb5cc62877324cc4000d6f"
+        ],
+        [
+          134576992,
+          4608,
+          "1f900db45cfd52940841ac8d710fde9928cfc377ca88f642bd8a31d657079294"
+        ],
+        [
+          135590611,
+          19544,
+          "024b3ab5d03ea1108e6cfad4e82cd6d525c9f02a125eab8406402060fb929cd7"
+        ],
+        [
+          140098735,
+          45777,
+          "50020699c73fef97c64bd69f49b92e5de931527b0032c35a7e28287756074469"
+        ],
+        [
+          160935722,
+          4608,
+          "6d692dbfe591a4de706c9bb50b138534bb7cada9cf02ae7c532731e3aed8f648"
+        ],
+        [
+          161987654,
+          235595,
+          "4fe65081e7773b2ceed4792bc8ae71ecfc47f1702e71bbb16ee91194567c3bb2"
+        ],
+        [
+          182481378,
+          4608,
+          "c9652478283db99dd8477d018f2b960a0f10021725c9917bcdeccbbf09fbb6a2"
+        ],
+        [
+          182499538,
+          4608,
+          "4c6a590b354d7c10bd6aa9ba69c12288ab5cb9aa20df9a6474ed6ddaa71c9316"
+        ],
+        [
+          182509318,
+          4608,
+          "ff078c104d5f4f2e759dd040a62595055c8d17c894842faf204317f0e00cc487"
+        ],
+        [
+          182546772,
+          4608,
+          "97f00b77b5787c5759205730874f831e678f8818cdc9115e6d91c2c226a638e4"
+        ],
+        [
+          183087354,
+          4608,
+          "c3dc962d44677e49929388b681e81cd6bcb64dbf417a21966c37b26059b96bd1"
+        ],
+        [
+          190007960,
+          2134,
+          "f46c243266845a198b0c07997e57193e657663fc6f3b9037abc297ce2f28501a"
+        ]
+      ]
+    }
+  },
+  "block_schema": [
+    "offset",
+    "length",
+    "sha256"
+  ],
+  "doi_native": "https://doi.org/10.5285/7fc9df8070d34cacab8092e45ef276f1",
+  "ceda_publication": "2024-04-04",
+  "variable_v2": "chla_mean",
+  "variable_v3": "chla",
+  "screen": "positive values <=1000 both versions, v3 uncertainty and flags",
+  "all_same_support": {
+    "denominator": "v2_common",
+    "comparison": "v3_common",
+    "pairs": 168,
+    "lakes": 79,
+    "lower": 70,
+    "median_ratio": 1.058498,
+    "median_abs_diff": 1.40556,
+    "median_absolute_relative_difference_pct": 24.833904,
+    "ratio_outside_0_8_to_1_2": 97
+  },
+  "same_support_confirmed_archive": {
+    "denominator": "v2_common",
+    "comparison": "v3_common",
+    "pairs": 162,
+    "lakes": 77,
+    "lower": 68,
+    "median_ratio": 1.055802,
+    "median_abs_diff": 1.40556,
+    "median_absolute_relative_difference_pct": 24.833904,
+    "ratio_outside_0_8_to_1_2": 94
+  },
+  "archive_vs_v3": {
+    "denominator": "v2_archive",
+    "comparison": "v3_mean",
+    "pairs": 162,
+    "lakes": 77,
+    "lower": 65,
+    "median_ratio": 1.068323,
+    "median_abs_diff": 1.243803,
+    "median_absolute_relative_difference_pct": 26.143259,
+    "ratio_outside_0_8_to_1_2": 97
+  },
+  "archive_vs_v2_inside": {
+    "denominator": "v2_archive",
+    "comparison": "v2_inside",
+    "pairs": 162,
+    "lakes": 77,
+    "lower": 84,
+    "median_ratio": 0.999583,
+    "median_abs_diff": 0.029978,
+    "median_absolute_relative_difference_pct": 0.472936,
+    "ratio_outside_0_8_to_1_2": 3
+  },
+  "archive_vs_v2_common": {
+    "denominator": "v2_archive",
+    "comparison": "v2_common",
+    "pairs": 162,
+    "lakes": 77,
+    "lower": 90,
+    "median_ratio": 0.997197,
+    "median_abs_diff": 0.11268,
+    "median_absolute_relative_difference_pct": 2.454425,
+    "ratio_outside_0_8_to_1_2": 15
+  },
+  "v3_all_vs_v3_common": {
+    "denominator": "v3_mean",
+    "comparison": "v3_common",
+    "pairs": 162,
+    "lakes": 77,
+    "lower": 105,
+    "median_ratio": 0.993197,
+    "median_abs_diff": 0.157749,
+    "median_absolute_relative_difference_pct": 2.442716,
+    "ratio_outside_0_8_to_1_2": 13
+  },
+  "common_pixels_confirmed_archive": 210916,
+  "observations_sha256": "7ab00b952b2dacc40327d3692794c2a1e73940151a6bef8d3611fce20ca4208f",
+  "same_cells_sha256": "f83d4b2473466a2cba65a6457e78620013e903ecaa1feb7716721f70dc7ddc98"
+}

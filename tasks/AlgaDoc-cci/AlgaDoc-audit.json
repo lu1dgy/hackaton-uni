@@ -1,0 +1,5106 @@
+{
+  "product": "Lakes_cci v3.0.0",
+  "archive": "Zenodo 20347115, Lakes_cci v2.1 derived",
+  "doi_archive": "https://doi.org/10.5281/zenodo.20347115",
+  "dataset": "https://catalogue.ceda.ac.uk/uuid/a56dba09df8a42ec9fba8b8c7a5e1f69/",
+  "doi_product": "https://doi.org/10.5285/a56dba09df8a42ec9fba8b8c7a5e1f69",
+  "ceda_publication": "2026-03-18",
+  "zenodo_publication": "2026-05-22",
+  "coordinates": "EPSG:4326 pixel centres, 1/120 degree, ascending lat/lon",
+  "value": "chlorophyll-a, mg m-3; uncertainty percent",
+  "mask_url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/ESA_CCI_static_lake_mask.nc",
+  "mask_sha256": "ffa9aed98be8594ccca9b6841420a11f3ee8139d1b733a349250b6c500ebb1d5",
+  "mask": "ESA CCI LAKE mask v2, product_version 1.0, 2021-10-06",
+  "flags": [
+    "lwlr_cloud",
+    "lwlr_land",
+    "lwlr_snow_ice",
+    "lwlr_bright_pixels",
+    "lwlr_land_contaminated",
+    "lwlr_atmospheric_correction_failure",
+    "lwlr_high_solar_zenith_angle",
+    "lwlr_poor_consistency",
+    "lwlr_low_consistency",
+    "lwlr_floating_cyanobacteria",
+    "lwlr_floating_macrophytes_or_mixed_pixel"
+  ],
+  "flag_fill_zero_ambiguous": true,
+  "grid_accepted": 91,
+  "grid_rejected": 54,
+  "block_schema": [
+    "offset",
+    "length",
+    "sha256"
+  ],
+  "sources": {
+    "2022-01-22": {
+      "created": "2025-12-06",
+      "tracking_id": "3f123c6f-c57f-4d31-a1ea-25e0736dc7f9",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/01/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220122-fv3.0.0.nc",
+      "total_bytes": 144685544,
+      "blocks": [
+        [
+          0,
+          4608,
+          "fd8793192269e4cc229377b761c838978da3a13559826b0370de24f75c003602"
+        ],
+        [
+          10369,
+          4608,
+          "ae70e66d8187ac40f5f30ffa4b29a059fc24b1401a0f309c9590322bce503ec4"
+        ],
+        [
+          62378,
+          4608,
+          "11b02127e1abd4b4aa6461aebc0253f3e22d22f80c5c03faf561c67baf368c56"
+        ],
+        [
+          90081,
+          4608,
+          "ced245fbe321973ee11d77348a01427344f207c4a8621ba7e535f456465ef576"
+        ],
+        [
+          163852,
+          4608,
+          "d63fa456826b61a1965154a6c771042ebd4d0d0d57772503904d46db152b7993"
+        ],
+        [
+          172784,
+          4608,
+          "de7dc4da24e79f34d796fe49312c54c00482b183a1804a0ac08882825b40e0be"
+        ],
+        [
+          188843,
+          4608,
+          "9f9fef259edaff20b77560da401fa8ac23081d1c968433dc804abcd9ee466f29"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "b5c8f0862b5835e505440ee959955a29f90b4cec2eed48267aa07b54051f5a23"
+        ],
+        [
+          640467,
+          4608,
+          "7b86b411517ec94373231a8a86916b08daee118d8047283e90cbf40f183c9298"
+        ],
+        [
+          781587,
+          4608,
+          "53eef9e6a0ac79260fd15345830c1f05e1b4bcc43c2f6d9ac809679ec35e9579"
+        ],
+        [
+          1718088,
+          16737,
+          "857414df7b23a7e92e3e96e6e35ed3eca6b76839069bd73482473484f4c6e4ff"
+        ],
+        [
+          10601859,
+          15800,
+          "815d11195d2b83b4fa9a977c5a33bde9483980bd68d077ff7df2e2e04528ecfb"
+        ],
+        [
+          12378307,
+          19725,
+          "af67a1db93bfa5cbf646e9db8db51882c1b7393fb6f41431ed53e2c9afa9bd1b"
+        ],
+        [
+          27103513,
+          16851,
+          "b9c9122ecab607dd17f3d2eb926c068f8500d805e0ddc2d49aaeb85a8328ad10"
+        ],
+        [
+          30869500,
+          25130,
+          "7f5588c51c0ff420559a880001f0114ed6dd4665c6973abbc42191a079dd698d"
+        ],
+        [
+          33935994,
+          19398,
+          "d7620a9f91908b0a1cafa9813d6c277bf712d0035eaf11206903d00029feff36"
+        ],
+        [
+          39818677,
+          25678,
+          "911612f14b2562fc2b572322ec45b62789476d3d9d43363a6b517d9bf116592f"
+        ],
+        [
+          43427677,
+          15031,
+          "678247a75f940c4ef4f0f93a16dcffbac48bf66516db043f450720f4baa69f82"
+        ],
+        [
+          52928440,
+          20997,
+          "1c0d84de913bc56a271b857d74868b4d1ba61e89cbbf1e95e4779d378ebeca81"
+        ],
+        [
+          56258264,
+          26682,
+          "33914791326ae750b2f037f2f442bdf2548c0c647b87d0c4092d85bb7db0ab44"
+        ],
+        [
+          59958842,
+          38736,
+          "92212f47544d87cee3bb6957956856b22d6a050b3f28b65a144e39a82ee8f766"
+        ],
+        [
+          64397954,
+          59671,
+          "e1526310fbb998cb9ff7d0c0716dc1422a077274e004c57da0d901fe24364a96"
+        ],
+        [
+          65392991,
+          54959,
+          "a5b5638c25825d32a19fd15c9b38f272df810cd0eea737658e26577d7de7d96e"
+        ],
+        [
+          69986569,
+          24415,
+          "bf0d2ba65cf7fb2c17be5e04977917f4b60a3f4a490bfe3e0a74fdd56522b4d0"
+        ],
+        [
+          72607771,
+          22932,
+          "742e8219770e4220c103421535fe9601d7e5d45ad5b62a7ef0de32c607adaefc"
+        ],
+        [
+          76892120,
+          20503,
+          "5bf28dc104eee72708d562c84dc4c3bcd32de0c1447e29c175c870efb7acd1c4"
+        ],
+        [
+          81254054,
+          4608,
+          "69ccb3bb912a1a40c24c167d0a4a2d89420348316dd185ce9bac80dfd3356e99"
+        ],
+        [
+          81296969,
+          17317,
+          "cb40abd4b7ac587deac2e7934409104497447e055781672a21111c10ae80047c"
+        ],
+        [
+          96611336,
+          48215,
+          "fc26088856cec6eaea2ff36b98006fe17e0836ce64d265451a71d2facaeee10e"
+        ],
+        [
+          98281773,
+          17253,
+          "045b9d37cccf050e498c173d3cb3ce722e939d4a3a741a8f384fd515f63ca2db"
+        ],
+        [
+          107975281,
+          36157,
+          "7bc86b88d60bb5b15d47bae5c516b51601cc4d58b72bfffd0a4c1f7930bc3290"
+        ],
+        [
+          108760633,
+          26173,
+          "223501d6d8457833b0243c3df5454a65e81ff68c45a55a3df4b22d64687389de"
+        ],
+        [
+          118746711,
+          52240,
+          "84209c555679815c83ac78cc3c5fea133e89f332ea916376f83f88613ee550ed"
+        ],
+        [
+          122375111,
+          22936,
+          "3b5e0c976c5157af53d79bebed5f2568254d92da2438ad06789e6375ccfc6887"
+        ],
+        [
+          122627085,
+          4608,
+          "4dd443f1a345dcea00e2709b039620337ca01f698fe12eb2ad149e5ab41f1778"
+        ],
+        [
+          123103790,
+          4608,
+          "5537b674c6e0e75a6dc2fe594764ee34041fd499ee91cf6dbf581bc22297b68a"
+        ],
+        [
+          124623124,
+          4608,
+          "277885380adc9317a716fa897af318129e21890ff1fd0648f91382935879ce36"
+        ],
+        [
+          124853455,
+          4608,
+          "73aa889520b908363d0fd2886e3e41c553360a671caf43b96523fe89509d3cf4"
+        ],
+        [
+          124873217,
+          4608,
+          "c215fa680943bff82b1acf7428b4539445c5d04c6defd364af60af53d133f05b"
+        ],
+        [
+          124877313,
+          4608,
+          "f30d302ee56e0fc993dd6a338176f91695f75bed4f1f156a2f6de0a5e53070e2"
+        ],
+        [
+          140251625,
+          4608,
+          "5dc3d60e2c85c14da84e9f36972bfe95c2cf75fb6c46e93c32f803328e8dc604"
+        ],
+        [
+          144670703,
+          4608,
+          "5f65ff6475b731b7439d85355faa7b4de8a889560328bab00708df0470b3702e"
+        ],
+        [
+          144682472,
+          3072,
+          "2e03b8fd696bca2c6014236b256a028726f78124e562c1f024733cfb1d28cdb6"
+        ]
+      ]
+    },
+    "2022-02-09": {
+      "created": "2025-12-06",
+      "tracking_id": "26a84abd-6a05-4bec-87f9-8929661a78e8",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/02/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220209-fv3.0.0.nc",
+      "total_bytes": 157252422,
+      "blocks": [
+        [
+          0,
+          4608,
+          "fffc0088d0cda4bc3276e8264c7606f67a2a9bb729c9c63a15516485c884ca9a"
+        ],
+        [
+          10369,
+          4608,
+          "1f05ddc5a534ef7f51a381525ae63f595d37cc9e4dec541897d14cb55e2da599"
+        ],
+        [
+          62378,
+          4608,
+          "c7d3b58f418cd48b28fef691abf7892f88d0ddd219812426e2fe13f862a9e81d"
+        ],
+        [
+          90081,
+          4608,
+          "b7cc7e9f9fc9d5365130e7d8d06316d45b638f7552b140e3b2af645802beba5f"
+        ],
+        [
+          163852,
+          4608,
+          "518db0df449ac21fb17e99723c30d581818901b5efb05d0fe90e7c9a9103049e"
+        ],
+        [
+          172784,
+          4608,
+          "392f4ccbaf8a423257d8db23255b69be7c6ebd3910e4aa24a92c87adc83dfee9"
+        ],
+        [
+          188843,
+          4608,
+          "9ae0ea1ee3346ef4360ed0c03695cfc34720a8f208687cbfa6fdecbd8d32e446"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "c48f553e9aad217947f78e42590e2d54273e1c267ce2266213a9b0e874ede939"
+        ],
+        [
+          640467,
+          4608,
+          "0cb73d48c5e66335f8b35e9aa3ff5f7183d38e1492aaf04e198f53d487aa047d"
+        ],
+        [
+          781587,
+          4608,
+          "7ef80829b7ecf76be4885ef508b1ac43d8f69da02bc72f82d70ed7afa57327e3"
+        ],
+        [
+          1272974,
+          33869,
+          "315a38c0397ebb9238a32c7439c14ba4176845674bbda804980f81d5fc77bc27"
+        ],
+        [
+          3120608,
+          15644,
+          "c940f00d9e94905a37189af078ae0c0369f19487d010fafd898a93a68a0c88d1"
+        ],
+        [
+          9867939,
+          15398,
+          "41461620be4766822d61c91508e8bf20387637022095db786065e01ca3eae201"
+        ],
+        [
+          20742489,
+          40651,
+          "8cf4e5d3e5b8dbd7db7c34214cdcbbf6d1ebf4dbba0eed06589325a1d9ed6c2c"
+        ],
+        [
+          28101235,
+          4608,
+          "76c8f9100010ae4b5b9b2e9546f24ba519be27f44c05e82ce3ad2cbcbbd43368"
+        ],
+        [
+          34234689,
+          66460,
+          "dd95f58d70d0b538566d64d95bdecb8fd77a7737f4984a08212c2ecd7ffa2841"
+        ],
+        [
+          39930779,
+          36022,
+          "c9359226d0147c741f2c4c89e5daf93871d06fb3e9cc32f82f7883b07034840e"
+        ],
+        [
+          44465531,
+          40213,
+          "e60707fe2c54126181f8dbf5862c75e37d4320f6155a850ca8c314affe276389"
+        ],
+        [
+          54021795,
+          37366,
+          "4d5e0884f1e2370e75c390b6c857f79f268c5c79e6ee94ce05cae8e88b584310"
+        ],
+        [
+          55096224,
+          21264,
+          "f001aa8d7b9b680467bfa73ec2723a88afa7d9fab25eddbc328de1c004f197c2"
+        ],
+        [
+          61438551,
+          16445,
+          "7f00fb0ccd8f6fabf0c99c55b40d85bde31e04b40fa4c37d500193b002282eda"
+        ],
+        [
+          70133161,
+          16536,
+          "22909043470215aa819d5de9eeacebed260653454656a9c9179e8ada33a3f909"
+        ],
+        [
+          74224533,
+          27909,
+          "ee2aea2f384de76d94bf345d40ca361b79dfe92473a99cac3053e12f6c608169"
+        ],
+        [
+          86428067,
+          19760,
+          "d9032380b869f23de652bae87e06abbf0b4f0c0ba274f287782125def88468a2"
+        ],
+        [
+          90826411,
+          32635,
+          "86d488954463049272293f6a9c69b43cf33476917ff02b0a232dda89cc399e71"
+        ],
+        [
+          96211245,
+          38550,
+          "3bf113928df61975eab75322a0eacf04b9d40d57702e1f550bfbe454a84bf403"
+        ],
+        [
+          97161169,
+          24440,
+          "e4d00ce38cdca9006308f958b426008480aab2907ce10c209ff683b96b5b34e8"
+        ],
+        [
+          108773582,
+          20115,
+          "d9a7afd13a6796fe94aa0c423713425f76b1fdb5190263f076a656be472558ab"
+        ],
+        [
+          112868830,
+          18658,
+          "af3eb655e6e93682dccdeabcffd0660800e3f8bbe2b77bc9163e8285689adce2"
+        ],
+        [
+          115019514,
+          25367,
+          "1d14b633303ac2063c6ad77cb97e09905d96c3ee4a7c210cb343bba7abf04555"
+        ],
+        [
+          131280705,
+          26914,
+          "fc7ef5d42d72ad38d0ac67291f35c6b9390b972bcb14e6ed33cb1b4b5e91e9e7"
+        ],
+        [
+          131549057,
+          27853,
+          "1f7ae5289f72d4ad89a92ea9a37bb5f9508accbccb2fb59f57f71a15c28af3b4"
+        ],
+        [
+          132507099,
+          4608,
+          "a18da5a5c6e4a212023b024b0e041ae4750f30bb049e965da1d3cd9d6ef75326"
+        ],
+        [
+          132688987,
+          4608,
+          "fe1633b4750876ef7c0950c7f2421ae749cad18d9b544a3623c255d637383c18"
+        ],
+        [
+          134538792,
+          72665,
+          "82af03d3e3de0d8f06cf185b722178f5eeaaedef4bfe505c7fca21417c5c159d"
+        ],
+        [
+          135931837,
+          16420,
+          "c0dc18bf6e08b0803a7f3ca33f5fac8abf07752d682382cbae4e54148dcd1b8e"
+        ],
+        [
+          136667432,
+          4608,
+          "414597ef53b4c6ad228950c6c92de270479ca2d20fe040e4170680040b7511f7"
+        ],
+        [
+          136812762,
+          4608,
+          "a4e0c1a591eae036f130a50345e0fe1de5838a378a8c11c5e3a0b76216f015e0"
+        ],
+        [
+          136832524,
+          4608,
+          "1d10d7d0bbea39dce268e9389d5dbadb2fa590e9d4a3adff13e6ce262d5c32bf"
+        ],
+        [
+          136836620,
+          4608,
+          "9fc471d633d836c8cdb616b4e36ce5eda195057ed42502f1ce7fe095d7e0e6b0"
+        ],
+        [
+          152433482,
+          4608,
+          "2684e81cca4c58f561a439dfc200967f32fb31fdd05dc3f2c5edc42421a0c79b"
+        ],
+        [
+          157237581,
+          4608,
+          "3f044493657bfb2b06d27e2cce989322a4e0646d6b74d245991ea91ec4039127"
+        ],
+        [
+          157249350,
+          3072,
+          "cec081e25a9a65ed8066ae9406a36f990b1214e5629c8c7ea0596dda4f34a0f4"
+        ]
+      ]
+    },
+    "2022-03-22": {
+      "created": "2025-12-06",
+      "tracking_id": "9f8e3fcd-c627-4210-9bd6-8c8c8a5525da",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/03/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220322-fv3.0.0.nc",
+      "total_bytes": 167097232,
+      "blocks": [
+        [
+          0,
+          4608,
+          "581d4c4170fa996b56c8a871678d80e5f8bf6ee659c6a1b3a756fc264ba5f539"
+        ],
+        [
+          10369,
+          4608,
+          "680bc1ffc4076e985e0381802571c4457e2aa991419099ea9aa0336a6e9c964d"
+        ],
+        [
+          62378,
+          4608,
+          "2d6fb47c6157136d002e88bd9d3e270c13f7629d1e1d016dfd59887b2aa29c48"
+        ],
+        [
+          90081,
+          4608,
+          "b69843aa1995d4c9ca7ce183e2807bbfa1b40fd42733dc3029c25bbc279f2e75"
+        ],
+        [
+          163852,
+          4608,
+          "20e06af771002c2caf1260c92cf688ad401a4b8f04f0821cc64cfbe56c544573"
+        ],
+        [
+          172784,
+          4608,
+          "4056c47411c23029cfba991e2241f9efbc847b7319a4480468c612cc69c3da80"
+        ],
+        [
+          188843,
+          4608,
+          "15e302d07aae73f4188c9ab30df49daf87c00aeac454cc367158456bc5a5a9bc"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "bc5b09e9e4a1a962daf724dbb8335d457ca4a2c088ddd374cb8c6ec1e3a4a1f6"
+        ],
+        [
+          640467,
+          4608,
+          "1f55f1385b6c8e138eb89cda8246cf5aa297c5c4bf509c097ba67cd882be3e1e"
+        ],
+        [
+          781587,
+          4608,
+          "fc2dfc6e8342ce7c3a72938da440e27d7b0597b9fa85ae77460c1441d4d5c327"
+        ],
+        [
+          14415594,
+          15070,
+          "36f819db92f14c9a906d4b134e29699fbe4e713dade7984fb049123db1953cf7"
+        ],
+        [
+          44384338,
+          26914,
+          "7876c7de0d35fb4ebf372ccb32df50f44b87f2a4f14aa198189e4535d236f728"
+        ],
+        [
+          45570622,
+          20557,
+          "a20744c6b041cf7fb6292b1038a12e148ad527f5f02c868c03185dc669b0bfa6"
+        ],
+        [
+          50854976,
+          16283,
+          "aa97ac77d1e58564e5e6071868d4f6001c38d50489b2aa2c582c0a7ae0cfca0d"
+        ],
+        [
+          52911473,
+          4608,
+          "dd8aef58d4c21d5fa648a9cfd9f8e1f615ae07cb16d7eea0f1e78cb392cc41cd"
+        ],
+        [
+          56487010,
+          75606,
+          "a5d80539b33a9da7c329789916ab7432f509fa5fe13a0f23e2a71ab07f30d4f4"
+        ],
+        [
+          64341399,
+          67937,
+          "eedcfd41bc3f0fcab179c20d305b9218c46c9289e568d31002f82efdb54a47e9"
+        ],
+        [
+          65990680,
+          36264,
+          "18c0dba43f9edb98de24bc8c7624e4d7784cc44016a756731c62119427574ccc"
+        ],
+        [
+          66508352,
+          50326,
+          "558e43db8943678883c42f6810443e94f7aa9c73949dc6b3ca7262bad6c3cb21"
+        ],
+        [
+          81086764,
+          16171,
+          "bebd6df098388d80637748752cceda56c395c119c0627f08d7523f27185c19cf"
+        ],
+        [
+          81689258,
+          28954,
+          "9b1f32cd2a50fbb9db06898a1b138a480688a1480bb7b288e63b012c9071a817"
+        ],
+        [
+          81845431,
+          30218,
+          "ab054aab9e2705a7b3b5926a08dd4e0cc98c62a1f723b7b43be53db736c5106f"
+        ],
+        [
+          85995456,
+          31537,
+          "a9a89eae43913af9afdb9d771901a1d55ed9987ab34e6593742eeb002a2703ed"
+        ],
+        [
+          89273985,
+          34332,
+          "e19c9f2e31e699b438db429e0e9597f0f4e127ee206a3335446d2009029df3d7"
+        ],
+        [
+          105504499,
+          21176,
+          "970b8176af0755c6f28dc8518447eba7704a5c0af0dba917107f4934cea41106"
+        ],
+        [
+          119368092,
+          15250,
+          "b3d3eac9c6601dd3e5fdafcb6843c5632f2cefbe701f8998aaf46aa3e47b8fca"
+        ],
+        [
+          126943462,
+          64782,
+          "4151f489e783c0c144fd08e6efc771da7aea3cdba56e5a9d8688bd0369d45a98"
+        ],
+        [
+          127308470,
+          58913,
+          "6d181d644d06b608f810cc8b66d7f6ac78d57c74e9eeedfe4708e6cb7a8a304a"
+        ],
+        [
+          133422807,
+          45642,
+          "523cc6b7868f1746606c9e6267610589495515fc89c980304192be176a6a4c1a"
+        ],
+        [
+          134262235,
+          85782,
+          "dd33b60cab3f096bd0986968c32db1b2f7b06e4760cd5d453a9f3da289e39ef1"
+        ],
+        [
+          137401094,
+          16171,
+          "cd63111a5b10c3feb626ff615d84ba98af40553f2962a805fbacbfc34e3eb5ed"
+        ],
+        [
+          138327806,
+          4608,
+          "044a7aaecb337752e4ebafeefa58c089564b6687d093abd0b170a453ab9cb952"
+        ],
+        [
+          138330942,
+          4608,
+          "822786cafcade84068da6e89604abcc6bb268bd54b3e8bd96bcce23eb44c7bba"
+        ],
+        [
+          138978571,
+          4608,
+          "6d83fa8aa657072c88bdf0fd5f5497ed4b1a8c26534dd9be022293334e07f0e8"
+        ],
+        [
+          138981707,
+          4608,
+          "582ade70b3e70466bccd8e7cbebaef40d93eddc36e0b4f52a44f92084bd46581"
+        ],
+        [
+          146472110,
+          4608,
+          "d554302fc484eb7b0c59a924cb96e4f6082d1490ebf6b9e0b41d5ae53dae09d8"
+        ],
+        [
+          146474206,
+          95571,
+          "b813eb41bef5a55a51057e08d2a6ec5bc4efbe96931d4f97278d17b29db28103"
+        ],
+        [
+          147014986,
+          4608,
+          "cf2af26af72ec5519bdedcaefc9a2ea60259d196d2c32fb5172acde807aaf823"
+        ],
+        [
+          147034748,
+          4608,
+          "0949ca42f78a0dccdbeb1cb452660a4d5571e87f0e27dc69acc11d82fd5cd919"
+        ],
+        [
+          147038844,
+          4608,
+          "58661b14d86dbc4bd8435637022c83a71b709403b9bb5b9af403747d11bd3e23"
+        ],
+        [
+          162591338,
+          4608,
+          "62f9d48d2fcc4a564948aa06f89b0994ce841605087ce9b8c113dc74748039e4"
+        ],
+        [
+          167082391,
+          4608,
+          "9039a6bcfc36e9815c28a2ac73e46517518fda4405f13aac2918386e72bdb6e1"
+        ],
+        [
+          167094160,
+          3072,
+          "6f2b8b3bc1b5df743ffb7b28d5c72dabcefeaae233e07f2246b2983db59aa5e4"
+        ]
+      ]
+    },
+    "2022-04-10": {
+      "created": "2025-12-06",
+      "tracking_id": "45d7ca39-ddbc-4342-b0ff-8bcb65bfe684",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/04/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220410-fv3.0.0.nc",
+      "total_bytes": 225714051,
+      "blocks": [
+        [
+          0,
+          4608,
+          "707732c6e3540a216b8d94290fe22057b825d27956cd35df10fe7e8e8941a385"
+        ],
+        [
+          10369,
+          4608,
+          "52849f507e2943a68234f9b1493fc605176bd7a65435a305cd47adb073f4cf95"
+        ],
+        [
+          62378,
+          4608,
+          "d61041ba2974067ed2ee362d9abe621157cf8c422b5d4a4a69e798bbd27490a1"
+        ],
+        [
+          90081,
+          4608,
+          "2c0579a095eb931fa000c1d129e1189207b1759b57983b570b68cc42304e17d7"
+        ],
+        [
+          163852,
+          4608,
+          "3736a9ec024521d9294b05aa2bb253411e241500572d28d49efd86186ef6392c"
+        ],
+        [
+          172784,
+          4608,
+          "9aa51285eb326781655239314b703352437031aeb906e2d8b89cd911a04e4c73"
+        ],
+        [
+          188843,
+          4608,
+          "a93157ed4bbd59f15caa973167326ea74c9a30bc99836381969c503e3915eaf6"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "f3c11f102822fc1d7657cb3912b5e18b6ac36d80cac36bf09a25ceb104bd6097"
+        ],
+        [
+          640467,
+          4608,
+          "cdb516eea5907bf795db07d5761c2223810657446b6b64e55da9fcf05d550b67"
+        ],
+        [
+          781587,
+          4608,
+          "3e1a9281c144f50bb43f3c706114212efa38171200b946f1ab716817b1a2b0e7"
+        ],
+        [
+          1511677,
+          21992,
+          "aa133edea6e24d2040838d5c471be644d5e5755c347ac779b90a32979f998cb8"
+        ],
+        [
+          8894527,
+          4608,
+          "996031dc5a54ecceae1b98ed8b0bbeec4ab75c9bc57a9001fdacffaadb3946ba"
+        ],
+        [
+          14836421,
+          32199,
+          "e97a414251adec63b4ca97cf28d34177586b710639b1530afe79c84a44903dc5"
+        ],
+        [
+          39427935,
+          34405,
+          "82294141f416531a4fc1b78ebafd44de05fa4357efe773e1b5046eb27d1c0260"
+        ],
+        [
+          41714799,
+          20844,
+          "7f57ed16c76e4732eb5c86fffb891b3b6c2b3a1c01910ad111fde495884d4b95"
+        ],
+        [
+          43888260,
+          16327,
+          "9d45690eff658f68dff6e5fe4d9c6fe5a432327754b794bceda86ff48a1069ca"
+        ],
+        [
+          47521309,
+          37227,
+          "e2d648a6a4bb2b80a963fc10e197c8a96d9701316de1051230db1545c8c048b9"
+        ],
+        [
+          73105514,
+          19436,
+          "99e2d75fca8309aa90c43e7595deb278aa3f4360b2c6b56e064e7fc362098daa"
+        ],
+        [
+          77043976,
+          34137,
+          "d07db937a5341a2699bfba42240ef1b8743fcd4f520aa225f8a0a619422fc0d4"
+        ],
+        [
+          100051079,
+          224513,
+          "bdf090d53e2da6a078eeff0fcdc4b950e41b5c4045dc37b3afb445c240559477"
+        ],
+        [
+          109553844,
+          15661,
+          "ce7843fcf1092e63d2b93064a61105cca05b405dae4db01fc71bd872e13fd6a5"
+        ],
+        [
+          110621326,
+          44129,
+          "ddb4859847edaac26e009e3d456c1f81c340632cbd0d0fe51e60923c1f60ca4a"
+        ],
+        [
+          118010372,
+          252144,
+          "d6532aa415101de81c6df3e65ccd5d347906cd4af5672272b0c25914463831db"
+        ],
+        [
+          123683359,
+          41074,
+          "63b38c614088b725f3c75263bb57f65bd332392049c6170010f4054389769945"
+        ],
+        [
+          129510981,
+          36836,
+          "f40ef17488ac8bcd1c12caacfba01666fbfc0de6c7ea800943a435277deb5863"
+        ],
+        [
+          129692547,
+          22027,
+          "ab306fcd56b8268107c9aab0b6bddc8ccfdc5fcc127fbca31ee33dc3710359ce"
+        ],
+        [
+          133378310,
+          20630,
+          "66cf3b587aa03f7640819daed14d918a56af8f925bd058c91223ce215c6f8f8c"
+        ],
+        [
+          136806182,
+          22680,
+          "2a133270ab74a085c3f1b6c5ac78c06bda14b1ff8e9704ef9789c2a87db9362f"
+        ],
+        [
+          137233876,
+          43784,
+          "24489c48aaf80413e359a0e416ded50fd4e06e87c24d3b11b363c05aec663951"
+        ],
+        [
+          142396122,
+          33639,
+          "08a6d6be3d598944022d09c32e86bfefb8e9ecd1bd197760e50ac9acf0d2c531"
+        ],
+        [
+          147000085,
+          48340,
+          "7981969d0b0325b70209317c3299455caf770a6771819fc2c103e4c5107d821e"
+        ],
+        [
+          158248532,
+          20187,
+          "f7bfeaa916aff4e4d9d0af436dcb5d3046e166a17ed4b05015e34d3662e8612b"
+        ],
+        [
+          166157087,
+          34806,
+          "0b41f5c03c793c00916fc6374eadeb54393214e61e254bd717ddde5457febcb4"
+        ],
+        [
+          181468718,
+          24165,
+          "934f9803c2a2392ae4a6feda7ea9d2291d7c5dc644b889d8bb249cd278101b50"
+        ],
+        [
+          185846966,
+          4608,
+          "d45277b9c4d6834fe77a1ecefcefef8fb93efa597b08bcb864f1c3b75433655a"
+        ],
+        [
+          186028854,
+          4608,
+          "a3bd3c430dad07f840ed13aa76abb6a5b5086e139126e4d823f12e65c470c5fa"
+        ],
+        [
+          202017177,
+          4608,
+          "aac211768a7e6ff91607ea4cbe52884eaf4be80c158a394f9f8bb48c5be951d7"
+        ],
+        [
+          202108121,
+          4608,
+          "de78abbcb5ddfb8cdfaa3d2bd3dd0a675dcf0de6dc292836719bd1bd7fc7c29a"
+        ],
+        [
+          204389272,
+          4608,
+          "e74c0704346de1096815ba8315697351876a38e31ecaef2a3210a788ad7c4988"
+        ],
+        [
+          204412748,
+          4608,
+          "615eb4651a6b52d5cb3349e4f85d47bbe45282ed67f87f2ed3eff09391d14eed"
+        ],
+        [
+          204432510,
+          4608,
+          "9fdec39371e69ab3c6b317b66fe9a53cd95346b112e02add817b9287709aa75d"
+        ],
+        [
+          204436606,
+          4608,
+          "26f7c0d95ea8201de13fd38d5646a8707b8183282f41ff880806335b7156fc07"
+        ],
+        [
+          220280636,
+          4608,
+          "dc615cdfe64da1797fcbd9b72168be4cae7de4682434a5819c3da62debc6e124"
+        ],
+        [
+          225699210,
+          4608,
+          "9f6f6fef98b4a53451a9d8000009a06e70b3abad418ca9384018d2295b3e37a0"
+        ],
+        [
+          225710979,
+          3072,
+          "25512ccd64ca4f78258968076975608a240f93edd75da901dda7f7ca967c53ad"
+        ]
+      ]
+    },
+    "2022-05-19": {
+      "created": "2025-12-06",
+      "tracking_id": "52c1fc0c-b940-44e9-9360-abe88210e59c",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/05/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220519-fv3.0.0.nc",
+      "total_bytes": 249738955,
+      "blocks": [
+        [
+          0,
+          4608,
+          "e67e37c27541fc2744f80efefa6a321ffecbe450fb3a92898d7b076cbbdab326"
+        ],
+        [
+          10369,
+          4608,
+          "dad08c5d9987b57f49ed02ed50178ba942a5c0f7cd40d6a22c4f35c6e93f1f0e"
+        ],
+        [
+          62378,
+          4608,
+          "4ed3ea1364dffdbbdc50de82cb0686ba5b2f539f33c6d74022453613076c7b03"
+        ],
+        [
+          90081,
+          4608,
+          "325bc7d16d6449f825003ade0052296c3b5899ef32353f1913ca30cc901d26c4"
+        ],
+        [
+          163852,
+          4608,
+          "21e3a892a496a4693e515ec4614f9bcfa8815af396a05595946114d93afd04c5"
+        ],
+        [
+          172784,
+          4608,
+          "257ac5529c5e6ccbfee19b77b13901b0ae13578f5bfe76fb2a2b4e689bd03521"
+        ],
+        [
+          188843,
+          4608,
+          "265c2953f0a07955ea69bd6fae7c3c7a590a6d7b15e6fe921b1a2ae02a882c85"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "2aad4f8b19d009573fe377a27622847f08eb526d50f4fbeb322d72d59ad374ae"
+        ],
+        [
+          640467,
+          4608,
+          "ecc055b62ebb4579132fb69e31eee0d2ef74fc45da097d005e246663f21da633"
+        ],
+        [
+          781587,
+          4608,
+          "8a3934876b5b3d3d44b760ee0a163f1520eaeecceaae1396a209a0cfd5443361"
+        ],
+        [
+          2478812,
+          20439,
+          "7cc65918c08ba962edafde28ba6215ee30674d673fb8ac5c6286cba92f94066e"
+        ],
+        [
+          20894863,
+          32966,
+          "2531642dc470ddd06e13d1f6766d30f6bfaa05889ed44a53743ed1b417e226e3"
+        ],
+        [
+          32825723,
+          16609,
+          "c399bf8a460348116fea0d0229d9bbee3e22631b09888fdb18f8e1b02f07af7e"
+        ],
+        [
+          33691345,
+          16668,
+          "b1d873eb2ba742838bfb97d71da1d9cae4587d04bbbee7ad9b9250266916f76d"
+        ],
+        [
+          39757731,
+          35914,
+          "fe0c5347e6f82ac62e063affb289b48e6a89c9ee9d0aa84a3f751a69e502cc37"
+        ],
+        [
+          59500846,
+          29043,
+          "dea93cd0367c612ac999370b689e0f9460bcff49ca58094a213d682258145e9b"
+        ],
+        [
+          64210320,
+          30280,
+          "ffe671d5b55e34d2ba0a1e317cb1ac8013d528c27a5595bdbb487c812b5803c3"
+        ],
+        [
+          76742368,
+          19247,
+          "d0d72f89e840411beb811464b96ce50ab7bbbf75117c77be34dd231459b5d543"
+        ],
+        [
+          86791515,
+          34678,
+          "e7839bffe1d853d872f974e06bd00c8fe642199853207cc72d29312ff614b8f1"
+        ],
+        [
+          92937408,
+          53378,
+          "17c3f70e5086a4a3565ad7b90c21676140e6e4c68d173f5a43e88467c8d9d32a"
+        ],
+        [
+          97407343,
+          239859,
+          "1e6ed1ddf00d76787118bbadd1ac2fcf362a08c51b347327a1d24cc1d1c0012f"
+        ],
+        [
+          117923334,
+          32971,
+          "918bf1f41be04cfc30306c6d099c55957801c71360594e87c8bf9afb1814bcf8"
+        ],
+        [
+          151766943,
+          4608,
+          "53e1c48419943ad977e8271c0610e4502e7d4daf4022550da9e5d2a93f179a52"
+        ],
+        [
+          156029552,
+          19461,
+          "c88db9a046d9d041bcd6ddacb85157fad77b44c55346fc9b194703a08453b430"
+        ],
+        [
+          164403143,
+          34480,
+          "79272fb305a16cfe771ddd6d8094943dc8081cca335a039b87ab3040f865cfc6"
+        ],
+        [
+          164970880,
+          58850,
+          "d08aba36818ce07047fe99f5067124630f6f54dfce3d855adb02a9ec2c4ca6c9"
+        ],
+        [
+          169307692,
+          18956,
+          "eb3d64d6d9c907359455f4a9e66afd39cb8d60d53a7411cf27a013a7ba757131"
+        ],
+        [
+          171162165,
+          60440,
+          "1abf30820abf398efe65029baf32500c355a196fff2a4baa94ecb50059cab26c"
+        ],
+        [
+          171988075,
+          26409,
+          "f79db2102c374e71ef89ac15d7eee83db501ef1380db03d81295945f967e43db"
+        ],
+        [
+          184772195,
+          56469,
+          "b5ece78c31655079108d03b7a013c0f8de799d40769b6b4fc88b27fd44f16009"
+        ],
+        [
+          189266803,
+          4608,
+          "84b76c97a8f958431b27910b92bf56f409bebe858a15a017d2614bbb9e805a79"
+        ],
+        [
+          189269939,
+          4608,
+          "ee3eeb71b5f5d00e7c5a2a46ddcfbaa187884298452412b56e7b80268f6aae43"
+        ],
+        [
+          189448691,
+          4608,
+          "11d2b1acedc6fb7978dba44640efb6e2161d43427bea64527a0107daf6265b72"
+        ],
+        [
+          189451827,
+          4608,
+          "e3766a9b2ebb12045f635624fd5c2026359b699cd1155161b2dadfee1170726f"
+        ],
+        [
+          203889862,
+          271135,
+          "04690e16619c85ef7982eef11f53421cb595cfec1d91abd77a4b5deaaa515f3a"
+        ],
+        [
+          206466369,
+          4608,
+          "0a34a23c7f8c72c8a7ba3ac9d0b251f378a3a4b51e057ab4aed0d60d928243ee"
+        ],
+        [
+          206557313,
+          4608,
+          "201cc2ea2cf0b72e1b6689e73da54863cc4b546a719a95eb402c2448c91ea5bf"
+        ],
+        [
+          228168882,
+          4608,
+          "a9481e2413952c4f92f018a3c8cbecb64cbb8318235c34b1f42a253b6a44201b"
+        ],
+        [
+          228173594,
+          4608,
+          "30d1118844ff058148c2eb320a585b9f788a15b95862183f3e17d2548cc210da"
+        ],
+        [
+          228193356,
+          4608,
+          "797fd2aa4fcd011cfc2dcf8e852b8081eb399d16dbe1be6aa949bdf988695355"
+        ],
+        [
+          228197452,
+          4608,
+          "9addeca74241b2a4d0041073b8e4680202cc1f2ae21a0186dc79fe6599834d17"
+        ],
+        [
+          243822914,
+          4608,
+          "361e7fa6634eccea99ec752ce15cd833ced1a3a834f4e1d6e96f7bc4e6bb0457"
+        ],
+        [
+          249724114,
+          4608,
+          "3045fd9ca898e8b031efa4e67e813bf063050db98a0d9ad8b17d40ddc513fac8"
+        ],
+        [
+          249735883,
+          3072,
+          "dbb842168cf60c4b9514ce1c06cc81d1b46f5fdb24ee27b51af4db02c54e391b"
+        ]
+      ]
+    },
+    "2022-06-19": {
+      "created": "2025-12-06",
+      "tracking_id": "a5bd1cd1-470f-47a8-b372-06bf64700cf1",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/06/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220619-fv3.0.0.nc",
+      "total_bytes": 311466540,
+      "blocks": [
+        [
+          0,
+          4608,
+          "08a5d9e039d08daf9873c1fb49204f41a0bc9e3abd0cc4a367baacff3d97cd29"
+        ],
+        [
+          10369,
+          4608,
+          "ca8c2612d4d2087f408b3194f4938368bc7dc75ee29b169f148a3c50d75918c0"
+        ],
+        [
+          62378,
+          4608,
+          "e26d82d4cd4679c267059d504443901db84f56b2cdfdf27aff2b35e805ebc312"
+        ],
+        [
+          90081,
+          4608,
+          "6aa30ad282843f62dc9ed9a476d87dda2863f4e1d42c78ba66b638617b994510"
+        ],
+        [
+          163852,
+          4608,
+          "3dad6f9a2820024eb85730b56d7c60d5f57a7e56902f8eb92a6ea883c795aeef"
+        ],
+        [
+          172784,
+          4608,
+          "b64daaabd6764a9ece26e8c0fd4224b67c9ca441cdd0b78fd374b04c6c59cf98"
+        ],
+        [
+          188843,
+          4608,
+          "66491958d2947a1250b33acd4fdea2fb8e79634fa554472f2f7d3a491317903a"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "7682970674f92f80bd4dcff7734d9d87a4d9e4d985aa4a3091b8e4c1e755b1bf"
+        ],
+        [
+          640467,
+          4608,
+          "bb5e3b542c46e4f934286fa94c65ecd555de6d3abbc001a0fb8d50d1ec4d07f0"
+        ],
+        [
+          781587,
+          4608,
+          "055d5951b8b73d1a4e434a5d98937f2668f648291265bc837568b43c62751b35"
+        ],
+        [
+          7031428,
+          17492,
+          "d24b6915c75a677b0c6d66d739c16dcd557028a7d199bed11247dfcd12a30735"
+        ],
+        [
+          21959873,
+          35475,
+          "ddada944e6d718b8ff1e9940834c44bb358cbf8f7dabeb7797d02a8e5f4efe7d"
+        ],
+        [
+          24235680,
+          17597,
+          "10cfe8e9ca4d6d79c5255e9bd816ecdc1b7c57d67307b29b7ac5b3b7696c9a58"
+        ],
+        [
+          44576168,
+          52686,
+          "f7f6fc044002ad6ca11ab58d226e0d4c1058dd2cd8da33f897c1a98eab51cee5"
+        ],
+        [
+          48018286,
+          92544,
+          "c03d76c950cac93fd313ecd5d5702d33aaad2d15ba656fe957ba49dcc7d4036b"
+        ],
+        [
+          49040863,
+          38321,
+          "b420e7c9e695926e86dec88b3d5ad072e850a538113866a66f46c379970cae68"
+        ],
+        [
+          52767718,
+          100690,
+          "d2996bcff8196264a33cb882085ca51c9277cee8df5058097841d0e54f5c4725"
+        ],
+        [
+          90300185,
+          48195,
+          "51b120fe89c1f18bfa4bdb38701a0cdb5a9b073ff271b616b57caace3f0a8c32"
+        ],
+        [
+          99978271,
+          109728,
+          "20eb21cdcabc10b872d5175304716e73a4c1403e29d9094dbb6524681e72bb97"
+        ],
+        [
+          142925296,
+          56745,
+          "c29b3ee539e6ec905d9310faac469749d31f92faa962de92faa7ff7bdbc755b6"
+        ],
+        [
+          150258476,
+          23634,
+          "45bc54d7b7dce598b3a29be5d77dc682305c385cd452cd6d30a2165b3568f2f1"
+        ],
+        [
+          161520446,
+          40380,
+          "a146203e6161969f0b7269bd84817a9225639da865730d790d2a941268540bd9"
+        ],
+        [
+          169322497,
+          16517,
+          "7b5e78e8f8057f40a9f5ae63c8dfeae381f5b1a59e7c7adb91c95ea470772b3c"
+        ],
+        [
+          172323976,
+          4608,
+          "a1e8134ee1e4bcb4ab247087f1ed3e51848f1f90e92e8e3aa5c17eaf6ffa9d17"
+        ],
+        [
+          175894164,
+          23799,
+          "36d8dd3600728eec78e1eb69d4469ba4af177776cb3bdf6b55660a489009757c"
+        ],
+        [
+          189002055,
+          17354,
+          "4f96dada00de07a2ec34bf36808b81f8dbe53d070256b30b561dbda5f876a48a"
+        ],
+        [
+          193082769,
+          15451,
+          "4edfc262220569623644c268071b0bf480beb21284dd2497bd665f0fe67f9a68"
+        ],
+        [
+          201597507,
+          33450,
+          "45bf6a7fc84f550364f191a80cf7fd4594467f1fb913eb1bd013eccd4e984b4e"
+        ],
+        [
+          202593024,
+          37625,
+          "930b282722ca69ab8161c07621fd843af617270f895152778751714dbbf8b958"
+        ],
+        [
+          216317900,
+          16839,
+          "5a2c3dc5fa819114b23fae7cfcd258997a12413892fa30f5adfb51337bf4c7b2"
+        ],
+        [
+          220566966,
+          21103,
+          "d7d24562d8cf055fa58437a7f2d064147732e85a5d62897eb270b6b1d8970573"
+        ],
+        [
+          228739796,
+          4608,
+          "7d26515537fa292d02ad80344deccec16308be3d456cb6c2e88226a52776eab3"
+        ],
+        [
+          228921684,
+          4608,
+          "faf113df81b6e680792bb63d9dd4438b60839b87b02146d6cfc8f67eb6ae2ba5"
+        ],
+        [
+          229200788,
+          83917,
+          "04f698bdb40f0c1d70ab9dcd4a53a6dc7a32fe00ce8697f6cb1c77e15931fbd6"
+        ],
+        [
+          251664236,
+          51667,
+          "161d8b3a43bc4681846d7b6333921cc1d30c8062c9a35aa0c70b50e8d90b9cce"
+        ],
+        [
+          266046466,
+          4608,
+          "0688154b05fc6822970317aa6d8f616952e4a162bbe5529d189b2d3b0510952d"
+        ],
+        [
+          266137410,
+          4608,
+          "8869529e069d4091645b2ae473c9d95508d96a99cb52f8c7a2430534ba2c6186"
+        ],
+        [
+          271552465,
+          16898,
+          "960a0c3f282d2e12857b3c00100966d9a5cf7aec5986f12df46087452e9eca91"
+        ],
+        [
+          288732460,
+          4608,
+          "13d1837a6fb87d611f34595b5d7b8fc66bb160815265b83246ac09c544cc00fb"
+        ],
+        [
+          288823404,
+          4608,
+          "e3271b60f8746b4f8a8a508d832021a88313310fd7436a86644a798c925244d8"
+        ],
+        [
+          288964524,
+          4608,
+          "61707b7c07a80281ba1d840e940edb138aceaeaf332047e1a5855a4db2510522"
+        ],
+        [
+          288969236,
+          4608,
+          "6beb3617d0e257f0a462035bc0b964ac687b149f3f05c5a34543ab5a564adf74"
+        ],
+        [
+          288988998,
+          4608,
+          "7d45077d22ceb26d57375c667193ac6e0f9b0661a10c18bd332f335adb1336ca"
+        ],
+        [
+          288993094,
+          4608,
+          "6ec5c9d33478260c97d1dc7525506c154b6406f019dd9cfe1700b3f358180a58"
+        ],
+        [
+          304551269,
+          4608,
+          "860892421428d008f4337b5c8f8efda9c8b878032797052bdd590b9b610b95b5"
+        ],
+        [
+          311451699,
+          4608,
+          "0fbf370d3694002da97990041414e0e2726ec20392a2ae5d1dc6f9a286ae489e"
+        ],
+        [
+          311463468,
+          3072,
+          "0a2c11e4d95049f51ccc7c7caefe74684c48cafba288c144cdae585bfec95fca"
+        ]
+      ]
+    },
+    "2022-07-25": {
+      "created": "2025-12-06",
+      "tracking_id": "e21b9b7a-3e73-4ed8-9e73-bafa44b39d8f",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/07/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220725-fv3.0.0.nc",
+      "total_bytes": 341267955,
+      "blocks": [
+        [
+          0,
+          4608,
+          "7505b9ad8e67214e9336c91dcc8e06620466fd60229dd5d6b25b8c07a0a6832d"
+        ],
+        [
+          10369,
+          4608,
+          "62132028817b2f015dd9d4918eca3ac6a3962101a254a448c774419848b0e76a"
+        ],
+        [
+          62378,
+          4608,
+          "c24b8338bf6e668fdba949125bb3717f6c127b678b2673a62e2c9e47368e3887"
+        ],
+        [
+          90081,
+          4608,
+          "b5074cbb002ec0470ad43cabbee683453a53f2ec81f65e5fbcf20c9ff2c39f95"
+        ],
+        [
+          163852,
+          4608,
+          "7839d39d2ce148caa1e8b5430e0857fda7e061fc226fe7266a407de5c865adfc"
+        ],
+        [
+          172784,
+          4608,
+          "736139644be9188928f51a41d8d8926649af610a81ee4c8d904bf987931aa775"
+        ],
+        [
+          188843,
+          4608,
+          "3d305178e67eb4d86b6282931d5595e2fa9f4035fa79c76498651c8c0cee23d0"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "5fd1bc7a6b22cfa19fac841e265c27180d81f633cd5beeac281c0265a173e156"
+        ],
+        [
+          640467,
+          4608,
+          "8b5986909165f58f9c00f30f0f21c0ef43a74d3537bb422d0d43d85b2ad8c26d"
+        ],
+        [
+          781587,
+          4608,
+          "9a7e18426e20c6e8fc7ab335f22a7c03d8c1d3910ef17f304fd56cc1a2146546"
+        ],
+        [
+          6915173,
+          47994,
+          "3aa399850b4e853506228ada986ad9fa41c1e67c8ec5c2d6b6f7fc89d37cd52b"
+        ],
+        [
+          26738865,
+          31021,
+          "0440960cc353992c951db4003f5554b9fb09c8a2b9fbfc18330a07010592640f"
+        ],
+        [
+          28927050,
+          39035,
+          "cce91fb72d9ae039e8470db2a3c2e991e3d40c87b7c0864176d4536b1fa5636e"
+        ],
+        [
+          33945612,
+          4608,
+          "a43deb648de83f0fa16f7d0ed7f5fd5991efcac34edc8c901e9147d8492d2333"
+        ],
+        [
+          34759873,
+          41370,
+          "c2e4ee34f2bd3ef70319f2865fb666402ec2b447ad0f7500a5379737063d00c3"
+        ],
+        [
+          37197648,
+          51990,
+          "1d6d7120f893d1f6c6c4c7c8f94c561efa90395862caecc3658e9f408c89940d"
+        ],
+        [
+          47963299,
+          37322,
+          "7a54ff09a53b6c7dbb5a72d7f62386a6f8b100823a5b8e21718e4bff8dd20029"
+        ],
+        [
+          54672104,
+          58803,
+          "0b3ea588e027f0ca57438c8297630ae1e5573a81292f128514e9c708fd189377"
+        ],
+        [
+          57891110,
+          37394,
+          "a3ace458007c79372df5687994bae439a1bce178d04caa8bbae1b347b0c1651d"
+        ],
+        [
+          75190330,
+          24615,
+          "175d076f599e8d3f4497793e62f1154151c4cb64eb3f44d37f0302dbaa59dbc3"
+        ],
+        [
+          93385705,
+          53508,
+          "ff000d1b294387b5fa0e6e681546f56e19926940d45434da7d7127f15534a93d"
+        ],
+        [
+          109265296,
+          20602,
+          "7a5822ee22a4eddcee0bdef723c07f632a529871ee4c3a9509ad9f589f0ad5aa"
+        ],
+        [
+          119066879,
+          24160,
+          "fb9fdcac7a371891c33a1f9d4550a155463a03c0e7b22a06aed3e1be94460d53"
+        ],
+        [
+          153195821,
+          15283,
+          "26d3ead6f560834dc7099e1ead6c160e2b2611144f5f89389fd5c02f5cff0466"
+        ],
+        [
+          174337095,
+          24886,
+          "f6b59b0f871d174968ff561a3b5e1025b51654fd067554eb67ff6625672d6d3b"
+        ],
+        [
+          180298476,
+          20171,
+          "75204b8f3a7c359d6d8a4f600596bdc2f5539297048b427d69734281a40f292e"
+        ],
+        [
+          186757894,
+          275815,
+          "919d2c90c1375b8de013cf01988b7f220a0f8a0897745a29ea67f5d4ec42146f"
+        ],
+        [
+          204310055,
+          35401,
+          "fc30fc6017e680e72f626797a11e4d94cbc7a48037da39a223088a1c30fb943f"
+        ],
+        [
+          204851469,
+          16372,
+          "f9ecf02d7b789a1365a9c2d0db5376ca26d9850ccf467ad858ad3c6ed25be988"
+        ],
+        [
+          218234158,
+          16039,
+          "4a6df6509bd6c1d889be1fb8108b6800ce81f08a58f57309cfde83434a7f3a7f"
+        ],
+        [
+          220295372,
+          16361,
+          "5c8d4dd0636acadd0c689702c8891840ef20b4b4a047d5b4a32871fe2bfed2df"
+        ],
+        [
+          234443369,
+          17404,
+          "07bd7e2b700d88c71bb79e15a22ecaa3b2e436429641c473dc941926943fbfd8"
+        ],
+        [
+          245072556,
+          4608,
+          "a43c511a952f41f7d2d79d0077ef27bc7d2cbb5366bdd681fe6498748431a351"
+        ],
+        [
+          245254444,
+          4608,
+          "c1e1df7d98f54b612bfb1bccd95882d30c63c1fb0d069424f481a3268ae1bbd0"
+        ],
+        [
+          255653099,
+          39566,
+          "cb1f872c25a27fa2faf1ca87337bec1215b249e4b68359fd567a4152614e4126"
+        ],
+        [
+          279286455,
+          4608,
+          "637c9019da36b094f6543f8bee7c5880d2c3aff37feb22a45f926e7ee579ba6c"
+        ],
+        [
+          279377399,
+          4608,
+          "0c5349d7aa25c404302636b6c22ea512624219268c325b0c9703b09c84af4a7d"
+        ],
+        [
+          302957105,
+          4608,
+          "c4ac00081d0d8a6b4e70a320a1ffcd4e33df3f7bd362325eb9a9c98a8d22d0e9"
+        ],
+        [
+          303048049,
+          4608,
+          "8e21b5773e50e2b90223a7e19229efa85b0368aad2779712e619b82bd8bb89cd"
+        ],
+        [
+          317074991,
+          313661,
+          "240bdb07cc20ef66c7902bb3b26dac624362a01631ad216523ce5c6d98e75b98"
+        ],
+        [
+          318199384,
+          4608,
+          "475c0e0fbbb2aa59a52bb06ed68f390baa5fa56c4380ccd847326aec2dc30a2e"
+        ],
+        [
+          318204096,
+          4608,
+          "d69ef474da195fa39db1b723f3bc4341dbec61869e61e70ff62a1852a1af4607"
+        ],
+        [
+          318223858,
+          4608,
+          "ba87e9a5291ad13f371ee0d01391948330e672603a4458d15fa17c56ccaadbd9"
+        ],
+        [
+          318227954,
+          4608,
+          "7ad6cfed5cf886dc7d203cd7e3973444e37ab3cd293930cf9f5b3cf705a2cbc5"
+        ],
+        [
+          334037848,
+          4608,
+          "2d9d4b268d4d5c9f857b242c93ab6a457fcddfa53f046280bb8f74a711d46aa3"
+        ],
+        [
+          341253114,
+          4608,
+          "153512aaef66c763551ab5f9529178578afed935df44180163a7fd28818825b4"
+        ],
+        [
+          341264883,
+          3072,
+          "b33e4c4e3ec9bb713cd40976f3769077db595eb315d5b2580d1c15bd612f04d0"
+        ]
+      ]
+    },
+    "2022-08-13": {
+      "created": "2025-12-06",
+      "tracking_id": "95790d2b-ab63-4edd-898a-d4ed7dc08f92",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/08/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220813-fv3.0.0.nc",
+      "total_bytes": 378511150,
+      "blocks": [
+        [
+          0,
+          4608,
+          "f9abf6519eacd9e416465d74a0c3f1d167960abaf657e03040b5ad7a90bf338e"
+        ],
+        [
+          10369,
+          4608,
+          "17985d48f30549ef5bcf8b335febf18bffd02a98d746f51ecff7d4bc9ca16beb"
+        ],
+        [
+          62378,
+          4608,
+          "839eb9f09cc7afb6f15ed85d88bbde4d8d028345c8862dc29da91671802b4e3f"
+        ],
+        [
+          90081,
+          4608,
+          "0562023c44cade555eb97135b550e897b1ec396fb11c06eb6cd03048d05acf41"
+        ],
+        [
+          163852,
+          4608,
+          "8bd6283d827362cef736ed3508e87bf88c12f1392474c986a53fc018fb710794"
+        ],
+        [
+          172784,
+          4608,
+          "0a7c2b4b46c98d0f7a7201891e36fde9a21905ceebd44bde03e537bf3e799925"
+        ],
+        [
+          188843,
+          4608,
+          "14f92e7284f442744f4f9900e6ceb8cf4eb568be46777f8e7c4fe8ba7cf52b5d"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "bdff5ed856bac5d6acd21cb93f609c113bd9ad1b8e6f88f3e4dec2e2dfb241c6"
+        ],
+        [
+          640467,
+          4608,
+          "c657cb82cdecd96a62b6f7da6e698af44635ceba8ade1e19ef4fd78d318ce49e"
+        ],
+        [
+          781587,
+          4608,
+          "72ffc28fa26ef4c378578d5e9a2f73b83324394984ac5029e0e0ac81515a2bad"
+        ],
+        [
+          1674320,
+          15555,
+          "9228bdfee6fce0bd3dfb4a6e9b93a9fe952f52d9910d04b8b704d0cf4f0c295d"
+        ],
+        [
+          11691224,
+          4608,
+          "b5d157f245fa788c8463b997a546b42c029b2ca7359ef61b2c2dae3503cb44d9"
+        ],
+        [
+          18499900,
+          23105,
+          "fd8569258fc92189e567c9738cddf419efc6dee3be8078ebe7b67267940c94d1"
+        ],
+        [
+          29564247,
+          19273,
+          "d023072c8f8edcc32d1a5074fd0edcdea5567450e5c678d6027ead7e8e9056d7"
+        ],
+        [
+          30316169,
+          27946,
+          "a0448a682d8a9c7f395e7606d9452f1c85edfa27dca0e456990a1ec79c9e2534"
+        ],
+        [
+          50554810,
+          51800,
+          "d78b5db27412b4f34ae49aa07c9560c7b30af90b31a0f2ee8f18448af0f98e21"
+        ],
+        [
+          51083741,
+          34124,
+          "574b119933db55b3352814114d0f7c40b6e44ab718231566c12c9c4f8e4134ba"
+        ],
+        [
+          86267086,
+          24520,
+          "aa1ae9bbf50a10549174152848b9b7423f500d227bdf18ce9b191a7acc57308e"
+        ],
+        [
+          87342250,
+          31480,
+          "9816682bdbe9f5a320c6860293c35ef1d9335e58445daec4ff163142a9bab795"
+        ],
+        [
+          97375712,
+          47228,
+          "371ccec20c9d78da9fb796fc34d740b84f6e20c750a19b6b7f5a74c597d61d0e"
+        ],
+        [
+          101326469,
+          64199,
+          "2356f27ccd42f45b2e708ac20f0ba0af7eefe8368bea74d4cb8e465e92a13fe6"
+        ],
+        [
+          112884610,
+          15801,
+          "22dae1c5d642d80a6f93e9fa3fd801cdb85509388555a88ab79b9dcb03186584"
+        ],
+        [
+          119967652,
+          56171,
+          "daa30ab3fa12f91a2153f4c955b3347bea40214fe3276b21557d695a3391cbe3"
+        ],
+        [
+          129539104,
+          32895,
+          "5e27ccab37da5fb5c3fcac2066c1375bc67e56685d83364c9da7ab3db747691b"
+        ],
+        [
+          183527878,
+          58844,
+          "a29069722e48640adf378e28d6a5a44f19b8d025e31400565a7281a43a82004d"
+        ],
+        [
+          190682343,
+          18981,
+          "358288e1cb3dc6c57e6103383817afb2bf0d3f5d372363b0568fb81acf833c5d"
+        ],
+        [
+          212582048,
+          16223,
+          "4bbdcb1ad953e3c73b507312a5a1c90aa87b41c860ff9e2d19dd555055920986"
+        ],
+        [
+          215175255,
+          141766,
+          "f6ed658a38254b7f4308576e210361d096cbb46e3a79a4b92cd83cd15d351b8e"
+        ],
+        [
+          215790875,
+          35974,
+          "74660ef936d9f3b137c5508b6589856b01fc29c74c67591300290fba7ff6d5b5"
+        ],
+        [
+          216943276,
+          62257,
+          "a3a3d33af8acb854342c996a0d1b0f650471cb30a87e979ed4487a0be39b6803"
+        ],
+        [
+          248887444,
+          25271,
+          "552054390e2423561bd5525e391933e21df2ce5a6681f1d7d2a902f7137e4359"
+        ],
+        [
+          249725856,
+          126203,
+          "9f56e477234a3c4b1045f736fb4e47c206cb870cac0560d028f28d643f4fdc11"
+        ],
+        [
+          250445914,
+          16218,
+          "c8a391545502706dddf90dcd74aca36434a58e5a6876515bbcba22c374b2cb69"
+        ],
+        [
+          273823628,
+          4608,
+          "e55a9a13f693f65abfecedb7dc8dc449dd0bed971070bf471c7bc3cab480580f"
+        ],
+        [
+          274005516,
+          4608,
+          "02f633a94afa7403f3da2fcd7c1d3a0d42dc4f44a97e580c70e94e23d1c5265a"
+        ],
+        [
+          283081384,
+          20228,
+          "cbbe834ffd8d694b9bed662b4a66e537796bd313951f06cf780c581b207e010b"
+        ],
+        [
+          301515160,
+          4608,
+          "dbd506b9bc372cf2502c30205448aba7683707420b7546a897baa0613ee1ceca"
+        ],
+        [
+          301606104,
+          4608,
+          "3676923b4e34b98a625f7477982d2863926b547bd98dc2c21a4dc6e452013783"
+        ],
+        [
+          338510821,
+          4608,
+          "b3df25a7c0d9a4c18ea589b53975100261ce8eb155c1c955cbed467c897e6029"
+        ],
+        [
+          338601765,
+          4608,
+          "b3304c334fbc5772b1724cfd0606eb07d7c7948d08a17a165ca701a02c609fac"
+        ],
+        [
+          354819165,
+          4608,
+          "499bc46ca77acbba97e6759e9237e07a6aa80b7f42d2d11bdc3ba9345f246bc0"
+        ],
+        [
+          354823877,
+          4608,
+          "9750acbf99e09ae4dc5c413f18c8c6e457103fa2aed17a681bfe3a2c26bbf876"
+        ],
+        [
+          354843639,
+          4608,
+          "e2ae88117ee60e69a7ea0c37f6fd0ca5e57f93058c87218f9f4abb7a1fc8d80f"
+        ],
+        [
+          354847735,
+          4608,
+          "efdad584b3ae9d8c23e9274fdcc547efa470d72b8d2615a777655fc5b387130e"
+        ],
+        [
+          370700250,
+          4608,
+          "b6fddba8c1a5ef919b9b8f88867c507c2ba075c56e400169224046931ef2e136"
+        ],
+        [
+          378496309,
+          4608,
+          "1c2aab824d6ff0b7366ef9115f87758f9d98ce87ad962be9a11214628be99636"
+        ],
+        [
+          378508078,
+          3072,
+          "2cbb8d9e355a208416d8b45fd03225397c00959146352816502d9f5f1a419c58"
+        ]
+      ]
+    },
+    "2022-09-23": {
+      "created": "2025-12-06",
+      "tracking_id": "1e149510-bbec-4f0a-8287-f003a5ea1e37",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/09/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20220923-fv3.0.0.nc",
+      "total_bytes": 340415654,
+      "blocks": [
+        [
+          0,
+          4608,
+          "4a9c4e5aca12eea9973cb9b607cadf06d33171d0b25e39a70d6fd9ec9e37a631"
+        ],
+        [
+          10369,
+          4608,
+          "5de7c36b1d57417950a0f9e8d1fc6dee8a4bb422b562c00c6eec532f56541ca6"
+        ],
+        [
+          62378,
+          4608,
+          "4bc79093391fec9f9e7e7e8f68c426eb27bb4b38760e7728314566d2af26b6bb"
+        ],
+        [
+          90081,
+          4608,
+          "05b3c60f86458215a75d2fb14e1982bd30e3876c997487a1daaa66bbe1231830"
+        ],
+        [
+          163852,
+          4608,
+          "b7f07a48e690f147ba4444976a6144c861c69665e5a166dcd13e78d1fa0af993"
+        ],
+        [
+          172784,
+          4608,
+          "a4057e8d6c04a71237d764c9bc97192c5b2b70e7c8ce960d7ae5fda17c4b2306"
+        ],
+        [
+          188843,
+          4608,
+          "20fa9e4822f0cf0291a6e6af29682bad3ae72e077bac8416afa36a150e0dd49e"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "df5f9472e895f86f4e56193cae25709650ab30f5c5c5f31060d8ea2917fc619d"
+        ],
+        [
+          640467,
+          4608,
+          "3dea2f35786552e0d228edf08c1009243044e29cadc3fbe859cae11ca00afb9e"
+        ],
+        [
+          781587,
+          4608,
+          "d5a6dbb11689a40e27ae8d105f95df51feb547f3205d84d7df92c9561e8671c8"
+        ],
+        [
+          17983004,
+          4608,
+          "d2097cb2374781978d1a247a951925af191ea11f9287d787d906d088841d1aa4"
+        ],
+        [
+          42008433,
+          22943,
+          "ec50ff9133f2d72ff2b61024d42dba0c65b833a2a6fa4289ef9c21eabd3cf326"
+        ],
+        [
+          43201869,
+          41240,
+          "59a5b50531517aa722bc58225f2a7493508c5c8f5c8ff95959322c801383f11a"
+        ],
+        [
+          48101567,
+          54869,
+          "58b8ed8df510d8ac4cf023c61a6075becb30d3aa32979dd24d2aa617af4e9463"
+        ],
+        [
+          49541863,
+          64597,
+          "5299e2684c61bbc8346e4ad8b262b027fe5f1f5c5617dcbd8b30e7f0e14a7aa8"
+        ],
+        [
+          65679995,
+          46215,
+          "df48f8389cb3bcfd2bc22a9725d3c4ee742c1af16b8ceaaff22ea62becb81c7c"
+        ],
+        [
+          68431327,
+          15586,
+          "3a67342dba02c0d9004e98627301e15a85f976ad349b228facf5de503547765a"
+        ],
+        [
+          99280324,
+          25624,
+          "8c589f549ae36722c6f1a5290ff396cdd5d715a710fc2c9ecc0b6c02f79138bd"
+        ],
+        [
+          101010544,
+          22976,
+          "293fee645b715a2eec80be930506f308b94fd51424419357e29c820198d6d75c"
+        ],
+        [
+          101165836,
+          36168,
+          "a20fef8ee82379a2ece5db547fe8ddf007434349d771b6f5e068fdb85004f4e5"
+        ],
+        [
+          108295620,
+          50774,
+          "1b9043aaa0b809d7159b62f8a279711fbc56c05780f3e2647ba797671e6721db"
+        ],
+        [
+          169963224,
+          39125,
+          "c73a4bef5b23143987178169e44d5c3e9483a8f6bf36c9f0a23c09dea2d8f836"
+        ],
+        [
+          171953150,
+          16288,
+          "d14378624f99079838ac4de6ae9b986fc646bf07b8d32fc699a3920775670f0a"
+        ],
+        [
+          203901713,
+          18597,
+          "6bd84343bb891062487340e08f4cdbc3ba5efb69b74ebb88bd85b3689b04c7b3"
+        ],
+        [
+          204700707,
+          277164,
+          "538e895b777be7e3ef4967aaab86e5ff71f02244c73d325205fe85a446a92eb1"
+        ],
+        [
+          207700007,
+          18318,
+          "b979dd1974cc609da4306e46cd926baa416d3378d22693ad1cfdb99556562c90"
+        ],
+        [
+          212468555,
+          18263,
+          "60f72cf623ed3d8d75341f565b057871558e8fc069c6b2601d29277c6da80d47"
+        ],
+        [
+          218252027,
+          245555,
+          "8abf89c3153cf78ea0f641847127d75065f36ecebee0b02e70f171e4095fd468"
+        ],
+        [
+          221441607,
+          59222,
+          "4052eaae0fc9c24ebff91f9ec80a8ee9341a9e30d6aad1ad77b63beca305bf71"
+        ],
+        [
+          226518357,
+          24779,
+          "c2335d2ff8394545a7d11dd90d79d8dd8153faff7b11f9867e5a7b9416ab9fd1"
+        ],
+        [
+          243236978,
+          4608,
+          "b3d6fb63288a28ea4b3b32cce4d99e90d10d0bc2c9eb10976b65ba7723d1326e"
+        ],
+        [
+          243240114,
+          4608,
+          "1ed7ccc44d84c304b06d4e41fe935b5a6e85964f1dee164eb9ee39fc69d03ac7"
+        ],
+        [
+          243418866,
+          4608,
+          "c27970ead2ff2f0a2d9316b538c2450bfa82cbb8b5bfffcc5390945ca1125bc4"
+        ],
+        [
+          243422002,
+          4608,
+          "222e1e701a8656b59c7c59919056666aafe44719af3a0559f8085b6f0a7d845a"
+        ],
+        [
+          267412957,
+          20560,
+          "eadee690f1a9f0a2692b7f71c5095c473829d592ba6977b02167d0856cbd4400"
+        ],
+        [
+          274811654,
+          4608,
+          "51ddd4b73a8e794da72fb5759fc4a9322c4f6e646744b097726f7f06ce62af17"
+        ],
+        [
+          274902598,
+          4608,
+          "ce5219356c04b50e164bef2e7c32d275fdf42ebe40c5dff544db38a9ac7d7055"
+        ],
+        [
+          301031238,
+          4608,
+          "d777c9b27296e923d4836797fea3f22026178de7a3139ff14b6ad664b8df1781"
+        ],
+        [
+          301122182,
+          4608,
+          "45ccc79a044b67945e3575f01ca1ba5d98c88e13662e8cf5ab0ecdc968ab3eaf"
+        ],
+        [
+          314682479,
+          70925,
+          "779065a9e18c73f1626f7c3a3fdf086998023f267f7bf796f8debf26ae42d92e"
+        ],
+        [
+          317403142,
+          4608,
+          "86e93cac5444f04aba9246b9ff98d050133feb0a424250f0ca11dd2df61ecfb3"
+        ],
+        [
+          317407854,
+          4608,
+          "129f3e28fc1f4af772930f7e33b1675c1165bef897019d922018ad6a07bc5c5b"
+        ],
+        [
+          317427616,
+          4608,
+          "78c261b2fa9e1600507a7091bb25cf32cbf6c9ad019f4ba4a3561927524ff6b7"
+        ],
+        [
+          317431712,
+          4608,
+          "cd29742db6f205609e3a25ef67b2aff3dda081640e6bff059e8f0a71a69ba1d2"
+        ],
+        [
+          333266698,
+          4608,
+          "22e1b3217faef54163e4116e2e2befff4843961cb3a785b6f11c7e44f6bb68bc"
+        ],
+        [
+          340400813,
+          4608,
+          "16dbf8aeb155388125a326dd7919443f207904245750489e2e4aec814fc39260"
+        ],
+        [
+          340412582,
+          3072,
+          "826663d4c7efc003bc35730dbed4b23f24429710c1cf2b3d441e7bbba1380219"
+        ]
+      ]
+    },
+    "2022-10-06": {
+      "created": "2025-12-06",
+      "tracking_id": "a2a3da3a-cf54-4e35-ace1-71f3a7ae141c",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/10/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20221006-fv3.0.0.nc",
+      "total_bytes": 259704305,
+      "blocks": [
+        [
+          0,
+          4608,
+          "8e7b877f687744b1d043a6a7d8c9588e3f23e80c1b5ac1cd508e55f866f42684"
+        ],
+        [
+          10369,
+          4608,
+          "806ad0eb41efeb044f661af6a267872ec30928c4eecebdd5ed042968ff6bbe40"
+        ],
+        [
+          62378,
+          4608,
+          "a19cc870652dd4d17151610d8f9e70e87f8b7fe230c9ef1b543498ba256713ac"
+        ],
+        [
+          90081,
+          4608,
+          "45a46755ccc415672c849649b50c1cb3b385357a1d0a883818f9551d88e65619"
+        ],
+        [
+          163852,
+          4608,
+          "aa65be258c05e5f1218afd6b83053924fa47d6296e234cce776735bfc2c1dfb9"
+        ],
+        [
+          172784,
+          4608,
+          "1fa3d0bfba618e25e6504cddc1a6fdfe8fc1794db5d47e3e61ee7e14a469f959"
+        ],
+        [
+          188843,
+          4608,
+          "69efea940710dede11efd04a20a6209011f4bf0bfa34721bd18cf4545a814e0d"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "0fc4f141e05e3e96c8448b178c6d49501fc906f5f26585ee618e0d5daf5279b6"
+        ],
+        [
+          640467,
+          4608,
+          "d0679c05ae8b73c73757179d416e7da9eb47f42665b7e9cc6f5717a62c5938c5"
+        ],
+        [
+          781587,
+          4608,
+          "762be46c01b160257803d90a9be70de632a03bd0a520e600be6afbd2b9f8274e"
+        ],
+        [
+          39975646,
+          54004,
+          "3ad110c3c3fc4d6d5b1de1ba84d04ddfe5f2b6aebec26d6c55e797da70d10711"
+        ],
+        [
+          42469496,
+          47094,
+          "04063f929650428fd14ed2743dcf3007820c16bc0274856cd1a40155706dbd92"
+        ],
+        [
+          49926949,
+          4608,
+          "cd82fd43607ecab85e1723962fa9cd5ebdadb10604481c0283331ec9aa6bdf5e"
+        ],
+        [
+          50884631,
+          43232,
+          "54b153a19639714bdd18e8cdb3b071e1f453c235c4df3d29d80d832aa6530bfe"
+        ],
+        [
+          63419296,
+          23537,
+          "9f7b75bca98eb020ea3ee31dd4d0556c4cd9e85971898131ed0acb256848a874"
+        ],
+        [
+          66096332,
+          20344,
+          "9bbc244c88557c4e5c1c6bee9f3f2ab3830450dc3285c330ee2f307fd5736c08"
+        ],
+        [
+          73070979,
+          55763,
+          "ce4434f6fcf42ef4da20f27291aa328f6dc41ed85be0be4660133f60a3ed245c"
+        ],
+        [
+          74728184,
+          28290,
+          "94e53f49aea5c82e3ff810cb2fb0601d5ec966319da22d0c60b09dfa282f3ade"
+        ],
+        [
+          96457696,
+          15522,
+          "9d82ded86c4b167e96a10038b78c55804a264fa7904a33cbd01aefaba3fa3394"
+        ],
+        [
+          108639809,
+          215560,
+          "72bbe5cc48dc0a540d02b81e382258fb5923c718c995c250b873c9905e8344de"
+        ],
+        [
+          108858447,
+          15847,
+          "eb79f077bfc1a68e2be68a6294681a269523de9bff1fdef4a6f961899e7e8180"
+        ],
+        [
+          109752205,
+          15073,
+          "ccd3f23e62b6d6dbf7dada33fd6683261aa8b90c3f8070f274a8c9571df24215"
+        ],
+        [
+          111518325,
+          37016,
+          "668eb652ef1df47af0edd5b2d695fda6c9c60d99ffad5e6ea11ae74493be255a"
+        ],
+        [
+          118292641,
+          19983,
+          "7b699a3af6751ff03a52dc47330e2da251831017a0e0263c06a303794502c8ac"
+        ],
+        [
+          127662004,
+          60739,
+          "55081ca92a024676db1c19e3604d2d99c542577cea5b21bcba7c2f0823a7bfaf"
+        ],
+        [
+          146561484,
+          55898,
+          "10c53671878e4cc58accfb91118408aa2c9cff5c6393741a6a4f950a3f4f4dac"
+        ],
+        [
+          172554857,
+          50346,
+          "e46a39ac9190e03fd25b689e44292914c0a49d599864b0268fb0bed0af47857d"
+        ],
+        [
+          181016531,
+          4608,
+          "5690446c8219846c9dbe410128e737b7b435b5c83cdca958b1120e14673fa34e"
+        ],
+        [
+          181019667,
+          4608,
+          "b5fc2bb281d89a1521e46af671f841c72375158b328f8b6696f687efde0b1952"
+        ],
+        [
+          181198419,
+          4608,
+          "94079ac72f1997a8528d6c0a33a678f365e50edc93e457f5fa1ce87519063f57"
+        ],
+        [
+          181201555,
+          4608,
+          "7c58e20af201000f8831962a82368a197a7998689329127a3441af1536a8af9a"
+        ],
+        [
+          182988034,
+          29454,
+          "161708334f72c6a1235585c05f09539df0bf39654632af7cf4889f16836861bc"
+        ],
+        [
+          185074064,
+          20992,
+          "71255e2f50415c16bad011e9375a22792d9cf822b181087215c2f0d4900ab05c"
+        ],
+        [
+          203939835,
+          25052,
+          "50761e8947fed25f0ce49a114fde3c2b4f6c3e87dae438bb9fe30c3945c72545"
+        ],
+        [
+          209065325,
+          4608,
+          "21b552466665b3a090fb96bcf0c9a354cbea6e961f1c2aa56fed2a335c833310"
+        ],
+        [
+          209156269,
+          4608,
+          "a380c24629ac946ddd1486826ba4e0c6834931e07d3888084b4559671e87132d"
+        ],
+        [
+          214146541,
+          242967,
+          "d2a26dbeefcb312d917631ad2d843ed9fa3f79bbab8d526cd47010d096eab49b"
+        ],
+        [
+          228395097,
+          58568,
+          "40f8a898d4010163cbef13aa5edba1f1b8a5390828491fa559b47ca86c46c8b2"
+        ],
+        [
+          236592608,
+          4608,
+          "d1ff196bd4185823b51a5657c0655e76970be8e8e511deaf89719657bd3c3ca7"
+        ],
+        [
+          236683552,
+          4608,
+          "bc887a2f7ab52ab645c9bbab01ceba5ba432d6a1f9d46106f446208228970b30"
+        ],
+        [
+          237523984,
+          4608,
+          "08820ca5d8b55025f67904e64d6bdb7746f859fb508f97247743f05ad75780ce"
+        ],
+        [
+          237528696,
+          4608,
+          "aceb2cfbc99b4c88550b1ecfcc4d8de1e1887fb8f8cfcee26059562569e2ccea"
+        ],
+        [
+          237548458,
+          4608,
+          "60100d9d910a5628b02c70fe4116de6fb577bfc129f778dd7d02913491684f01"
+        ],
+        [
+          237552554,
+          4608,
+          "bf9e8608ccd4ad0accc810b6956c767127e31ef39aaa1b00d4ee091cba547645"
+        ],
+        [
+          253252844,
+          4608,
+          "8033b2b566b2201660a03ba27c64aa7c4c163c0c41c0ad7f1ef60808a7007161"
+        ],
+        [
+          259689464,
+          4608,
+          "dd9452f3abe9a96e676fbb95141010518f00ae863a0759e9b38b805c7be9dbde"
+        ],
+        [
+          259701233,
+          3072,
+          "1a20f99d182c7a419caa69be976c1d0695b5c959470b537640a0bcaff83a9ef1"
+        ]
+      ]
+    },
+    "2022-11-10": {
+      "created": "2025-12-06",
+      "tracking_id": "f53959ee-a287-414c-8df8-d74bfa940151",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/11/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20221110-fv3.0.0.nc",
+      "total_bytes": 200554280,
+      "blocks": [
+        [
+          0,
+          4608,
+          "8a2b121d3e4ab7c9a3d9b8883a9dbee6cca273e151ccaa5485fdc20f66e44e46"
+        ],
+        [
+          10369,
+          4608,
+          "64f7ac0e947447149a260752610e42d0b74d851c5c9c6ef8c2ec45352b218bb5"
+        ],
+        [
+          62378,
+          4608,
+          "81660862ac133678ba7fd7b6760c206ca43b399e2ae5916d27aa33560e624fd1"
+        ],
+        [
+          90081,
+          4608,
+          "35ced27acd112dd0f1c3aa8cb45a2e78124e09087bc2ce7427d9dd46176d93a2"
+        ],
+        [
+          163852,
+          4608,
+          "827fbca5e8c86f2c52d2deed8d5b284987694da9c53cef49f6aff2d43ff43eb2"
+        ],
+        [
+          172784,
+          4608,
+          "c0091208b514cb5e9520a51cfee0256a0624381b86b3740e3225a7348f7bb847"
+        ],
+        [
+          188843,
+          4608,
+          "f38ab47bd83b5ea4b7df60e7c7dccb33a95a68cd66f6c1d9a2da9f6069a4b90e"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "271e7809948987c88e0cfa1e49f7659b061ec0567935f6a33253c449070f2c2c"
+        ],
+        [
+          640467,
+          4608,
+          "6e836cf4f6a2a8f1589692ac42170f52bd9798adac90ec658887f685d5257c97"
+        ],
+        [
+          781587,
+          4608,
+          "075c93949f58a39b681307a9dd0c3025553f3d28b5af32c836f405ab598654b8"
+        ],
+        [
+          2661189,
+          39711,
+          "75c7d53d44ea89241a6c3437870c0d0172eb0da34b60ed8dcf43b118d1dae020"
+        ],
+        [
+          12371247,
+          21744,
+          "89fbd0716cebf469c20103229e1ef1eda9769f11efe3434841c99fcd6ee5ec7b"
+        ],
+        [
+          33206906,
+          17502,
+          "d13c981e899868ca3f8c25ae221297136a88f407adc215f8659e6460ad2b8a50"
+        ],
+        [
+          43093289,
+          18382,
+          "492b79449872a1a7866dd959ec5fdb0e44c2d3ef18e42114bbd416b56fe073c5"
+        ],
+        [
+          47037870,
+          51948,
+          "1742ec444797a6cd48224109db07975966ff8d5d1d8c5c7008a0022333df9b7b"
+        ],
+        [
+          58076211,
+          26648,
+          "ef49a785bcdc7329853f4d917f0180e28ea25b73abfc18aba1895729b389bb52"
+        ],
+        [
+          61127500,
+          42783,
+          "e9a9bd825390c10b0d63ca362dca7680d3e5227c16af9d91ddcb8b36aecbc956"
+        ],
+        [
+          61711801,
+          19862,
+          "47f05143f01e3ac3f7926d1b366dd1e0f11dbe25a0cb35a9d1953bb0d9484506"
+        ],
+        [
+          62785063,
+          48969,
+          "fc242b577cf3e2675224479575e3bed778816f94b74da9af1ac990d2c31e1a2d"
+        ],
+        [
+          72576242,
+          38687,
+          "ec7873342b2fc44fc5ae1a84b6e2de5b3c621f2ed8de180dd175090e347e4d15"
+        ],
+        [
+          81444157,
+          34545,
+          "97a2a84606007358a04f346dbe646afd4abccef1efc37074062314caccc135bb"
+        ],
+        [
+          89727874,
+          4608,
+          "6743927bfa2e84ad3cddab384eb56de5d6260e270985c5f7480b7b3bf1b6fea2"
+        ],
+        [
+          94608688,
+          28447,
+          "e896d5a399e24968710a606e19894b381d9cec84b3983cc56a2af77dd7ff6c0c"
+        ],
+        [
+          97559466,
+          32721,
+          "7a40f122da72b0225ce38e213d1279bca5f73df80b479ea35c0dbc0c7f8b088c"
+        ],
+        [
+          98033938,
+          48034,
+          "8c5a86a7752b87aec593ba1273ed72440dd46820b5eab5916a2002adfc6b4f77"
+        ],
+        [
+          128839800,
+          36616,
+          "256a8a9fd70fedef218237306cd29650b9a30c07c1abb25d1f39ecc67c2e7e90"
+        ],
+        [
+          136723370,
+          16207,
+          "3162c497ee9dec1343afed1545c750165a8448cd0f1516ccb04ab508c1cecb01"
+        ],
+        [
+          139778814,
+          25697,
+          "2447275baf41b59856a69375695e005968722f4f66b9daddf7242188a6883237"
+        ],
+        [
+          142811046,
+          54225,
+          "03791e65c6daf3b1641eb2cb0b7b1d1f8d9941706db4a37475b9c72e24e43b2f"
+        ],
+        [
+          154537401,
+          15047,
+          "454665a312e80486f82c1e91eef2b58c70ff3d9c64cf4a78f71f9ef74902424b"
+        ],
+        [
+          164606091,
+          4608,
+          "74dc23997142ff025370ccaf505f998792ec518db5683a914d9cbb67321079a1"
+        ],
+        [
+          164609227,
+          4608,
+          "f91e44c4fea49429cb106d801f4734e32dfcee6003ac6e8c71e2eec4743dda5e"
+        ],
+        [
+          164787979,
+          4608,
+          "e3b82c05ac9a70ad5567c303cbfea11697bac0d5da4da44e3b9eb1c14977786b"
+        ],
+        [
+          164791115,
+          4608,
+          "6b9e6700a29f728be900da6e5e022f4bcfd3322a9b8c7952b96264306f60ac18"
+        ],
+        [
+          165601659,
+          18622,
+          "1fa76210774b04bf62e3ec1efb5744a6339603b8517378676d0b2eba025cbcc4"
+        ],
+        [
+          165676903,
+          24509,
+          "cfeb667084d52c4db395b76af58e7fd376e2bf6f6f0726a2f5da19c4e86d87a2"
+        ],
+        [
+          179115237,
+          4608,
+          "727f39db8f83a07a6a71e38d3676e349eae584e46af3a8e02d52b3419f8dadfe"
+        ],
+        [
+          179119949,
+          4608,
+          "08f829cf49fabe320722fa21029a9bd7c72a97bc1b2582ddd5f30272da635380"
+        ],
+        [
+          179139711,
+          4608,
+          "cf6589dff6433eb1cd529695f3abb53215e377b777ffdec66932dd096d97ce02"
+        ],
+        [
+          179143807,
+          4608,
+          "94d51bbec035534a3e8c7c1c00228cc5af725be9895b2fbc5f501f678e7dcbe3"
+        ],
+        [
+          194734313,
+          4608,
+          "ed68ad91e47c0170be3ebd59777a7993d419ea4d789fad33231e6f966114bfbb"
+        ],
+        [
+          200539439,
+          4608,
+          "48045f9351191ad0f3a1befae37e62f108861962f4f1fecef0257287980bff10"
+        ],
+        [
+          200551208,
+          3072,
+          "9031a0737138357e868533ad9b4cf090a391cfe63f420cf273e8701080f3e808"
+        ]
+      ]
+    },
+    "2022-12-08": {
+      "created": "2025-12-06",
+      "tracking_id": "9b759333-712c-4ef5-963b-b1fce0bf3fe8",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2022/12/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20221208-fv3.0.0.nc",
+      "total_bytes": 154400345,
+      "blocks": [
+        [
+          0,
+          4608,
+          "1b1f6ea728891c4f6852e6f827160541dee8b06858cbb384126d221fb964b40a"
+        ],
+        [
+          10369,
+          4608,
+          "403447c1e94ad7bde12f29f2c58419b8371aa047a55289ab3cbad32c0fa172a6"
+        ],
+        [
+          62378,
+          4608,
+          "ff0529db49de8d6379e9e9a926341e3891bf7304a1a81a215c1ead62e63c490a"
+        ],
+        [
+          90081,
+          4608,
+          "a1720f97648f71b478ad04424c817522182f5bb54aa170d6879e26ea3b6943b0"
+        ],
+        [
+          163852,
+          4608,
+          "159dda50b36318eb89cf6901244c9d59c7fd61cff085f2c480c1fbe9a5466dcd"
+        ],
+        [
+          172784,
+          4608,
+          "b482aa07486197284bfa0f71e14c0bb439a1ebd3ae396e20794e62f3c648ff8e"
+        ],
+        [
+          188843,
+          4608,
+          "fa504a3bfb69d31f6f30eff5dcb568f17c4bdfc9d105bb0b37de4bb2d955f8bf"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "30d5bfe1007e2717044b1ac80bd148a81cac38f25e1e53eadf3a6fd4402bbeb8"
+        ],
+        [
+          640467,
+          4608,
+          "e08fb34c1c5eec65b7bca43d62ea50d2fe30ba4b73ef0e265fdf6480dce5a1a1"
+        ],
+        [
+          781587,
+          4608,
+          "f13ac7c1fc05736b44136600fc75316f7639b540c781d5f14cba0c05453ff14e"
+        ],
+        [
+          7115703,
+          16008,
+          "cd9560f7d7b84b8d2b27ab6d279e8e2bcaa63abaa110718d61a4225cf38900d1"
+        ],
+        [
+          21398672,
+          18343,
+          "cc1e0c57de8a2233a85a707954e9c996cbc2e0ca9072757e83d07e4192113c5a"
+        ],
+        [
+          29846658,
+          15446,
+          "096d3a01f1d424aa766489a3baf8636cc21a952652869c92a6f4f7297fe44dee"
+        ],
+        [
+          29895568,
+          21378,
+          "a4708f3197df59423ec38d30aba98af4ada90e34a248b3b5e171adbd6bdbd4be"
+        ],
+        [
+          31684150,
+          48446,
+          "e3354df6821566facebec15064f2c45c54720ffbc9055a5a5ddc4cacb7f8cb56"
+        ],
+        [
+          33189759,
+          53219,
+          "c173b1f868c813ffcd0d60231013d40ff22f809cc66d8c15e1e9fea084493d1f"
+        ],
+        [
+          34126980,
+          18131,
+          "dbf7ebb7cc18c09f2d6e043d4afb028ed78a0330ae3c4524e96c9f73a8912633"
+        ],
+        [
+          35697755,
+          26804,
+          "48df66ae5bf510a62ac4804c03b3f26d34a396b7ef948f57c2d9cc150b142c3d"
+        ],
+        [
+          37227299,
+          29640,
+          "2c0bde44eacf26e645dcebaadc6ac3e487b9e43149dd7a51eed5280cfff526c1"
+        ],
+        [
+          41697265,
+          23979,
+          "70e16a2c1e5b0355270985c8cc1ad227e0ccff3b3b3bde832ae3e8c626dbf196"
+        ],
+        [
+          49065069,
+          16694,
+          "d5e864285997e58be59de305a8a5884a6b368692be13f87af73d0ace5822220c"
+        ],
+        [
+          51926143,
+          34277,
+          "de3a1067c6a2cb9a0ba7082f7379015625f7ef0a3bd06afecaebeae34032697a"
+        ],
+        [
+          58145017,
+          21912,
+          "64b763b8ddf8d82acc9dffa1c6fe35610e1c887b6da130d037f0725f09673fae"
+        ],
+        [
+          62912200,
+          17928,
+          "1bce44ac8d0b38e92edc861a53711990c9ec12fe4478514ae03db48928569bc6"
+        ],
+        [
+          64770276,
+          28119,
+          "bbc42a1c0f59d909f733ca1f8d21618e06933347d94c35a18f47dd2f012057a4"
+        ],
+        [
+          76351287,
+          32685,
+          "f938b176b10bd8684f7cb076aa078fe79ecd69316e5f69dbbb40b473c600304f"
+        ],
+        [
+          80586527,
+          18544,
+          "310363ed1d0288cf5b7da5f75c19d3e486945c9749ee47a5b3f1b5f144a83352"
+        ],
+        [
+          91909820,
+          21955,
+          "db65d0c62252843d3e6ac2e96492ef6c41c4bb7f11604d1c8fe01d503ca40aae"
+        ],
+        [
+          96113699,
+          15216,
+          "71a83be6185ebe09415524249803149f58b58a2391c0764650bcc391f861f1d6"
+        ],
+        [
+          100043591,
+          23196,
+          "928a696c49a9ed725761754ff018a507781a821bb1130aea3ea9a6c6000eeb5c"
+        ],
+        [
+          100465813,
+          27756,
+          "4a8695b63d20574391e811bfdc3d6bfc0bc2e532c33a3381518dfef274cf5028"
+        ],
+        [
+          113445856,
+          4608,
+          "1082bf2ab3c8d784b119454577fff6a849618f6eadc01de7996de1886e4e941c"
+        ],
+        [
+          134898735,
+          4608,
+          "8ddb50c47f56374dfede3caa3151ab8aff600a096a27c7dd7c2922364fcb243c"
+        ],
+        [
+          134903447,
+          4608,
+          "7eb8c13ff705d623761430ff17123cdc08da50704e566f57dea1ea31cc4cd88b"
+        ],
+        [
+          134923209,
+          4608,
+          "b4595fffc5307f424249fd748b76deb1239d69a50fb9797d5282f79a024f7ec0"
+        ],
+        [
+          134927305,
+          4608,
+          "d20448f7b5cd13f730d64508fa8e22bb674342b6cab74af080120ffaac3142ff"
+        ],
+        [
+          149713578,
+          4608,
+          "65ad941d6ed9b55728a979dcca82b37806e712e6dd28fa31b9faa7c455d989fd"
+        ],
+        [
+          154385504,
+          4608,
+          "f7c822c73c5c42c52ed9ac854761ea97ad486762372cec957929f6434ef158d6"
+        ],
+        [
+          154397273,
+          3072,
+          "2bc43a552fb9ac3d19d4545bc568a09c52498264468040323568399c4c456b8d"
+        ]
+      ]
+    },
+    "2023-01-18": {
+      "created": "2025-12-07",
+      "tracking_id": "8c1e113a-5e5f-47cf-832c-f672ef6d6904",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2023/01/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20230118-fv3.0.0.nc",
+      "total_bytes": 142742129,
+      "blocks": [
+        [
+          0,
+          4608,
+          "deb119c437f508759d4c0990ff66a4d6a301d68ce58b2479ca4727e47af9cdb4"
+        ],
+        [
+          10369,
+          4608,
+          "fd83787b52c47159d9a09ace0ed556d719950457b2e7e4a3e646f9d2522ad24f"
+        ],
+        [
+          62378,
+          4608,
+          "f197b707302b5b6c57a213c9213de957bfbf4a2ea28d905dce270977d1d1894c"
+        ],
+        [
+          90081,
+          4608,
+          "e19f4ebafa226dcde27f69139f2bcebfc9a65ddd3dc517ffb2324be684047975"
+        ],
+        [
+          163852,
+          4608,
+          "0845a845512379c1457a2b8cc487c8ab904fa50a85320ff2b65ad7cd9315a0d6"
+        ],
+        [
+          172784,
+          4608,
+          "9d65ac23e23b2080d2a8f043415fdaec9a46ddbc6f8ba123d11a9ea102d5f6f3"
+        ],
+        [
+          188843,
+          4608,
+          "1984f1cfb15f3f55117b25d0a43cbcdc07f9f2215056292ce845d01674def55e"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "26604f9b8c7d7b26a555c07e7fd2bf3b47ba0ccd028f620b206ac93a28efee68"
+        ],
+        [
+          640467,
+          4608,
+          "274624e69e1ea05820cc0a9cf04fe603a7930d118eeef1661b2159e6f4f695fe"
+        ],
+        [
+          781587,
+          4608,
+          "6123b9405d81ccb9e82421846de1a1864b80ebd442e3dbb8eb84188fada32ac4"
+        ],
+        [
+          6838187,
+          19720,
+          "dea551b2d76f085fa1bae057c766442255ecb44f6d29d257ceb7bc86ca84ce95"
+        ],
+        [
+          16587611,
+          24426,
+          "7f5bf550820d9bb2ac298e4f1af5feedfb8ed872a22c42eab59033366ad5a676"
+        ],
+        [
+          17387900,
+          16081,
+          "297b63998f5c7440ac201f193e58f464f54ebc5ddf44bb7051b274a53f9c0b0a"
+        ],
+        [
+          35703097,
+          40588,
+          "f48415218a1c0903899125fded815983f22656ef581d46de3ef38f0ee810e23c"
+        ],
+        [
+          45266622,
+          24688,
+          "5d5c91ff9ba5c38f665bb2ad502ada2cf59acf0004192b42acc05b140e31ceaa"
+        ],
+        [
+          45473255,
+          36435,
+          "00f52c4757ec41d8d5ac00310c8441b5f86ff52f54ea710f122a18408f318d73"
+        ],
+        [
+          47334042,
+          18928,
+          "bebdc147aa0ec71ca7d8a93ac304c25576fc132b1aedeea1be0d83dc7db7800c"
+        ],
+        [
+          48113558,
+          18704,
+          "2aa1bf59bdbe8e568c85056cbb9e34602b5eabb36cadd91649ef06f9d7a979cb"
+        ],
+        [
+          48498266,
+          4608,
+          "ece0072d1ab3a43e5c49be2072d96f49a631242c1f39ac70393b0ce5ea63d89b"
+        ],
+        [
+          51768446,
+          23748,
+          "4b57d5ffa5df847be4e99e856c1ca4ddfc23f225176ae2c305d62771e37fda7f"
+        ],
+        [
+          52311202,
+          17812,
+          "dfea78fab611d8b540e0a6e718ace7a2c9a4be61682fec722a818f7731d9ca74"
+        ],
+        [
+          63898943,
+          16172,
+          "ce3037edc2cf200d9fe5ec7043aa540ed05b368986c583627d4ba1f511fe08f7"
+        ],
+        [
+          77463319,
+          17079,
+          "3442d54975b858b4fa29799c5de3ee845c92d44c1e0ddca1e666ce1bda1e2eb7"
+        ],
+        [
+          82116075,
+          24582,
+          "9987b322042941878e29ec20aa7999907cb7de38f3d3a72117ea9b9d8d5a5500"
+        ],
+        [
+          82532101,
+          15739,
+          "07f1be32ebfd090982076041c91a39ef86d23ca136fa5b048a27c8fdd959b48b"
+        ],
+        [
+          93423221,
+          17001,
+          "c4455161134bc302391d84e21799dfb99abadf1f47eab696d5fa4ff1e6bd3c1f"
+        ],
+        [
+          94265672,
+          17692,
+          "ace770ac4a9950b89e341c41dcc06f566147665bf0f682adaf53ddc532f9079e"
+        ],
+        [
+          96135995,
+          43396,
+          "9ca6d2b35a814fef389736d1649a4b8ae078ea3fd20ada0c025110b5f2b415cf"
+        ],
+        [
+          99104150,
+          20147,
+          "a00b2d889318e29736269f095dcc76ce69fced1d81e8f13c041c1f973e7be8da"
+        ],
+        [
+          105555630,
+          137421,
+          "9f02009f308f334b786478c6961cc3ac8afb154ab6dac0337619c4b99b40ebe2"
+        ],
+        [
+          112071482,
+          23517,
+          "5b0d68614282857ae6c24f6d9a2d22b2841df9541e21bc0c6174b3aca0c43b2d"
+        ],
+        [
+          120994181,
+          124020,
+          "7d809cee85a35c000316d0c97fa1bda03a3559f81e32578b355e4bd3994205f9"
+        ],
+        [
+          122912034,
+          4608,
+          "910a466ca90e6a9f4175c18a2371a7b92e2e1ac39afde157e04b98afe4d629e2"
+        ],
+        [
+          123126307,
+          4608,
+          "54490fcb0b0f98b79a1e2a26b21d61e36ead503a617f526ad7646a856bbc4b72"
+        ],
+        [
+          123146069,
+          4608,
+          "1fe419df227a063ff17ddca29bd8e3bf52463752fd30d89cddc2267e9ad8a5e7"
+        ],
+        [
+          123150165,
+          4608,
+          "e52bcf376b97e460452f353be9d895729867e07d2c18296ff3feabf48190700d"
+        ],
+        [
+          138152151,
+          4608,
+          "bec26aa7a8c3aa2117044bd25262dd56bec4f6e6ad18960ccf510d7b8cc244ab"
+        ],
+        [
+          142727251,
+          4608,
+          "ba7b289701e64954c6122e23ade0e6399fa3b1181b9332da88f83df2f43243a6"
+        ],
+        [
+          142739020,
+          3109,
+          "42e0332a53b72113069a66d18c41fd3ff2c7bd14f3fa0b412c7452e947a6b450"
+        ]
+      ]
+    },
+    "2023-04-18": {
+      "created": "2025-12-07",
+      "tracking_id": "47c7a05e-f66a-4cb6-a984-6fa247fdebeb",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2023/04/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20230418-fv3.0.0.nc",
+      "total_bytes": 194853511,
+      "blocks": [
+        [
+          0,
+          4608,
+          "296dc8284b6016a7dd92da0e9009ca25a4e15e0843463e3d8eb2ae1e4cbecb3f"
+        ],
+        [
+          10369,
+          4608,
+          "53b5c4f24e498ab02641e597326b813849434005739308b07850016d9f6de53e"
+        ],
+        [
+          62378,
+          4608,
+          "01ed53b2acfed8c40b9732d02466d7282091338dcfd541e44c47b359f7eb3a17"
+        ],
+        [
+          90081,
+          4608,
+          "f1accb1e980b50a6977d4b7f46fbb3b1b28c348cdac939a6362273a86466ef4c"
+        ],
+        [
+          163852,
+          4608,
+          "08a47fe3a7d020b4271b960e0a4d41d434e06c5253c8ba3d8ebdb8daef592811"
+        ],
+        [
+          172784,
+          4608,
+          "9699e4aea50a9454dcba1eca934eff0ca370b2f06483ecb139e51d37cc83e8fc"
+        ],
+        [
+          188843,
+          4608,
+          "db699248ac0591552ccc60591220f82200a036b5f9a5349926e3ae4d0b4a4c65"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "4cda17c1fb60b8411b203bd9647f3153adad133631e09bdccd9f241e0b5cf0a2"
+        ],
+        [
+          640467,
+          4608,
+          "ce013d82bc657558c066fb1f49484b89870f957176436416b0c7bf39a3d1de18"
+        ],
+        [
+          781587,
+          4608,
+          "97daae5235a3a62ad0327cc91e0d8af5a485732bb83acaada9e3abdc1499ef35"
+        ],
+        [
+          13399526,
+          24341,
+          "27b9b62637aae2587b13935cc13d6d0ed5158ef513b20615b3c1cc5f679def36"
+        ],
+        [
+          40879620,
+          30649,
+          "e7b18a04aa78a2c6bf06b9ba6598cc2bb713854c043dd2034174f812f8c4b42d"
+        ],
+        [
+          51520781,
+          48098,
+          "5993aaee1a467f463f17304c576ed04222012e41f7eaee4200558c7812a54384"
+        ],
+        [
+          52441219,
+          25996,
+          "d319534eba7b646f095782e588e640abd9d640d889c2d3c89074355990a7ca69"
+        ],
+        [
+          67508983,
+          18791,
+          "708553fea921b0bc8490c470b04f41095fc354b3e21a4b6b14e1b372c9f3422d"
+        ],
+        [
+          67744797,
+          53379,
+          "97d38a209afdddba224a8c08d381fb7208198a442feb987d3620797eecb48167"
+        ],
+        [
+          71642185,
+          67844,
+          "2aaeb99b841edcdd626d2d478f04dfd380398ded434f445de76e8652160ec10e"
+        ],
+        [
+          84940734,
+          16433,
+          "1d381a2848d7b079fbc3ee83b537a34025d5c14eeb19b90c24d82db10d98e174"
+        ],
+        [
+          86928278,
+          41233,
+          "452aa216e22c39c633d5e4ca7f32acf081e5571a973e49ea2e9b2c7f0ac1f09e"
+        ],
+        [
+          87768918,
+          38816,
+          "55c2c7434adefe138d1f9b599bebb3555a4a88790e7ece100e9ab52269a192be"
+        ],
+        [
+          93003383,
+          62283,
+          "72f33a8ff33d666ec4cb75e317afcb5fa647331b54b4750e175d6ec4f1af578e"
+        ],
+        [
+          93922640,
+          20702,
+          "b7e3c53cbd799e05a6e22e7a386e27c4a7dbc2f6cbe9a7239991c8ec5f11ca71"
+        ],
+        [
+          99552686,
+          29433,
+          "022c749d334b66daf10bf8ec8888496d46006e878cd5b0c0821bf782d375f6b5"
+        ],
+        [
+          99829358,
+          16403,
+          "4dbe62a1028f6acd50da98cb25e8ea5313ab73c1bcc6604df3f5a01043d4e934"
+        ],
+        [
+          115354700,
+          26970,
+          "de98cedbdda1bf7a407385bbafd215e9561bf1ae35b08dcc8c60d71d0849f307"
+        ],
+        [
+          120537826,
+          38469,
+          "2b08e637cebd2d15211680a1b2d76226a72a3de9d4e9b3e29f46d4297c2afeb9"
+        ],
+        [
+          123165382,
+          36461,
+          "ad72662ebd82a6b2afc6a3ca3630882777f790e735626a9901f6f62683af99fe"
+        ],
+        [
+          127773906,
+          27320,
+          "3e8f3bfdbf228ace7999bfb210ea7407a1d5789b1a96bce59180ea8679db76d1"
+        ],
+        [
+          132792363,
+          4608,
+          "8fabf2e9c57e476375eed90e8ed516b3ea6cd42b2e98bded395008b6b6061d48"
+        ],
+        [
+          132895590,
+          15102,
+          "096917304a2cebadcf51936f8761c2642b72a3a8f616d0826efdd3728b7ba5d8"
+        ],
+        [
+          138881671,
+          16416,
+          "f61349a7ad69ac2de63fb3d25ecee7a19ffcc602043f9660703835e71e63eb79"
+        ],
+        [
+          150738327,
+          15394,
+          "385afa84a2f9dfd49ace5aa91820021710bca5c65c01ce05443c6e924d590eb4"
+        ],
+        [
+          157244639,
+          4608,
+          "ab992f4b8be5081bbfdf8c663ce4ddbd8013601dbb38c4a1d526b534f0ab0d21"
+        ],
+        [
+          157247775,
+          4608,
+          "1e2b4fa96cca2ce1dacb47b3b460f821eb3966fba0b6a95d42703b5ffed89449"
+        ],
+        [
+          157426527,
+          4608,
+          "bdbc569d5400e1b215a89e9d0aa892f0f526eb87cd309a584c99a9372e04bac6"
+        ],
+        [
+          157429663,
+          4608,
+          "54c6feb943f41bdc1fdfb093126fda4a14a7ec3d5bd341bb341d677b29e9cb61"
+        ],
+        [
+          173970363,
+          4608,
+          "30d096b0984883a9942bd44f01d89aba6142365127c167e02a166901e2be2994"
+        ],
+        [
+          173975075,
+          4608,
+          "1364819f118727f99f38bd91894856d9a663e2309b11744680187c60a9aa65c4"
+        ],
+        [
+          173994837,
+          4608,
+          "1db70ce16283139792c9874fcbbaddd4c5e1869266dc74b954a1d1fb7e6268d0"
+        ],
+        [
+          173998933,
+          4608,
+          "8e0a9ab9b023ff7b50bd4b93db5f3d47c2646d28565ccb304fa0421c23cc91f8"
+        ],
+        [
+          189768896,
+          4608,
+          "813dc077ba0424d52d592c6ce0b9b6f54a4b171c7c0de4f8427e0871543d3c28"
+        ],
+        [
+          194838633,
+          4608,
+          "f6306f75f16207a9c0d05d7c6075da549d364b417ee609af25ec774f839c8787"
+        ],
+        [
+          194850402,
+          3109,
+          "e57f291ef002d62a301457143b701224e831e53196668344d90f4152956e2cc7"
+        ]
+      ]
+    },
+    "2023-07-18": {
+      "created": "2025-12-07",
+      "tracking_id": "abee3d54-3e26-412a-8c2c-7fd05912e5b7",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2023/07/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20230718-fv3.0.0.nc",
+      "total_bytes": 319012648,
+      "blocks": [
+        [
+          0,
+          16384,
+          "1cc3ba3b9ba7b614b3c5f8d602437e1c5bfe27566ae37c8619bf5028a7fe2879"
+        ],
+        [
+          62378,
+          16384,
+          "8086a72275122737a3e6a6f09ccc4ccd0eabd1dc32cccbcc64b0b7b89f223faf"
+        ],
+        [
+          90081,
+          16384,
+          "7caa3018a687b61715e2e524730e791068d8982cc7abdcca215f1a255a6aaaa0"
+        ],
+        [
+          163852,
+          5500,
+          "c5ba68afcb9dc1d5cfc8e28beb11d1df618376234a2fc1c33925600cec08301d"
+        ],
+        [
+          167208,
+          16384,
+          "da064de1e454b5646fb5112ab3e7d112694c9b1e695ff073356ed0931f07dded"
+        ],
+        [
+          175363,
+          16384,
+          "a2ed31324e3708c36c7f89a1eebdec5e4f5b819d20fb858c8db36d3503e1fccb"
+        ],
+        [
+          175875,
+          16384,
+          "20296f7ba0129f3c17eb00a81c4e7fe5f655e32446776b53c8dde1055e41a1e2"
+        ],
+        [
+          191880,
+          5500,
+          "28b3bba9a10de08aec672b7b9734a57a62346e899ae0b4adbc4504e02ae79bef"
+        ],
+        [
+          213384,
+          16384,
+          "2023326af19b57efdde5655f4670719942d4bf952fa8b77166a34dd801e65fe3"
+        ],
+        [
+          236936,
+          16384,
+          "8733de7f64c10387743723d35bdad4cf8f868d6e6db65bcf9a244659238af83e"
+        ],
+        [
+          263560,
+          16384,
+          "931e5b540adb50a591034bbc57ff0ecce7e38ebac61dcd46698f29de39fe34bc"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          5500,
+          "76daac11d5917365e4936fd88e23820771b479a9a3f7b4c4b04cf16a06ae744f"
+        ],
+        [
+          640467,
+          5500,
+          "48a70ea4bd724ab1c3d28091b7894243c4b517afb483a1e845fd07e64a8b488a"
+        ],
+        [
+          781587,
+          5500,
+          "dc7c92157ea5a5c9fbaa2f18893b3017086343e23afa5880e964bdf54c42a61d"
+        ],
+        [
+          5742535,
+          46976,
+          "edfd3fe3da2daa4c02d3694fd5a2d0e448f16de4e27a1ff3bc2aa58889028116"
+        ],
+        [
+          13742461,
+          17270,
+          "dc955c898466c8e9ac3b64edd64ac1e34bd30dcffed09e231e0ae86a640f3191"
+        ],
+        [
+          42212666,
+          41143,
+          "26da640b66bf8054a3e4e74cf8888e1bc739c211b0aa50f54ebff5f326f4043c"
+        ],
+        [
+          42542815,
+          17186,
+          "e81f5eda7a0c169d2b6dc129d6658a092778549eb764a1039e01e5c183bf8c54"
+        ],
+        [
+          54410428,
+          38614,
+          "e4d82c2eb14c8a50deb1259ba0684819fc8640a20314edbe35158c775cb80a63"
+        ],
+        [
+          79774405,
+          423509,
+          "ef967be954640be09b24b845b5d657596b5db2ad187e4ec55fa7ad7ed5c676cf"
+        ],
+        [
+          82156626,
+          16384,
+          "fb68be07c8ade808eb22608cfc516b78c10d50975cf2bc2e03ab15406aab41d5"
+        ],
+        [
+          85308609,
+          31084,
+          "e81cb215337806b4d4826a6938c12dcc71f137a8f6470cf97b7bb7598e0d0602"
+        ],
+        [
+          108615137,
+          16204,
+          "66ae4c2ce221cf54ae06dd9722fccfcae9a7e63b85941381cfb1a94d5f194e3c"
+        ],
+        [
+          129088345,
+          21713,
+          "1793548101f09480db60b0412cdb20118fe49e86685da0160fbdf5abd97910f3"
+        ],
+        [
+          130478493,
+          52715,
+          "269b5aeb516dc661f1df41c4b7a26a0279096339b4158c9717f3a9292f17fe32"
+        ],
+        [
+          132272299,
+          20522,
+          "73fb00d5536ed9b242c1c021e9de1d2d4c0b80e05cad07db800974b28d931e1d"
+        ],
+        [
+          135952421,
+          22415,
+          "8b1bffdf3800134e0d2881fd81d3e6d2e2ee4e32c35810a7ed348e6f8d5f8dd4"
+        ],
+        [
+          136677142,
+          48383,
+          "2b6ebaa3142a588becbfc3b86bc6ccfc123846e01eb07853f8b162423086efca"
+        ],
+        [
+          137882420,
+          29223,
+          "258b69d5c3417aadd4ca4b24d1ef089abf15ae2dbd3edaf9d9774ac86791060c"
+        ],
+        [
+          150975542,
+          50959,
+          "91d2bc5d10835ae373b5850c2827d04016f81ce6bb615757eb55a1f45971feb0"
+        ],
+        [
+          152366186,
+          20019,
+          "7c823b3f2dc7871276ff362a8bd7358fe097374c4761ac15e567dfda70e5ce12"
+        ],
+        [
+          174675657,
+          51859,
+          "1cdc46d99dc461ca4e23f62dd651df2331eeafbfcadde7692fbb520e182ca0c0"
+        ],
+        [
+          187141029,
+          57622,
+          "6ed94972158a8211dbac7d228d747898e09eb2cb5cec9475f545d4d71592c578"
+        ],
+        [
+          200562319,
+          15656,
+          "f679480f61e1927ceab17e88040192b9f5d861a410dcbdde585274651b41db75"
+        ],
+        [
+          211540416,
+          25007,
+          "812e1c8b785f2e189fdd549d2ec05c3d2a58b2a8b10b173f1656c5ad6a055895"
+        ],
+        [
+          213867911,
+          29571,
+          "74ca999a2f90fb27fdb5b784f9f3b7e062cc6993d4c258b0508c7eab995dcea9"
+        ],
+        [
+          224820251,
+          5500,
+          "d391f729fed377b99ad0e2ef232b42746546063c51d8b64b1c8f7d5deb86c993"
+        ],
+        [
+          225002139,
+          5500,
+          "0af144888af7c8ea9c74e794ab191c1b228f18f42100a275e024f6c5c16778a7"
+        ],
+        [
+          258262481,
+          5500,
+          "a99c12c7c60235bdf281f6d958b0f89f11d78323b6d7b33c8541740bbb87458e"
+        ],
+        [
+          258353425,
+          5500,
+          "183364ae7061141951c47c6904a03a30ee887afb5d23b744f6e6e7b9e3b37148"
+        ],
+        [
+          272000042,
+          20286,
+          "6ade18cd1139aaa22b9dcf6a41fb104e938a090c4c9102d52b88cdfb296a21c5"
+        ],
+        [
+          285248566,
+          5500,
+          "c0d00dea2d30d85eabf60afbbf91e2db560be8708ad1bff865272f9c039ec2d5"
+        ],
+        [
+          285339510,
+          5500,
+          "ebcc9d5a6fcb75f64a5330d2f5059d7cfe146e950e68d93df071dfd2974c0e3b"
+        ],
+        [
+          287046706,
+          375260,
+          "e431f553e8e223ff11782f5642eafde274c60cfdc79d4e0b203c04bbb02a1923"
+        ],
+        [
+          296122349,
+          16384,
+          "204c3579891bc5a4e0160730fc192f679fcdd9e0f46c729f48e6169ab0575042"
+        ],
+        [
+          296132693,
+          16384,
+          "761dc02ef0f7b2534c22d4c453ede5667b24004fe9c4641131a19e57aa77e51d"
+        ],
+        [
+          296148871,
+          16384,
+          "3c8a68456e61557a4405e1a129b011fd49dd93d57b657440d07fc7d6c72d9254"
+        ],
+        [
+          311992555,
+          16384,
+          "34557a6558896c4e526e0ab7a1a12ababab12625c04b98a05cffb8d03d8d1140"
+        ],
+        [
+          318997770,
+          14878,
+          "91369f0a41536109e3033d0b659161eb12cc49a018e9ed17894c5c94f0938521"
+        ]
+      ]
+    },
+    "2023-10-18": {
+      "created": "2025-12-07",
+      "tracking_id": "f8cfc97c-95c1-4bad-b062-604b49e79d8e",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2023/10/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20231018-fv3.0.0.nc",
+      "total_bytes": 246544719,
+      "blocks": [
+        [
+          0,
+          4608,
+          "b76b1579818e131f89c90bebf57eab557b9d2178ca7e37482a0901df0488751e"
+        ],
+        [
+          10369,
+          4608,
+          "e599a9dbcfc6afae096bba029976da7a3e0653b5638ee9984a8129b593d0aba7"
+        ],
+        [
+          62378,
+          4608,
+          "294f1a096aefab98b25fc84692f133f6b4d9eba23284a58eb49f57aba7a0619b"
+        ],
+        [
+          90081,
+          4608,
+          "b4f4ec364c37dcbe27bc4f55db40a0db18918e9cf98c063afc9ff76c050cd442"
+        ],
+        [
+          163852,
+          4608,
+          "dee35695e910beb1a223b56e2b94079856a2c3c6c2ff07324b673fdb9c423748"
+        ],
+        [
+          172784,
+          4608,
+          "36be7bc5a1d70c2dabfaf4e0a46b2c5933e596da82ec26507fd1376122648eb7"
+        ],
+        [
+          188843,
+          4608,
+          "6c5e5b1bfd04ce07ddae93d26df8c4888d1ac46ebb3b4562abc2135f4d7c0d37"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "426e6b4cd7fb331898acfe1baf50030d35887e5367aa2444d9bacf0378c63f3f"
+        ],
+        [
+          640467,
+          4608,
+          "8a562729d6f2d28aa3fa5105568535af2243f91de2523511c87b06000e9511ee"
+        ],
+        [
+          781587,
+          4608,
+          "e7e655039f0f7ea566f4dce92337bfa0b12ba4f002f5c81012493d2113af91b6"
+        ],
+        [
+          8765460,
+          17400,
+          "b825c1001dca65a1c1aae328a55a4149d11d74797382ea2e828e2a9bd210251d"
+        ],
+        [
+          9299436,
+          34815,
+          "200c179e1f2378ada7b4538e53a51093553b201d0d53dac2c7b73530e2b91420"
+        ],
+        [
+          43967822,
+          17524,
+          "4f85e9aa21cfa870721e04b3cc60476db69d90ff0ab456cb3a6762dabe4a4934"
+        ],
+        [
+          45023220,
+          23438,
+          "dd4b73c02dbfc44ce91b1033935e1b0188575b36c100d94a6fbc7b7c4df5639c"
+        ],
+        [
+          49784344,
+          48474,
+          "2867f70fd095cc9809d1c9c113198618b991c1e06498b7767ba4e0b1e9c7dce3"
+        ],
+        [
+          58720718,
+          19868,
+          "a46bdb493985783223e532b312deda2761282985750f0b26dc285bd266bd6950"
+        ],
+        [
+          60740751,
+          65583,
+          "e6fb22724cd09fe72a636b2847c938a8862a573e61825370326a6158c68b918b"
+        ],
+        [
+          101935265,
+          20292,
+          "b0de46142e450fd88f090d93890c529218ec192e32ee2772c81898917ea29540"
+        ],
+        [
+          112549676,
+          40362,
+          "fa493337f2d1d457fa6e74422d3e07e8df00dd0f268f1520209e5beb558fafad"
+        ],
+        [
+          119362040,
+          22194,
+          "516fcc11188a61a4a7891ead2a273e517107eab85288c5841e0c707462b92910"
+        ],
+        [
+          128219276,
+          37276,
+          "682fd9505836d9f0268d6d1cfb929ade6578a07a52d2d440f3f0e4ab9b0d82c2"
+        ],
+        [
+          134181507,
+          72576,
+          "2fc6b9922a7341c3b5aa6ddc4ff7b5eb3cbf9c288e7d60119e37465bf296c59c"
+        ],
+        [
+          135065774,
+          15846,
+          "68a9eb024184eb58ac0b7a57672c7e0843a88829cf2adc5683d3381e1514d32a"
+        ],
+        [
+          140719215,
+          26256,
+          "8335c155e59511d0309737962824c9939aa3208f4558df292255588e70973c20"
+        ],
+        [
+          145349822,
+          16390,
+          "dad63107f3970edde2e671fb9498dcc30d2f89b51a49661455d4194d3ad76c14"
+        ],
+        [
+          156999526,
+          149418,
+          "452f45030edf01fe2844bec99c6142adbcd9ac1c032d8511c1334c0676ae6b60"
+        ],
+        [
+          170450750,
+          169211,
+          "ef1eab067b1b4ed17901f78a710711955a36e7a7e48106f079ad2132d349f5b8"
+        ],
+        [
+          170681640,
+          24187,
+          "076ebc5156a727a768a416cfb712590140284b3bb06620179d51e276fdc78f1b"
+        ],
+        [
+          178561752,
+          18055,
+          "f72f1943fe2e69d30a0aed246955e26980d624074f6151714487cb68eb7d9725"
+        ],
+        [
+          180612684,
+          4608,
+          "bc7f77edc2afa9fb84ac2c04c0e3a57d59215b506cf730058519c429e2c28b7a"
+        ],
+        [
+          180794572,
+          4608,
+          "23591888daec103089dfeae16e8250d71f3b5720ce67c225b55dd4a25e21dffe"
+        ],
+        [
+          181760529,
+          4608,
+          "13081764229176b683c2fc139ea28db45c13c703b21fae7751fb2fe4db608327"
+        ],
+        [
+          189163797,
+          21902,
+          "573ff082f435f77c6305394bcf406619a318c0002ec964625e7075c7e0c1436e"
+        ],
+        [
+          190951332,
+          21632,
+          "a4cc392e29f8a164cbeb6e477328f0d2bf5157d5284aecbbb1fd329ee950e622"
+        ],
+        [
+          194673697,
+          21473,
+          "a007981301827bcc314309b1292d72e30c39a49afbad7013b0e10be36211b05f"
+        ],
+        [
+          202280482,
+          4608,
+          "4419a777f5695c303d2e615fc5fff70d7579439fb8c26746db45a88376d64a0c"
+        ],
+        [
+          202371426,
+          4608,
+          "907c7e1e43fd71b60167e6ee3b7e562db68eee7489ca58a477fefba66351f97f"
+        ],
+        [
+          203425804,
+          52007,
+          "a75f1adc91a4161d08e68ff77325d28eb4d57a73a1267886ae852e72151b6c74"
+        ],
+        [
+          224490442,
+          4608,
+          "7b8d464b7ee9901e3ccbb4ecda150e93e5a3571d9a3375cfa77a12b446758014"
+        ],
+        [
+          224581386,
+          4608,
+          "0c2120b91a6e3f88e2adf12379515a6a7500787f539817a4ec5a6d6ace018829"
+        ],
+        [
+          224722506,
+          4608,
+          "f36f32843d185bed7cc5f655e5396dd564293d0dc51e1caa0fa4528b000f8220"
+        ],
+        [
+          224727218,
+          4608,
+          "48ce81ef62bac89764a1fe518c62e7161e36adfa42b5fe106f81500b36854d57"
+        ],
+        [
+          224746980,
+          4608,
+          "6b4ca7547a3b6cf3fdced53be088772e927441a109f86408202af1da719dd8b6"
+        ],
+        [
+          224751076,
+          4608,
+          "ec12839448e2dd149d8e450a00954f0f9f5c13c546b18f50714b9cea3d4fcb1c"
+        ],
+        [
+          240414001,
+          4608,
+          "824ab02812249a6cbfd32885b517b06de3371cccc8a76dea0dc77d4fc39f0fad"
+        ],
+        [
+          246529841,
+          4608,
+          "5f41e89fff2ff065ba6198f00449877936e7025711f8acc6778e2fe4781ddc21"
+        ],
+        [
+          246541610,
+          3109,
+          "8e5dab2042ad26869c6f610e54edcc84ebe05f9159b3b5c9c33d43147a77074c"
+        ]
+      ]
+    },
+    "2023-12-18": {
+      "created": "2025-12-07",
+      "tracking_id": "80c071de-b3e5-418e-907d-ed89df8bd5e7",
+      "license": "ESA CCI Data Policy: free and open access",
+      "url": "https://data.cci.ceda.ac.uk/thredds/fileServer/esacci/lakes/data/lake_products/L3S/v3.0/merged_product/2023/12/ESACCI-LAKES-L3S-LK_PRODUCTS-MERGED-20231218-fv3.0.0.nc",
+      "total_bytes": 165458292,
+      "blocks": [
+        [
+          0,
+          4608,
+          "1c78491dd97d13f50c56f8864d55f35f03577726ce8786e7d78e49809d66291b"
+        ],
+        [
+          10369,
+          4608,
+          "7c4ffe71b534fdfa5c946a47f4e41e8b82438bfe31d038d8d150f10546787f2f"
+        ],
+        [
+          62378,
+          4608,
+          "d2dc6cc6434f2883cefdd26dc0b536487cbf61aa955e045f5038812a95c91750"
+        ],
+        [
+          90081,
+          4608,
+          "8a0215215d01fbf5a7fc514eef6a99ecfc0cdd213c10f77733fd96de6b0ba683"
+        ],
+        [
+          163852,
+          4608,
+          "bb9cc740a5fdfc91dffd65722f2efac1d256c9c0754e00f5c8efb999e8d7f1cc"
+        ],
+        [
+          172784,
+          4608,
+          "f6c0b8a683ca788f46a56fe88bc13c7786ba8be4e63f0359c46b89b4e59852e1"
+        ],
+        [
+          188843,
+          4608,
+          "bf45c401e45a9605f520873d78324932d51ac8f9a4f4a8e9759e28fcb366b116"
+        ],
+        [
+          193928,
+          4608,
+          "df2aa6b49456249e16614fa12f70a464f79d047b4452f523d828b305e64ffe05"
+        ],
+        [
+          225160,
+          4608,
+          "5f55e332d7953f9e7d8e1689ae26119400f52b355e0c5832ae0120b3ae0b84d5"
+        ],
+        [
+          252808,
+          4608,
+          "d99c1dee83dac41396ab43460bcc096af0aad6f33165cfa1963b77799dde26b1"
+        ],
+        [
+          263560,
+          4608,
+          "b2d3e6a46098196d6dcab76a2d0fade72654d9f4cccf680dd47b3a65428f7c9f"
+        ],
+        [
+          267144,
+          259200,
+          "c2886d70843685e88bb4c5658781117de909832bf78c1b623561f722942b7615"
+        ],
+        [
+          549523,
+          4608,
+          "3f89b5fac42824b7779c22494c166382d9dbb3eefeabc3a3a2fdcb30d2afdc50"
+        ],
+        [
+          640467,
+          4608,
+          "2ef93a301b18b04659ea74126d69c63e69fae26db9da8ff65d4bcc0905ceddbe"
+        ],
+        [
+          781587,
+          4608,
+          "8f2f40ba6eb30d27f20b1e0cbcbc684d3ec3076f3b3d772c2d5b59a3065b1b61"
+        ],
+        [
+          968446,
+          22376,
+          "187df6faf49c21dfbc32f9dc5d2f5b80992bd98273148ce2c8a4b2dac8dd2a0e"
+        ],
+        [
+          7401411,
+          15143,
+          "7185c84e0296eae43fac0e969e3b2907c93172de549729a5e13f61da92cc60e7"
+        ],
+        [
+          16431540,
+          27242,
+          "66000ce23a8fa23e9a754bf3306b641faf0e71a7e8adbd04dc754249f322196c"
+        ],
+        [
+          22460075,
+          15128,
+          "baf9ee1f841e62a5149a2ecdea3921cbd709f45108e35e51ce7abc1b83898924"
+        ],
+        [
+          25132810,
+          25536,
+          "829b08805a762ad136ddfc7371f28d1ed852a6a68dc8dd51dc78d103a94d6524"
+        ],
+        [
+          26563200,
+          16983,
+          "0a7db50687dca98f48d522a9e072ddc76e14c58d75c13054f3e52825faaec139"
+        ],
+        [
+          30722304,
+          17092,
+          "d83a33209b396f9e16a098fb0b55dbf10a7751130642783f1f7be38666b6e867"
+        ],
+        [
+          32222826,
+          23891,
+          "5cae8c2f516c702218d387851a70637024fb89b94bf22acfe74b7ca10b7991ff"
+        ],
+        [
+          34235913,
+          16200,
+          "d42a8324ceba50c9136bc91d251a303137e21b478879d7df004019de233339ab"
+        ],
+        [
+          37878801,
+          22333,
+          "e4bb042ff674e2eee6cdf68117a61826dd157fcf232635b499ae36c9faabb205"
+        ],
+        [
+          66488534,
+          279234,
+          "30b80e645b6fe409af4cefd3a1a8b7279c9c282768891dd2b5f89a1a659be97b"
+        ],
+        [
+          74793125,
+          25793,
+          "30568aa9f9eb1701388911f8c0d58f2e0dc553a021561733f648fbea22fd4c39"
+        ],
+        [
+          78474141,
+          15713,
+          "b52d05d718caa1220069b06b798992ceb26d64cfb1a64af68ffde4edc165a46c"
+        ],
+        [
+          84973185,
+          32505,
+          "11b072d8a235c2af4479950a1d8e82409ab235b01af28ad2778276db0d2917a3"
+        ],
+        [
+          88184369,
+          4608,
+          "3ec8f0724602068f85f4ae09fddfd5bd676f69e05445d522fd6f54e20497c74e"
+        ],
+        [
+          89494712,
+          16198,
+          "4cad2993d022aecd4239898d88c69b2febf22a905b84475b498dec0b5bd80015"
+        ],
+        [
+          91305950,
+          47267,
+          "2ab4a733053d29382fd2d8dc76f34a487a1d243b19c1ea3c9eaf2ba0e605f80e"
+        ],
+        [
+          91827790,
+          17334,
+          "04dd8a84cd2f59b81fc2e50f6a8dc62f2efd134cb3e07eaae9c7ce5d798abf64"
+        ],
+        [
+          94597462,
+          16867,
+          "63bc765ac57a58adf906538151edd868e5c6c75ab5fef3a8b2ce587a4475eb4e"
+        ],
+        [
+          94931254,
+          17269,
+          "5a9709f6e0c8f1d8e4d270e24a00242c616496a9ded3933b682a7d1c4fb7e163"
+        ],
+        [
+          99834760,
+          22889,
+          "7a9b2f06a85980e2961ffac54347c2789797e77bae296a5dafd14013aa505343"
+        ],
+        [
+          109707966,
+          43937,
+          "5a8d948fe1755aceadfd6398176438ebb82d38c54cbc5776855ed497e2e7dc85"
+        ],
+        [
+          115534293,
+          26543,
+          "4c137699a90daf7ccec57a0820f7378aff17e2619c4e1742fb7c1f984f70ee5f"
+        ],
+        [
+          144014797,
+          315302,
+          "7f5bb02de96d1fd291dca4bf2b20d2ac3749326d2d53071e32805af850077e6e"
+        ],
+        [
+          146052621,
+          4608,
+          "5e89d4facee196231c77a716ab757ba57ce76cf90c77c8e4bbe1cbc765d1ba44"
+        ],
+        [
+          146057333,
+          4608,
+          "0e590ae803ec934cc4b1debb81ead728af13dc335eea5c1f2440fe78f47b10cb"
+        ],
+        [
+          146077095,
+          4608,
+          "d450aa4f4c846c03c7a9807c3e1f6bf74d23aaa6bfea138b88867fb009ead22b"
+        ],
+        [
+          146081191,
+          4608,
+          "15622a561b3654f14ededce1329ad2184c9310b16548b4133447ba017fb924f1"
+        ],
+        [
+          160500026,
+          4608,
+          "1c38bec97acce626e5fb8b31b21150aa88cf0be9a9e7cd85b2f63b3941c6e224"
+        ],
+        [
+          165443414,
+          4608,
+          "531d084eb6684860c91518f98de6c79e079b2efefb14c2d599ea0ffb0e63a1f8"
+        ],
+        [
+          165455183,
+          3109,
+          "1641774352dc1006bad2f64f926a59c69e375a05af8e99b7fe530a060d2bd19f"
+        ]
+      ]
+    }
+  },
+  "predictive_use": false,
+  "training_use": false,
+  "2022": {
+    "attempted": 1092,
+    "accepted": 570,
+    "lakes": 90,
+    "country_labels": 23,
+    "labels": [
+      "Austria",
+      "Bolivia",
+      "Brazil",
+      "Burundi",
+      "Congo",
+      "Congo, DRC",
+      "Egypt",
+      "France",
+      "Germany",
+      "Greece",
+      "Ireland",
+      "Israel",
+      "Italy",
+      "Japan",
+      "Jordan",
+      "New Zealand",
+      "Peru",
+      "Rwanda",
+      "Switzerland",
+      "Tanzania",
+      "Turkey",
+      "Uganda",
+      "United States"
+    ],
+    "no_country_lakes": 2,
+    "days": 12,
+    "kept_pixels": 497284,
+    "lake_days_with_cyano_bit": 98,
+    "cyano_cells": 721,
+    "cyano_cells_with_chla": 181,
+    "v3_status": {
+      "no_valid_chla": 398,
+      "coverage_under_10pct": 67,
+      "accepted": 570,
+      "none_after_screen": 32,
+      "fewer_than_3": 25
+    },
+    "v2_status": {
+      "absent_v2_extract": 487,
+      "rejected_v2_qa": 76,
+      "accepted": 529
+    },
+    "joint_status": {
+      "absent_v2_extract|no_valid_chla": 376,
+      "rejected_v2_qa|coverage_under_10pct": 27,
+      "absent_v2_extract|coverage_under_10pct": 21,
+      "accepted|accepted": 478,
+      "rejected_v2_qa|none_after_screen": 7,
+      "accepted|none_after_screen": 12,
+      "accepted|fewer_than_3": 8,
+      "accepted|no_valid_chla": 12,
+      "rejected_v2_qa|accepted": 27,
+      "absent_v2_extract|accepted": 65,
+      "accepted|coverage_under_10pct": 19,
+      "rejected_v2_qa|no_valid_chla": 10,
+      "absent_v2_extract|none_after_screen": 13,
+      "absent_v2_extract|fewer_than_3": 12,
+      "rejected_v2_qa|fewer_than_3": 5
+    }
+  },
+  "2023": {
+    "attempted": 455,
+    "accepted": 200,
+    "lakes": 85,
+    "country_labels": 22,
+    "labels": [
+      "Austria",
+      "Bolivia",
+      "Brazil",
+      "Burundi",
+      "Congo",
+      "Congo, DRC",
+      "Egypt",
+      "France",
+      "Germany",
+      "Greece",
+      "Israel",
+      "Italy",
+      "Japan",
+      "Jordan",
+      "New Zealand",
+      "Peru",
+      "Rwanda",
+      "Switzerland",
+      "Tanzania",
+      "Turkey",
+      "Uganda",
+      "United States"
+    ],
+    "no_country_lakes": 2,
+    "days": 5,
+    "kept_pixels": 260473,
+    "lake_days_with_cyano_bit": 52,
+    "cyano_cells": 286,
+    "cyano_cells_with_chla": 74,
+    "v3_status": {
+      "coverage_under_10pct": 36,
+      "none_after_screen": 17,
+      "accepted": 200,
+      "no_valid_chla": 194,
+      "fewer_than_3": 8
+    },
+    "v2_status": {
+      "outside_v2_extract": 455
+    },
+    "joint_status": {
+      "outside_v2_extract|coverage_under_10pct": 36,
+      "outside_v2_extract|none_after_screen": 17,
+      "outside_v2_extract|accepted": 200,
+      "outside_v2_extract|no_valid_chla": 194,
+      "outside_v2_extract|fewer_than_3": 8
+    }
+  },
+  "pair_counts_per_lake": {
+    "0": 7,
+    "1": 6,
+    "2": 8,
+    "3": 7,
+    "4": 9,
+    "5": 12,
+    "6": 10,
+    "7": 9,
+    "8": 7,
+    "9": 6,
+    "10": 6,
+    "11": 2,
+    "12": 2
+  },
+  "pairs_per_2023_lake": {
+    "0": 5,
+    "1": 5,
+    "2": 7,
+    "3": 6,
+    "4": 8,
+    "5": 12,
+    "6": 10,
+    "7": 9,
+    "8": 7,
+    "9": 6,
+    "10": 6,
+    "11": 2,
+    "12": 2
+  },
+  "accepted_dates_per_2023_lake": {
+    "0": 6,
+    "1": 21,
+    "2": 32,
+    "3": 16,
+    "4": 13,
+    "5": 3
+  },
+  "four_or_more_pairs": {
+    "lakes": 63,
+    "opposite_gt20pct_both_directions": 31,
+    "median_of_lake_median_ratios": 1.045611,
+    "median_of_lake_median_absolute_relative_difference_pct": 31.433734
+  },
+  "comparison": {
+    "pairs": 478,
+    "paired_lakes": 84,
+    "positive_denominator": 477,
+    "v3_lower": 211,
+    "median_diff": 0.123539,
+    "median_abs_diff": 1.52385,
+    "median_ratio": 1.064725,
+    "median_absolute_relative_difference_pct": 28.26344,
+    "ratio_outside_0_8_to_1_2": 303,
+    "has_daily_p80": 478,
+    "opposite_daily_p80_side": 103,
+    "opposite_daily_p80_side_both_over_0_1_away": 77
+  },
+  "old_ge_1mg_m3": {
+    "pairs": 416,
+    "paired_lakes": 80,
+    "positive_denominator": 416,
+    "v3_lower": 206,
+    "median_diff": 0.025768,
+    "median_abs_diff": 2.158,
+    "median_ratio": 1.008338,
+    "median_absolute_relative_difference_pct": 26.677817,
+    "ratio_outside_0_8_to_1_2": 251,
+    "has_daily_p80": 416,
+    "opposite_daily_p80_side": 88,
+    "opposite_daily_p80_side_both_over_0_1_away": 74
+  },
+  "coverage_ge50_counts_within_10pct": {
+    "pairs": 219,
+    "paired_lakes": 63,
+    "positive_denominator": 219,
+    "v3_lower": 104,
+    "median_diff": 0.078691,
+    "median_abs_diff": 1.329581,
+    "median_ratio": 1.02427,
+    "median_absolute_relative_difference_pct": 24.703193,
+    "ratio_outside_0_8_to_1_2": 134,
+    "has_daily_p80": 219,
+    "opposite_daily_p80_side": 48,
+    "opposite_daily_p80_side_both_over_0_1_away": 33
+  },
+  "pre_screen_same_pairs": {
+    "pairs": 478,
+    "paired_lakes": 84,
+    "positive_denominator": 477,
+    "v3_lower": 203,
+    "median_diff": 0.165953,
+    "median_abs_diff": 1.53431,
+    "median_ratio": 1.078978,
+    "median_absolute_relative_difference_pct": 28.254288,
+    "ratio_outside_0_8_to_1_2": 307,
+    "has_daily_p80": 478,
+    "opposite_daily_p80_side": 105,
+    "opposite_daily_p80_side_both_over_0_1_away": 80
+  },
+  "core_same_pairs": {
+    "pairs": 473,
+    "paired_lakes": 84,
+    "positive_denominator": 472,
+    "v3_lower": 211,
+    "median_diff": 0.121834,
+    "median_abs_diff": 1.520157,
+    "median_ratio": 1.059245,
+    "median_absolute_relative_difference_pct": 28.39616,
+    "ratio_outside_0_8_to_1_2": 300,
+    "has_daily_p80": 473,
+    "opposite_daily_p80_side": 103,
+    "opposite_daily_p80_side_both_over_0_1_away": 77
+  },
+  "core_erosion": {
+    "pairs": 473,
+    "paired_lakes": 84,
+    "positive_denominator": 472,
+    "v3_lower": 280,
+    "median_diff": -0.259071,
+    "median_abs_diff": 1.870876,
+    "median_ratio": 0.895484,
+    "median_absolute_relative_difference_pct": 31.32647,
+    "ratio_outside_0_8_to_1_2": 327,
+    "has_daily_p80": 473,
+    "opposite_daily_p80_side": 101,
+    "opposite_daily_p80_side_both_over_0_1_away": 82
+  },
+  "per_date": {
+    "2022-01-22": {
+      "accepted": 31,
+      "pairs": 25,
+      "paired_lakes": 25,
+      "positive_denominator": 25,
+      "v3_lower": 11,
+      "median_diff": 0.413939,
+      "median_abs_diff": 2.310285,
+      "median_ratio": 1.048843,
+      "median_absolute_relative_difference_pct": 39.730454,
+      "ratio_outside_0_8_to_1_2": 19,
+      "has_daily_p80": 25,
+      "opposite_daily_p80_side": 6,
+      "opposite_daily_p80_side_both_over_0_1_away": 4
+    },
+    "2022-02-09": {
+      "accepted": 42,
+      "pairs": 38,
+      "paired_lakes": 38,
+      "positive_denominator": 38,
+      "v3_lower": 17,
+      "median_diff": 0.404,
+      "median_abs_diff": 1.699467,
+      "median_ratio": 1.108933,
+      "median_absolute_relative_difference_pct": 43.444485,
+      "ratio_outside_0_8_to_1_2": 29,
+      "has_daily_p80": 38,
+      "opposite_daily_p80_side": 7,
+      "opposite_daily_p80_side_both_over_0_1_away": 5
+    },
+    "2022-03-22": {
+      "accepted": 53,
+      "pairs": 46,
+      "paired_lakes": 46,
+      "positive_denominator": 46,
+      "v3_lower": 26,
+      "median_diff": -0.073062,
+      "median_abs_diff": 3.207892,
+      "median_ratio": 0.964522,
+      "median_absolute_relative_difference_pct": 28.082317,
+      "ratio_outside_0_8_to_1_2": 32,
+      "has_daily_p80": 46,
+      "opposite_daily_p80_side": 12,
+      "opposite_daily_p80_side_both_over_0_1_away": 9
+    },
+    "2022-04-10": {
+      "accepted": 58,
+      "pairs": 54,
+      "paired_lakes": 54,
+      "positive_denominator": 54,
+      "v3_lower": 18,
+      "median_diff": 0.171931,
+      "median_abs_diff": 0.950003,
+      "median_ratio": 1.074244,
+      "median_absolute_relative_difference_pct": 20.309677,
+      "ratio_outside_0_8_to_1_2": 27,
+      "has_daily_p80": 54,
+      "opposite_daily_p80_side": 9,
+      "opposite_daily_p80_side_both_over_0_1_away": 7
+    },
+    "2022-05-19": {
+      "accepted": 53,
+      "pairs": 38,
+      "paired_lakes": 38,
+      "positive_denominator": 38,
+      "v3_lower": 21,
+      "median_diff": -0.247876,
+      "median_abs_diff": 1.563043,
+      "median_ratio": 0.973255,
+      "median_absolute_relative_difference_pct": 23.460348,
+      "ratio_outside_0_8_to_1_2": 21,
+      "has_daily_p80": 38,
+      "opposite_daily_p80_side": 7,
+      "opposite_daily_p80_side_both_over_0_1_away": 6
+    },
+    "2022-06-19": {
+      "accepted": 53,
+      "pairs": 47,
+      "paired_lakes": 47,
+      "positive_denominator": 47,
+      "v3_lower": 26,
+      "median_diff": -0.352676,
+      "median_abs_diff": 1.185607,
+      "median_ratio": 0.949618,
+      "median_absolute_relative_difference_pct": 29.301375,
+      "ratio_outside_0_8_to_1_2": 32,
+      "has_daily_p80": 47,
+      "opposite_daily_p80_side": 15,
+      "opposite_daily_p80_side_both_over_0_1_away": 11
+    },
+    "2022-07-25": {
+      "accepted": 54,
+      "pairs": 46,
+      "paired_lakes": 46,
+      "positive_denominator": 46,
+      "v3_lower": 18,
+      "median_diff": 0.185435,
+      "median_abs_diff": 0.839979,
+      "median_ratio": 1.187197,
+      "median_absolute_relative_difference_pct": 28.532897,
+      "ratio_outside_0_8_to_1_2": 29,
+      "has_daily_p80": 46,
+      "opposite_daily_p80_side": 11,
+      "opposite_daily_p80_side_both_over_0_1_away": 8
+    },
+    "2022-08-13": {
+      "accepted": 56,
+      "pairs": 45,
+      "paired_lakes": 45,
+      "positive_denominator": 45,
+      "v3_lower": 19,
+      "median_diff": 0.122444,
+      "median_abs_diff": 1.173133,
+      "median_ratio": 1.141234,
+      "median_absolute_relative_difference_pct": 30.806798,
+      "ratio_outside_0_8_to_1_2": 27,
+      "has_daily_p80": 45,
+      "opposite_daily_p80_side": 9,
+      "opposite_daily_p80_side_both_over_0_1_away": 7
+    },
+    "2022-09-23": {
+      "accepted": 55,
+      "pairs": 46,
+      "paired_lakes": 46,
+      "positive_denominator": 45,
+      "v3_lower": 17,
+      "median_diff": 0.322407,
+      "median_abs_diff": 1.457807,
+      "median_ratio": 1.100713,
+      "median_absolute_relative_difference_pct": 27.104263,
+      "ratio_outside_0_8_to_1_2": 29,
+      "has_daily_p80": 46,
+      "opposite_daily_p80_side": 7,
+      "opposite_daily_p80_side_both_over_0_1_away": 5
+    },
+    "2022-10-06": {
+      "accepted": 51,
+      "pairs": 41,
+      "paired_lakes": 41,
+      "positive_denominator": 41,
+      "v3_lower": 19,
+      "median_diff": 0.04549,
+      "median_abs_diff": 1.961762,
+      "median_ratio": 1.057661,
+      "median_absolute_relative_difference_pct": 23.655637,
+      "ratio_outside_0_8_to_1_2": 24,
+      "has_daily_p80": 41,
+      "opposite_daily_p80_side": 10,
+      "opposite_daily_p80_side_both_over_0_1_away": 6
+    },
+    "2022-11-10": {
+      "accepted": 37,
+      "pairs": 33,
+      "paired_lakes": 33,
+      "positive_denominator": 33,
+      "v3_lower": 15,
+      "median_diff": 0.136748,
+      "median_abs_diff": 1.424892,
+      "median_ratio": 1.227913,
+      "median_absolute_relative_difference_pct": 33.239525,
+      "ratio_outside_0_8_to_1_2": 24,
+      "has_daily_p80": 33,
+      "opposite_daily_p80_side": 5,
+      "opposite_daily_p80_side_both_over_0_1_away": 4
+    },
+    "2022-12-08": {
+      "accepted": 27,
+      "pairs": 19,
+      "paired_lakes": 19,
+      "positive_denominator": 19,
+      "v3_lower": 4,
+      "median_diff": 3.4044,
+      "median_abs_diff": 3.735201,
+      "median_ratio": 1.135832,
+      "median_absolute_relative_difference_pct": 45.253847,
+      "ratio_outside_0_8_to_1_2": 10,
+      "has_daily_p80": 19,
+      "opposite_daily_p80_side": 5,
+      "opposite_daily_p80_side_both_over_0_1_away": 5
+    },
+    "2023-01-18": {
+      "accepted": 31,
+      "pairs": 0,
+      "paired_lakes": 0,
+      "positive_denominator": 0,
+      "v3_lower": 0,
+      "median_diff": null,
+      "median_abs_diff": null,
+      "median_ratio": null,
+      "median_absolute_relative_difference_pct": null,
+      "ratio_outside_0_8_to_1_2": 0,
+      "has_daily_p80": 0,
+      "opposite_daily_p80_side": 0,
+      "opposite_daily_p80_side_both_over_0_1_away": 0
+    },
+    "2023-04-18": {
+      "accepted": 31,
+      "pairs": 0,
+      "paired_lakes": 0,
+      "positive_denominator": 0,
+      "v3_lower": 0,
+      "median_diff": null,
+      "median_abs_diff": null,
+      "median_ratio": null,
+      "median_absolute_relative_difference_pct": null,
+      "ratio_outside_0_8_to_1_2": 0,
+      "has_daily_p80": 0,
+      "opposite_daily_p80_side": 0,
+      "opposite_daily_p80_side_both_over_0_1_away": 0
+    },
+    "2023-07-18": {
+      "accepted": 64,
+      "pairs": 0,
+      "paired_lakes": 0,
+      "positive_denominator": 0,
+      "v3_lower": 0,
+      "median_diff": null,
+      "median_abs_diff": null,
+      "median_ratio": null,
+      "median_absolute_relative_difference_pct": null,
+      "ratio_outside_0_8_to_1_2": 0,
+      "has_daily_p80": 0,
+      "opposite_daily_p80_side": 0,
+      "opposite_daily_p80_side_both_over_0_1_away": 0
+    },
+    "2023-10-18": {
+      "accepted": 39,
+      "pairs": 0,
+      "paired_lakes": 0,
+      "positive_denominator": 0,
+      "v3_lower": 0,
+      "median_diff": null,
+      "median_abs_diff": null,
+      "median_ratio": null,
+      "median_absolute_relative_difference_pct": null,
+      "ratio_outside_0_8_to_1_2": 0,
+      "has_daily_p80": 0,
+      "opposite_daily_p80_side": 0,
+      "opposite_daily_p80_side_both_over_0_1_away": 0
+    },
+    "2023-12-18": {
+      "accepted": 35,
+      "pairs": 0,
+      "paired_lakes": 0,
+      "positive_denominator": 0,
+      "v3_lower": 0,
+      "median_diff": null,
+      "median_abs_diff": null,
+      "median_ratio": null,
+      "median_absolute_relative_difference_pct": null,
+      "ratio_outside_0_8_to_1_2": 0,
+      "has_daily_p80": 0,
+      "opposite_daily_p80_side": 0,
+      "opposite_daily_p80_side_both_over_0_1_away": 0
+    }
+  },
+  "inputs_sha256": {
+    "AlgaDoc-water.zip": "48a5d7852424006450991d74d12db8fd990ac313a42b4d5ce9d5be6bf054e032",
+    "hylak_id.zip": "68a5abe1a1e58aec3b0bc9b7463e18cfb551d125d7165ca774f735843f7d877d",
+    "zenCCI": "24f2bc78cd1d70c08cb247dbde860daf62bc3d75211fcdef92ebb40339a2a7b2",
+    "code.zip": "487cd51f925697178794fed07151d16b4bf77d5f2aee8b417c68e1ca0b1b34e2",
+    "AlgaDoc-lakes.json": "f33d1e479fb39bd45b53bfb94fd233c28a922048f326b9caa6aaacb387bbbbf3",
+    "AlgaDoc-names.json": "359e4db70a9503e16f01b222d53ea99b771f66768394c5746ec27c15b7ca2b58",
+    "1003668_1003904.json.gz": "32ba1268025dc754e7dff38d6a4f8e5daf75dd615c12849ef663d44d90ec0e19",
+    "100_9791.json.gz": "81c6bac194a8583714ae15385cbb879a2f5ea397c463f86a14ad3ae674019228",
+    "10233_14204.json.gz": "a93315c642727bbdc03b13a3c8af3f9add5b0a94606602c86276a64099c57243",
+    "1025136_1025492.json.gz": "eb5b2bf3820f685109b4c3ce0f10c07660f3e746fff64495fec17a4fd2a04ed4",
+    "103131_103321.json.gz": "30f26c979d5e8b90b399a358387521606eb946a01613a3720073083301d13ca2",
+    "10332_10532.json.gz": "8f87fce7e95e4892d77fc60c6dc2bf4124c4a090aab879472930037cba2a1f5a",
+    "1037074_1037110.json.gz": "33923642131ae4a4f7f59600d03020eed6aad7d774757e70c8dcf3b3b6630467",
+    "1045615_1045735.json.gz": "efce43c607c5c17e007780546cea6301922c0889a59b3c78e1435dff08b89db9",
+    "1048_39.json.gz": "bbf6c92e8c7fcfb393066ed658ff3bf34fe972b6753341ff2ace45991dae0b70",
+    "1052329_1052382.json.gz": "4a175441eb35d6917ed7118877aef6dd7cac56dcc40a6dd4f8d7c53909682b34",
+    "10609_13258.json.gz": "53ac2f6bc3e5491e9464b655a09ee3aefb54fb2d02f2cb345dac914bcd5c99de",
+    "1062744_1062762.json.gz": "a6542e0e25c621fa4fda46bd3fa1b9f0ba6f0b51653e038386f2c5f07a7e744a",
+    "1070050_1070085.json.gz": "22a7bfc7dc548bea871b0dc979232baa8de072f7802b679bd9355cc0748fbf8a",
+    "1074382_1074383.json.gz": "12f546be03b32c0c6aac4e076c34b72132b8c7f09d9930c3b90a79a12617cf5c",
+    "1075427_1075435.json.gz": "57ca6a092384fe290bda7ed6c9e37ee19da8accd14253eceaaa2736a35efd9d8",
+    "1077738_1079874.json.gz": "9db8b875fb8e9a79a2f9cb72a170cb3e73d69be4a3b0e0fdd93bafa498ad564f",
+    "10787_2163.json.gz": "218763ab7b211b402e6828e55eb8b7e775cd31eed3f105fb2ff9d4c0d8f42236",
+    "1080661_1080667.json.gz": "bdf2f613137ce9f525b760271daff2ba0b43babe64ca7f7615884ace3266ed6c",
+    "1080785_1080788.json.gz": "89d32d0be93e35f083b86bdcc49f2cb04f13caa62ac2bfe687f98602bfdcf47b",
+    "1080942_1080957.json.gz": "6f11e0619b075b8e8514e129a167cc3236e2aa1c20b5dee3a7ab82d832853047",
+    "1081180_1081196.json.gz": "a1d6ec05dbe8ae7be82f45c676fc229f325904ea50555abda9a014bea2f65ad3",
+    "1084029_1084040.json.gz": "606706229ab9cb24a616fa9880153c8c345b7e23caa9e02d5ab49c1b9cef1f6c",
+    "1096444_1096482.json.gz": "d839d84cd2c33f77c4aebed17a96989275ece81124c917d95429df5a8e1fb148",
+    "1105555_3205.json.gz": "b6fb1a00ca4dbeca3c7f2f9ec9136120f7443cab3525bdec16013ffc95c8bb2a",
+    "1107522_1107524.json.gz": "a94024096890961e35d983d50e0936749b517c58011f1622087218ca05762b4f",
+    "111197_111353.json.gz": "744901481d0a2ed7bbd12c6b23b8ab3ccebb6ba9066699ec715ca71b6daa123b",
+    "112206_114367.json.gz": "790f1abb1a18423acc62a5d06cefbc534b5f1e24437e29e9ed893a686380cc4c",
+    "1139112_1139314.json.gz": "9c235ecf9568ff9263bac6f9277fb054b6a33b2b15557d133e143e5347bf0a95",
+    "115945_116100.json.gz": "029130c96b3537a71338dd8e5f441d9aeec244b15b5f1466d2e59f2f9442d1c2",
+    "117258_117279.json.gz": "1fe5eafa9adf6ce36286ba4755ee7310ea7c71fe97d055d11665d2892c9136d4",
+    "118456_174732.json.gz": "5a598906f3fcf79ed288fc7154342d401efe59fa63c334f0b7c2eabce469e9eb",
+    "118_168861.json.gz": "e4ec3878f7492c342b821502cb839e200e27a1c84fe78bda2c3cb6110a4274fc",
+    "119244_119595.json.gz": "d859794c63a53e21eba2bdd9cb899519871274ebe38eac2ebee06a0b84f673ac",
+    "1199245_1200320.json.gz": "b80961c3f95cedd3d9720a102f0ef30e6a5cdeb39bdacfee03481af9e52d37a0",
+    "1214_13178.json.gz": "92a2e2b9687224cadb8b2b65b54c49b8e5e52b935f3e8d255adcc5d6b5dc225c",
+    "12482_864.json.gz": "6e125db4935b1f23133768c27af3f9429e964f598827c9330f8e9be65bce5469",
+    "1271683_1276763.json.gz": "acbabd43034514182927518315897b3324470ad2bc027b79e3a9767f4847f51a",
+    "1301465_1301593.json.gz": "bb2bcd268a5e17c5ff409af7056d3414c3966f99b22d6f6d452aa08bb3da1637",
+    "13070_359.json.gz": "29a97facccad109cd3be9942fb67c99a0b1b8dcd8a8380bebd3680126bf41b2c",
+    "1317077_1318572.json.gz": "336c83982dd185ec1d7fb7a3f219b508f1b2883ef11604c2135515834b16fc54",
+    "13176_8388.json.gz": "126080c1e46f4fc26e3fc81e40ae6deda5b99395f2dbaca4b16b963636a1689f",
+    "1333158_1333262.json.gz": "f630dc169f40a0fe01674d14c56b0e7d004681ebeb7c819d377caa4cf11ffa91",
+    "1342929_1343105.json.gz": "34bb0215da45065bdba56577a737d1a0cd0e0be308f866a4d531f1382a11e5e8",
+    "1353412_1353473.json.gz": "2ee71e91d2fb38823086ad7259c1e27a71817f31368e98a0fe79f54a03c45bb8",
+    "1355148_1355235.json.gz": "05f000bd71ba16736cc0fa3abed5044e7d1fdad79afaf8acf3d658a6bac9c039",
+    "1358988_1358989.json.gz": "1adb2ad5d833c514ff9d5c56919bba05cac5a1422b1201969cb2ac6e5b037f39",
+    "1363582_1364858.json.gz": "712cdf7db60ead8b756f16b8fa24c9e327fd32bf56c03602b437bb5c97fa68e1",
+    "1369_16205.json.gz": "21032632aa2ac31c4b8a3d9929edbd8a36004942b416af02f3edb6440d763680",
+    "1371747_1371785.json.gz": "b0fda6b6876f4511c212761005abe58cb7bd9d740d531cdfdb6455f203880b9c",
+    "1373711_1373747.json.gz": "f9a27df8c358af3e35db4beae980883454701f123d15471497264c21625f6e1c",
+    "1376185_1376195.json.gz": "f1c60269ad25dce2959581e4750ad44fe6b9adc5d2f56d0003ab25d2f7a22d2c",
+    "1378584_1378659.json.gz": "26480428fe6979413db37c8c28f60837bb6cbb165a66ca2ed36fb86deb28477a",
+    "1379363_1379386.json.gz": "a9bbfd404e96fc763d0495acf40be34b095b8ff9c91cdd04e706e4a2789fb3cc",
+    "1380796_1380829.json.gz": "0cf339082277b81b1bc5f7259cda310c8fe2d0a7ab624eafa4389f2dec80558f",
+    "1390677_1390714.json.gz": "1514822dbd7a8582ac30695b5453d070768e3afbb06f1aec6eb68af6da7d10ba",
+    "13937_1331.json.gz": "254b9a4139d1a977011f8445b618164ae1bcbcf605352e74b9ba4df4e9f48178",
+    "13989_15001.json.gz": "6d1fa2593d470f5df92b59479017b864d32ca34b21a3998d7ab9cfbaeddf692f",
+    "1402031_1402536.json.gz": "348627cc33725bf0a0baba0090dff2ec80ab965ab2c0b2f4072f435974a2aa7e",
+    "1407142_1407646.json.gz": "790f6b6217c6917477045bda48203dcc7bd3f7649a0c66682c70b09f25f08d43",
+    "1411094_1411096.json.gz": "00709ffc754d3176224e29c4625b0b12aa66d7cdfd8774ec6ede766df4f611fa",
+    "1416487_1416511.json.gz": "17fed849c7ba08e1b8027265193478cde41f61dba617c0bd5e79d7df48964721",
+    "1421624_1421709.json.gz": "18b6472089a2535a7001c74134b393a65ca03eeaac2c1d5a933a876983006889",
+    "14300_719.json.gz": "29d6735173304e2d44b73561f4f3c128fa6ae29f3004c12f76fc6f4fd0c30e54",
+    "1440_916.json.gz": "0e63b94a54857001e3370a427bb74039388a1a097b9e62043f6e6815fe05092e",
+    "14521_16434.json.gz": "09095f1da488dafdc30e8f18526dc3bbfda38d311c5932d4d3a149a1bca36afb",
+    "14575_13992.json.gz": "b8f4faf11d8ecbd478a74404da0c0cad60fbe18012b923ff443763493825d5d6",
+    "1476_13196.json.gz": "d7a8b042d97fd68c27b57f5aff5adc00187455a0a343914f2b39349032b6ef0c",
+    "14787_5985.json.gz": "874ceff8890a476e0080c8cc256a872401a53c90b25ce7e3d464b2235c5a8fcf",
+    "1487_16137.json.gz": "38ded112775bad2892c9f7652b875bc52a891384eee55c363e957c76b463fd21",
+    "15010_174.json.gz": "72a2a03d178d64009445afd42b40f989c885d8f25628f6fea865b4f2062795db",
+    "1504_852.json.gz": "be541ecf386989d58e96f74105c587b34febf67e75e90244dcb6e6101dc99e58",
+    "15076_1446.json.gz": "ad3ac70b14c692b8ad9b4eb07e088a53c6e9acae9c296affabebcb262dc723ce",
+    "151073_153812.json.gz": "c49e1c5d9b2db47b3653c915d0d2a11a9cf8e5ba7973133597cbe63278b0eb8f",
+    "15384_1914.json.gz": "38b0f18b7a9654baeab18f28c3d3d6011ca27d19e714af520eb6f027fcfda515",
+    "15389_16505.json.gz": "f75d8c76d5f3bc9ca5127ab85e0de02f04cc18f559d12797d05222e27bb47497",
+    "1538_6761.json.gz": "5911ecbd94d62e8802542d381272f06d3e69583678d9c933b1d457f84e3d6430",
+    "15396_1028.json.gz": "81901dede09478750b60af21669f4877cadb12cd42224c3938525b8b4f33d3fb",
+    "15773_3897.json.gz": "35deb1a6b7a5de2cee6857012bd647e9e8d74b3d1e77a131ac8d626115ee0cc3",
+    "15892_2202.json.gz": "8dffc57ca0b86654b618e12301a02cbbf4f53d39e42b5e5493164f82b8f93164",
+    "15994_14984.json.gz": "0a83b73b5907f149f50274c4a5ce36883b9230afd9322f5f0a58cfcc40aa73c5",
+    "16052_1153.json.gz": "79d40f7069f83b59a2e75b094ebcd428f4b291b9a8f594a89ddeba6532f077a9",
+    "162_1169.json.gz": "4931626ada3db2e6fb04d9b9be636ebea163e1afe7bfccb689c82145cb5839f3",
+    "16308_1434.json.gz": "5d1b36f0e4335c6bc1f8bf69e9c5fab63410f50c88a98d6de69159841dcd167b",
+    "1646_157893.json.gz": "e5a4da542244a527a2227d78d861d5881be5251f62eec24f504107b38793ffda",
+    "165491_165670.json.gz": "50c1b61c30c558344c194d5c749ad23065dbf61e65b13559ae791180d54a81cc",
+    "1690_9733.json.gz": "dd8a5837d90f69cb152a4a3954c56c6883e9a80747f43aabf50e95fc3cd2fa14",
+    "169285_12690.json.gz": "28cc69c3e867f2857de6ffcd1f9c8f9048e66d04727fb5ea971fa1d2363e944c",
+    "169667_170797.json.gz": "fda18da248b38412ab2badb3cd211ab0cefae07de97a4f28c22dba109bcde899",
+    "169757_170057.json.gz": "098b8c81cae1babcc5db5018d653a6ff4f3fcd4a3bf13383c7388a5efb89f261",
+    "174621_174700.json.gz": "5bbdb81deafa38586b093c27982474bac20f3741740533ed09fb14fdf3091273",
+    "176252_176253.json.gz": "d075f0e674f382c4343e0f23c64f2fe801e51eb9fed6b7a0a38cf9277d6a4aeb",
+    "180192_181081.json.gz": "65eddb85ae8a2672a3119a16b85673664e66f4cef72b04579ce1bb28b5423f3c",
+    "183747_107376.json.gz": "6090a9c9015838163364d98910465b02c788db9556e62e67430057c467968cc2",
+    "224428_224714.json.gz": "45e8cb7653500e5a3254f4f9f6715fadd04f1eb3b7727438f670d634df9845ff",
+    "245_293.json.gz": "5cf092523ea98f4143856a6e5677db0bd9bf3e48ee184a307a32f8bdb7c181bc",
+    "267345_1032529.json.gz": "1a5fcb2389e4f1a83b638ec9b90f67f2f3d9c3e081270d90b549837ca9ddcc24",
+    "290106_290866.json.gz": "25fc8e29414af1c0952a0c2ca6649a20dbe10aa222168859061b4491ca609893",
+    "29_372.json.gz": "35a879568ffd8e24b994ac36142480366b1a477a8feec6c6a469d96dafe4ab9a",
+    "334_1655.json.gz": "1ebf5fe5021cb032fa52ea4d732eb09a38017e4b065005a0738442dbf57714f5",
+    "341044_342616.json.gz": "9d5b6c09c917a3ec6f03c4840574c9e0c49c4faf7e605a85b6ba3e9806a19ee0",
+    "352_1456.json.gz": "d0492138f478d71c5ea1a5fad4587ef7627d4c5bd00140ddc000e30a8cc4c444",
+    "365_1444.json.gz": "72b4eb3916fe8539cd11b303bece2bc9135f0f9d9c5f255bd4cee80eff9e2cd4",
+    "3777_1113.json.gz": "efa36fe68b597923102646197319afff6f9d2837d5c810ff73d11161b33ee60e",
+    "383879_384344.json.gz": "77ea3ecbe1fe5601c9620fcff35a28e0aacb62454e41f71ea1190e45ac6a93ae",
+    "383_4437.json.gz": "4e1eeaa4c93d1357e900eb9b2e1d7f41b71997c231705e57e521d75d7fbdac81",
+    "3841_13112.json.gz": "23732f52e5c7e0b8bba7713de7f035626b4502fda2a6113cfa08b0fcd8488cce",
+    "38589_38680.json.gz": "8df6921cba6c2d22f51a25888dd514cd57dcb305630f7b191aadda5be8b63967",
+    "399261_399619.json.gz": "5d6215ba6d18117158f2c551542fc1154793c4763446df56b915ad2fabd8baf7",
+    "416874_420594.json.gz": "f0b954780426448e97850d00a192bf4fb4ed5ff588fb346a6de117234df7a641",
+    "458241_458243.json.gz": "ad92160171d24de583dbcbaab2191ec13fe2dd30211f660ac513294f46b8e820",
+    "470_6402.json.gz": "d4c550f0ecf66290e5c479c780795cf09a7ed834e71de9a5d4cdc1c29f5f15d4",
+    "4787_10593.json.gz": "7567a9ada7088f7adc43ce16e3d2149a9cc36ca7099b90c85d6922501ef73f85",
+    "486_599.json.gz": "329c6e3ff12037f2ee034facc2b1717c0a1d1ef66c026d322c7628d87a7486a5",
+    "494017_495033.json.gz": "fdd5b16d531c1bac4941c7ffe35c3b11555452ca2cfdd852ab8cce5df1c7642f",
+    "51393_61646.json.gz": "85c497a436ec94d109db5329ea3f2008168e5a8babb104b4b86754d61e782b5d",
+    "523061_523938.json.gz": "76d54665376d5d68923707a597f476af5207e3ce622dea94ef263b937db57853",
+    "5354_11184.json.gz": "250dd8dfd44ebcca665d746ce4594cca6cdc312d00e6f3564366f09a31ae1645",
+    "543780_543804.json.gz": "552e62ba3442df01e650937db12baced6d3f7916da509be06c16050efdbde374",
+    "565998_566447.json.gz": "b38886b0dfb7777f8c25a50cbf75c3f4ccc9ea39c2d3b1a0e417229269b90cc9",
+    "581_13962.json.gz": "26bc328e75fa60ced79ac27456f4c0b44d71748a41c3fbde74e929239f2c55b8",
+    "58658_59097.json.gz": "4df440fff3f0f4c0292578a693092062ea72a1fb8ba6b50aa44679730e402fa7",
+    "589614_589750.json.gz": "8ca978c4a52da9fb35383c67c66f11277f14f7aac0397bc3cc4f059698ddc014",
+    "600_82170.json.gz": "00d5cfe37cf26bf74485349f6df4b48e51693776eaa1a2c16ad737ec4109a04c",
+    "615993_616745.json.gz": "b3671a625cec03ea929cfdac3e4a42956df1a716f141fbafd98d5b48bb26b1d2",
+    "6255_11491.json.gz": "086ba4f924e55b877f7f38ccca65d3ff327ac55fd1b2dfb4a2a5b05d0a82b1d3",
+    "625953_627624.json.gz": "06e1861512ebf766e10a43e48f85ba466011f2e167f5109a0aa465fb5febe287",
+    "63_1218.json.gz": "f1f4df52ba01a228343d8ccbdb3d92f5bd1c6314335232aa1cbb27130de636a2",
+    "6418_38.json.gz": "6085c36452997f411b19e0a2058a76c2bf845dd50502f6ce251dd1ab5c44bf2c",
+    "6498_8096.json.gz": "394b9e234393d515473fb404b249f08fece8bf0b4a8889d65f58f4f3a213da2c",
+    "650794_650934.json.gz": "22d8cf4a8fc08ad30b95953615eaf5f2ddcf68d64a6f04851951219601ec94b6",
+    "656706_657083.json.gz": "e9cd8a27bf70b87044fd55f34572eefa6650167e13c05ea6214feb47dd938ea2",
+    "667233_667484.json.gz": "cba7d5589cdafa56d7848a9f86074cb0a2bc67e7c601155de6b4cd40a8227fc2",
+    "6689_16514.json.gz": "2d0af60c0d53d0a5f0fd43475abf4bdde74f17111133fdc8bf03171c2f08a246",
+    "687705_688773.json.gz": "12d9c4d9ebab0fac633c1ac8ef40bf251041cf404d21489fe5c3cfb2360bfd9b",
+    "698_8966.json.gz": "1328b402aae6904e5123b1468431267f90009a6dae5fa355bfc4cb0eadf87ec6",
+    "699913_700135.json.gz": "9933b0bc1b6ba68f5e6c5ac8336423e68e4f03bd8e0aad7148fd216f5a10c8bd",
+    "70210_89213.json.gz": "d92f463957cc8f1713908aafff222bc2d6d7f1b9690280d559984aeb1e6b8d5b",
+    "71482_47056.json.gz": "55a0776d73085d0e49b2fc18bc66c1412c87da29de63b0681459d22ef7c0aa7a",
+    "720911_720991.json.gz": "ec40826ed31b9b6e59cc45100877dbd6679873e811ad2d70ed148bf98a6f2b27",
+    "7318_98194.json.gz": "45ef5e782cb66a717652cc67e37faca63d7c4dcca7be5e31f1478bfd21426238",
+    "734685_734823.json.gz": "30fea5b2d56048a26ab381763e46172e14ae18dba7c5aa05a2e523c0052c760d",
+    "744490_744656.json.gz": "194289d43bb73d54355976a383ef1baec2d47e4be771c817e2915e419e4616c1",
+    "766035_766857.json.gz": "32940474fe177cf091583f4c80e0337bf57cdd55bc73443b4800e02d41b015fb",
+    "77453_79252.json.gz": "e4f053728dbfa9c5d5740c231b8452748bba2e32ceb22c32632029a805e22766",
+    "78_16.json.gz": "ac4939b8aebaebce77ea9ac609a54514b9f8e97d68d63c3399c59c9c44a6b8a3",
+    "798_16309.json.gz": "da42dcad685baf6fed05c1ba5c9a10789f97b954843d3e3144539d1da7b4dbc0",
+    "799679_801980.json.gz": "3e6d3f3b325f2e91d2e8da5666468c5f758f07718b85e5ba4bcaf757b36a3761",
+    "813495_813849.json.gz": "ca238ee2275ac2338a5555e52b70da7ce3fc6253f43c8948f548ef88d0e4b43e",
+    "815_14260.json.gz": "7cdb433f91981ba09896709bb52b98479cb6b677972de7f945dbe18b95c296b0",
+    "81658_116220.json.gz": "d8693659ad537ad4db39aac75103471ab02c41ec4f6aaca69ae513a07a1ea6a3",
+    "82127_82474.json.gz": "34a9b8c11e03cdc8ddde776374412920763c26cc5eba6f2539b8ca23b880aed1",
+    "827192_827643.json.gz": "79920498bc2a1cfa19b9e63a17ad23775e90c9acd6eb333e663df5ab89dd5af3",
+    "8294_11374.json.gz": "3d09d04ba87cee0a44519f78354c9a874400a31fd1751d4b2311b3c90b81cb4e",
+    "843188_843910.json.gz": "7a115a63bf8578a220d665e00b3a388688b930012e50bdf48af713d79db5485c",
+    "851380_851572.json.gz": "3723583a0d83f5653b3826e891d4ed1537eed6badf2943a1a24eb3899b3c9343",
+    "854_1242.json.gz": "1208606fc9d2ab9b858edd0dbec92a3f4125fa9d1c3761f3daada723527bf635",
+    "85952_117347.json.gz": "6553d001effacea399163e5f308eda77255dd872d2675ba67d1cbc046a6916f0",
+    "859639_860223.json.gz": "d5a53e24a00f1cfda28e851ef98a555b7f556b3ea624b015f38b04de96cdd755",
+    "85_860.json.gz": "17da9a0693d9c212c89cf2ccd6d50517b0caa437e6d9ba268839d1d2ce321c38",
+    "875405_875431.json.gz": "5e99fef2a9d28292db41a05319a4ece8fdcdf215829248048301386f3abadf19",
+    "87602_87718.json.gz": "943175e523fd9fcb4ff021c0ffa57da5f73ffe2bc17bdd3c283846cd21000793",
+    "902977_903440.json.gz": "d8f42b5fdc59353b905aaafe2a8e74df2f7dc01524350483dea539f987c191fc",
+    "9092_111297.json.gz": "9bd91a6d0bd88e61ebb7905f538c4aad045e916188aa7e2501451c054897bd46",
+    "90_105.json.gz": "d5b99ee02fff215dfc938199b78f7bd5d3fdd825947c3d8a63e132f730c69f52",
+    "919_14551.json.gz": "8728b7676b8bc10b58e8f182f14e1f7b22ce7ce537cb6b761f6ecfe8ab95968b",
+    "926394_928227.json.gz": "3b032c437b4337f70437284b30804b5a1acdd425810a6b158e58ee44d8155a41",
+    "946_14344.json.gz": "db3b1eb3eebdf6652e7526319e7da7ca9ae0e2600929cb86adc65f7c8d9cfd8c",
+    "956090_956257.json.gz": "a7cab5c3e50ba4c081def500fe15fca28d9f862659e8cc80467240c3e39e6607",
+    "959_1296.json.gz": "2fc496ce1dac431a3a261586a2bddf9b3f5932d8ef2a8912bca6d7d4a928027b",
+    "9809_568.json.gz": "547d2e96fbe7d31977cd88023185f3561f1209d2ebe9c33aa3964e20b0f46957",
+    "986430_987108.json.gz": "e7d719cc2018ad4d9fc8af49915b9c981ebc25ada7a563ac3efeb2f2752d4933",
+    "9885_13149.json.gz": "a0287062750bb688765b069c1b21b803b07931e31953249ab6a23ccfa3c6815c",
+    "990_14438.json.gz": "d170f8776bea7cec5f864b12c5e16e367f6097c4e1b6db215b84ee784cba69e5",
+    "993_12361.json.gz": "1d20207933dad6c1cf4bd550812098acd5b429ad8fda444e2edc374e4b597ec7",
+    "glcd-1056.json.gz": "aa3593b50886a0f2f6b7712766673197d13976e01448422dc7fa4faef1b049cf",
+    "glcd-1100.json.gz": "9ae48db20e5225a8e0012e46269e9a7c0a3686ae10476bade9b8fd2606522392",
+    "glcd-1154.json.gz": "140cfde1b89489a8234bc799c33dd8192c0e978a0376c4d962a0e7856be278a2",
+    "glcd-1238.json.gz": "d6deeb8c5bb60acf090950a56ea09145b34507bfcd75acfd574528565df0480c",
+    "glcd-1299.json.gz": "f9f785fca66477fce930a44f5900fd249b435abbd12ce889c08b6a4a38e7f713",
+    "glcd-1471.json.gz": "565138a61214408b2b17341483c62b8d7558350e7bb5d8893e0083fea8f8a6ef",
+    "glcd-1511.json.gz": "2b5a9f2f46efc4514a9b5d9feb39458d6d8a57a2d785d52023c5bc86f53248f6",
+    "glcd-1580.json.gz": "f09c1d52e4b83de5b5afbdd77c8399b96547f74d97b373850a4e043a41910bfa",
+    "glcd-1650.json.gz": "ed370130823720ae3a55242bf7157d782baa7be4afb18c92b9fb091699af8747",
+    "glcd-1689.json.gz": "781efcf0d27d241737f7b61602413aaea17174cadf487a4b93d9c486b3e510c2",
+    "glcd-1717.json.gz": "e26dcb39070465e1d135bd5a9605cf348de1b0b22cd5cb6675842b848d774903",
+    "glcd-1744.json.gz": "e8aa7bd64c75bfbbaec3b3d13dce6e0ef6c79444cce13b0715b61a431c226cb7",
+    "glcd-1769.json.gz": "db6764509c1816d06582f2cde06cb5aa4901ca0aa5a9c73773739bd72344840c",
+    "glcd-1795.json.gz": "5c3c48b67aaa36a0d9e030e5518f2acb44193f825eab10c686103aa9e0094453",
+    "glcd-1820.json.gz": "0a7abd0b16fc06a6963079fe8f724357b318d91a9dd03c46809a7c2f5f57ad14",
+    "glcd-1845.json.gz": "e714165ede9106bf7b2df9318fe50127958882da8ad4e3b78037b4c178edff83",
+    "glcd-1870.json.gz": "b4c2ec5de3cf8d2e3ecb363f8fd6a1d3b1479ba45b5514e19a9f57060ac07737",
+    "glcd-1897.json.gz": "a388864ba794070b355fc7b193d38af06f0916983f8c23858b88723e4f9efd22",
+    "glcd-1924.json.gz": "a205c5c349ab2844e8513ab28a0a18578cf538e3fff7b4ff0dc36170c618b432",
+    "glcd-1950.json.gz": "8de4cbf4221dca52cfcc7d884ad03f89d661f03abe291bdb49fcae54912c42cc",
+    "glcd-1975.json.gz": "4431a3745df0f4a75802c011fecbb2ffc6948404ccc724f10a3c5bad50e44793",
+    "glcd-201.json.gz": "dbbe1eb08057a700e8f775d9a322b38ee684b6d9cde367a894d68493e67a1569",
+    "glcd-248.json.gz": "b236ad5f150ccf2c7b62d25d193623320ef085997390e043ee4d39b9b92cc0a6",
+    "glcd-283.json.gz": "9d445c20a7534e077a2969bec0890eabc860ebf018b53f356d66409eb1d62d18",
+    "glcd-304.json.gz": "4ee4ad098f59a0bcfdab5b4a6a3e5f5a02c9838f17a7cc5761ce872c3c4d218b",
+    "glcd-344.json.gz": "5da971893fa023a8d709bd1251fac655bb89c636a192c16719777672abcbd127",
+    "glcd-385.json.gz": "51b57d29566a03bba8fdc1300126f87609362788c71f63ff131ffaa59a6fb6e1",
+    "glcd-429.json.gz": "0d72d3013cb7f28a1e73fb75f68f0737957bce9c029698db1418ed13e615b988",
+    "glcd-464.json.gz": "ddec7daf3aac49f52edb41beb68118da147bbcebb1cd3c549918483adcdce997",
+    "glcd-510.json.gz": "899155e9b9a64ea56d6054a1c2d220961d5a12d94bbcc9c2eeddfec0cab2cd39",
+    "glcd-580.json.gz": "30b855ee7142fa0b05b30c83088be33d01a18e71a3f608872fb8ab881584d771",
+    "glcd-634.json.gz": "d2a4c48995f3717d490dd4d172c456ee38c664ec88a1b3786473c4f4e2c6c58a",
+    "glcd-681.json.gz": "108b30f9548b21c3921f6d3c5f1906b126df144e59f609146d9fcb6aeeffa6de",
+    "glcd-734.json.gz": "a501b6c31990eb0d14608fc2aa11ad08e6d213ea5f811c5ee588f53e4ce19e14",
+    "glcd-800.json.gz": "5a3a72b4c1467f715d22fb367d78a8f89e9305cba4bbee80195e189d85a291b9",
+    "glcd-837.json.gz": "bd92a035bc73b1efdd099466a5e9c65cc127842fc47148f5780ba8ac3241627b",
+    "glcd-913.json.gz": "6f5f05250b8f80b3723f3eae7f5d5fbd4ff8ba5ba2302238f4c10f0311c51f52",
+    "glcd-997.json.gz": "107bcb828923299e96c6353267ac387804cb154c62291618a14896712b4faf99",
+    "AlgaDoc-compare.py": "4719fea4ef86927317b5bbfa19990d74973a22eaf23065a9fbc131fbb476a7e5",
+    "AlgaDoc-native.py": "7b92ee3c906a2acad14764e86fc375f08069e6c57456fa7a3fecae22fd94445b",
+    "AlgaDoc-retrieve.py": "303fbe0bf8159bf52c3f1c2ad75e42d3fbac29c96379aec80a130f73f62aac1b",
+    "AlgaDoc-space.py": "4b48aa9f39ade1e9f0bf506d42f79408863b8677c6e54aa3a90a344e1620e076",
+    "AlgaDoc-verify.py": "fe744b35b207505a2402d2d4b08a9e0ced72fc6ef40cc6d168d5649666e81156"
+  },
+  "versions": {
+    "numpy": "2.4.6",
+    "shapely": "2.2.0",
+    "h5py": "3.16.0"
+  },
+  "outputs_sha256": {
+    "AlgaDoc-geography.csv": "388a96294b1446960e4ca74ef2f6a82c567beb191d130b5cbb17e87cf4b5fbe3",
+    "AlgaDoc-observations.csv": "7ab00b952b2dacc40327d3692794c2a1e73940151a6bef8d3611fce20ca4208f",
+    "AlgaDoc-comparison.csv": "cefb198f62b054deb260a5fc9d61f40e56e1596c5aeb93005b55872c967d0dfb"
+  }
+}

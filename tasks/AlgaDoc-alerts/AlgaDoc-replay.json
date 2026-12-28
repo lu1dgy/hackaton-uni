@@ -1,0 +1,1370 @@
+{
+ "data_revision": "f43cb8066ea744fa1991b794d11fa74de92f9569",
+ "source_sha256": {
+  "lakes.json": "f33d1e479fb39bd45b53bfb94fd233c28a922048f326b9caa6aaacb387bbbbf3",
+  "more-lakes.json.gz": "ed3ec43b2ad88c22fca70a61c4913ef376dc840eb4fb7f711cd3c39cd7aca187",
+  "GLCD.zip": "72b9dc2726e68763a7dda703d6e82b07ad7f828714f2a976ff467bb3d977aaaa"
+ },
+ "columns": [
+  "lake",
+  "block",
+  "split",
+  "issue",
+  "target",
+  "last_day",
+  "state",
+  "event",
+  "season_onset",
+  "season_high",
+  "log_pairs",
+  "log_days",
+  "ratio",
+  "age",
+  "dispersion",
+  "slope",
+  "slope_missing",
+  "month_mean",
+  "month_high",
+  "month_days"
+ ],
+ "base_lakes": 684,
+ "issued": "2026-12-28",
+ "resolution": "calendar_day",
+ "live": false,
+ "outcome": "Crossing of the GLCD250-MOD local daily P80",
+ "runs": [
+  {
+   "lead_days": 1,
+   "assumed_latency_days": 3,
+   "train_labels": 43745,
+   "train_events": 4586,
+   "train_lakes": 585,
+   "models": {
+    "season": {
+     "intercept": -3.307623693224373,
+     "weights": [
+      6.340437807067807,
+      2.074931087378989,
+      0.08291550584506586,
+      -0.07566156776906686
+     ],
+     "threshold": 0.1548537520760245,
+     "dev_days": 59519,
+     "dev_alerts": 5952
+    },
+    "last": {
+     "intercept": -3.6101707040791657,
+     "weights": [
+      6.070768285051247,
+      1.8145006047894983,
+      0.017107520280615962,
+      -0.050614244249192086,
+      0.90090693270481,
+      -0.0031833619711933094,
+      0.12843066175409448
+     ],
+     "threshold": 0.16657678203216733,
+     "dev_days": 59519,
+     "dev_alerts": 5952
+    },
+    "trend": {
+     "intercept": -3.5678593528256615,
+     "weights": [
+      5.8732536196107965,
+      1.052620094897016,
+      0.060718123100752315,
+      -0.054851516571177955,
+      0.8195896219865649,
+      -0.004847293501390827,
+      0.13163797581158576,
+      -0.330792506390716,
+      -0.03693698309605384,
+      0.30926531826684905,
+      0.5548689321205345,
+      -0.15133829793429024
+     ],
+     "threshold": 0.1717294402361114,
+     "dev_days": 59519,
+     "dev_alerts": 5952
+    }
+   },
+   "time": {
+    "calendar_lakes": 590,
+    "issue_days": 430700,
+    "eligible": 126366,
+    "known_days": 27771,
+    "scored": 19316,
+    "eligible_lakes": 590,
+    "event_lakes": 556,
+    "observed_onsets": 3801,
+    "missed_stale": 170,
+    "missed_high": 1278,
+    "eligible_onsets": 2353,
+    "methods": {
+     "season": {
+      "alerts": 12415,
+      "unverified": 9980,
+      "detected": 468,
+      "missed": 3333,
+      "false_alerts": 1967,
+      "precision": 0.1921971252566735,
+      "false_share": 0.8078028747433265,
+      "recall": 0.12312549329123915,
+      "eligible_recall": 0.19889502762430938,
+      "fpr": 0.11595826209986441,
+      "alerts_per_100_days": 9.824636373708117,
+      "brier": 0.10540115625945842,
+      "auc": 0.6220013138768389,
+      "ap": 0.17125496000978574
+     },
+     "last": {
+      "alerts": 11826,
+      "unverified": 9498,
+      "detected": 478,
+      "missed": 3323,
+      "false_alerts": 1850,
+      "precision": 0.20532646048109965,
+      "false_share": 0.7946735395189003,
+      "recall": 0.1257563799000263,
+      "eligible_recall": 0.20314492137696558,
+      "fpr": 0.10906089724694924,
+      "alerts_per_100_days": 9.358529984331227,
+      "brier": 0.10503695420059896,
+      "auc": 0.6346225312415295,
+      "ap": 0.17643256768111631
+     },
+     "trend": {
+      "alerts": 11776,
+      "unverified": 9386,
+      "detected": 528,
+      "missed": 3273,
+      "false_alerts": 1862,
+      "precision": 0.22092050209205022,
+      "false_share": 0.7790794979079498,
+      "recall": 0.13891081294396213,
+      "eligible_recall": 0.22439439014024648,
+      "fpr": 0.10976831928314568,
+      "alerts_per_100_days": 9.318962379120967,
+      "brier": 0.10365633146883443,
+      "auc": 0.6674795238826217,
+      "ap": 0.19830696906817252
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.0012118932207027789,
+     "equal_tile_gain": 0.0016838935012675681,
+     "ci95": [
+      0.0005268359926801026,
+      0.0027466709002147587
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.0009058572146360243,
+     "equal_tile_gain": 0.001299570589910482,
+     "ci95": [
+      0.0003894434198687461,
+      0.0021025791082983935
+     ]
+    }
+   },
+   "geography": {
+    "calendar_lakes": 94,
+    "issue_days": 68620,
+    "eligible": 19671,
+    "known_days": 5139,
+    "scored": 3460,
+    "eligible_lakes": 94,
+    "event_lakes": 91,
+    "observed_onsets": 753,
+    "missed_stale": 37,
+    "missed_high": 261,
+    "eligible_onsets": 455,
+    "methods": {
+     "season": {
+      "alerts": 2034,
+      "unverified": 1646,
+      "detected": 90,
+      "missed": 663,
+      "false_alerts": 298,
+      "precision": 0.23195876288659795,
+      "false_share": 0.7680412371134021,
+      "recall": 0.11952191235059761,
+      "eligible_recall": 0.1978021978021978,
+      "fpr": 0.09916805324459235,
+      "alerts_per_100_days": 10.340094555436938,
+      "brier": 0.11192817885403257,
+      "auc": 0.6585716114168693,
+      "ap": 0.1989381423649128
+     },
+     "last": {
+      "alerts": 2084,
+      "unverified": 1675,
+      "detected": 93,
+      "missed": 660,
+      "false_alerts": 316,
+      "precision": 0.2273838630806846,
+      "false_share": 0.7726161369193154,
+      "recall": 0.12350597609561753,
+      "eligible_recall": 0.2043956043956044,
+      "fpr": 0.10515806988352745,
+      "alerts_per_100_days": 10.594275837527324,
+      "brier": 0.11131113389940882,
+      "auc": 0.6647660492585618,
+      "ap": 0.20496400959841038
+     },
+     "trend": {
+      "alerts": 2427,
+      "unverified": 1892,
+      "detected": 133,
+      "missed": 620,
+      "false_alerts": 402,
+      "precision": 0.2485981308411215,
+      "false_share": 0.7514018691588785,
+      "recall": 0.17662682602921648,
+      "eligible_recall": 0.2923076923076923,
+      "fpr": 0.13377703826955076,
+      "alerts_per_100_days": 12.337959432667379,
+      "brier": 0.11009401428240631,
+      "auc": 0.6895160081183376,
+      "ap": 0.2179108168868705
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 20,
+     "lakes": 91,
+     "equal_lake_gain": 0.0014518553234730335,
+     "equal_tile_gain": 0.0006838377912000439,
+     "ci95": [
+      -0.0016711141877777185,
+      0.0027533915873697934
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 20,
+     "lakes": 91,
+     "equal_lake_gain": 0.0002625689265706485,
+     "equal_tile_gain": 4.3613891706533236e-05,
+     "ci95": [
+      -0.0019107411398972818,
+      0.0020406160727656788
+     ]
+    }
+   }
+  },
+  {
+   "lead_days": 2,
+   "assumed_latency_days": 3,
+   "train_labels": 43351,
+   "train_events": 4513,
+   "train_lakes": 583,
+   "models": {
+    "season": {
+     "intercept": -2.8970057772754747,
+     "weights": [
+      6.018286430588692,
+      2.0556230370326762,
+      0.19651330058966782,
+      -0.24168941981738418
+     ],
+     "threshold": 0.1522728352174514,
+     "dev_days": 59459,
+     "dev_alerts": 5946
+    },
+    "last": {
+     "intercept": -3.1391042505820383,
+     "weights": [
+      5.779418715112703,
+      1.8206705264891188,
+      0.11655604231867489,
+      -0.20098216421372705,
+      0.8146978824415777,
+      -0.012861247300163445,
+      0.09555829315301635
+     ],
+     "threshold": 0.16198337568596385,
+     "dev_days": 59459,
+     "dev_alerts": 5946
+    },
+    "trend": {
+     "intercept": -3.0747410551971415,
+     "weights": [
+      5.646878373831738,
+      1.1754003884017092,
+      0.17414807162850227,
+      -0.21753666604773017,
+      0.6096470328120531,
+      -0.015818682941300233,
+      0.10080166360592752,
+      -0.10058430946020464,
+      -0.0323512266431441,
+      0.3501013339711141,
+      0.6150611679356128,
+      -0.15166666075958068
+     ],
+     "threshold": 0.16661776718193763,
+     "dev_days": 59459,
+     "dev_alerts": 5946
+    }
+   },
+   "time": {
+    "calendar_lakes": 590,
+    "issue_days": 430110,
+    "eligible": 126317,
+    "known_days": 27763,
+    "scored": 19238,
+    "eligible_lakes": 590,
+    "event_lakes": 556,
+    "observed_onsets": 3801,
+    "missed_stale": 193,
+    "missed_high": 1467,
+    "eligible_onsets": 2141,
+    "methods": {
+     "season": {
+      "alerts": 12375,
+      "unverified": 9951,
+      "detected": 414,
+      "missed": 3387,
+      "false_alerts": 2010,
+      "precision": 0.1707920792079208,
+      "false_share": 0.8292079207920792,
+      "recall": 0.10891870560378848,
+      "eligible_recall": 0.1933675852405418,
+      "fpr": 0.11756448499736796,
+      "alerts_per_100_days": 9.79678111418099,
+      "brier": 0.09758475450268159,
+      "auc": 0.6216001987942688,
+      "ap": 0.15334009518077782
+     },
+     "last": {
+      "alerts": 11822,
+      "unverified": 9488,
+      "detected": 421,
+      "missed": 3380,
+      "false_alerts": 1913,
+      "precision": 0.1803770351328192,
+      "false_share": 0.8196229648671808,
+      "recall": 0.11076032622993949,
+      "eligible_recall": 0.19663708547407754,
+      "fpr": 0.11189097502485816,
+      "alerts_per_100_days": 9.358993642977588,
+      "brier": 0.09709815926691909,
+      "auc": 0.639785156415941,
+      "ap": 0.1601649837352928
+     },
+     "trend": {
+      "alerts": 11674,
+      "unverified": 9250,
+      "detected": 466,
+      "missed": 3335,
+      "false_alerts": 1958,
+      "precision": 0.19224422442244224,
+      "false_share": 0.8077557755775577,
+      "recall": 0.12259931596948172,
+      "eligible_recall": 0.21765530126109295,
+      "fpr": 0.11452301573375447,
+      "alerts_per_100_days": 9.241828099147382,
+      "brier": 0.09662470093610748,
+      "auc": 0.6557585523838936,
+      "ap": 0.16818725591575187
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.0010426727811864002,
+     "equal_tile_gain": 0.0009787509948327151,
+     "ci95": [
+      3.229389060065849e-05,
+      0.0019340616072474146
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.0006428648795745952,
+     "equal_tile_gain": 0.0007255059303030097,
+     "ci95": [
+      -3.503194547401788e-05,
+      0.0014534600243066875
+     ]
+    }
+   },
+   "geography": {
+    "calendar_lakes": 94,
+    "issue_days": 68526,
+    "eligible": 19659,
+    "known_days": 5139,
+    "scored": 3445,
+    "eligible_lakes": 94,
+    "event_lakes": 91,
+    "observed_onsets": 753,
+    "missed_stale": 39,
+    "missed_high": 330,
+    "eligible_onsets": 384,
+    "methods": {
+     "season": {
+      "alerts": 2049,
+      "unverified": 1654,
+      "detected": 72,
+      "missed": 681,
+      "false_alerts": 323,
+      "precision": 0.18227848101265823,
+      "false_share": 0.8177215189873418,
+      "recall": 0.09561752988047809,
+      "eligible_recall": 0.1875,
+      "fpr": 0.10552107154524665,
+      "alerts_per_100_days": 10.422707157027315,
+      "brier": 0.0972169145180991,
+      "auc": 0.6417356630458455,
+      "ap": 0.15975978132716306
+     },
+     "last": {
+      "alerts": 2072,
+      "unverified": 1645,
+      "detected": 76,
+      "missed": 677,
+      "false_alerts": 351,
+      "precision": 0.17798594847775176,
+      "false_share": 0.8220140515222483,
+      "recall": 0.10092961487383798,
+      "eligible_recall": 0.19791666666666666,
+      "fpr": 0.11466840901666123,
+      "alerts_per_100_days": 10.53970191769673,
+      "brier": 0.09670091065858487,
+      "auc": 0.65546900522705,
+      "ap": 0.1679539457833745
+     },
+     "trend": {
+      "alerts": 2361,
+      "unverified": 1830,
+      "detected": 91,
+      "missed": 662,
+      "false_alerts": 440,
+      "precision": 0.1713747645951036,
+      "false_share": 0.8286252354048964,
+      "recall": 0.12084993359893759,
+      "eligible_recall": 0.23697916666666666,
+      "fpr": 0.1437438745508004,
+      "alerts_per_100_days": 12.009766519151533,
+      "brier": 0.09721735305686605,
+      "auc": 0.6570794879124469,
+      "ap": 0.1613788331413744
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 20,
+     "lakes": 90,
+     "equal_lake_gain": 0.0011208431917588684,
+     "equal_tile_gain": -0.0007761369373192809,
+     "ci95": [
+      -0.004569374861492695,
+      0.001968933254501908
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 20,
+     "lakes": 90,
+     "equal_lake_gain": 9.670147626362584e-05,
+     "equal_tile_gain": -0.00085036075542313,
+     "ci95": [
+      -0.002190863085441252,
+      0.0003074872636207301
+     ]
+    }
+   }
+  },
+  {
+   "lead_days": 3,
+   "assumed_latency_days": 3,
+   "train_labels": 43133,
+   "train_events": 4703,
+   "train_lakes": 585,
+   "models": {
+    "season": {
+     "intercept": -2.8935566100557057,
+     "weights": [
+      6.459681346831434,
+      2.119848894829786,
+      0.22186543074819307,
+      -0.2683671384172241
+     ],
+     "threshold": 0.16128731453345216,
+     "dev_days": 59398,
+     "dev_alerts": 5940
+    },
+    "last": {
+     "intercept": -3.0101672474777694,
+     "weights": [
+      6.273764988071575,
+      1.9138062127061264,
+      0.13245740348108978,
+      -0.2282560499921802,
+      0.6712273232991498,
+      -0.0237094298629253,
+      0.12098161830079047
+     ],
+     "threshold": 0.1688560139295591,
+     "dev_days": 59398,
+     "dev_alerts": 5940
+    },
+    "trend": {
+     "intercept": -3.1358204031624295,
+     "weights": [
+      5.933479560294078,
+      1.1359341552845599,
+      0.13792625415981566,
+      -0.1687364048666896,
+      0.78077220362606,
+      -0.02674055769034849,
+      0.12821057792302987,
+      -0.6443376268779983,
+      0.2678779901642873,
+      0.09372164219904187,
+      0.6132877107367816,
+      -0.15089233471345806
+     ],
+     "threshold": 0.17719135598826496,
+     "dev_days": 59398,
+     "dev_alerts": 5940
+    }
+   },
+   "time": {
+    "calendar_lakes": 590,
+    "issue_days": 429520,
+    "eligible": 126269,
+    "known_days": 27750,
+    "scored": 19033,
+    "eligible_lakes": 590,
+    "event_lakes": 556,
+    "observed_onsets": 3799,
+    "missed_stale": 225,
+    "missed_high": 1148,
+    "eligible_onsets": 2426,
+    "methods": {
+     "season": {
+      "alerts": 12362,
+      "unverified": 9944,
+      "detected": 490,
+      "missed": 3309,
+      "false_alerts": 1928,
+      "precision": 0.20264681555004135,
+      "false_share": 0.7973531844499586,
+      "recall": 0.12898131087128192,
+      "eligible_recall": 0.2019785655399835,
+      "fpr": 0.11609562232793401,
+      "alerts_per_100_days": 9.79020979020979,
+      "brier": 0.10944060467564981,
+      "auc": 0.6211811698907646,
+      "ap": 0.18135773737515937
+     },
+     "last": {
+      "alerts": 11914,
+      "unverified": 9533,
+      "detected": 489,
+      "missed": 3310,
+      "false_alerts": 1892,
+      "precision": 0.20537589248215035,
+      "false_share": 0.7946241075178496,
+      "recall": 0.1287180837062385,
+      "eligible_recall": 0.2015663643858203,
+      "fpr": 0.11392786174504727,
+      "alerts_per_100_days": 9.435411700417363,
+      "brier": 0.1092323455636513,
+      "auc": 0.6292461223877275,
+      "ap": 0.1832101564566847
+     },
+     "trend": {
+      "alerts": 11702,
+      "unverified": 9260,
+      "detected": 585,
+      "missed": 3214,
+      "false_alerts": 1857,
+      "precision": 0.23955773955773957,
+      "false_share": 0.7604422604422605,
+      "recall": 0.153987891550408,
+      "eligible_recall": 0.2411376751854905,
+      "fpr": 0.11182031673390738,
+      "alerts_per_100_days": 9.267516175783447,
+      "brier": 0.10759036896122601,
+      "auc": 0.6678297588135517,
+      "ap": 0.2104386056452935
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.0007125059471987326,
+     "equal_tile_gain": 0.0006998165007476301,
+     "ci95": [
+      -0.00071829690766765,
+      0.002086141189983088
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.00029331731426363733,
+     "equal_tile_gain": 0.0007086803045771913,
+     "ci95": [
+      -0.0005313543340276505,
+      0.0018807504528762589
+     ]
+    }
+   },
+   "geography": {
+    "calendar_lakes": 94,
+    "issue_days": 68432,
+    "eligible": 19646,
+    "known_days": 5135,
+    "scored": 3371,
+    "eligible_lakes": 94,
+    "event_lakes": 91,
+    "observed_onsets": 753,
+    "missed_stale": 46,
+    "missed_high": 222,
+    "eligible_onsets": 485,
+    "methods": {
+     "season": {
+      "alerts": 2043,
+      "unverified": 1674,
+      "detected": 107,
+      "missed": 646,
+      "false_alerts": 262,
+      "precision": 0.2899728997289973,
+      "false_share": 0.7100271002710027,
+      "recall": 0.14209827357237717,
+      "eligible_recall": 0.22061855670103092,
+      "fpr": 0.09078309078309078,
+      "alerts_per_100_days": 10.39906342257966,
+      "brier": 0.1201522717159658,
+      "auc": 0.6784451779297138,
+      "ap": 0.23500575790332168
+     },
+     "last": {
+      "alerts": 2045,
+      "unverified": 1639,
+      "detected": 107,
+      "missed": 646,
+      "false_alerts": 299,
+      "precision": 0.26354679802955666,
+      "false_share": 0.7364532019704434,
+      "recall": 0.14209827357237717,
+      "eligible_recall": 0.22061855670103092,
+      "fpr": 0.1036036036036036,
+      "alerts_per_100_days": 10.409243611931181,
+      "brier": 0.11980033613665453,
+      "auc": 0.6812961256260226,
+      "ap": 0.23120884372190587
+     },
+     "trend": {
+      "alerts": 2378,
+      "unverified": 1858,
+      "detected": 147,
+      "missed": 606,
+      "false_alerts": 373,
+      "precision": 0.2826923076923077,
+      "false_share": 0.7173076923076923,
+      "recall": 0.1952191235059761,
+      "eligible_recall": 0.3030927835051546,
+      "fpr": 0.12924462924462923,
+      "alerts_per_100_days": 12.104245138959586,
+      "brier": 0.11810381581686263,
+      "auc": 0.7141993698694731,
+      "ap": 0.2501441871703987
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 20,
+     "lakes": 90,
+     "equal_lake_gain": -0.00045510349571702277,
+     "equal_tile_gain": -0.001795276913871859,
+     "ci95": [
+      -0.0055611671618378345,
+      0.001377463325526694
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 20,
+     "lakes": 90,
+     "equal_lake_gain": -0.0006854417588435126,
+     "equal_tile_gain": -0.0012906718878090667,
+     "ci95": [
+      -0.003141296012057836,
+      0.0005029131767059861
+     ]
+    }
+   }
+  },
+  {
+   "lead_days": 1,
+   "assumed_latency_days": 0,
+   "train_labels": 45571,
+   "train_events": 7303,
+   "train_lakes": 586,
+   "models": {
+    "season": {
+     "intercept": -4.55865790587176,
+     "weights": [
+      5.429693080942557,
+      4.563999129860709,
+      -0.1327719367375636,
+      0.34581438945343007
+     ],
+     "threshold": 0.2513808919681683,
+     "dev_days": 59514,
+     "dev_alerts": 5952
+    },
+    "last": {
+     "intercept": -5.138505387056181,
+     "weights": [
+      5.027944072298063,
+      4.173419175447333,
+      -0.210815574821749,
+      0.378348944875405,
+      1.3951163476873114,
+      0.0,
+      0.16221708637488388
+     ],
+     "threshold": 0.2753616470592215,
+     "dev_days": 59514,
+     "dev_alerts": 5952
+    },
+    "trend": {
+     "intercept": -4.273898509968549,
+     "weights": [
+      4.652255685161913,
+      2.225959436887493,
+      -0.056855639557358395,
+      0.07307481521755708,
+      1.3519264510269169,
+      0.0,
+      0.17900835071262167,
+      -1.0189592178096907,
+      -0.1569866877826613,
+      0.6619404627689405,
+      1.6964607489277366,
+      -0.14693638177215285
+     ],
+     "threshold": 0.3285178959439928,
+     "dev_days": 59514,
+     "dev_alerts": 5952
+    }
+   },
+   "time": {
+    "calendar_lakes": 590,
+    "issue_days": 430700,
+    "eligible": 126346,
+    "known_days": 27771,
+    "scored": 20114,
+    "eligible_lakes": 590,
+    "event_lakes": 556,
+    "observed_onsets": 3801,
+    "missed_stale": 0,
+    "missed_high": 0,
+    "eligible_onsets": 3801,
+    "methods": {
+     "season": {
+      "alerts": 12384,
+      "unverified": 9719,
+      "detected": 882,
+      "missed": 2919,
+      "false_alerts": 1783,
+      "precision": 0.33095684803001874,
+      "false_share": 0.6690431519699812,
+      "recall": 0.23204419889502761,
+      "eligible_recall": 0.23204419889502761,
+      "fpr": 0.10929933182124686,
+      "alerts_per_100_days": 9.801655770661517,
+      "brier": 0.14772390662535262,
+      "auc": 0.6576746162083484,
+      "ap": 0.2911042606026437
+     },
+     "last": {
+      "alerts": 11723,
+      "unverified": 9096,
+      "detected": 951,
+      "missed": 2850,
+      "false_alerts": 1676,
+      "precision": 0.36200989722116483,
+      "false_share": 0.6379901027788352,
+      "recall": 0.250197316495659,
+      "eligible_recall": 0.250197316495659,
+      "fpr": 0.10274014589591124,
+      "alerts_per_100_days": 9.27848922799297,
+      "brier": 0.14502520307220204,
+      "auc": 0.6808865015389791,
+      "ap": 0.31546943891396373
+     },
+     "trend": {
+      "alerts": 11679,
+      "unverified": 9115,
+      "detected": 1287,
+      "missed": 2514,
+      "false_alerts": 1277,
+      "precision": 0.5019500780031201,
+      "false_share": 0.49804992199687986,
+      "recall": 0.33859510655090763,
+      "eligible_recall": 0.33859510655090763,
+      "fpr": 0.07828112548274382,
+      "alerts_per_100_days": 9.243664223639845,
+      "brier": 0.1314840003159665,
+      "auc": 0.7638387449879013,
+      "ap": 0.43968616683807704
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 114,
+     "lakes": 584,
+     "equal_lake_gain": 0.01409212991928974,
+     "equal_tile_gain": 0.020581360949520126,
+     "ci95": [
+      0.012296376045052284,
+      0.03004571071292977
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 114,
+     "lakes": 584,
+     "equal_lake_gain": 0.010186159981525781,
+     "equal_tile_gain": 0.016012344788972722,
+     "ci95": [
+      0.008871035922319255,
+      0.024254783409611538
+     ]
+    }
+   },
+   "geography": {
+    "calendar_lakes": 94,
+    "issue_days": 68620,
+    "eligible": 19654,
+    "known_days": 5139,
+    "scored": 3574,
+    "eligible_lakes": 94,
+    "event_lakes": 91,
+    "observed_onsets": 753,
+    "missed_stale": 0,
+    "missed_high": 0,
+    "eligible_onsets": 753,
+    "methods": {
+     "season": {
+      "alerts": 1975,
+      "unverified": 1559,
+      "detected": 197,
+      "missed": 556,
+      "false_alerts": 219,
+      "precision": 0.4735576923076923,
+      "false_share": 0.5264423076923077,
+      "recall": 0.26162018592297476,
+      "eligible_recall": 0.26162018592297476,
+      "fpr": 0.07763204537398086,
+      "alerts_per_100_days": 10.048845018825684,
+      "brier": 0.15460244233687762,
+      "auc": 0.726572382336423,
+      "ap": 0.3913184815106735
+     },
+     "last": {
+      "alerts": 2074,
+      "unverified": 1632,
+      "detected": 194,
+      "missed": 559,
+      "false_alerts": 248,
+      "precision": 0.43891402714932126,
+      "false_share": 0.5610859728506787,
+      "recall": 0.25763612217795484,
+      "eligible_recall": 0.25763612217795484,
+      "fpr": 0.08791208791208792,
+      "alerts_per_100_days": 10.552559275465555,
+      "brier": 0.15455427876913866,
+      "auc": 0.71929792351332,
+      "ap": 0.37599752624065347
+     },
+     "trend": {
+      "alerts": 2467,
+      "unverified": 1902,
+      "detected": 278,
+      "missed": 475,
+      "false_alerts": 287,
+      "precision": 0.4920353982300885,
+      "false_share": 0.5079646017699115,
+      "recall": 0.3691899070385126,
+      "eligible_recall": 0.3691899070385126,
+      "fpr": 0.10173697270471464,
+      "alerts_per_100_days": 12.552152233642005,
+      "brier": 0.1411707837526129,
+      "auc": 0.7783908675824883,
+      "ap": 0.4683889499735565
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 20,
+     "lakes": 93,
+     "equal_lake_gain": 0.006650096454414848,
+     "equal_tile_gain": 0.007842665663553613,
+     "ci95": [
+      0.0009183667773616931,
+      0.01469126208124536
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 20,
+     "lakes": 93,
+     "equal_lake_gain": 0.004055244933083875,
+     "equal_tile_gain": 0.003789103010930158,
+     "ci95": [
+      -0.004248076203980651,
+      0.011316740271704828
+     ]
+    }
+   }
+  },
+  {
+   "lead_days": 2,
+   "assumed_latency_days": 0,
+   "train_labels": 43956,
+   "train_events": 4314,
+   "train_lakes": 584,
+   "models": {
+    "season": {
+     "intercept": -3.630028973964927,
+     "weights": [
+      5.560509400750776,
+      2.2807273414899254,
+      -0.07811946044285824,
+      0.1214525615353661
+     ],
+     "threshold": 0.14507010457287547,
+     "dev_days": 59454,
+     "dev_alerts": 5946
+    },
+    "last": {
+     "intercept": -4.021236609504735,
+     "weights": [
+      5.153751659755171,
+      2.004936209108068,
+      -0.0922825873402189,
+      0.10009859322273401,
+      0.9883947742742235,
+      0.027805531971761683,
+      0.139530973435706
+     ],
+     "threshold": 0.16061397027175228,
+     "dev_days": 59454,
+     "dev_alerts": 5946
+    },
+    "trend": {
+     "intercept": -3.884307598178532,
+     "weights": [
+      5.065946287987829,
+      1.155218769896697,
+      -0.01097947938339729,
+      0.046675645216594376,
+      0.6792559393830578,
+      0.02382130001961022,
+      0.14465916493692751,
+      -0.06325807835976252,
+      -0.25189398667848467,
+      0.6572676842950743,
+      0.4733251273128955,
+      -0.17699041775065044
+     ],
+     "threshold": 0.16663367352432876,
+     "dev_days": 59454,
+     "dev_alerts": 5946
+    }
+   },
+   "time": {
+    "calendar_lakes": 590,
+    "issue_days": 430110,
+    "eligible": 126295,
+    "known_days": 27763,
+    "scored": 19450,
+    "eligible_lakes": 590,
+    "event_lakes": 556,
+    "observed_onsets": 3801,
+    "missed_stale": 117,
+    "missed_high": 1486,
+    "eligible_onsets": 2198,
+    "methods": {
+     "season": {
+      "alerts": 12592,
+      "unverified": 10204,
+      "detected": 412,
+      "missed": 3389,
+      "false_alerts": 1976,
+      "precision": 0.17252931323283083,
+      "false_share": 0.8274706867671692,
+      "recall": 0.10839252828203104,
+      "eligible_recall": 0.18744313011828936,
+      "fpr": 0.1145374449339207,
+      "alerts_per_100_days": 9.970307613127993,
+      "brier": 0.09879491192781194,
+      "auc": 0.6278306512233051,
+      "ap": 0.15843305325919804
+     },
+     "last": {
+      "alerts": 11796,
+      "unverified": 9721,
+      "detected": 377,
+      "missed": 3424,
+      "false_alerts": 1698,
+      "precision": 0.1816867469879518,
+      "false_share": 0.8183132530120482,
+      "recall": 0.09918442515127598,
+      "eligible_recall": 0.17151956323930848,
+      "fpr": 0.09842337120333874,
+      "alerts_per_100_days": 9.340037214458214,
+      "brier": 0.09821315429749214,
+      "auc": 0.648656736822274,
+      "ap": 0.16628688376707645
+     },
+     "trend": {
+      "alerts": 11765,
+      "unverified": 9594,
+      "detected": 457,
+      "missed": 3344,
+      "false_alerts": 1714,
+      "precision": 0.2105020727775219,
+      "false_share": 0.7894979272224781,
+      "recall": 0.12023151802157327,
+      "eligible_recall": 0.20791628753412192,
+      "fpr": 0.09935079990725713,
+      "alerts_per_100_days": 9.315491507977354,
+      "brier": 0.09739713271967039,
+      "auc": 0.6708735171636546,
+      "ap": 0.18154047735308326
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 114,
+     "lakes": 579,
+     "equal_lake_gain": 0.0012188344659423498,
+     "equal_tile_gain": 0.0022518320824178144,
+     "ci95": [
+      0.0011908467907716979,
+      0.0034336762998171616
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 114,
+     "lakes": 579,
+     "equal_lake_gain": 0.0008078727219630663,
+     "equal_tile_gain": 0.0015809577948494764,
+     "ci95": [
+      0.0008430536092475431,
+      0.002346723983140697
+     ]
+    }
+   },
+   "geography": {
+    "calendar_lakes": 94,
+    "issue_days": 68526,
+    "eligible": 19639,
+    "known_days": 5139,
+    "scored": 3516,
+    "eligible_lakes": 94,
+    "event_lakes": 91,
+    "observed_onsets": 753,
+    "missed_stale": 21,
+    "missed_high": 303,
+    "eligible_onsets": 429,
+    "methods": {
+     "season": {
+      "alerts": 2030,
+      "unverified": 1663,
+      "detected": 70,
+      "missed": 683,
+      "false_alerts": 297,
+      "precision": 0.1907356948228883,
+      "false_share": 0.8092643051771117,
+      "recall": 0.09296148738379814,
+      "eligible_recall": 0.16317016317016317,
+      "fpr": 0.09620991253644315,
+      "alerts_per_100_days": 10.336575182035745,
+      "brier": 0.10528347096513586,
+      "auc": 0.6615040288509675,
+      "ap": 0.180217885137042
+     },
+     "last": {
+      "alerts": 2062,
+      "unverified": 1703,
+      "detected": 79,
+      "missed": 674,
+      "false_alerts": 280,
+      "precision": 0.2200557103064067,
+      "false_share": 0.7799442896935933,
+      "recall": 0.1049136786188579,
+      "eligible_recall": 0.18414918414918416,
+      "fpr": 0.09070294784580499,
+      "alerts_per_100_days": 10.499516268649117,
+      "brier": 0.10403491991274531,
+      "auc": 0.6838966022639492,
+      "ap": 0.19802752287161846
+     },
+     "trend": {
+      "alerts": 2427,
+      "unverified": 1926,
+      "detected": 107,
+      "missed": 646,
+      "false_alerts": 394,
+      "precision": 0.21357285429141717,
+      "false_share": 0.7864271457085829,
+      "recall": 0.14209827357237717,
+      "eligible_recall": 0.2494172494172494,
+      "fpr": 0.1276320051830256,
+      "alerts_per_100_days": 12.358063037832883,
+      "brier": 0.10361547863097188,
+      "auc": 0.6933104688206728,
+      "ap": 0.19834895493744556
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 20,
+     "lakes": 92,
+     "equal_lake_gain": 0.002745801259261108,
+     "equal_tile_gain": 0.0011972191405716303,
+     "ci95": [
+      -0.0018591495220852247,
+      0.004318240901489743
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 20,
+     "lakes": 92,
+     "equal_lake_gain": 0.0012618627033830119,
+     "equal_tile_gain": 0.0011380527999307753,
+     "ci95": [
+      -0.001391961980771966,
+      0.003760683742709224
+     ]
+    }
+   }
+  },
+  {
+   "lead_days": 3,
+   "assumed_latency_days": 0,
+   "train_labels": 43800,
+   "train_events": 4712,
+   "train_lakes": 586,
+   "models": {
+    "season": {
+     "intercept": -3.5653762514309415,
+     "weights": [
+      6.29384772163434,
+      2.2568578074780166,
+      0.15281255445445194,
+      -0.09505769959126001
+     ],
+     "threshold": 0.15732594750828127,
+     "dev_days": 59395,
+     "dev_alerts": 5940
+    },
+    "last": {
+     "intercept": -3.791748212549636,
+     "weights": [
+      6.048670055670939,
+      2.0727678381392316,
+      0.1047259605975776,
+      -0.077449183413318,
+      0.6993040314337449,
+      -0.002431958731718681,
+      0.08049231518810397
+     ],
+     "threshold": 0.16431820629900692,
+     "dev_days": 59395,
+     "dev_alerts": 5940
+    },
+    "trend": {
+     "intercept": -3.5653570014793843,
+     "weights": [
+      5.908332766716033,
+      1.085857364449711,
+      0.17590902500329286,
+      -0.18084383061110526,
+      0.5137929637227516,
+      -0.0008141040080758087,
+      0.07949007879168754,
+      -0.3402192115312973,
+      -0.12197429683680265,
+      0.5933655976625133,
+      0.5803402370027901,
+      -0.09484464065231503
+     ],
+     "threshold": 0.1752623341094215,
+     "dev_days": 59395,
+     "dev_alerts": 5940
+    }
+   },
+   "time": {
+    "calendar_lakes": 590,
+    "issue_days": 429520,
+    "eligible": 126243,
+    "known_days": 27750,
+    "scored": 19291,
+    "eligible_lakes": 590,
+    "event_lakes": 556,
+    "observed_onsets": 3799,
+    "missed_stale": 143,
+    "missed_high": 1310,
+    "eligible_onsets": 2346,
+    "methods": {
+     "season": {
+      "alerts": 12368,
+      "unverified": 9812,
+      "detected": 488,
+      "missed": 3311,
+      "false_alerts": 2068,
+      "precision": 0.19092331768388107,
+      "false_share": 0.809076682316119,
+      "recall": 0.12845485654119504,
+      "eligible_recall": 0.20801364023870417,
+      "fpr": 0.12204190026556506,
+      "alerts_per_100_days": 9.796978842391262,
+      "brier": 0.10548018686230397,
+      "auc": 0.6160266138605492,
+      "ap": 0.16762940738339513
+     },
+     "last": {
+      "alerts": 11915,
+      "unverified": 9391,
+      "detected": 466,
+      "missed": 3333,
+      "false_alerts": 2058,
+      "precision": 0.18462757527733756,
+      "false_share": 0.8153724247226625,
+      "recall": 0.12266385891023954,
+      "eligible_recall": 0.19863597612958228,
+      "fpr": 0.12145175568014163,
+      "alerts_per_100_days": 9.438147065579875,
+      "brier": 0.10514041432401716,
+      "auc": 0.6267122682908974,
+      "ap": 0.17169928071758583
+     },
+     "trend": {
+      "alerts": 11744,
+      "unverified": 9288,
+      "detected": 532,
+      "missed": 3267,
+      "false_alerts": 1924,
+      "precision": 0.21661237785016288,
+      "false_share": 0.7833876221498371,
+      "recall": 0.14003685180310607,
+      "eligible_recall": 0.226768968456948,
+      "fpr": 0.11354381823546769,
+      "alerts_per_100_days": 9.302694010757032,
+      "brier": 0.10411497141800419,
+      "auc": 0.6601239605493627,
+      "ap": 0.19052502856431702
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.000904569501604853,
+     "equal_tile_gain": 0.0018187652420874308,
+     "ci95": [
+      0.0007114383104953994,
+      0.0029095802121819896
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 114,
+     "lakes": 577,
+     "equal_lake_gain": 0.000633540688809473,
+     "equal_tile_gain": 0.0016823494268604414,
+     "ci95": [
+      0.0006883123964001293,
+      0.002731259424079412
+     ]
+    }
+   },
+   "geography": {
+    "calendar_lakes": 94,
+    "issue_days": 68432,
+    "eligible": 19626,
+    "known_days": 5135,
+    "scored": 3463,
+    "eligible_lakes": 94,
+    "event_lakes": 91,
+    "observed_onsets": 753,
+    "missed_stale": 33,
+    "missed_high": 255,
+    "eligible_onsets": 465,
+    "methods": {
+     "season": {
+      "alerts": 2020,
+      "unverified": 1575,
+      "detected": 114,
+      "missed": 639,
+      "false_alerts": 331,
+      "precision": 0.25617977528089886,
+      "false_share": 0.7438202247191011,
+      "recall": 0.15139442231075698,
+      "eligible_recall": 0.24516129032258063,
+      "fpr": 0.1104069379586391,
+      "alerts_per_100_days": 10.292469173545298,
+      "brier": 0.11333942950303628,
+      "auc": 0.6646882868148658,
+      "ap": 0.2121668032080422
+     },
+     "last": {
+      "alerts": 2034,
+      "unverified": 1580,
+      "detected": 108,
+      "missed": 645,
+      "false_alerts": 346,
+      "precision": 0.23788546255506607,
+      "false_share": 0.762114537444934,
+      "recall": 0.14342629482071714,
+      "eligible_recall": 0.23225806451612904,
+      "fpr": 0.11541027351567712,
+      "alerts_per_100_days": 10.363803118312443,
+      "brier": 0.11305417732236345,
+      "auc": 0.6701707948668287,
+      "ap": 0.21093868623391998
+     },
+     "trend": {
+      "alerts": 2514,
+      "unverified": 1917,
+      "detected": 137,
+      "missed": 616,
+      "false_alerts": 460,
+      "precision": 0.22948073701842547,
+      "false_share": 0.7705192629815746,
+      "recall": 0.18193891102257637,
+      "eligible_recall": 0.2946236559139785,
+      "fpr": 0.1534356237491661,
+      "alerts_per_100_days": 12.80953836747172,
+      "brier": 0.11250932300463316,
+      "auc": 0.6864318147582258,
+      "ap": 0.21621327738050253
+     }
+    },
+    "season_minus_trend": {
+     "tiles": 20,
+     "lakes": 91,
+     "equal_lake_gain": 0.0024756278108991805,
+     "equal_tile_gain": 0.0004438795359696885,
+     "ci95": [
+      -0.0025558754339877064,
+      0.003934379058263054
+     ]
+    },
+    "last_minus_trend": {
+     "tiles": 20,
+     "lakes": 91,
+     "equal_lake_gain": 0.0013716998703549024,
+     "equal_tile_gain": -0.0003206059866463553,
+     "ci95": [
+      -0.0032097214494675613,
+      0.002983344723119494
+     ]
+    }
+   }
+  }
+ ],
+ "script_sha256": "5f237541eb6fecc912f5e8323eb1847d4cf08a805f51b9b8ffbb612326213bf1"
+}

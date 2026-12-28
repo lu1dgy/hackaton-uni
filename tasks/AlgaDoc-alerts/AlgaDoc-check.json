@@ -1,0 +1,50 @@
+[
+ {
+  "lag": 3,
+  "h": 1,
+  "held_lakes": 94,
+  "issue_days": 68620,
+  "eligible": 19671,
+  "verified": 3460
+ },
+ {
+  "lag": 3,
+  "h": 2,
+  "held_lakes": 94,
+  "issue_days": 68526,
+  "eligible": 19659,
+  "verified": 3445
+ },
+ {
+  "lag": 3,
+  "h": 3,
+  "held_lakes": 94,
+  "issue_days": 68432,
+  "eligible": 19646,
+  "verified": 3371
+ },
+ {
+  "lag": 0,
+  "h": 1,
+  "held_lakes": 94,
+  "issue_days": 68620,
+  "eligible": 19654,
+  "verified": 3574
+ },
+ {
+  "lag": 0,
+  "h": 2,
+  "held_lakes": 94,
+  "issue_days": 68526,
+  "eligible": 19639,
+  "verified": 3516
+ },
+ {
+  "lag": 0,
+  "h": 3,
+  "held_lakes": 94,
+  "issue_days": 68432,
+  "eligible": 19626,
+  "verified": 3463
+ }
+]
