@@ -4,8 +4,10 @@
 #fieldBar button,.timeline-link,.field-action{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:14px;padding:10px 0}
 #fieldBar svg,.timeline-link svg,#divider svg{height:19px;width:19px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #fieldBar button:hover,.timeline-link:hover,#fieldBar button[aria-pressed=true],#fieldPane button:hover:not(:disabled),#editor button[aria-pressed=true]{color:var(--hint)}
+.field-action,#editor #archiveTime{color:var(--tint)}
+.field-action:hover,#editor #archiveTime:hover{text-decoration:underline;text-underline-offset:4px}
 #atlas.flying #fieldBar{opacity:0;pointer-events:none}
-#atlas[data-tool] #detail>:is(#views,#obs,#readings,#mapControls,#legend,#depthNote,#next),
+#atlas[data-tool] #detail>:is(#views,#obs,#readings,#mapControls,#legend,#depthNote),
 #atlas[data-tool] :is(#tag,#station,#sounding){display:none!important}
 #atlas[data-tool] #earth{cursor:crosshair}
 #atlas[data-tool=timeline] #earth{cursor:grab}
@@ -65,24 +67,25 @@
 #wipe.near-left span:first-of-type,#wipe.near-right span:last-child{visibility:hidden}
 #divider{position:absolute;top:50%;translate:-50% -50%;touch-action:none;cursor:ew-resize;display:grid;place-items:center;pointer-events:auto;border-radius:50%;color:#0f2929;background:#fbf9ea;width:36px;height:36px}
 #divider svg{width:23px;height:23px}
-@media(min-width:801px) and (max-width:1260px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-width:1260px){
  #fieldBar{left:24%}
  #fieldBar span{display:none}
  #fieldBar button{min-width:30px;justify-content:center}
 }
-@media(min-width:801px) and (max-height:840px){#fieldBar{top:24px}}
-@media(min-width:801px) and (max-height:530px){#fieldBar{top:7px}}
-@media(max-width:800px){
- #fieldBar{top:auto;bottom:54%;left:12px;display:grid;gap:0;border-radius:21px;background:rgba(var(--base),.82);border:1px solid var(--edge)}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:840px){#fieldBar{top:24px}}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:530px){#fieldBar{top:7px}}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #fieldBar{top:auto;bottom:calc(var(--sheet) + 65px);left:12px;display:grid;gap:0;border-radius:21px;background:rgba(var(--base),.82);border:1px solid var(--edge)}
  #fieldBar button{width:35px;height:36px;padding:0;justify-content:center}
  #fieldBar button span{display:none}
  #fieldBar svg{width:18px;height:18px}
  #atlas:not([data-tool]).readout #fieldBar{display:none}
- #atlas[data-tool] #detail{height:calc(49% - 39px);max-height:calc(49% - 39px)}
+ #atlas[data-tool]{--sheet:49%}
+ #atlas[data-tool] #fieldBar{bottom:54%}
  #atlas[data-tool] #layers,#atlas[data-tool] #coords,#atlas[data-tool] #mapScale{display:none}
  #atlas[data-tool] #controls{bottom:53%}
  #atlas[data-tool] #mapTools{bottom:calc(53% + 104px);right:13px;left:auto}
- #atlas:not(.readout):has(#fieldBar:not([hidden])) #mapScale{left:60px;bottom:calc(51% + 3px)}
+ #atlas:not(.readout):has(#fieldBar:not([hidden])) #mapScale{left:60px;bottom:calc(var(--sheet) + 53px)}
  #atlas[data-tool] #detail #name{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
  #atlas[data-tool] #detail .place-nav{margin-bottom:7px}
  #fieldPane{font-size:13px;margin-top:2px}
@@ -105,13 +108,13 @@
  #editor #beforeTime{font-size:11px}
  #wipe span{font-size:10px;padding:4px 5px}
 }
-@media(max-width:800px) and (max-height:545px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:545px){
  #fieldBar{left:9px;bottom:52%}
  #fieldBar button{height:29px}
  #atlas:not(.map-only):has(#fieldBar:not([hidden])) #mapTools{display:none}
 }
 #atlas.map-only #sketch,#atlas.map-only #wipe:not([hidden]){display:block}
-@media(min-width:801px) and (max-height:720px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:720px){
  #atlas[data-tool] #detail{bottom:51px}
  #fieldPane{margin-top:8px}
  .field-head{padding:6px 0}
@@ -120,15 +123,15 @@
  .scrub{margin:7px 0 2px}
  .timeCompare{margin-top:10px;padding-top:6px}
 }
-@media(max-width:800px) and (max-height:680px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:680px){
  #editor .timeEnds{display:none}
  #coverage{margin:2px 0;font-size:11px}
- #atlas[data-tool] #detail{height:calc(50% - 35px);max-height:calc(50% - 35px)}
+ #atlas[data-tool]{--sheet:50%}
  #timeReading{position:relative}
  #editor .timeCompare{margin-top:3px}
  #editor .time-source button{min-height:26px}
 }
-@media(max-width:800px) and (max-height:595px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:595px){
  #atlas[data-tool=timeline] #timeReading>small{line-height:1;display:block}
  #atlas[data-tool=timeline] #timeReading strong{font-size:16px}
  #editor .meter small{font-size:10px}

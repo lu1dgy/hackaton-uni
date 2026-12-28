@@ -3,7 +3,7 @@
 // testing all share the renderer's centre, projection and shoreline rings.
 const fieldTools=(()=>{
  const {esc,stamp,num}=monitor;
- const titles={point:'Inspect point',zone:'Draw zone',saved:'Saved on this lake',timeline:'Timeline'};
+ const titles={point:'Inspect point',zone:'Draw zone',saved:'Saved',timeline:'Timeline'};
  let active='',points=[],editing=null,confirmDelete=false,selected=null,previousLayer,dirty=true;
  let marks=[],cachedLake;
  const sameLake=m=>streams.reservoir(m.site)===streams.reservoir(chosen);
@@ -50,7 +50,7 @@ const fieldTools=(()=>{
      let c=local(...ring.at(-1));
      for(const xy of ring){
        const d=local(...xy);
-       if(intersects(a,b,c,d))return 'Keep all edges inside the water.';
+       if(intersects(a,b,c,d))return 'Keep the zone within the shoreline.';
        c=d;
      }
      if(closed){
@@ -59,7 +59,7 @@ const fieldTools=(()=>{
          if((v.y>c.y)!==(w.y>c.y)&&c.x<(w.x-v.x)*(c.y-v.y)/(w.y-v.y)+v.x)inside=!inside;
          v=w;
        }
-       if(inside)return 'Draw around the island.';
+       if(inside)return 'Keep islands outside the zone.';
      }
    }
    if(closed&&polygonArea(vertices)<.000001)return 'Add a corner to form an area.';
@@ -91,10 +91,10 @@ const fieldTools=(()=>{
  }
  function tap(p){
    if(active==='timeline')return;
-   if(!p){if(active)monitor.toast('Choose a point inside the shoreline.');return}
+   if(!p){if(active)monitor.toast('Choose a point on the water.');return}
    const next={x:p.x,y:p.y};
    if(active==='zone'){
-     if(points.length>=100)return monitor.toast('This zone has reached 100 vertices.');
+     if(points.length>=100)return monitor.toast('A zone can have up to 100 corners.');
      const message=check([...points,next],false);
      if(message)return monitor.toast(message);
      points.push(next);dirty=true;form();wake();return;
@@ -114,9 +114,9 @@ const fieldTools=(()=>{
    active=tool;editing=existing?.id||null;confirmDelete=false;dirty=true;
    points=existing?.points.slice()||[];selected=null;
    $('atlas').dataset.tool=active;
-   $('hint').textContent=active==='timeline'?'Drag to rotate · Esc to close':active==='zone'?'Click water to add vertices · Esc to close':'Click water to inspect · Esc to close';
+   $('hint').textContent='';
    $('fieldPane').hidden=false;
-   $('fieldTitle').textContent=editing?(active==='point'?'Saved point':'Edit zone'):titles[active];
+   $('fieldTitle').textContent=editing?(active==='point'?'Edit point':'Edit zone'):titles[active];
    $('detail').scrollTop=0;
    $('fieldBar').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===active));
    $('editor').replaceChildren();
@@ -145,39 +145,41 @@ const fieldTools=(()=>{
    if(!selected||!$('sampleInfo'))return;
    const p=points[0],s=streams.get(selected),latest=sampleAt(p);
    if($('loadDepth'))$('loadDepth').hidden=!!chosen.bathy;
-   const source=latest?stamp(latest.observed_at)+' UTC':s.busy.water||s.busy.history?'Checking Sentinel-2…':'No sample here';
+   const saved=latest&&(s.failed.water||s.water?.mode!=='live'||!s.water.observations.includes(latest));
+   const source=latest?stamp(latest.observed_at)+' UTC · Sentinel-2'+(saved?' · Saved':''):
+     s.busy.water||s.busy.history?'Checking Sentinel-2…':streams.service?'No sample at this point.':'No saved sample at this point.';
    const note=streams.waterNote(selected);
    $('sampleInfo').innerHTML='<div class="coord mono">'+esc(formatPoint(p.x,p.y,5))+'</div>'+
      '<div class="meter"><div><small>Water depth</small><strong>'+esc(!chosen.bathy&&chosen.fieldDepth&&!chosen.depthFailed&&!chosen.largeDepth&&!chosen.fieldDepth.signal.aborted?'Loading…':depth(p))+'</strong></div><div><small>NDCI · 100 × 100 m</small><strong>'+pointValue(p)+'</strong></div></div>'+
-     '<div class="field-note">'+(note?esc(note)+' ':'')+(latest?esc(source)+' · Sentinel-2'+(s.failed.water||s.water?.mode!=='live'||!s.water.observations.includes(latest)?' · Saved':''):note?'':esc(source))+
-     (!streams.service&&!latest?' · Offline archive':'')+'</div>';
+     '<div class="field-note">'+esc(note&&latest?note+' '+source:note||source)+'</div>';
  }
  function form(name){
    const zone=active==='zone',n=points.length;
    const label=name??$('markName')?.value??'';
    const invalid=zone&&n>=3?check(points,true):'';
-   const hint=!n?(zone?'Click at least three places on the water to outline your zone.':'Click the water to sample a location. You can save several points and compare them.'):
-     zone?(invalid||(n<3?'Choose '+(3-n)+' more '+(n===1?'vertices.':'vertex.'):'The last edge closes automatically.')):'';
+   const hint=zone?invalid||['Select at least three points on the water.','Add two more corners.','Add one more corner.'][n]:
+     !n?'Select a point on the water.':'';
    const empty=zone?'Zone':'Point';
    const taken=new Set(current().map(m=>m.name));
    let i=1,defaultName;
    do{defaultName=empty+' '+String(i++).padStart(2,'0')}while(taken.has(defaultName));
    $('editor').innerHTML=(hint?'<div class="field-note">'+hint+'</div>':'')+
-     (zone?'<div class="zone-info"><span>'+n+' vertices'+(n>2&&!invalid?' · ≈ '+km(points):'')+'</span><button id="undoVertex" '+(n?'':'disabled')+'>Undo</button></div>':'<div id="sampleInfo"></div>')+
+     (zone&&n?'<div class="zone-info"><span>'+n+(n===1?' corner':' corners')+(n>2&&!invalid?' · ≈ '+km(points):'')+'</span><button id="undoVertex">Undo</button></div>':'')+
+     (!zone?'<div id="sampleInfo"></div>':'')+
      (n?'<form id="saveMark"><input id="markName" autocomplete="off" aria-label="Name" maxlength="64" placeholder="'+defaultName+'" value="'+esc(label)+'"><button class="solid" '+(invalid||zone&&n<3?'disabled':'')+'>'+(editing?'Update':'Save '+active)+'</button></form>':'')+
      (editing?'<button id="removeMark">Delete '+active+'</button>':'')+
-     (n&&!zone?'<button id="trackPoint" class="field-action">Monitor this point ↗</button>':'')+
-     (n&&!zone?'<button id="archivePoint" class="field-action" aria-haspopup="dialog">Sentinel-2 archive ↗</button>':'')+
-     (!n&&!zone?'<button id="stationPoint" class="field-action">Use lake station ↗</button>':'')+
-     (n&&!zone&&!chosen.bathy&&canShowDepth(chosen)?'<button id="loadDepth" class="field-action">Open depth map ↗</button>':'');
-   if(zone)$('undoVertex').onclick=()=>{points.pop();dirty=true;form();wake()};
-   else sampleInfo();
+     (n&&!zone?'<button id="trackPoint" class="field-action" aria-haspopup="dialog">Monitor this point</button>':'')+
+     (n&&!zone?'<button id="archivePoint" class="field-action" aria-haspopup="dialog">Sentinel-2 archive</button>':'')+
+     (!n&&!zone?'<button id="stationPoint" class="field-action">Use lake station</button>':'')+
+     (n&&!zone&&!chosen.bathy&&canShowDepth(chosen)?'<button id="loadDepth" class="field-action">Open depth map</button>':'');
+   if(zone&&n)$('undoVertex').onclick=()=>{points.pop();dirty=true;form();wake()};
+   if(!zone)sampleInfo();
    if($('loadDepth'))$('loadDepth').onclick=()=>{previousLayer=6;close();switchLayer(5)};
    if($('trackPoint'))$('trackPoint').onclick=()=>stationUI.open(selected,$('markName').value.trim()||defaultName,editing);
    if($('archivePoint'))$('archivePoint').onclick=()=>satelliteHistory.open(selected);
    if($('stationPoint'))$('stationPoint').onclick=()=>{
      if(includesWater(chosen.shoreFeature||chosen,chosen.x,chosen.y))tap(chosen);
-     else monitor.toast('Select a point within the shoreline.');
+     else monitor.toast('Choose a point on the water.');
    };
    if(n)$('saveMark').onsubmit=e=>{
      e.preventDefault();
@@ -202,13 +204,13 @@ const fieldTools=(()=>{
    const all=current(),pins=all.filter(m=>m.kind==='point'),zones=all.filter(m=>m.kind==='zone');
    const row=m=>{
      const p=m.points[0],sample=sampleAt(p);
-     const date=sample?stamp(sample.observed_at)+' UTC':streams.get(sampleSite(p)).busy.water?'Loading…':'No sample';
-     return '<button class="field-row" data-mark="'+esc(m.id)+'"><span><b>'+esc(m.name)+'</b><small>'+esc(m.kind==='zone'?m.points.length+' vertices':date)+'</small></span>'+
+     const date=sample?stamp(sample.observed_at):streams.get(sampleSite(p)).busy.water?'Loading…':'No sample';
+     return '<button class="field-row" data-mark="'+esc(m.id)+'"><span><b>'+esc(m.name)+'</b><small>'+esc(m.kind==='zone'?m.points.length+' corners':date)+'</small></span>'+
        (m.kind==='point'?'<span>'+esc(depth(p).replace(' · Model',''))+'</span><span>'+pointValue(p)+'</span>':'<span>≈ '+km(m.points)+'</span>')+'</button>';
    };
    $('editor').innerHTML=(pins.length?'<div class="field-row mono"><span>Point · UTC</span><span>Depth</span><span>NDCI</span></div>'+pins.map(row).join(''):'')+
      (zones.length?'<div class="zone-list"><div class="field-row mono"><span>Zone</span><span>Area</span></div>'+zones.map(row).join('')+'</div>':'')+
-     (all.length?'':'<div class="field-note">Save points to compare their depth and latest available samples. Outline a zone to measure its area.</div>')+
+     (all.length?'':'<div class="field-note">No points or zones saved on this lake.</div>')+
      '<div class="field-bottom"><button data-tool="point">+ Point</button><button data-tool="zone">+ Zone</button><small id="storageState">'+esc(workspace.status)+'</small></div>';
  }
  function changed(s,type){
@@ -253,6 +255,7 @@ const fieldTools=(()=>{
      if(b.dataset.mark){const m=current().find(m=>m.id===b.dataset.mark);if(m)open(m.kind,m)}
      else if(active===b.dataset.tool)close();else open(b.dataset.tool);
    });
+   $('exitField').title='Close tool (Esc)';
    $('exitField').onclick=close;
    timeline.init();
  }

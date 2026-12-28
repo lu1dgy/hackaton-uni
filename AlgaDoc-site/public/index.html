@@ -31,40 +31,44 @@
 <button id="home" aria-label="AlgaDoc, return to Earth">AlgaDoc</button>
 <div id="utilities">
 <div class="themes" role="group" aria-label="Globe style">
-<button data-mode="day" aria-pressed="false"><i></i>Day</button><button data-mode="paper" aria-pressed="false"><i></i>Atlas</button><button data-mode="dusk" aria-pressed="true"><i></i>Dusk</button>
+<button data-mode="day" aria-label="Day" title="Day" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<button data-mode="paper" aria-label="Atlas" title="Atlas" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2.5 5 6-2 7 2 6-2v16l-6 2-7-2-6 2zM8.5 3v16m7-14v16"/></svg></button>
+<button data-mode="dusk" aria-label="Dusk" title="Dusk" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2a9.2 9.2 0 1 0 11.3 11.3Z"/></svg></button>
 </div>
-<button id="mode" aria-expanded="false" aria-controls="modeMenu" title="Data mode"><span>Archive</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="mode" role="status"><span>Archive</span></div>
 <button id="bell" aria-expanded="false" aria-controls="inbox" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 4.6 2 5.3 2 7H3c0-1.7 2-2.4 2-7ZM10 20a2.4 2.4 0 0 0 4 0M12 1v2"/></svg><i hidden></i></button>
 </div>
 </header>
-<section id="modeMenu" class="popover" aria-label="Data mode" hidden>
-  <button id="demoMode" hidden><b>Demo alerts</b><small>Simulated events on five lakes. Water samples and weather keep their original dates.</small></button>
-  <div id="clock" hidden class="timebar mono" role="group" aria-label="Simulated time, 27 December 2026 UTC"><span>27 Dec UTC</span><button>08:00</button><button>09:00</button><button>10:00</button></div>
-  <button id="actualMode"><b>Observations</b><small>Saved samples and forecasts with their original dates. Open AlgaDoc.command for live monitoring.</small></button>
-</section>
 <section id="inbox" class="popover" aria-label="Notifications" hidden>
   <div class="row"><h3>Notifications</h3><button id="dismissAll">Mark all read</button></div>
   <div id="messages"></div>
 </section>
-<aside id="index">
-<div class="row title"><h1>Lake index</h1><span class="mono" id="listTitle">05 offline</span></div>
-<div id="browse" class="tabs">
-<button id="explore" aria-pressed="true">Explore</button>
-<button id="mine" aria-pressed="false">My lakes <span id="count">0</span></button>
-<button id="compareBtn"><svg viewBox="0 0 24 24"><path d="M3 4h7v16H3zM14 4h7v16h-7z"/></svg>Compare</button>
-</div>
+<aside id="index" aria-label="Lakes">
+<h1 class="sr-only">AlgaDoc water atlas</h1>
 <form id="search">
 <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-<input id="query" type="search" placeholder="Lake name or lat, lon" aria-label="Search lakes or enter latitude, longitude" autocomplete="off" spellcheck="false" maxlength="90">
+<input id="query" type="search" placeholder="Search lakes or coordinates" enterkeyhint="search" aria-label="Search lakes or enter latitude, longitude" autocomplete="off" spellcheck="false" maxlength="90">
 <button type="button" id="clear" aria-label="Clear search" hidden>×</button>
 </form>
-<button type="button" id="openForecasts" aria-haspopup="dialog"><span>Lake outlook</span><b>14 &amp; 30 days ↗</b></button>
+<nav id="browse" class="tabs" aria-label="Lake lists">
+<button id="explore" aria-pressed="true">Explore</button>
+<button id="mine" aria-pressed="false">My lakes <span id="count" hidden></span></button>
+<button id="compareBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>Compare</button>
+</nav>
 <nav id="matches" aria-label="Search results" hidden></nav>
 <nav id="list" aria-label="Explore lakes"></nav>
-<nav id="following" aria-label="Followed lakes" hidden></nav>
+<nav id="following" aria-label="Saved lakes" hidden></nav>
+<button id="openForecasts" type="button" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
+<span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+</button>
 </aside>
 <aside id="detail" hidden>
-<div class="row place-nav"><button id="back"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Earth</button>
+<div class="row place-nav"><button id="back"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Globe</button>
+<div id="adjacent">
+<button id="prev" aria-label="Previous lake"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<button id="next" aria-label="Next lake"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
 <button id="follow" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg><span>Follow</span></button>
 <button id="downloadReport" title="Download printable HTML report" aria-label="Download printable HTML report"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button></div>
 <div id="place" class="mono"></div>
@@ -80,7 +84,6 @@
 <button data-view="weather">Weather</button>
 <button data-view="history">History</button>
 </nav>
-<button id="openOutlook" type="button" aria-haspopup="dialog"><span>Lake outlook</span><b>14 &amp; 30 days ↗</b></button>
 <section id="obs">
 <div class="row"><strong id="status"></strong><span class="mono" id="statusMode"></span></div>
 <p id="reason" aria-live="polite"></p>
@@ -88,6 +91,10 @@
 <details hidden id="evidence"></details>
 <div id="times" class="mono timebar" role="group" aria-label="Demo on December 27, 2026 UTC"><span>27 Dec UTC</span><button>08:00</button><button>09:00</button><button>10:00</button></div>
 <div id="quicklook"></div>
+<button id="openOutlook" type="button" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
+<span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+</button>
 <button id="stationLink" hidden><span></span><small></small><small id="windBrief" hidden></small></button>
 </section>
 <section id="readings" hidden></section>
@@ -100,7 +107,6 @@
 </details></div>
 <div id="legend" hidden><span id="meaning"></span><div class="ramp"></div><div class="row"><span id="min"></span><span id="max"></span></div></div>
 <p id="depthNote" hidden></p>
-<button id="next"><span>Next lake</span><span id="nextname"></span><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
 </aside>
 <button id="tag" aria-label="View alert history" hidden></button>
 <button id="station" hidden><i></i><span></span></button>
@@ -117,33 +123,40 @@
 <button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M3 12h18M12 2.7q-9 9.3 0 18.6 9-9.3 0-18.6Z"/></svg></button>
 </div>
 <footer>
-<button id="credits">Imagery &amp; data</button>
-<div id="hint">Drag to rotate <span>·</span> Zoom in &amp; select water</div>
+<button id="credits" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.3"/></svg>Map &amp; data</button>
+<div id="hint"></div>
 <span id="byline">NASA Earth Observatory</span>
 </footer>
 <div id="loading" role="status">Loading Earth…</div>
-<dialog id="sources">
-<div class="row"><h3>Imagery &amp; data</h3><button id="close" aria-label="Close">×</button></div>
-<p>The globe combines archival imagery and simulated light. The day and dusk views do not show current conditions.</p>
-<h4>Earth</h4>
+<dialog id="sources" aria-labelledby="sourcesTitle">
+<div class="row"><h3 id="sourcesTitle">Map &amp; data</h3><button id="close" aria-label="Close">×</button></div>
+<details open><summary>Using the map</summary>
+<p>Search for a lake or enter latitude and longitude, for example -15.85, -69.34. Drag to rotate the globe. Scroll or pinch to zoom, then select water.</p>
+<p>On a lake, select a point for readings or draw a zone. Use Timeline to compare dates. Press Esc to close a tool or return to the globe.</p>
+<p>Day, Atlas and Dusk use archived imagery and simulated lighting.</p></details>
+<details><summary>Observations &amp; alerts</summary>
+<p>Live assessments compare the satellite index (NDCI) at the selected point with an earlier sample. A reading of 0.10 or a rise of 0.05 triggers review. Both together trigger priority review. These provisional thresholds do not confirm blooms or toxins. The shoreline marks the lake, not the extent of a bloom.</p>
+<p>Follow a point to receive Watch and Priority alerts and subsequent status changes in AlgaDoc. Archive marks saved readings and forecasts. All times are UTC.</p>
+<p>Water observations contain modified Copernicus Sentinel-2 data via <a href="https://earth-search.aws.element84.com/">Element 84 Earth Search</a>. The archive also uses <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a">Microsoft Planetary Computer</a>. Each NDCI sample covers 100 × 100 m. Weather forecasts come from <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+</details>
+<details><summary>Imagery &amp; terrain</summary>
 <p>NASA Earth Observatory · <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Blue Marble Next Generation</a> via NASA EOSDIS GIBS, Reto Stöckli / NASA GSFC. <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">Clouds</a> and <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">Black Marble 2016</a>, NASA Earth Observatory. Lake profiles from <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/">Natural Earth</a>.</p>
 <h4>Lake terrain</h4>
 <p id="eox">Sentinel-2 cloudless by <a href="https://cloudless.eox.at/">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2016), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted as 3D textures. Lake Baikal uses NASA Blue Marble via NASA GIBS / ESDIS.</p>
 <p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain Tiles</a> via AWS Open Data. USGS SRTM, GMTED2010, NOAA ETOPO1 and EU-DEM produced using Copernicus data and information funded by the European Union. 257 × 257 samples per site. Height is exaggerated for display. The grid shows land relief, not water depth.</p>
-<h4>Shorelines</h4>
+<p>Place labels from <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/">Natural Earth</a>. Dated scenes contain modified Copernicus Sentinel data (2026), Sentinel-2 C1 L2A via Element 84 Earth Search. Cloud cover and scene edges can limit coverage.</p>
+</details>
+<details><summary>Shorelines &amp; depth</summary>
 <p><a href="https://www.hydrosheds.org/products/hydrolakes">HydroLAKES v1.0</a>, Messager et al. (2016), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Outlines are rounded and projected for display. The name index and fallback outlines use Natural Earth. Boundaries are approximate and may differ from the archive imagery.</p>
-<p>Click on water or enter latitude, longitude in decimal degrees. Online requests send search text, coordinates or map extent to data providers. The five saved sites work offline.</p>
-<h4>Depth</h4>
 <p><a href="https://data.hydrosheds.org/file/technical-documentation/HydroLAKES_TechDoc_v10.pdf#page=13">HydroLAKES mean depth</a> is volume divided by lake area. “Est.” indicates modelled volume. The other values use reported volumes. All are lake averages.</p>
 <p>Kinneret depth bands use closed <a href="https://www.ufz.de/arcgis/rest/services/Middle_East/Relief_and_Morphology/MapServer/0">UFZ SMART bathymetry contours</a> at elevations from −220 to −250 m, generalised for display. Funded by the German Ministry of Education and Research. Depth is relative to a fixed water level of −210 m above mean sea level. Actual water levels vary. For orientation only.</p>
 <p>Modelled depth maps use <a href="https://doi.org/10.6084/m9.figshare.13404635.v1">GLOBathy</a>, Khazaei et al. (2022), CC0 1.0, resampled for display. The depth estimates can differ substantially from surveyed depths. Do not use this atlas for navigation.</p>
+</details>
 <details><summary>Regional elevation credits</summary><p>ArcticDEM terrain models were created from DigitalGlobe, Inc. imagery and funded under National Science Foundation awards 1043681, 1559691 and 1542736. Australia © Commonwealth of Australia (Geoscience Australia) 2017. Austria © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich. Canadian data contain information licensed under the Open Government Licence – Canada. Mexico data from INEGI, Continental relief, 2016. New Zealand terrain data © 2011 Crown copyright, Land Information New Zealand and the New Zealand Government (all rights reserved). Norway © Kartverket. UK © Environment Agency copyright and/or database right 2015. All rights reserved. 3DEP, GMTED2010 and SRTM courtesy of USGS.</p></details>
-<h4>Alerts and observations</h4>
-<p>Live screening compares NDCI at the marked point with an earlier sample. A level of 0.10 or an increase of 0.05 triggers review. Both together trigger priority review. The thresholds are provisional. Weather is displayed separately. A highlighted shoreline identifies the lake to check. It cannot establish the extent of a bloom or the presence of toxins.</p>
-<p>Follow a station in Live to receive in-app updates for an initial Watch or Priority and subsequent changes of status.</p>
-<p>Water observations contain modified Copernicus Sentinel-2 data via <a href="https://earth-search.aws.element84.com/">Element 84 Earth Search</a>. The retrospective archive also uses <a href="https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a">Microsoft Planetary Computer</a>. NDCI is a satellite index for a 100 × 100 m sample at the marked point. Weather forecasts come from <a href="https://open-meteo.com/">Open-Meteo</a>. Dates and times are UTC. The archive shows when each sample was first received.</p>
-<p>Points, operator notes, subscriptions and read receipts are stored in this browser. In server mode they also sync to a local SQLite database shared by browsers on this computer. The local server checks followed points even with the tab closed, while the computer stays awake and connected. Alerts appear here when you return. These requests send coordinates to the data providers.</p>
-<p>Place labels from <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/">Natural Earth</a>. Dated scenes contain modified Copernicus Sentinel data (2026), Sentinel-2 C1 L2A via Element 84 Earth Search. Cloud cover and scene edges can limit coverage.</p>
+<details><summary>Storage &amp; privacy</summary>
+<p>Search text, coordinates and the visible map area may be sent to data providers. Points, notes, subscriptions and read receipts are stored in this browser.</p>
+<p>When connected to the local AlgaDoc server, browsers on this computer share saved data. The server checks followed points while the computer stays awake and online.</p>
+</details>
 </dialog>
 <dialog id="pointDialog" aria-labelledby="pointTitle"></dialog>
 <dialog id="comparison">

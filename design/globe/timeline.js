@@ -107,17 +107,21 @@ const timeline=(()=>{
    const n=items.length,found=date?items.findIndex(o=>o.observed_at===date):-1;
    index=found>=0?found:demo?monitor.clock:max(n-1,0);
    left=max(0,index-1);compare=compare&&n>1&&index>0;
-   $('editor').innerHTML='<div class="time-source"><button id="rgbTime" aria-pressed="'+!demo+'">Sentinel-2</button>'+
-     '<button id="archiveTime" aria-haspopup="dialog">Archive ↗</button>'+
-     (monitor.simulated(site)?'<button id="demoTime" aria-pressed="'+demo+'">Demo alerts</button>':'')+'</div>'+
-     (n?'<div id="timeReading"></div><div class="scrub"><button id="timePlay" '+(n<2?'disabled':'')+'>Play</button><input id="timeRange" aria-label="Observation time" type="range" min="0" max="'+(n-1)+'" value="'+index+'" '+(n<2?'disabled':'')+'></div>'+
+   const simulated=monitor.simulated(site);
+   $('editor').innerHTML='<div class="time-source">'+
+     (simulated?'<button id="rgbTime" aria-pressed="'+!demo+'">Sentinel-2</button><button id="demoTime" aria-pressed="'+demo+'">Demo alerts</button>':'')+
+     '<button id="archiveTime" aria-haspopup="dialog">'+(simulated?'Archive':'Open Sentinel-2 archive')+'</button></div>'+
+     (n?'<div id="timeReading"></div>'+
+       (n>1?'<div class="scrub"><button id="timePlay">Play</button><input id="timeRange" aria-label="Observation time" type="range" min="0" max="'+(n-1)+'" value="'+index+'"></div>'+
        '<div class="timeEnds mono"><span>'+esc(title(0))+'</span><span>'+esc(title(n-1))+'</span></div>'+
-       '<div class="timeCompare"><button id="compareTime" '+(n<2?'disabled':'')+'>Before / after</button><select id="beforeTime" aria-label="Earlier observation" hidden></select></div><div id="coverage" class="field-note" role="status"></div>':
-       '<div class="field-note">'+(streams.get(site).busy.water?'Looking for clear satellite samples…':'No dated scenes for this lake station. The map shows the base layer.')+'</div>');
-   $('rgbTime').onclick=()=>{demo=compare=false;populate()};
+       '<div class="timeCompare"><button id="compareTime">Before / after</button><select id="beforeTime" aria-label="Earlier observation" hidden></select></div>':'')+
+       '<div id="coverage" class="field-note" role="status"></div>':
+       '<div class="field-note">'+(streams.get(site).busy.water?'Checking Sentinel-2…':'No dated images for this station. Showing the base map.')+'</div>');
+   if(simulated)$('rgbTime').onclick=()=>{demo=compare=false;populate()};
    $('archiveTime').onclick=()=>{stop();satelliteHistory.open(site)};
    if($('demoTime'))$('demoTime').onclick=()=>{demo=true;compare=false;populate()};
    if(!n){updateSource(site);ready=false;generation++;wake();return}
+   if(n===1){update();return}
    $('timeRange').oninput=e=>{stop();index=+e.target.value;if(!index)compare=false;update()};
    $('timePlay').onclick=()=>{
      if(playing){stop();return}
@@ -146,9 +150,11 @@ const timeline=(()=>{
    left=min(left,max(0,index-1));
    $('timeReading').innerHTML='<div class="meter">'+(compare?describe(left):'')+describe(index)+'</div>'+
      '<small>'+(demo?'Simulation · 27 Dec 2026':'Station NDCI · UTC')+'</small>';
-   $('timeRange').value=index;$('timeRange').setAttribute('aria-valuetext',title(index));
-   $('compareTime').setAttribute('aria-pressed',compare);
-   $('beforeTime').hidden=!compare;
+   if(items.length>1){
+     $('timeRange').value=index;$('timeRange').setAttribute('aria-valuetext',title(index));
+     $('compareTime').setAttribute('aria-pressed',compare);
+     $('beforeTime').hidden=!compare;
+   }
    if(compare){
      $('beforeTime').innerHTML=items.slice(0,index).map((_,k)=>'<option value="'+k+'">'+esc(title(k))+'</option>').join('');
      $('beforeTime').value=left;
@@ -160,15 +166,15 @@ const timeline=(()=>{
      ready=true;
      note.textContent=monitor.assessment(site,index).reason+(compare?' Drag the divider to compare.':'');
    }else{
-     note.textContent='Loading true colour… Base layer visible.';
+     note.textContent='Loading satellite imagery…';
      try{
        const [a,b]=await Promise.all([scene(site,items[compare?left:index]),scene(site,items[index])]);
        if(ticket!==generation)return;
        putTexture('time-a',a.img);putTexture('time-b',b.img);ready=true;
-       note.textContent='True colour · '+(a.partial||b.partial?'Stripes mark missing coverage.':compare?'Drag the divider to compare.':'Clouds may obscure the water.');
+       note.textContent=a.partial||b.partial?'Stripes mark gaps in coverage.':compare?'Drag the divider to compare.':'';
      }catch{
        if(ticket!==generation)return;
-       note.textContent='Image unavailable. Showing the base map and dated point samples.';
+       note.textContent='Image unavailable. Showing the base map.';
        if(!window.bundle){
          const b=document.createElement('button');b.textContent='Retry';b.onclick=()=>{stop();update()};note.append(' ',b);
        }

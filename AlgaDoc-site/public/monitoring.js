@@ -24,8 +24,6 @@ const monitor=(()=>{
     tahoe:['unknown','unknown','routine'],
     baikal:['routine','routine','watch']
  };
- const stationCode=s=>stationUI.find(s)?.station.role==='intake'?'Intake':
-   s.custom||s.i===-1?'Point':({kinneret:'K',geneva:'GE',garda:'GA',tahoe:'T',baikal:'B'}[s.id]||'P')+'-01';
  let clock=1,view='overview',mine=false,selectedDate=null,hour=0,toastTimer;
  let followedPins=[],pendingOpen=null;
  const simulated=s=>state.demo&&!s.custom&&!!demo[s.id];
@@ -34,17 +32,16 @@ const monitor=(()=>{
      const r=streams.get(s),sample=r.water?.observations[0];
      const risk=streams.currentRisk(s);
      if(risk){
-       const action={monitor:'Continue regular monitoring.',review_observation:'Review the satellite observations.',priority_review:'Prioritize a field check.',refresh_data:'Check again after the next satellite pass.'};
+       const action={monitor:'Continue routine checks.',review_observation:'Review the latest images.',priority_review:'Prioritize a field check.',refresh_data:'Check again after the next satellite pass.'};
        return {status:risk.status,reason:risk.summary||risk.reasons[0],action:action[risk.action_id]||'Review the observations.',
          live:true,asOf:risk.as_of,validUntil:risk.status==='unknown'?null:risk.valid_until,recheckAt:risk.recheck_at,
          reasons:risk.reasons,limitation:risk.limitation,quality:risk.data_quality,weatherMode:risk.weather_mode};
      }
      const busy=r.busy.water||r.busy.risk||r.busy.weather;
-     const reason=!navigator.onLine?'Offline. Showing saved observations.':r.failed.water?streams.waterNote(s):
-       r.busy.water?'Checking Sentinel-2 for a clear water sample.':busy?'Checking the latest observations.':
-       r.failed.risk?'The assessment could not be verified.':sample?'A saved satellite sample is available.':'No current satellite observation.';
-     const action=busy?'The assessment will appear here.':!streams.service?(location.protocol==='file:'?'Open AlgaDoc.command for live monitoring.':'Reconnect for updates.'):
-       s.rings?.length===0?'Check that the point is on water.':'Check the source dates or refresh the observations.';
+     const reason=!navigator.onLine?'Offline.':r.failed.water?streams.waterNote(s):
+       r.busy.water?'Looking for clear Sentinel-2 images…':busy?'':
+       r.failed.risk?'Could not verify the assessment.':sample?'':'No current satellite sample.';
+     const action=busy||!streams.service?'':r.failed.water||r.failed.risk?'Refresh the water observations to retry.':'';
      return {status:'unknown',reason,action,busy,asOf:null};
    }
    const status=demo[s.id][i],at=['07:00','08:00','09:00'][i];
@@ -63,16 +60,10 @@ const monitor=(()=>{
    toastTimer=setTimeout(()=>$('toast').hidden=true,3400);
  }
  function closeMenus(){
-   const open=!$('inbox').hidden||!$('modeMenu').hidden;
-   $('inbox').hidden=$('modeMenu').hidden=true;
-   $('mode').setAttribute('aria-expanded',false);$('bell').setAttribute('aria-expanded',false);
+   const open=!$('inbox').hidden;
+   $('inbox').hidden=true;
+   $('bell').setAttribute('aria-expanded',false);
    return open;
- }
- function menu(button,id){
-   const show=$(id).hidden;closeMenus();
-   if(!show)return;
-   if(id==='inbox')inbox();
-   $(id).hidden=false;$(button).setAttribute('aria-expanded',true);
  }
  function setMode(demoOn,i=clock){
    fieldTools.close();state.demo=false;closeMenus();setTime(i);streams.poll();
@@ -80,15 +71,13 @@ const monitor=(()=>{
  function setTime(i,announce=false){
    const previous=clock;
    clock=i;
-   $('mode').querySelector('span').textContent=state.demo?'Demo':!streams.service?'Archive':streams.riskEnabled?'Live':'Data';
-   $('mode').title=state.demo?'Simulated alerts · 27 Dec 2026, '+time(clock)+' UTC':streams.service?'Source dates and model assessments':'Saved data only';
-   $('mode').classList.toggle('demo',state.demo);
-   $('demoMode').setAttribute('aria-pressed',state.demo);$('actualMode').setAttribute('aria-pressed',!state.demo);
-   $('clock').hidden=!state.demo;
-   for(const bar of [$('clock'),$('times')])bar.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+   const mode=state.demo?'Demo':!streams.service?'Archive':streams.riskEnabled?'Live':'Observations';
+   $('mode').querySelector('span').textContent=mode;
+   $('mode').title={Demo:'Simulated alerts',Archive:'Saved observations and forecasts',Live:'Live monitoring. Saved readings are marked Archive.',Observations:'Observations only. Assessments unavailable.'}[mode];
+   $('mode').classList.toggle('live',mode==='Live');
+   $('times').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
    if(chosen){
      showStatus=true;
-     if(view==='history'&&!simulated(chosen))view='overview';
      display();updateStatus();
    }
    index();inbox();wake();
@@ -107,20 +96,22 @@ const monitor=(()=>{
  }
  function badge(s){
    const a=assessment(s);
-   return simulated(s)||a.live?'<span class="badge" data-state="'+a.status+'">'+glyph(a.status)+kinds[a.status].label+'</span>':
-     '<span class="badge plain">'+(streams.samples(s).length?day(streams.samples(s)[0].observed_at):'—')+'</span>';
+   if(simulated(s)||a.live)return '<span class="badge" data-state="'+a.status+'">'+glyph(a.status)+kinds[a.status].label+'</span>';
+   const date=streams.samples(s)[0]?.observed_at;
+   if(!date)return '<span class="badge plain">No sample</span>';
+   const title='Last sample · '+esc(stamp(date))+' UTC';
+   return '<time class="badge plain" datetime="'+esc(date)+'" title="'+title+'" aria-label="'+title+'">'+day(date)+'</time>';
  }
  function index(){
    const marked=new Map(state.marks.map(m=>[streams.reservoir(m.site),m.site]));
    for(const s of state.following)marked.delete(streams.reservoir(s));
    const count=state.following.length+marked.size;
-   $('count').textContent=count;
+   $('count').textContent=count;$('count').hidden=!count;
    $('explore').setAttribute('aria-pressed',!mine);$('mine').setAttribute('aria-pressed',mine);
    $('following').hidden=!mine;$('list').hidden=mine||!!$('query').value.trim();
-   $('matches').hidden=mine||!$('query').value.trim();$('search').hidden=mine;
-   $('listTitle').textContent=mine?count+' saved':$('query').value.trim()?'World':streams.service&&!state.demo?'05 stations':'05 offline';
-   $('compareBtn').disabled=mine&&state.following.length<2;
-   $('compareBtn').title=mine?'Compare followed lakes':'Compare the five stations';
+   $('matches').hidden=mine||!$('query').value.trim();
+   $('compareBtn').hidden=mine&&state.following.length<2;
+   $('compareBtn').title=mine?'Compare followed lakes':'Compare listed lakes';
    const saved=ordered();
    for(const s of data){
      const a=assessment(s);
@@ -146,7 +137,7 @@ const monitor=(()=>{
      b.onclick=()=>visit(streams.origin(s),{marks:true});$('following').append(b);
    }
    if(!count){
-     $('following').innerHTML='<div class="empty"><h3>Keep an eye on a lake</h3><p>Open a lake and choose Follow to see its updates here.</p><button>Explore lakes '+arrow+'</button></div>';
+     $('following').innerHTML='<div class="empty"><p>Follow a lake or save a point to see it here.</p><button>Explore lakes '+arrow+'</button></div>';
      $('following').querySelector('button').onclick=()=>browse(false);
    }
    for(const s of followedPins)s.pin.remove();
@@ -164,8 +155,10 @@ const monitor=(()=>{
    });
    wake();
  }
- function browse(saved){
-   mine=saved;clearSearch();index();$('index').scrollTop=0;
+ function browse(saved,keepQuery=false){
+   mine=saved;
+   if(!keepQuery)clearSearch();
+   index();$('index').scrollTop=0;
  }
  function visit(s,options={}){
    closeMenus();fieldTools.close();
@@ -219,13 +212,16 @@ const monitor=(()=>{
      };
      $('messages').append(b);
    }
-   if(!list.length)$('messages').innerHTML='<p class="empty">No new observations. Follow a point to see status changes here.</p>';
+   if(!list.length)$('messages').innerHTML='<p class="empty">'+(state.following.length?'No alerts yet.':'Follow a point to receive alerts.')+'</p>';
  }
  function notify(e){inbox();if(!state.demo)toast(e.site.name+' · '+(e.live?kinds[e.status].label+' · Model':'New satellite sample'))}
  function compare(){
    const sites=mine?ordered():data;
    const root=$('compareBody');
-   root.innerHTML='<p>'+(mine?'My lakes':'Five stations')+' · '+(state.demo?'Demo alerts, 27 Dec 2026 at '+time(clock)+' UTC. ':'')+'Observations have independent dates.</p><div class="table-wrap"><table><thead><tr><th>Lake</th><th>'+(state.demo?'Demo status':'Assessment')+'</th><th>Sample · UTC</th><th>NDCI</th><th>Mean depth</th></tr></thead><tbody></tbody></table></div><p class="note">The index describes one 100 × 100 m sample per lake. Depths marked ≈ use modelled volumes. Select a lake to see its sources.</p>';
+   const depthNote=sites.some(s=>s.depth>0&&s.volumeSource===3)?' ≈ marks depths based on estimated volumes.':'';
+   root.innerHTML=(state.demo?'<p>Demo alerts · 27 Dec 2026 · '+time(clock)+' UTC</p>':'')+
+     '<div class="table-wrap"><table><thead><tr><th>'+(mine?'My lakes':'Lake')+'</th><th>'+(state.demo?'Demo status':'Status')+'</th><th>Sample · UTC</th><th>NDCI</th><th>Mean depth</th></tr></thead><tbody></tbody></table></div>'+
+     '<p class="note">NDCI covers 100 × 100 m at each point. Sample times are in UTC.'+depthNote+'</p>';
    for(const s of sites){
      const a=assessment(s),v=streams.samples(s)[0],tr=document.createElement('tr');
      tr.innerHTML='<td><button>'+esc(stationUI.name(s))+arrow+'</button></td><td data-state="'+a.status+'">'+label(s,a)+'</td><td>'+esc(stamp(v?.observed_at))+'</td><td>'+num(v?.value,5)+'</td><td>'+(s.depth>0?(s.volumeSource===3?'≈ ':'')+num(s.depth,1,' m'):'—')+'</td>';
@@ -241,14 +237,10 @@ const monitor=(()=>{
  }
  function refreshNote(type,block){
    const r=streams.get(chosen);
-   let message=block?.available_at?stamp(block.available_at)+' UTC':'';
-   if(r.failed[type])message=block?'Last saved · '+message:'Source unavailable.';
-   if(type==='weather'&&block?.mode==='archive'&&!r.failed.weather){
-     const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(block.available_at))/60000));
-     message=(minutes<60?minutes+' min':Math.floor(minutes/60)+' h')+' ago · '+message;
-   }
-   if(!streams.service&&!block)message=navigator.onLine?'Open the full local atlas for updates.':'Offline. Reconnect for updates.';
-   return '<div class="refresh row"><span>'+esc(message)+'</span>'+(streams.service?'<button data-refresh="'+type+'" '+(r.busy[type]?'disabled':'')+'>Refresh</button>':'')+'</div>';
+   const received=block?.available_at?'Retrieved '+stamp(block.available_at)+' UTC':'';
+   const issued=block?.issued_at?'Issued '+esc(stamp(block.issued_at))+' UTC<br>':'';
+   if(!received&&!issued&&!streams.service)return '';
+   return '<div class="refresh row"><span>'+issued+esc(received)+'</span>'+(streams.service?'<button data-refresh="'+type+'" '+(r.busy[type]?'disabled':'')+'>Refresh</button>':'')+'</div>';
  }
  function overview(){
    const s=chosen,r=streams.get(s),a=assessment(s),sim=simulated(s);
@@ -256,46 +248,52 @@ const monitor=(()=>{
    const old=archived&&Date.now()-Date.parse(r.weather?.available_at)>6*3600000;
    const first=old?null:r.weather?.forecast?.find(o=>Date.parse(o.for_time)>Date.now()),latest=r.water?.observations[0];
    $('status').innerHTML=glyph(a.status)+label(s,a);$('status').dataset.state=a.status;
-   $('statusMode').textContent=sim?'Simulation':a.live?'Model':'Observations';
+   $('statusMode').textContent=sim?'Simulation':a.live?'Model':'';
    $('reason').textContent=a.reason;
    $('advice').textContent=!s.rings.length&&a.status==='unknown'?'Choose a point on a mapped lake.':a.action;
+   $('reason').hidden=!a.reason;
+   $('advice').hidden=!$('advice').textContent;
    const details=$('evidence'),q=a.quality;
    details.hidden=!a.live;
    if(a.live){
-     const summary=q?'Data quality · '+q.level+' · '+num(q.weather_coverage,0)+'% weather':'Assessment details';
+     const summary=q?'Data quality · '+q.level:'Assessment details';
      const fields={air_temp_c:'temperature',wind_m_s:'wind',precip_mm:'precipitation',shortwave_w_m2:'solar radiation'};
      const missing=(q?.missing_fields||[]).map(k=>fields[k]||k).join(', ');
      const images=q?q.water_observations+' usable '+(q.water_observations===1?'image':'images')+
        (Number.isFinite(q.latest_usable_age_hours)?' · latest '+num(q.latest_usable_age_hours,1)+' h ago':''):'';
+     const coverage=q?'Weather coverage '+num(q.weather_coverage,0)+'%'+(missing?' · gaps in '+missing:''):'';
      const period=a.validUntil?'Valid until '+stamp(a.validUntil):'Next check '+stamp(a.recheckAt);
      const extra=a.reasons.filter(reason=>reason!==a.reason).join(' ');
      details.innerHTML='<summary>'+esc(summary)+'</summary>'+
-       (q?'<p>'+esc(images)+'<br>'+esc(missing?'Missing weather fields: '+missing:'All weather fields available')+'</p>':'')+
+       (q?'<p>'+esc(images)+'<br>'+esc(coverage)+'</p>':'')+
        (extra?'<p>'+esc(extra)+'</p>':'')+'<p>'+esc(a.limitation)+'</p><p>Assessed '+esc(stamp(a.asOf))+' UTC<br>'+esc(period)+' UTC</p>';
    }
-   if(a.live&&a.weatherMode!=='live')$('advice').textContent+=' Water only. '+(a.weatherMode==='archive'?'Forecast archived.':'Forecast unavailable.');
    $('times').hidden=!sim;
    const brief=(tab,title,stat,sub)=>'<button class="summary" data-open="'+tab+'"><small>'+title+'</small><strong>'+esc(stat)+'</strong><small>'+esc(sub)+'</small></button>';
-   const empty=kind=>r.busy[kind]?'Loading…':kind==='weather'&&r.weather?.forecast?.length?'Archive':r.failed[kind]?'Retry':'No data';
-   $('quicklook').innerHTML=brief('water','NDCI',num(latest?.value,5),latest?day(latest.observed_at)+' · '+(r.water.mode==='live'&&!r.failed.water&&streams.service?'Sample':'Archive'):empty('water'))+
-     brief('weather','Air temp.',num(first?.air_temp_c,1,'°C'),first?day(first.for_time)+' · '+first.for_time.slice(11,16):empty('weather'))+
-     brief('weather','Wind',num(first?.wind_m_s,1,' m/s'),first?(r.weather.mode==='live'&&!r.failed.weather&&streams.service?'Forecast':'Archive'):empty('weather'));
+   const empty=kind=>r.busy[kind]?'Loading…':r.failed[kind]?'Unavailable':'No data';
+   const sample=latest?day(latest.observed_at)+(!streams.service||r.water.mode==='live'&&!r.failed.water?'':' · Archive'):empty('water');
+   const forecast=first?
+     brief('weather','Air temp.',num(first.air_temp_c,1,'°C'),day(first.for_time)+' · '+first.for_time.slice(11,16))+
+     brief('weather','Wind',num(first.wind_m_s,1,' m/s'),archived?'Archive':'Forecast'):
+     r.weather?.forecast?.length?brief('weather','Weather','Archive',day(r.weather.available_at)):
+     brief('weather','Weather','—',empty('weather'));
+   $('quicklook').innerHTML=brief('water','NDCI',num(latest?.value,5),sample)+forecast;
  }
  function water(){
    const s=chosen,block=streams.get(s).water,items=streams.samples(s);
    const v=items.find(o=>o.observed_at===selectedDate)||block?.observations[0]||items[0];
    const older=v&&!block?.observations.some(x=>Date.parse(x.observed_at)===Date.parse(v.observed_at));
    const shown=older?{mode:'archive',available_at:v.available_at}:block;
-   const heading=sourceBar('water','Sentinel-2 · '+stationCode(s),shown);
+   const heading=sourceBar('water','Sentinel-2',shown);
    const note=streams.waterNote(s);
-   if(!v)return heading+'<p class="empty">'+esc(note||(s.rings.length===0?'No mapped lake at this point.':streams.get(s).busy.water?'Checking recent scenes for a clear 100 × 100 m patch of water…':'No satellite observations available.'))+'</p>'+refreshNote('water',block);
+   if(!v)return heading+'<p class="empty">'+esc(note||(s.rings.length===0?'No mapped lake at this point.':streams.get(s).busy.water?'Looking for clear Sentinel-2 images…':'No satellite samples for this point.'))+'</p>'+refreshNote('water',block);
    const source=/^https:\/\/earth-search\.aws\.element84\.com\//.test(v.source)?'<a href="'+esc(v.source)+'" target="_blank" rel="noopener">Scene ↗</a>':'';
    const dates=items.indexOf(v)>2?[...items.slice(0,2),v]:items.slice(0,3);
    return heading+(note?'<p class="note">'+esc(note)+'</p>':'')+'<div class="reading"><b>'+num(v.value,5)+'</b> NDCI '+source+'</div>'+
-     '<div class="mono">'+(older?'Saved · ':'')+esc(stamp(v.observed_at))+' UTC</div>'+
-     '<div class="samples">'+dates.map(o=>'<button data-sample="'+esc(o.observed_at)+'" aria-pressed="'+(o===v)+'">'+day(o.observed_at)+'</button>').join('')+'</div>'+
+     '<div class="mono">'+esc(stamp(v.observed_at))+' UTC</div>'+
+     (dates.length>1?'<div class="samples">'+dates.map(o=>'<button data-sample="'+esc(o.observed_at)+'" aria-pressed="'+(o.observed_at===v.observed_at)+'">'+day(o.observed_at)+'</button>').join('')+'</div>':'')+
      row('Usable pixels',num(v.valid_pixels,0)+' / '+num(v.total_pixels,0))+row('Sample area','100 × 100 m')+
-     '<p class="note">NDCI is a satellite index at the marked point. It cannot confirm a bloom or toxin levels.</p>'+refreshNote('water',shown);
+     '<p class="note">NDCI is a satellite index for this point. It cannot confirm a bloom or toxin levels.</p>'+refreshNote('water',shown);
  }
  function weather(){
    const w=streams.get(chosen).weather,rows=w?.forecast||[];
@@ -305,10 +303,10 @@ const monitor=(()=>{
    const historical=archived&&(Date.now()-Date.parse(w?.available_at)>6*3600000||Date.parse(rows.at(-1)?.for_time)<=Date.now());
    const r=streams.get(chosen);
    if(!rows.length)return heading+'<p class="empty">'+(r.busy.weather?'Fetching the hourly forecast…':esc(r.problem.weather||'No forecast available.'))+'</p>'+refreshNote('weather',w);
-   const note=historical?'Historical forecast. Check the dates before using these values.':
-     r.failed.weather?r.problem.weather||'Update failed. Showing the saved forecast.':
-     archived&&w.checked&&streams.service?'Open-Meteo unavailable. Showing the saved forecast.':
-     complete<rows.length?'Some hours have missing measurements.':'';
+   const note=historical?'This forecast is out of date.':
+     r.failed.weather?r.problem.weather||'Forecast update failed.':
+     archived&&w.checked&&streams.service?'Open-Meteo is unavailable.':
+     complete<rows.length?'Some hours have missing values.':'';
    hour=Math.min(hour,rows.length-1);
    const temps=rows.map(r=>r.air_temp_c).filter(Number.isFinite),lo=Math.min(...temps),range=Math.max(1,Math.max(...temps)-lo);
    const xs=i=>4+292*i/Math.max(1,rows.length-1),ys=t=>57-48*(t-lo)/range;
@@ -321,7 +319,7 @@ const monitor=(()=>{
    const graph='<div class="plot"><svg class="profile" aria-hidden="true" viewBox="0 0 300 66" preserveAspectRatio="none"><path d="M0 9H300 M0 33H300 M0 57H300" class="graticule"/><path d="'+path+'"/><line id="cursor" y1="2" y2="65"/><circle id="spot" r="3.5"/></svg><input type="range" id="forecastHour" min="0" max="'+(rows.length-1)+'" value="'+hour+'" aria-label="Forecast hour"></div>';
    const ticks=[...new Set([0,Math.floor(rows.length/2),rows.length-1])].map(i=>'<span>'+rows[i].for_time.slice(11,16)+'</span>').join('');
    const box=$('readings');
-   box.innerHTML=heading+(note?'<p class="note">'+esc(note)+'</p>':'')+'<div class="reading"><b id="air"></b> air</div><div class="mono" id="valid"></div>'+graph+'<div class="row mono ticks">'+ticks+'</div><div id="values"></div>'+refreshNote('weather',w);
+   box.innerHTML=heading+(note?'<p class="note">'+esc(note)+'</p>':'')+'<div class="reading"><b id="air"></b> Air temperature</div><div class="mono" id="valid"></div>'+graph+'<div class="row mono ticks">'+ticks+'</div><div id="values"></div>'+refreshNote('weather',w);
    const draw=()=>{
      const item=rows[hour],t=item.air_temp_c;
      $('air').textContent=num(t,1,'°C');$('valid').textContent=stamp(item.for_time)+' UTC';
@@ -344,12 +342,12 @@ const monitor=(()=>{
        if(i===clock)out+='<p class="note">'+a.reason+' '+a.action+'</p>';
      }
    }
-   out+='<div class="mono history-title">Satellite samples · UTC</div>';
+   if(items.length)out+='<div class="mono history-title">Satellite samples · UTC · NDCI</div>';
    for(const o of items)out+='<button class="historical" data-sample="'+esc(o.observed_at)+'"><span>'+esc(stamp(o.observed_at))+'</span><small>'+num(o.value,5)+'</small>'+arrow+'</button>';
    if(streams.reservoir(s)==='kinneret')out='<button id="weatherArchive" class="timeline-link">Weather archive · Station A '+arrow+'</button>'+out;
-   if(s.rings.length)out='<button class="timeline-link" data-tool="timeline">Open timeline '+arrow+'</button>'+out;
+   if(s.rings.length)out='<button class="timeline-link" data-tool="timeline">Timeline '+arrow+'</button>'+out;
    out='<button id="satelliteArchive" class="timeline-link" aria-haspopup="dialog">Sentinel-2 archive '+arrow+'</button>'+out;
-   return out+(items.length?'':'<p class="note">No observations saved for this point.</p>');
+   return out+(items.length?'':'<p class="note">No saved samples for this point.</p>');
  }
  function display(){
    const s=chosen;if(!s)return;
@@ -357,10 +355,11 @@ const monitor=(()=>{
    waterState=on?kinds[a.status].number:4;
    $('atlas').style.setProperty('--alert',kinds[a.status].ink);
    if(!on)$('tag').hidden=true;
-   $('tag').textContent=label(s,a)+(a.live?' · Model':' · Demo');$('tag').dataset.on=on?'yes':'no';
+   $('tag').textContent=label(s,a)+(a.live?'':' · Demo');$('tag').dataset.on=on?'yes':'no';
    $('signal').querySelector('span').textContent=on?'Lake status':'Shoreline';
-   $('station').querySelector('span').textContent=stationCode(s);
-   $('station').setAttribute('aria-label','Water sample at '+stationCode(s));
+   $('station').querySelector('span').textContent=stationUI.find(s)?.station.role==='intake'?'Intake':'Sample';
+   $('station').title='Water observations at '+stationUI.name(s);
+   $('station').setAttribute('aria-label',$('station').title);
    $('station').dataset.on=s.rings.length&&(streams.samples(s).length||view==='water')?'yes':'no';
    $('station').classList.toggle('active',view==='water');
    for(const btn of document.querySelectorAll('#views button'))btn.setAttribute('aria-pressed',btn.dataset.view===view);
@@ -410,13 +409,16 @@ const monitor=(()=>{
  }
  async function init(rows){
    await streams.init(rows);
+   $('query').addEventListener('input',()=>{if(mine)browse(false,true)});
    $('explore').onclick=()=>browse(false);$('mine').onclick=()=>browse(true);
    $('compareBtn').onclick=compare;$('closeCompare').onclick=()=>$('comparison').close();
-   $('bell').onclick=()=>menu('bell','inbox');$('mode').onclick=()=>menu('mode','modeMenu');
-   $('actualMode').onclick=()=>setMode(false);
+   $('bell').onclick=()=>{
+     if(closeMenus())return;
+     inbox();$('inbox').hidden=false;$('bell').setAttribute('aria-expanded',true);
+   };
    $('dismissAll').onclick=()=>{state.read=[...new Set([...state.read,...events().map(e=>e.id)])].slice(-150);streams.save();inbox()};
    document.addEventListener('pointerdown',e=>{
-     if(!e.target.closest('.popover,#mode,#bell'))closeMenus();
+     if(!e.target.closest('.popover,#bell'))closeMenus();
    });
    document.addEventListener('keydown',e=>{
      if(e.key==='Escape'&&closeMenus())e.stopPropagation();
@@ -449,7 +451,6 @@ const monitor=(()=>{
    });
    $('station').onclick=()=>changeView('water');
    $('tag').onclick=()=>changeView(view==='history'?'overview':'history');
-   $('clock').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>setTime(i,true));
    setTime(1);
  }
  function resync(){setTime(clock);fieldTools.restored()}

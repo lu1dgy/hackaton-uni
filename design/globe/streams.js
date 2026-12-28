@@ -83,9 +83,9 @@ const streams=(()=>{
  function waterNote(s){
    const r=get(s),w=r.water;
    if(r.busy.water)return '';
-   if(r.failed.water)return r.problem.water||'The satellite source is temporarily unavailable.';
+   if(r.failed.water)return r.problem.water||'Satellite data unavailable.';
    if(!w||w.mode!=='live'||!service||!navigator.onLine)return '';
-   if(w.source_status==='degraded')return 'Some satellite scenes could not be read. Only usable samples are shown.';
+   if(w.source_status==='degraded')return 'Some satellite scenes could not be read.';
    if(w.empty_reason==='filtered_out')return 'Scenes were found, but none passed the water and quality checks.';
    if(w.empty_reason==='no_scenes')return 'Earth Search found no scenes here in the last 45 days.';
    return '';
@@ -169,10 +169,10 @@ const streams=(()=>{
      if(!response.ok){
        const failure=await response.json().catch(()=>({}));
        r.problem[type]=response.status===504?'The source timed out.':response.status===429?'The service is busy.':
-         type==='water'&&failure.source_status==='unavailable'?'Earth Search is unavailable. The scene search could not be completed.':
-         type==='water'&&failure.empty_reason==='read_errors'?'Earth Search found scenes, but reading failed. No usable sample was recovered.':
-         failure.source_unavailable&&type==='weather'?'Open-Meteo did not return a current forecast.':
-         failure.source_unavailable&&type==='water'?'Sentinel-2 could not be checked.':'The source response could not be verified.';
+         type==='water'&&failure.source_status==='unavailable'?'Earth Search is unavailable.':
+         type==='water'&&failure.empty_reason==='read_errors'?'Earth Search found scenes, but reading failed.':
+         failure.source_unavailable&&type==='weather'?'No current forecast from Open-Meteo.':
+         failure.source_unavailable&&type==='water'?'Sentinel-2 check failed.':'Could not verify source data.';
        throw new Error('Source unavailable');
      }
      const block=await response.json();
@@ -307,10 +307,6 @@ const streams=(()=>{
      const response=await fetch('/observations/status',{cache:'no-store',signal:AbortSignal.timeout(window.AlgaDocHosted?18000:2500)});
      const flags=response.ok?await response.json():{};
      service=flags.enabled===true;riskEnabled=flags.risk===true;
-     if(riskEnabled){
-       $('actualMode').querySelector('b').textContent='Live monitoring';
-       $('actualMode').querySelector('small').textContent='Sentinel-2 samples, Open-Meteo forecasts and model assessments. Saved data are marked Archive.';
-     }
    }catch{service=false}
    if(chosen){refresh(chosen);monitor.changed(chosen)}
    clearTimeout(timer);timer=setTimeout(poll,1200);

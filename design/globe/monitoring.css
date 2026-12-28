@@ -1,5 +1,5 @@
 /* Field Atlas. Signals have their own colour and shape, independent of terrain. */
-body{--panel:clamp(304px,23.8vw,430px);--mint:#7ad7aa;--coral:#ff806c;--fog:#bac8ce;--tint:#9acbdf}
+body{--panel:clamp(316px,24vw,430px);--mint:#7ad7aa;--coral:#ff806c;--fog:#bac8ce;--tint:#9acbdf}
 body[data-theme=paper],#comparison{--mint:#246349;--coral:#b13d2c;--hint:#994c0d;--fog:#536663;--tint:#0c5f78}
 [data-state=routine]{--tone:var(--mint)}
 [data-state=priority]{--tone:var(--coral)}
@@ -8,24 +8,20 @@ body[data-theme=paper],#comparison{--mint:#246349;--coral:#b13d2c;--hint:#994c0d
 #utilities,#mode,.tabs,.tabs button,#follow,.badge,.timebar,.measure,.reading,.samples,.historical,.event,.empty button,td button{display:flex;align-items:center}
 #utilities{gap:clamp(14px,1.5vw,30px)}
 header{z-index:5}
-#mode{color:var(--sub);font-weight:500;font-size:14px;gap:6px;padding:6px 0 6px clamp(16px,1.6vw,32px);border-left:1px solid var(--edge)}
-#mode.demo{color:var(--hint)}
-#mode svg{width:16px;height:16px}
+#mode{font-weight:500;font-size:14px;gap:8px;color:var(--sub);pointer-events:auto}
+#mode:before{content:'';height:7px;width:7px;border-radius:50%;background:currentColor}
+#mode.live:before{background:var(--mint)}
 #bell{position:relative;padding:8px 2px}
 #bell i{position:absolute;right:2px;top:7px;width:8px;height:8px;background:var(--hint);box-shadow:0 0 0 2px var(--page);border-radius:50%}
-#bell:hover,#mode:hover,#follow:hover,#downloadReport:hover,#back:hover,#next:hover,.summary:hover,.historical:hover{color:var(--hint)}
+#bell:hover,#follow:hover,#downloadReport:hover,#back:hover,#adjacent button:hover,.summary:hover,.historical:hover{color:var(--hint)}
 .popover{position:absolute;z-index:9;top:clamp(85px,calc(5vh + 60px),140px);right:var(--pad);padding:8px 21px;width:min(370px,92vw);max-height:calc(100% - 124px);overflow:auto;border-radius:5px;background:rgba(var(--base),.97);border:1px solid var(--edge);box-shadow:0 16px 44px #0003;backdrop-filter:blur(15px)}
 .popover small{display:block;color:var(--sub);font-size:13px;line-height:1.5;margin-top:4px}
-#modeMenu>button,.event{padding:16px 0;width:100%;text-align:left}
-#modeMenu b:before{content:'';display:inline-block;border:1px solid currentColor;width:9px;height:9px;border-radius:50%;margin-right:9px;vertical-align:1px}
-#modeMenu [aria-pressed=true] b,#dismissAll,.empty button,.refresh button{color:var(--hint)}
-#modeMenu [aria-pressed=true] b:before{background:currentColor}
-#clock{padding:0 0 12px}
-#actualMode,.event{border-top:1px solid var(--edge)}
+.event{padding:16px 0;width:100%;text-align:left;border-top:1px solid var(--edge)}
+#dismissAll,.empty button,.refresh button{color:var(--hint)}
 #inbox h3{font-size:28px;padding:12px 0 7px}
 #dismissAll,.refresh{font-size:12px}
 .event{position:relative;gap:11px;align-items:flex-start;padding-right:8px}
-.event:hover b,#modeMenu>button:hover b{color:var(--hint)}
+.event:hover b{color:var(--hint)}
 .event-icon{color:var(--tone)}
 .event b{font-weight:500;display:block}
 .event small{font:10px/1.5 var(--mono);letter-spacing:.01em;text-transform:uppercase;color:var(--tone)}
@@ -36,28 +32,28 @@ header{z-index:5}
 .tabs button{position:relative;font-size:14px;color:var(--sub);padding:11px 0;font-weight:500;gap:5px;white-space:nowrap}
 .tabs button[aria-pressed=true],.tabs button:hover{color:var(--text)}
 .tabs button[aria-pressed=true]:after{content:'';background:currentColor;position:absolute;inset:auto 0 -1px;height:2px}
-#browse{border-top:1px solid var(--text)}
-#compareBtn{margin-left:auto;font-size:13px}
-#compareBtn:disabled{opacity:.5;cursor:default}
-#compareBtn svg{width:15px;height:15px}
-#count{font:11px var(--mono);margin-left:2px;color:var(--hint)}
-#search{border-top:none;height:44px}
-#search:focus-within{box-shadow:inset 0 -1px var(--hint)}
-#following{height:clamp(285px,43vh,495px);overflow:auto;scrollbar-width:thin}
+#browse{margin-top:clamp(14px,2.3vh,32px);gap:clamp(16px,1.55vw,26px)}
+#browse button[aria-pressed]{font:italic 400 clamp(24px,1.95vw,34px)/1.1 var(--ser);letter-spacing:-.036em;padding:8px 0 11px}
+#browse button[aria-pressed=false]{color:var(--sub)}
+#browse button[aria-pressed=false]:hover{color:var(--text)}
+#compareBtn{margin-left:auto;font-size:13px;gap:6px}
+#compareBtn svg{width:16px;height:16px}
+#count{font:12px var(--mono);letter-spacing:0;color:var(--sub)}
 .empty{color:var(--sub);line-height:1.5;font-size:14px;padding:17px 0}
-#following .empty{padding-top:36px}
-.empty h3{color:var(--text);font-size:27px;line-height:1.12}
-.empty p{margin:10px 0 16px}
+#following .empty{padding:27px 0}
+.empty p{margin-bottom:13px}
 .empty button{gap:12px}
-.site{gap:clamp(11px,1vw,20px)}
-.site .profile,#following .site>svg{width:clamp(27px,2.2vw,45px);height:51%;flex:none}
-.site .copy{min-width:0}
-.site .copy>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.site.saved .profile{color:var(--text)}
+#openForecasts,#openOutlook{display:flex;align-items:center;width:100%;gap:10px;font-size:15px;font-weight:500;color:var(--text);flex:none}
+#openForecasts{margin-top:clamp(15px,2.25vh,36px);padding:14px;background:var(--hover);border-radius:10px}
+#openOutlook{border-top:1px solid var(--edge);padding:13px 0}
+:is(#openForecasts,#openOutlook) small{margin-left:auto;color:var(--sub);font-size:13px;font-weight:400}
+:is(#openForecasts,#openOutlook) svg:first-child{color:var(--mint);width:19px;height:19px}
+:is(#openForecasts,#openOutlook) svg:last-child{width:15px;height:15px}
+:is(#openForecasts,#openOutlook):hover{color:var(--mint)}
 .badge{margin-left:auto;font-size:13px;color:var(--tone);gap:5px;white-space:nowrap}
 .badge svg{width:17px;height:17px;stroke-width:1.7px}
-.badge.plain{color:var(--sub);font:11px var(--mono);text-transform:uppercase}
-#pins .pin{--tone:#244a49}
+.badge.plain{color:var(--sub);font:12px var(--mono)}
+#pins .pin{--tone:#234f51}
 #pins .pin[data-state=routine]{--tone:#50ae87}
 #pins .pin[data-state=priority]{--tone:#f5604b}
 #pins .pin[data-state=watch]{--tone:#efa73e}
@@ -75,6 +71,11 @@ header{z-index:5}
 #detail,#index{scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 .place-nav{gap:14px;margin-bottom:clamp(12px,2.5vh,32px)}
 #detail #back{margin-bottom:0}
+#adjacent{display:flex;border-left:1px solid var(--edge);padding-left:6px}
+#adjacent button{width:32px;height:29px;display:grid;place-items:center;color:var(--sub);border-radius:6px}
+#adjacent button:hover{background:var(--hover)}
+#adjacent svg{width:17px;height:17px}
+#adjacent[hidden]~#follow[hidden]+#downloadReport{margin-left:auto}
 #follow{font-weight:500;font-size:14px;margin-left:auto;gap:6px;padding:7px 0}
 #follow svg{width:16px;height:17px}
 #follow[aria-pressed=true]{color:var(--hint)}
@@ -94,7 +95,7 @@ header{z-index:5}
 #detail #reason{margin:8px 0 1px;color:var(--text)}
 #advice,.note{color:var(--sub)}
 #evidence{margin-top:8px;color:var(--sub);font-size:13px;line-height:1.45}
-#evidence summary{cursor:pointer;color:var(--hint);font:11px/1.5 var(--mono)}
+#evidence summary{cursor:pointer;color:var(--sub);font-size:13px}
 #evidence p{margin:8px 0}
 #evidence summary:hover{color:var(--text)}
 .timebar{justify-content:space-between;font:11px var(--mono);letter-spacing:.01em}
@@ -103,6 +104,7 @@ header{z-index:5}
 .timebar button[aria-pressed=true],#times button[aria-pressed=true],.samples button[aria-pressed=true]{color:var(--text);box-shadow:0 1px currentColor}
 .timebar button:hover,.samples button:hover{color:var(--hint)}
 #quicklook{display:grid;grid-template-columns:1.15fr 1fr .9fr;gap:8px;border-top:1px solid var(--edge);padding:14px 0 16px}
+#quicklook .summary:nth-child(2):last-child{grid-column:2/-1}
 #times[hidden]+#quicklook{margin-top:14px}
 .summary{text-align:left;display:grid;gap:5px}
 .summary small,.refresh{color:var(--sub)}
@@ -118,7 +120,6 @@ header{z-index:5}
 #dimensions[open] summary:after{content:'−'}
 #dimensions[open]{width:100%}
 #dimensions summary:hover{color:var(--hint)}
-#detail #next{font-size:13px;margin-top:0;padding:13px 0 5px}
 #legend{padding:10px 0}
 #readings{padding:16px 0}
 .sourcebar strong{font-size:15px;font-weight:550}
@@ -151,9 +152,9 @@ header{z-index:5}
 .historical[data-time]{color:var(--sub)}
 .historical[data-time] svg,.historical[aria-pressed=true],.historical[data-time]:hover{color:var(--tone)}
 .historical+.note{padding-bottom:10px;margin:0}
-#layers{bottom:9.65%;gap:clamp(14px,1.55vw,31px)}
 #station{position:absolute;color:#0b2930;translate:-50% -50%;width:30px;height:30px;display:grid;place-items:center;z-index:2;filter:drop-shadow(0 1px 4px #00132180)}
 #station i{width:11px;height:11px;background:#f8f5ed;border:2px solid #0a2634;outline:1px solid #faf8ee;box-shadow:0 0 0 6px #fff1}
+#station:not(.active,:hover,:focus-visible) span{display:none}
 #station span{position:absolute;left:calc(50% + var(--station-lead,60px));top:50%;white-space:nowrap;translate:0 -50%;padding:5px 8px 6px;border-radius:2px;background:#f8f5ed;font:500 12px var(--mono)}
 #station span:before{content:'';position:absolute;width:var(--station-lead,60px);right:100%;top:50%;background:#f8f5ed;height:1px;z-index:-1}
 #station.reverse{scale:-1 1}
@@ -173,31 +174,35 @@ header{z-index:5}
 #comparison td button svg{width:15px;height:15px}
 #comparison td button:hover{color:var(--hint)}
 #comparison .note{font-size:13px;color:#406156}
-@media(min-width:801px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))){
  #atlas:has(#detail:not([hidden])) #shade{background:linear-gradient(90deg,rgba(var(--base),1) 0,rgba(var(--base),.96) 24%,transparent 47%),linear-gradient(0deg,rgba(var(--base),.95),transparent 19%,transparent 80%,rgba(var(--base),.84))}
  #index{max-height:calc(100% - 200px)}
- #detail{max-height:calc(100% - 208px)}
 }
-@media(min-width:801px) and (max-height:835px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:835px){
  header{top:22px}footer{bottom:19px}
- #detail,#index{max-height:calc(100% - 158px)}
+ #index{max-height:calc(100% - 158px)}
  .place-nav{margin-bottom:12px}
  #obs{padding-top:13px}
  #quicklook{padding:11px 0}
  #times{margin:7px 0 10px}
- #detail #next{padding:9px 0 2px}
  #readings{padding:12px 0}
  #name{font-size:clamp(39px,3.4vw,51px)}
 }
-@media(min-width:801px) and (max-width:1110px){
- :root body{--panel:clamp(238px,28vw,300px);--pad:3vw}
- .site .copy b{font-size:15px}.site .copy small{font-size:11px}.site .profile{width:23px}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-width:1110px){
+ :root body{--panel:clamp(252px,28vw,302px);--pad:3vw}
+ #browse{gap:14px}
+ #browse button[aria-pressed]{font-size:22px}
+ .place-nav{gap:8px}
+ #adjacent button{width:26px}
+ #back,#follow{font-size:13px;gap:4px}
+ #downloadReport{padding-left:9px}
+ .site .copy b{font-size:16px}.site .copy small{font-size:12px}.site .profile{width:23px}
+ .badge.plain{font-size:11px}
+ #query{font-size:14px}
+ #openForecasts{gap:7px;padding:13px 10px}
  .badge{font-size:11px;gap:2px}.badge svg{width:15px;height:15px}
- #layers,#layers:has(#depthMap:not([hidden])){gap:clamp(8px,1.2vw,14px);padding:4px 10px 8px;left:64%}
- #layers button{font-size:12px}
  .tabs button,#compareBtn{font-size:12px}
  #compareBtn svg{display:none}
- #browse{gap:10px}
  #name{font-size:38px}
  #detail #reason,#advice{font-size:14px}
  .summary strong{font-size:15px}
@@ -210,33 +215,37 @@ header{z-index:5}
  #detail .sourcebar strong{font-size:13px}
  #atlas:has(#detail:not([hidden])) #shade{background:linear-gradient(90deg,rgba(var(--base),1),rgba(var(--base),.96) 26%,transparent 55%),linear-gradient(0deg,rgba(var(--base),.95),transparent 18%,transparent 83%,rgba(var(--base),.84))}
 }
-@media(max-width:800px){
- body{--pad:clamp(14px,4.9vw,30px)}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ body{--pad:clamp(14px,4.9vw,30px);--sheet:53%;--foot:calc(36px + env(safe-area-inset-bottom))}
  #utilities{gap:13px}
- #mode{font-size:12px;gap:2px;padding:5px 0 5px 12px}
+ #mode{font-size:12px;gap:6px}
+ #evidence summary{font-size:12px}
+ #mode:before{height:6px;width:6px}
+ #browse{margin-top:9px;gap:20px}
+ #browse button[aria-pressed]{font-size:23px;padding:7px 0 8px}
+ #openForecasts{margin-top:10px;padding:11px 12px}
+ #openForecasts,#openOutlook{font-size:14px}
+ #openOutlook{padding:9px 0}
+ #detail #stationLink{padding:9px 0}
+ #detail #stationLink span{font-size:14px}
+ .badge.plain{font-size:11px}
  .popover{top:65px;max-height:calc(100% - 85px)}
  #bell svg{width:19px;height:19px}
  #bell i{width:7px;height:7px}
- #index{max-height:45%}
- #index .title{margin-bottom:6px}
- #browse{gap:20px}
- #search{height:36px}
- #index .site{height:clamp(39px,5.5vh,57px)}
- .site .copy{display:grid;gap:0;justify-content:start}
- .site .copy small{font-size:10px}
- .site .profile{width:23px;height:55%}
  .badge{gap:4px;font-size:12px}
  .tabs button,#compareBtn{font-size:13px;padding:8px 0}
- #following{height:30vh}
  #following .empty{padding-top:19px}
- #detail{bottom:35px;max-height:calc(44% - 40px);scrollbar-width:thin}
+ #detail{bottom:var(--foot);height:calc(var(--sheet) - var(--foot) - 4px);max-height:none;scrollbar-width:thin}
+ #atlas:not([data-tool]):has(#detail:not([hidden])) #shade{background:linear-gradient(0deg,var(--page) var(--sheet),transparent calc(var(--sheet) + 13%),transparent 85%,rgba(var(--base),.88))}
  .place-nav{margin-bottom:5px}
  #follow,#downloadReport{font-size:13px;padding-top:4px;padding-bottom:4px}
  #place{display:none}
  #name{font-size:32px;margin-bottom:2px;display:block}
  #coords{font-size:10px;margin-bottom:3px}
  #detail #obs{padding:9px 0 0}
- #detail #status{font-size:15px}
+ #detail #status{font-size:16px}
+ #detail #evidence{margin-top:5px}
+ #times[hidden]+#quicklook{margin-top:9px}
  #status svg{width:17px;height:17px}
  #statusMode{font-size:10px}
  #detail #reason,#advice{font-size:13px;line-height:1.33}
@@ -246,7 +255,7 @@ header{z-index:5}
  .summary{gap:2px}
  .summary strong{font-size:16px}
  .summary small:first-child,.summary small:last-child{font-size:10px}
- #detail #signal,#dimensions summary{font-size:12px;padding:7px 0}
+ #detail #signal,#dimensions summary{font-size:12px;padding:6px 0}
  #detail #signal svg{height:16px}
  #readings{padding:11px 0}
  .reading b{font-size:30px}
@@ -256,8 +265,6 @@ header{z-index:5}
  .measure b,.note{font-size:12px}
  #legend{padding:7px 0}
  .readingDepth #quicklook,.readingDepth #mapControls{display:none}
- #layers,#layers:has(#depthMap:not([hidden])){gap:clamp(7px,2.3vw,18px);padding:3px 8px 7px;bottom:44%}
- #layers button{font-size:clamp(10px,3.02vw,14px);letter-spacing:-.035em}
  #toast{top:70px;max-width:90%;width:max-content;font-size:13px}
  #comparison{padding:18px}
  #comparison h3{font-size:29px}
@@ -265,40 +272,37 @@ header{z-index:5}
  #shade{background:linear-gradient(0deg,var(--page) 44%,transparent 58%,transparent 83%,rgba(var(--base),.85))}
 }
 @media(max-width:535px){
- .themes button,.themes button[data-mode]{font-size:0;gap:0;padding:8px 1px}
- .themes i{display:block;width:16px;height:16px}
- .themes{gap:11px}
  #utilities{gap:11px}
  .pin .flag{font-size:11px}
  #pins .pin .flag{gap:4px}
 }
 @media(max-width:365px){
  #home{font-size:29px}
+ #mode{font-size:11px}
+ #mode:not(.live):before{display:none}
+ #browse{gap:14px}
+ #browse button[aria-pressed]{font-size:21px}
+ .place-nav{gap:7px}
+ #compareBtn svg{display:none}
  #utilities{gap:8px}
- .themes{gap:8px}
- #mode{padding-left:8px}
- #mode svg{width:13px}
- #layers,#layers:has(#depthMap:not([hidden])){gap:6px}
  .tabs button{font-size:12px}
  #detail #reason,#advice{font-size:12px}
 }
 
-@media(min-width:801px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))){
  #detail{top:clamp(102px,15.6vh,260px);bottom:7%;max-height:none;transform:none;animation:appear .28s ease}
  @keyframes appear{from{opacity:0}to{opacity:1}}
- #detail:is([data-view=weather],[data-view=water],[data-view=history]) #next{display:none}
  #detail.readingDepth #quicklook{display:none}
  #detail.readingDepth #depthNote{margin-bottom:9px}
 }
-@media(min-width:801px) and (max-width:965px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-width:965px){
  #detail #name{font-size:clamp(33px,4.15vw,38px)}
  #detail #reason,#advice{font-size:13px}
  .summary small:first-child{font-size:10px}
  #detail .summary small:last-child{font-size:9px}
  #detail #quicklook{grid-template-columns:1.2fr 1.1fr .85fr}
 }
-@media(max-width:800px){
- #detail{height:calc(44% - 40px)}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
  #detail.readingDepth #depthNote{font-size:11px;line-height:1.24;margin:0}
  .readingDepth #legend{padding:4px 0}
  #detail.readingDepth #advice{display:none}
@@ -309,63 +313,67 @@ header{z-index:5}
  .readingDepth #legend .ramp{margin:3px 0}
 }
 
-@media(min-width:801px) and (max-height:800px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:800px){
  #detail{top:clamp(83px,12vh,99px);bottom:6%}
  #detail #height,#detail #model,#detail #depth{padding:7px 0}
- #detail #next{padding:7px 0 0}
  #detail #readings{padding:10px 0}
  #detail .reading{margin:11px 0 6px}
  #detail .measure{padding:6px 0}
  #detail .plot{height:58px}
  #detail .place-nav{margin-bottom:10px}
 }
-@media(min-width:801px) and (max-height:700px){
- #detail #next{display:none}
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:700px){
  #name{font-size:37px}
  #place{margin-bottom:5px}
  #coords{margin-bottom:3px}
 }
-@media(min-width:801px) and (max-height:530px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:530px){
  header{top:8px}
  #home{font-size:33px}
- #detail{top:55px;bottom:33px}
- #index{max-height:calc(100% - 104px)}
+ #detail{top:55px;bottom:42px}
+ #index{max-height:calc(100% - 108px);--item-height:clamp(36px,calc((100dvh - 236px) / 4),42px)}
+ #search{height:36px;padding:0 10px}
+ #browse{margin-top:5px}
+ #browse button[aria-pressed]{padding:4px 0;font-size:21px}
+ #openForecasts{margin-top:7px;padding:8px 10px}
+ .site .copy small{display:none}
+ #layers{bottom:10%}
+ #atlas:not(.map-only) #controls{bottom:max(21%,80px)}
+ #atlas:not(.map-only) #mapTools{bottom:calc(max(21%,80px) + 111px)}
+ #detail #place{display:none}
+ #detail #name{font-size:29px;margin:0 0 4px}
+ #detail #obs{padding-top:10px}
+ #detail #views button{padding:7px 0}
  #controls{bottom:16%}
  #controls button{width:34px;height:34px}
  footer{bottom:10px}
- #layers{bottom:10%}
  #hint{display:none}
 }
-@media(max-width:800px){
- #layers{max-width:calc(100% - 4px)}
- #index{max-height:calc(48% - 25px)}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #index{max-height:calc(50% - var(--foot));bottom:var(--foot)}
  #detail{overscroll-behavior:contain}
- #detail:not(.readingDepth) #mapControls{margin-bottom:5px}
- #detail:has(#obs:not([hidden])) #next{display:none}
 }
-@media(max-width:800px) and (max-height:766px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:766px){
  #detail .place-nav{margin-bottom:3px}
  #detail #views button{padding:7px 0}
  #detail #obs{padding:7px 0 0}
  #detail #times{margin:5px 0 8px}
  #detail #quicklook{padding:6px 0}
+ #times[hidden]+#quicklook{margin-top:8px}
  #detail #mapControls{margin-bottom:0}
  #detail #signal,#dimensions summary{padding:5px 0}
 }
-@media(max-width:800px) and (max-height:660px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:660px){
+ #index{--item-height:clamp(32px,calc(12.5dvh - 41px - env(safe-area-inset-bottom) / 4),39px)}
  #home{font-size:28px}
  header{top:9px}
- #detail #quicklook{display:none}
 }
 
 /* Let the map keep its own gestures while the lower sheet shows the full reading. */
-@media(max-width:800px){
- #atlas.readout #detail{height:calc(63% - 39px);max-height:calc(63% - 39px)}
- #atlas.readout #layers{bottom:63%}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
+ #atlas.readout{--sheet:63%}
  #atlas.readout #controls{bottom:70%}
- #atlas.readout #shade{background:linear-gradient(0deg,var(--page) 62%,transparent 76%,transparent 85%,rgba(var(--base),.8))}
  #atlas.readout #notice{bottom:65%}
- #atlas.readout #detail #next{display:none}
  #atlas.readout #mapControls{display:none}
  #atlas.readout #detail #readings{padding-bottom:4px}
  #atlas.readout #detail .measure{padding:5px 0}
@@ -387,13 +395,13 @@ header{z-index:5}
  #comparison td button{font-size:14px;text-align:left}
  #comparison .note{margin-top:0}
 }
-@media(max-width:800px) and (max-height:766px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:766px){
  #atlas.readout #coords{display:none}
  #detail[data-view=overview] #mapControls{margin-top:10px}
  #detail[data-view=overview] #quicklook{padding-bottom:8px}
  #detail.readingDepth #mapControls{margin-top:0}
 }
-@media(max-width:800px) and (max-height:660px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:660px){
  #atlas.readout #controls button{width:28px;height:28px}
  #atlas.readout #controls{bottom:69%}
  #atlas.readout #detail #readings{padding-top:6px}
@@ -403,21 +411,21 @@ header{z-index:5}
  #atlas.readout .measure{font-size:12px}
 }
 /* Short side panels have ample horizontal space for single-line lists. */
-@media(max-width:800px) and (max-height:690px){
- #index{bottom:35px}
- #index .title{margin-bottom:3px}
- #index h1{font-size:28px}
- #index .tabs button{padding:6px 0}
- #index #search{height:32px}
- #index .site{height:clamp(30px,5.32vh,36px)}
- #index .site .copy{display:flex;align-items:baseline;gap:10px;justify-content:start}
- #index .site .profile{height:63%}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:790px){
+ #index{--item-height:clamp(35px,calc(10dvh - 33px - env(safe-area-inset-bottom) / 5),42px)}
+ #index .site .copy{display:flex;align-items:baseline;gap:9px}
+ #index .site .copy b{font-size:14px;flex-shrink:0}
  #index .site .copy small{font-size:11px}
- #index .site .copy b{font-size:14px}
- #index .site .copy b,#index .badge{flex-shrink:0}
- #index .site{gap:10px}
+ #index #search{height:38px}
+ #detail #coords{margin-bottom:3px}
+ #browse{margin-top:4px}
+ #browse button[aria-pressed]{padding:5px 0 6px}
+ #openForecasts{margin-top:6px;padding:8px 12px}
+}
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:690px){
  #detail .place-nav{margin-bottom:1px}
  #detail #name{font-size:29px;margin:0 0 1px}
+ #detail #coords{display:none}
  #detail #views button{padding:5px 0}
  #detail #times{margin:4px 0 6px}
  #detail[data-view=overview] #mapControls{margin-top:0}
@@ -427,9 +435,10 @@ header{z-index:5}
  #index .site .copy small{display:none}
  #index .site .copy b{flex-shrink:1}
 }
-@media(min-width:550px) and (max-width:800px) and (max-height:760px){
+@media(min-width:550px) and (max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:760px){
  #detail:not(.readingDepth) #obs{display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:0 17px}
  #detail:not(.readingDepth) #obs>*{grid-column:1}
+ #detail:not(.readingDepth) #obs :is(#openOutlook,#stationLink){grid-column:1/-1}
  #detail:not(.readingDepth) #obs #quicklook{display:flex;flex-direction:column;justify-content:space-evenly;grid-column:2;grid-row:1/6;gap:0;padding:0 0 0 13px;margin:0 0 9px;border-top:0;border-left:1px solid var(--edge)}
  #detail .summary{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 4px}
  #detail .summary strong{font-size:13px;order:3;margin-left:auto}
@@ -443,4 +452,41 @@ header{z-index:5}
 }
 @media(min-width:550px) and (max-width:610px) and (max-height:760px){
  #detail .summary small:last-child{font-size:9px}
+}
+/* Keep the search, list and terrain accessible on small landscape phones. */
+@media(min-width:560px) and (max-width:800px) and (max-height:540px){
+ :root body{--panel:clamp(210px,34vw,252px);--pad:2.6vw}
+ #home{font-size:29px}
+ #mode{font-size:12px}
+ #utilities{gap:10px}
+ .themes{padding:2px}
+ .themes button{width:30px;min-height:28px}
+ .themes button svg{height:16px;width:16px}
+ #fieldBar{left:23%;gap:4px}
+ #fieldBar button{min-width:25px}
+ #layers{left:69%;max-width:58vw;overflow:auto;scrollbar-width:none}
+ #layers button{padding:0 clamp(3px,.6vw,5px);font-size:clamp(10px,1.65vw,11px);min-height:26px}
+ #browse{gap:12px}
+ #browse button[aria-pressed]{font-size:19px}
+ #openForecasts,#openOutlook{gap:6px;font-size:13px}
+ :is(#openForecasts,#openOutlook) small{font-size:11px}
+ #query{font-size:13px}
+ #openForecasts svg:last-child,#openOutlook svg:last-child{display:none}
+ #openForecasts,#openOutlook{white-space:nowrap}
+ #index #search{gap:6px}
+ #detail #name{font-size:28px}
+ #views button{font-size:11px}
+ #adjacent{padding-left:1px}
+ #adjacent button{width:20px}
+ .place-nav{gap:5px}
+ #detail #back,#follow{font-size:12px}
+ #coords,#place{font-size:10px}
+ #mapScale{display:none}
+ #credits,#byline{font-size:11px}
+ #atlas:has(#detail:not([hidden])) #shade{background:linear-gradient(90deg,var(--page),rgba(var(--base),.94) 34%,transparent 65%),linear-gradient(0deg,var(--page),transparent 20%,transparent 82%,var(--page))}
+}
+@media(max-width:559px) and (max-height:540px){
+ #index{max-height:calc(61% - var(--foot))}
+ #index:focus-within{max-height:calc(100% - 62px - var(--foot));background:var(--page)}
+ #index:focus-within #openForecasts{display:none}
 }

@@ -20,16 +20,17 @@
   font:11px/1.25 var(--mono);color:var(--text);text-shadow:0 1px 3px var(--page),0 0 4px var(--page);pointer-events:none}
 #mapScale i{display:block;height:6px;margin:2px 0 0 auto;border:1px solid currentColor;border-top:none;position:relative;filter:drop-shadow(0 0 1px var(--page))}
 #mapScale i:after{content:'';position:absolute;bottom:0;left:50%;height:3px;border-left:1px solid currentColor}
-@media(min-width:801px) and (max-height:835px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:835px){
  #mapScale{bottom:42px}
 }
-@media(min-width:801px) and (max-height:530px){
+@media((min-width:801px) or ((min-width:560px) and (max-height:540px))) and (max-height:530px){
  #mapTools{bottom:calc(16% + 111px);gap:6px}
  #mapTools button{width:36px;height:36px}
  #mapScale{bottom:30px}
 }
-@media(max-width:800px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
  #mapTools{bottom:calc(51% + 105px);right:13px;gap:6px}
+ #atlas:not(.map-only,.readout,[data-tool]):has(#detail:not([hidden])) #mapTools{bottom:calc(var(--sheet) + 160px)}
  #mapTools button{width:34px;height:34px}
  #compass svg{width:26px;height:26px}
  #expandMap svg{width:18px;height:18px}
@@ -40,11 +41,11 @@
  #atlas.readout #mapScale{display:none}
 }
 @media(max-width:365px){#mapTools{right:6px}}
-@media(max-width:800px) and (max-height:540px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:540px){
  #mapTools{right:auto;left:13px;bottom:51%}
  #mapScale{display:none}
 }
-@media(max-width:800px) and (max-height:545px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)) and (max-height:545px){
  #atlas.readout #mapTools{display:none}
 }
 #atlas.map-only > :not(#mapNames,#pins,#earth,#controls,#mapTools,#mapScale,#layers,#target,#notice,#sounding,dialog){display:none}
@@ -52,7 +53,7 @@
 #atlas.map-only #controls{right:var(--pad);bottom:12%}
 #atlas.map-only #mapScale{display:block;bottom:4%;right:var(--pad);left:auto}
 #atlas.map-only #layers{bottom:4%;left:50%}
-@media(max-width:800px){
+@media(max-width:800px) and ((max-width:559px) or (min-height:541px)){
  #atlas.map-only #mapTools{right:13px;bottom:calc(12% + 106px)}
  #atlas.map-only #controls{right:13px}
  #atlas.map-only #controls button{width:32px;height:32px}

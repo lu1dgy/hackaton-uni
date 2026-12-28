@@ -14,7 +14,7 @@ const data=[
 const regionNames=['levant','alps','tahoe','baikal'];
 const positions=[[36,33],[8,46],[-120.04,39.095],[108,53.5]];
 const canvas=$('earth'),gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false});
-const small=matchMedia('(max-width:800px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const small=matchMedia('(max-width:800px) and ((max-width:559px) or (min-height:541px))'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let width,height,cx,cy,scale,dpr,spanPx,now=performance.now(),raf;
 let style=2,layer=6,lon=23*rad,lat=23*rad,zoom=1,target=1,zoomLocal=1,localTarget=1,yaw=-.31,pitch=.84;
 let reveal=1,showStatus=true,waterState=0,signalIn=1;
@@ -50,7 +50,7 @@ vec3 bg(vec2 px, float r) {
  vec2 s=(px+vec2(focus.x*16.,focus.y*8.))*.19;
  vec2 id=floor(s);
  float amplitude=hash(id);
- float dust=(.13+.49*hash(id+5.))*exp(-88.*dot(fract(s)-.5,fract(s)-.5))*step(.981,amplitude);
+ float dust=(.07+.34*hash(id+5.))*exp(-88.*dot(fract(s)-.5,fract(s)-.5))*step(.985,amplitude);
  return ink+vec3(.013,.025,.025)*exp(-1.25*r*r)+dust*vec3(.79,.92,1.)*(1.-fade);
 }
 void main(){
@@ -409,22 +409,25 @@ async function makeTerrain(site,dem){
  meshes[site.id]={vao,buffers:[buffer,normals,index],total:tri.length,land,lo,hi};
 }
 function pinLocations(){
- const visible=[];
+ const visible=[],full=$('atlas').classList.contains('map-only');
  for(const s of [...data,...monitor.pins]){
    if(monitor.onlySaved&&!s.pin.classList.contains('saved')){s.pin.hidden=true;continue}
    const x=cos(s.lat)*sin(s.lon-lon),z=cos(s.lat)*cos(s.lon-lon),y=sin(s.lat);
    const viewZ=z*cos(lat)+y*sin(lat), px=cx+scale*zoom*x,py=cy-scale*zoom*(y*cos(lat)-z*sin(lat));
-   const on=viewZ>.03&&px>0&&py>0&&px<width&&py<height&&phase<.55&&(!phase||chosen===s);
+   const behindPanel=!full&&(small.matches?py>height*.50:px<width*(width<=800?.375:.31));
+   const on=!behindPanel&&viewZ>.03&&px>0&&py>0&&px<width&&py<height&&phase<.55&&(!phase||chosen===s);
    s.pin.hidden=!on;if(!on)continue;
    s.pin.style.left=px+'px';s.pin.style.top=py+'px';
    s.pin.style.opacity=(1-smooth(.32,.53,phase))*smooth(.03,.12,viewZ);
-   const dx=s.dx*(small.matches?.73:1);
-   const dy=s.dy*(small.matches?(height<660?.60:.72):1);
+   const dx=s.dx*(small.matches||height<530?.73:1);
+   const dy=s.dy*(small.matches?(height<660?.60:.72):height<530?.55:1);
    s.pin.style.setProperty('--dx',dx+'px');s.pin.style.setProperty('--dy',dy+'px');
    s.pin.style.setProperty('--angle',Math.atan2(dx,dy)+'rad');s.pin.style.setProperty('--length',hypot(dx,dy)+'px');
-   const covered=py-dy<(small.matches?(height<660?71:87):px+dx>width*.46?max(height*.049+86,115):83)||px+dx>width-50||px+dx<52||(!small.matches&&px+dx<width*.28)||(small.matches&&py>height*.56);
+   const top=full?36:small.matches?(height<660?78:92):height<530?78:max(height*.049+86,110);
+   const half=min(100,16+s.pin.querySelector('.flag').textContent.length*(small.matches?3.1:4));
+   const covered=py-dy<top||px+dx+half>width-6||px+dx-half<(small.matches||full?6:width*.30);
    s.pin.classList.toggle('dot',covered);
-   if(!covered)visible.push({s,x:px+dx,y:py-dy,w:(small.matches?22:40)+s.pin.querySelector('.flag').textContent.length*(small.matches?5.9:7.5)});
+   if(!covered)visible.push({s,x:px+dx,y:py-dy,w:half*2});
  }
  visible.sort((a,b)=>a.s.i===hover?-1:b.s.i===hover?1:0);
  const used=[];
@@ -436,9 +439,9 @@ function pinLocations(){
 function resize(){
  width=canvas.clientWidth;height=canvas.clientHeight;dpr=min(devicePixelRatio||1,2,3200/width);
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);gl.viewport(0,0,canvas.width,canvas.height);
- const narrow=width<=1024;
- cx=width*(small.matches?.5:narrow?.663:.619);cy=height*(small.matches?.307:.498);
- scale=small.matches?min(width*.448,height*.221):min(width*(narrow?.271:.304),height*.414);
+ const narrow=width<=1110;
+ cx=width*(small.matches?.5:width<=800?.69:narrow?.663:.619);cy=height*(small.matches?.288:.50);
+ scale=small.matches?min(width*.432,height*.201):min(width*(width<=800?.223:narrow?.271:.304),height*.403);
  spanPx=small.matches?min(width*.693,height*.329):min(width*(narrow?.42:.464),height*.643);
  wake();
 }
@@ -476,8 +479,8 @@ function frame(t){
  raf=0;
  if(small.matches){
    const raised=chosen&&!fieldTools.active&&direction>=0&&$('atlas').classList.contains('readout');
-   cy=height*(raised?.211:.307);
-   spanPx=min(width*.693,height*(raised?.225:.329));
+   cy=height*(raised?.211:fieldTools.active?.288:chosen?.253:.288);
+   spanPx=min(width*.693,height*(raised?.225:fieldTools.active?.329:.29));
  }
  atlasNavigation.layout();
  const dt=min(.05,max(.001,(t-now)/1000));now=t;
@@ -641,11 +644,19 @@ function setDetail(s){
  fieldTools.close();$('fieldBar').hidden=!s?.rings.length;
  $('index').hidden=!!s;$('detail').hidden=$('layers').hidden=!s;
  updateSource(s);
- $('hint').innerHTML=s?'Drag to rotate <span>·</span> Click water to inspect':'Drag to rotate <span>·</span> Zoom in &amp; select water';
+ $('hint').textContent='';
  if(!s){monitor.open(null);return}
  $('place').textContent=s.country;$('name').textContent=s.name;
  $('coords').textContent=formatPoint(s.x,s.y,s.i===-1?4:3);
- $('nextname').textContent=data[(s.i+1)%data.length].name;
+ $('adjacent').hidden=!s.item;
+ if(s.item){
+   for(const [id,delta] of [['prev',-1],['next',1]]){
+     const other=data[(s.i+delta+data.length)%data.length];
+     $(id).title=other.name;
+     $(id).setAttribute('aria-label',(delta<0?'Previous lake, ':'Next lake, ')+other.name);
+     $(id).onclick=()=>focusLake(other);
+   }
+ }
  $('extent').textContent=(s.span*6371).toFixed(1)+' km';
  $('exaggeration').textContent='×'+s.amp;
  $('signal').hidden=!s.rings.length;
@@ -671,7 +682,7 @@ function updateLayer(){
    $('depthNote').hidden=layer!==5;
    $('detail').classList.toggle('readingDepth',layer===5);
    if(layer===5)depthLegend(chosen);
-   $('hint').innerHTML=layer===5?'Point at water for depth <span>·</span> Drag to tilt':layer===6?'Drag to rotate <span>·</span> Click water to inspect':'Drag to tilt & rotate <span>·</span> Esc to return';
+   $('hint').textContent=layer===5?'Hover over water to see depth':'';
  }
  wake();
 }
@@ -684,7 +695,7 @@ function setup(profiles){
  for(const s of data){
    const shape=profiles[s.id],pin=s.pin=document.createElement('button'),item=s.item=document.createElement('button');
    pin.className='pin';pin.setAttribute('aria-label','Fly to '+s.name);pin.hidden=true;
-   pin.innerHTML='<i></i><span class="stem"></span><span class="flag">'+s.name+'</span>';
+   pin.innerHTML='<i></i><span class="stem"></span><span class="flag">'+s.name.replace(/^Lake /,'')+'</span>';
    item.className='site';item.innerHTML='<svg aria-hidden="true" class="profile" viewBox="0 0 '+shape.w+' '+shape.h+'"><path d="'+shape.d+'"/></svg>'+
    '<span class="copy"><b>'+s.name+'</b><small>'+s.country+'</small></span><svg class="go" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg>';
    for(const btn of [pin,item]){
@@ -696,7 +707,6 @@ function setup(profiles){
  }
  $('plus').onclick=()=>magnify(1.42);$('minus').onclick=()=>magnify(1/1.42);
  $('reset').onclick=reset;$('back').onclick=()=>leave();$('home').onclick=()=>chosen?leave():reset();
- $('next').onclick=()=>{if(chosen)focusLake(data[(chosen.i+1)%data.length])};
  $('credits').onclick=()=>$('sources').showModal();$('close').onclick=()=>$('sources').close();
  $('sources').querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
  document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>chooseStyle(btn.dataset.mode));

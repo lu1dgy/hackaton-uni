@@ -94,8 +94,7 @@ function searchWorld(){
  stopSearch();
  const text=normalizeName($('query').value),node=$('matches');
  node.replaceChildren();
- $('list').hidden=!!text;node.hidden=$('clear').hidden=!text;
- $('listTitle').textContent=text?'World':'05 offline';
+ $('list').hidden=monitor.onlySaved||!!text;node.hidden=$('clear').hidden=!text;
  if(!text)return;
  function entry(name,point,select){
    const btn=document.createElement('button'),title=document.createElement('b'),sub=document.createElement('small');
@@ -117,10 +116,10 @@ function searchWorld(){
    if(/^[a-z ]+$/.test(text)&&parts.length&&parts.every(w=>!normalizeName(s.name).includes(w)))btn.dataset.weak='true';
  }
  const tip=document.createElement('p');
- const help=()=>{tip.textContent=coord?'Check the latitude (±90) and longitude (±180).':'Try another name, click on water or enter coordinates such as -15.85, -69.34.'};
+ const help=()=>{tip.textContent=coord?'Latitude must be within ±90° and longitude within ±180°.':'No matches. Try another name or enter coordinates.'};
  if(!node.childElementCount){help();node.append(tip)}
  if(!coord&&text.length>=3&&matches.length<10&&navigator.onLine&&/\p{L}/u.test(text)&&!matches.some(s=>s.demo)){
-   tip.textContent='Searching HydroLAKES…';
+   tip.textContent='Searching…';
    const ctrl=nameRequest=new AbortController();
    nameTimer=setTimeout(async()=>{
      const limit=setTimeout(()=>ctrl.abort(),6500);
@@ -154,7 +153,7 @@ function cancelPick(){
  pending?.abort();pending=null;pick=null;
  $('notice').hidden=$('target').hidden=true;
 }
-function offlineMessage(){notice('Offline · Choose one of the five saved lakes.','Show lakes',()=>{cancelPick();clearSearch()})}
+function offlineMessage(){notice('Offline. Only saved lakes are available.','Show lakes',()=>{cancelPick();clearSearch()})}
 function stopRegion(){
  if(regionRequest&&!chosen)updateSource(null);
  clearTimeout(regionTimer);regionRequest?.abort();regionRequest=null;
@@ -275,7 +274,7 @@ async function buildLocation(point,lake,cachedElevation=null){
  if(s.bounds.north>85.0511||s.bounds.south< -85.0511){
    cancelPick();notice('This extent crosses the terrain limit at 85° latitude.');return;
  }
- notice('Building relief · '+(s.span*6371).toFixed(1)+' km');
+ notice('Loading terrain…');
  try{
    const controller=s.photoRequest=new AbortController();
    signal.addEventListener('abort',()=>controller.abort(),{once:true});
@@ -301,7 +300,7 @@ async function buildLocation(point,lake,cachedElevation=null){
  }catch(error){
    if(signal.aborted)return;
    cancelPick();
-   notice('Could not load elevation. The five saved lakes work offline.','Retry',()=>selectPoint(point,lake,true));
+   notice('Could not load terrain.','Retry',()=>selectPoint(point,lake,true));
  }
 }
 function flatTexture(){

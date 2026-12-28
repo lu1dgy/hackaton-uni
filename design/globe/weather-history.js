@@ -29,9 +29,10 @@ window.weatherHistory = (() => {
         <button id="wh-close" aria-label="Close weather archive" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
       </div>
       <h3 id="wh-title">Weather archive</h3>
-      <p id="wh-state" role="status">Loading the archive…</p>
+      <p id="wh-state" role="status"></p>
+      <button id="wh-retry" hidden>Retry</button>
       <div id="wh-body" hidden>
-        <p class="wh-site"><strong>Station A (Tal et al.)</strong> <span>32.82058° N · 35.58735° E</span></p>
+        <p class="wh-site"><strong>Station A</strong> <span>32.82058° N · 35.58735° E</span></p>
         <div class="wh-tools">
           <div class="wh-dates">
             <button id="wh-earlier" aria-label="Previous date"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
@@ -46,7 +47,7 @@ window.weatherHistory = (() => {
         <div id="wh-range"></div>
         <div class="wh-legend">
           <select id="wh-metric" aria-label="Chart metric"></select>
-          <span id="wh-reference">Prior median</span>
+          <span id="wh-reference">Median</span>
         </div>
         <div class="wh-chart">
           <div id="wh-axis" aria-hidden="true"></div>
@@ -65,16 +66,17 @@ window.weatherHistory = (() => {
           <p id="wh-note"></p>
         </div>
         <details>
-          <summary>Station, method &amp; sources</summary>
-          <p>This series uses station A from <a href="https://doi.org/10.1002/ece3.11475" target="_blank" rel="noopener">Tal et al.</a> in Lake Kinneret, separate from the live map point. ERA5 estimates weather on the nearest model grid cell at <span id="wh-cell"></span>.</p>
+          <summary>Method &amp; sources</summary>
+          <p>ERA5 estimates apply to the grid cell at <span id="wh-cell"></span>, nearest to Station A (<a href="https://doi.org/10.1002/ece3.11475" target="_blank" rel="noopener">Tal et al.</a>). Selecting another point on the lake leaves this series unchanged.</p>
           <p id="wh-provenance"></p>
-          <p>Each window ends just before 00:00 UTC on the selected date. Precipitation is a total. Air temperature, wind speed and shortwave radiation are means. Wind direction is the speed-weighted direction the wind came from.</p>
-          <p>For each earlier year, we take the median of all daily windows ending in the same month. Only complete months count. The reference is the median across those years. A dash marks an unavailable value.</p>
+          <p>Each period ends at 00:00 UTC on the selected date. Precipitation is a total. Temperature, wind speed and shortwave radiation are averages. Wind direction is weighted by speed.</p>
+          <p>For each previous year, we take the median of daily periods ending in the same month. The reference is the median of those yearly values, using only complete months. A dash marks missing data.</p>
           <p>ECMWF ERA5 via <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Dates from <a href="https://doi.org/10.5281/zenodo.11207098" target="_blank" rel="noopener">IOLR, Kinneret Limnological Laboratory</a> (2024). AlgaDoc adaptation under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
         </details>
       </div>`;
     document.body.append(dialog);
     el('close').onclick = () => dialog.close();
+    el('retry').onclick = open;
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const b = dialog.getBoundingClientRect();
@@ -156,12 +158,12 @@ window.weatherHistory = (() => {
     const wind = Number.isFinite(row[4]) ? 'Wind from ' + compass(row[4]) + ' · ' + (Math.round(row[4]) % 360) + '°'
       : gap?.[1] === 'undefined_or_missing' ? 'Wind direction undefined' : 'Wind direction missing';
     const missing = gap ? gap[0].flatMap((count,i) => count < hours ? [(metrics[i] || 'Wind direction') + ' ' + count + '/' + hours + ' h'] : []) : [];
-    const coverage = missing.length ? 'Partial coverage · ' + missing.join(', ') : hours + '/' + hours + ' hours complete';
-    el('coverage').textContent = wind + '   ·   ' + coverage;
+    const coverage = missing.length ? 'Partial coverage · ' + missing.join(', ') : hours + ' h complete';
+    el('coverage').textContent = wind + ' · ' + coverage;
     const years = counts.every(n => n === counts[0]) ? String(counts[0]) : Math.min(...counts) + '–' + Math.max(...counts);
     const month = new Date(day).toLocaleString('en-GB', {month:'long', timeZone:'UTC'});
-    el('note').textContent = years === '0' ? 'No earlier years are available for comparison.' :
-      'Change from the ' + month + ' median across ' + years + ' earlier ' + (years === '1' ? 'year.' : 'years.');
+    el('note').textContent = years === '0' ? 'No earlier years to compare.' :
+      'Change from the ' + month + ' median · ' + years + (years === '1' ? ' prior year' : ' prior years');
     plot(yearDates);
   }
 
@@ -169,7 +171,8 @@ window.weatherHistory = (() => {
     if (!dialog) create();
     if (!dialog.open) dialog.showModal();
     if (archive) return;
-    el('state').textContent = 'Loading the archive…';
+    el('retry').hidden = true;
+    el('state').textContent = 'Loading archive…';
     try {
       let data = window.atlasFiles?.[file];
       if (!data) {
@@ -185,16 +188,16 @@ window.weatherHistory = (() => {
       const years = [...new Set(dates.map(d => d.slice(0,4)))];
       el('year').replaceChildren(...years.map(y => new Option(y,y)));
       el('cell').textContent = data.cell[0] + '° N, ' + data.cell[1] + '° E';
-      el('provenance').textContent = dates.length.toLocaleString('en-US') + ' weekly dates from ' +
-        label(dates[0]) + ' to ' + label(dates.at(-1)) + '. Reanalysis retrieved on ' +
-        label(data.retrieved.slice(0,10)) + '. These estimates describe past weather only.';
+      el('provenance').textContent = dates.length.toLocaleString('en-US') + ' weekly dates · ' +
+        label(dates[0]) + ' – ' + label(dates.at(-1)) + '. Retrieved ' + label(data.retrieved.slice(0,10)) + '.';
       show(dates.at(-1));
       el('state').hidden = true;
       el('body').hidden = false;
     } catch {
       archive = null;
       el('state').hidden = false;
-      el('state').textContent = 'The Station A archive is unavailable. Close and reopen to retry.';
+      el('state').textContent = 'Station A archive unavailable.';
+      el('retry').hidden = false;
     }
   }
   return {open};
