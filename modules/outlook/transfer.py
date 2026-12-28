@@ -173,6 +173,8 @@ def run():
             s=learn(a,h)
             report[str(h)][name]=s
             print(name,h,s.get('train'),s.get('train_lakes'),s.get('enabled'),[(s.get(k) or {}).get('skill') for k in ('development','test','geographic')])
+    from .lag_trial import run as stress_test
+    stress_test(report)
     save('agreements',all_local)
     (DATA/'AlgaDoc-transfer.json').write_text(json.dumps(report,allow_nan=False,indent=1))
 if __name__=='__main__':run()

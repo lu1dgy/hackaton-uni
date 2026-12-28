@@ -13,6 +13,41 @@ from modules.outlook import modelfeatures,updated
 import outlook
 
 class TestAlgaDoc(unittest.TestCase):
+    def test_olci_transfer_replays_its_own_weights_at_operational_archive_age(self):
+        lag=read('lag-test')
+        self.assertEqual(lag['cci_gap'],1458)
+        for h in ('14','30'):
+            spec=read('transfer')[h]['olci']
+            if not spec.get('weights'):
+                self.assertFalse(spec['enabled'])
+                continue
+            replay=lag[h]['locked_transfer']
+            self.assertEqual(spec['weights'],replay['weights'])
+            self.assertEqual(spec['intercept'],replay['intercept'])
+            self.assertEqual(spec['archive_gap_passed'],not replay['failures'])
+            self.assertEqual(spec['enabled'],spec['short_gap_passed'] and replay['passed'])
+            if spec['enabled']:
+                for k in ('geographic','time','development','two_days'):
+                    v=replay[k]
+                    self.assertLess(v['brier'],min(v['control_brier'],v['season_brier']))
+                self.assertGreater(min(replay['geographic'][k][0] for k in ('vs_control','vs_season')),0)
+
+    def test_named_fallback_keeps_the_verified_station_coordinates(self):
+        from unittest.mock import patch
+        from modules.outlook import extend
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory)
+            (base/'interior.json').write_text('{}')
+            data={'field-index':{'140768':dict(name='',country='Finland',x=24.,y=61.)},
+                  'lakes':{},'optical-sites':{}}
+            with patch.object(extend,'CACHE',base), patch.object(extend,'read',side_effect=data.__getitem__), patch.object(extend,'save'):
+                row=extend.export({'140768'})['140768']
+                self.assertEqual(row['name'][0],'Lake 140768')
+                self.assertEqual(row['meta'],[61.,24.,'Finland'])
+                self.assertEqual(row['position_kind'],'station location')
+                data['field-index']['140768']['y']=91.
+                with self.assertRaises(ValueError):extend.export({'140768'})
+
     def test_read_during_refresh(self):
         from unittest.mock import patch
         from modules.outlook import live
@@ -331,6 +366,130 @@ class TestAlgaDoc(unittest.TestCase):
         self.assertEqual(item['clogging_labels'],0)
         self.assertFalse(item['model_input'])
         self.assertEqual(item['linked_lakes'],0)
+
+        self.assertEqual([a['source_hydrolakes_id'] for a in item['source_waterbodies']],['110704'])
+        lake=evaluate(110704,str(utc()))
+        relation=lake['water_supply_link']
+        self.assertEqual(relation['system_id'],'00304')
+        self.assertEqual(relation['matched_raw_filter_pairs'],0)
+        self.assertFalse(relation['model_input'] or relation['outlet_observations_are_ambient'])
+        self.assertNotIn('water_supply_link',evaluate(110704,'2022-06-05'))
+
+    def test_glcd_part_three_alignment(self):
+        from modules.outlook.part3 import SOURCE,DOI
+        from modules.outlook.secondary import source
+        with zipfile.ZipFile(SOURCE)as z:
+            meta=json.loads(z.read('AlgaDoc-manifest.json'))
+        self.assertEqual(meta['doi'],DOI)
+        self.assertGreaterEqual(len(meta['files']),856)
+        for k,record in meta['files'].items():
+            self.assertIn(k,read('GLCD-archive'))
+            self.assertTrue(k in read('lakes') or k in read('more-lakes'))
+            self.assertGreater(int(k),2000)
+            d=np.frombuffer(source().read(k),'<f4').reshape(3,-1)[0]
+            self.assertTrue(np.all(np.diff(d)>0))
+            self.assertEqual(int((d>=day('2023-01-01')).sum()),record['recent'])
+            self.assertEqual(iso(d[-1]),record['last'])
+            self.assertEqual(read('observation-index')[k]['glcd']['n'],record['recent'])
+
+    def test_modelled_currents_are_not_observations(self):
+        site=evaluate(1261,str(utc()))['hydrodynamics']
+        self.assertEqual(site['type'],'modelled')
+        self.assertIsNone(site['run_initialization_utc'])
+        self.assertFalse(site['model_input'])
+        self.assertNotIn('hydrodynamics',evaluate(1261,'2022-08-15'))
+        for model,v in site['models'].items():
+            if model=='simstrat':continue
+            self.assertEqual(v['unit'],'m/s')
+            self.assertLessEqual(v['snap_distance_m'],500)
+            for r in v['days']:
+                self.assertGreater(r['date'],site['as_of'])
+                a=[s for s in v['series']if s[0][:10]==r['date']]
+                self.assertEqual(r['count'],len(a))
+                self.assertAlmostEqual(float(np.mean([np.hypot(x,y)for _,x,y in a])),r['mean_speed_ms'],places=4)
+
+    def test_oc3_transition_and_imagery_lag(self):
+        from modules.outlook.oc3_alerts import load as load_oc3,build as pairs,TEST
+        r=read('OC3-alerts');assert not r['operational']
+        sites=load_oc3()
+        self.assertEqual(len(sites),r['eligible_lakes'])
+        for lag in (1,3):
+            for lead in (1,2,3):
+                data=pairs(sites,lead,lag)
+                selected=data[(data[:,2]>=TEST)&(data[:,3]==1)]
+                self.assertTrue((selected[:,5]>=lead*24).all() and (selected[:,5]<(lead+1)*24).all())
+                self.assertTrue((data[:,6]>=lag*24).all())
+                for i,_,issue,*_ in selected:
+                    tile,series,threshold=sites[str(int(i))]
+                    b=dict(series[:,:2])
+                    self.assertLessEqual(b[issue+lead-1],threshold)
+                    self.assertGreater(b[issue+lead],threshold)
+                entry=r['results'][f'lag{lag*24}_lead{lead*24}']
+                for part in entry.values():
+                    for s in part.values():
+                        self.assertEqual(len(selected),s['excluded_events']+s['true_alerts']+s['missed'])
+                        self.assertEqual(s['false_alerts']+s['true_alerts']+s['unverified_alerts'],s['all_alerts'])
+
+    def test_alpine_refresh_keeps_archive_immutable(self):
+        from modules.outlook.alpine_live import scan,extend
+        from unittest.mock import patch
+        import time
+        fixture=dict(location={'key':'x'},series={'chla':dict(end='2024-01-01',n=2,months=1,satellite='sentinel3',
+            source='https://eawagrs.s3.eu-central-1.amazonaws.com/alplakes/metadata/sentinel3/x/chla.json')})
+        rows=[dict(k='OC3_chla_S3A_20240201T090000_x.tif',dt='20240201T090000',r='True',vp=4,p=10,
+                  mean=1.1,min=.2,max=5,p10=.5,p90=2.5)]
+        with patch('modules.outlook.alpine_live.requests.get')as request:
+            response=request.return_value.__enter__.return_value
+            response.status_code=200
+            response.iter_content.return_value=[json.dumps(rows).encode()]
+            a,status=scan(fixture,None,time.monotonic()+20,'2024-02-03')
+            self.assertEqual(status['chla'],'updated')
+            b,status=scan(fixture,a,time.monotonic()+20,'2024-02-03')
+            self.assertEqual(request.call_count,1)
+            response.status_code=503
+            c,status=scan(fixture,b,time.monotonic()+20,'2024-02-04')
+            self.assertEqual(status['chla'],'source_unavailable')
+        new=extend(fixture,dict(alpine=c))['series']['chla']
+        self.assertEqual((new['n'],new['months'],new['end']),(3,2,'2024-02-01'))
+        self.assertEqual(fixture['series']['chla']['n'],2)
+        self.assertEqual(extend(dict(fixture,series=dict(chla=new)),dict(alpine=c))['series']['chla']['n'],3)
+
+    def test_alplakes_archive_and_algorithm_boundaries(self):
+        from modules.outlook import live
+        import hashlib
+        meta=read('alpine');idx=read('alpine-index')
+        self.assertGreaterEqual(meta['lakes'],55)
+        self.assertEqual(meta['archive_sha256'],hashlib.sha256((DATA/'AlgaDoc-alpine.zip').read_bytes()).hexdigest())
+        for i in ('1261',):
+            item=evaluate(int(i),str(utc()))
+            self.assertEqual(item['alpine']['series'],idx[i]['series'])
+            self.assertNotIn('alpine',evaluate(int(i),'2022-05-10'))
+            data=live.series(int(i),{})
+            self.assertEqual(data['alpine_columns'],meta['columns'])
+            for key,row in data['alpine'].items():
+                self.assertEqual(row['rows'][-1],idx[i]['series'][key]['latest'])
+                self.assertTrue(all(r[0]>='2023-01-01' and r[2]>=max(3,.25*r[3]) for r in row['rows']))
+            for w in item['windows']:
+                self.assertNotEqual(w.get('product'),'OC3')
+
+    def test_dated_taxa_are_context_only(self):
+        from modules.outlook.occurrences import prepare
+        index=read('dated-taxa')
+        self.assertEqual(index,prepare())
+        self.assertGreaterEqual(index['totals']['lakes'],379)
+        self.assertEqual(index['totals']['records'],sum(v['records']for v in index['lakes'].values()))
+        book=json.loads((ROOT/'design/globe/assets/AlgaDoc-outlook.json').read_bytes())
+        self.assertEqual(index['lakes'],book['taxon_by_lake'])
+        for k,marker in index['markers'].items():
+            self.assertIn(k,book['catalogue'])
+            row=evaluate(int(k),str(utc()))
+            self.assertEqual(row['lake_id'],int(k))
+            if k in index['lakes']:
+                result=row['taxon_summary']
+                self.assertFalse(result['model_input'])
+                self.assertEqual(result['taxa'],len(set(result['codes'])))
+                self.assertEqual(set(result['attribution']),set(result['sources']))
+                self.assertNotIn('taxon_summary',evaluate(int(k),'2022-06-05'))
 
     def test_glcd_archive_update_is_separate(self):
         from unittest.mock import patch

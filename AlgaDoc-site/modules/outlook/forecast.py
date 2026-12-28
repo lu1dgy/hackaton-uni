@@ -203,6 +203,32 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
         if stations:
             result['station_archive']=stations
             if not meta:result['additional_site']=[stations['y'],stations['x'],stations['country'],stations['name']]
+        dated=read('dated-taxa')
+        occurrence=dated['lakes'].get(str(i))
+        if occurrence:
+            result['taxon_summary']=dict(**occurrence,as_of=dated['as_of'],geometry=dated['geometry'],
+                attribution={code:dated['sources'][code] for code in occurrence['sources']})
+        if str(i) in dated['plant_sources']:
+            result['water_supply_link']=dated['plant_sources'][str(i)]
+        marker=dated['markers'].get(str(i))
+        if marker and not meta and 'additional_site' not in result:
+            result['additional_site']=[marker['lat'],marker['lon'],marker['country'],marker['name']]
+            result['map_reference']=marker
+        alpine=read('alpine-index').get(str(i))
+        if alpine:
+            from .alpine_live import extend
+            alpine=extend(alpine,update)
+            credit=read('alpine')
+            result['alpine']=dict(**alpine,credit=credit['credit'],license=credit['license'],columns=credit['columns'])
+            loc=alpine['location']
+            if not meta:result.setdefault('additional_site',[loc['lat'],loc['lon'],loc['country'],loc['name']])
+        simulation=read('modelled-water').get(str(i))
+        if simulation:
+            info=read('flow-audit')
+            result['hydrodynamics']=dict(**simulation,as_of=info['issued'],type='modelled',active=info['issued']==date,
+                model_input=False,credit=info['credit'],source=info['source'],scope=info['scope'],run_initialization_utc=None)
+            loc=simulation['location']
+            if not meta:result.setdefault('additional_site',[loc['lat'],loc['lon'],loc['country'],loc['name']])
         result['surveys']=read('survey-index').get(str(i),{})
         optical=read('optical-history').get(str(i))
         if optical:

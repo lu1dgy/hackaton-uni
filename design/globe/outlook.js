@@ -30,13 +30,31 @@ const lakeOutlook=(()=>{
  };
  const metric=k=>({secchi:'Secchi depth',chlorophyll:'Chlorophyll',temperature:'Temperature',turbidity:'Turbidity',TEMP:'Temperature'}[k]||esc(k));
  const hasValue=x=>x!=null&&x!=='';
+ const measurement=v=>hasValue(v)&&Number.isFinite(Number(v))?String(Number(Number(v).toPrecision(5))):esc(v);
+ const stamp=d=>'<span class="ol-period">'+esc(d)+'</span>';
  function depthAt(top,unit,bottom){
    if(!hasValue(top)&&!hasValue(bottom))return 'Depth unspecified';
-   return esc(hasValue(top)?top:'?')+(hasValue(bottom)?'–'+esc(bottom):'')+' '+esc(unit||'(unit unknown)');
+   return measurement(hasValue(top)?top:'?')+(hasValue(bottom)?'–'+measurement(bottom):'')+' '+esc(unit||'(unit unknown)');
  }
  const period=r=>'<span class="ol-period">'+esc(r.start)+'<small>to '+esc(r.end)+'</small></span>';
  function hydrology(v){
    let body='';
+   if(v.hydrodynamics){
+     const a=v.hydrodynamics;
+     let panels='';
+     for(const [model,q] of Object.entries(a.models)){
+       panels+='<h3>'+esc(model)+'</h3>';
+       if(model==='simstrat'){
+         const last=q.series.at(-1);
+         panels+='<p>Modelled thermocline depth · '+fmt(last[1],2)+' m on '+esc(last[0])+' · '+count(q.series.length)+' daily means.</p>';
+       }else{
+         panels+='<p>Grid cell at '+fmt(q.lat,4)+', '+fmt(q.lon,4)+' · depth '+fmt(q.depth_m,2)+' m. Components and speed in m/s.</p>';
+         if(q.days.length)panels+=table(['Day (UTC)','East','North','Mean speed'],q.days.map(r=>[esc(r.date),fmt(r.mean_east_ms,3),fmt(r.mean_north_ms,3),fmt(r.mean_speed_ms,3)]));
+       }
+     }
+     body+=info('Modelled currents and stratification','<p>'+(a.active?'Model output retrieved ':'Archived model output from ')+esc(a.as_of)+'. Run start time is unknown. These values cannot establish flow at the intake.</p>'+panels+
+        '<small><a target="_blank" rel="noopener noreferrer" href="'+esc(a.source)+'">'+esc(a.credit)+'</a> All time steps are in the JSON download.</small>');
+   }
    const site=v.station_location;
    if(site)body+='<p>Station '+esc(site.station)+' · '+esc(site.datum)+' · '+fmt(site.lat,4)+', '+fmt(site.lon,4)+'</p>';
    const levels=v.level_tracks;
@@ -67,7 +85,7 @@ const lakeOutlook=(()=>{
      esc(r.source)+'<small>'+esc(r.label||r.layer)+'</small>',
      count(r.n)+'<small>'+esc(r.unit_of_count)+'</small>',
      period(r),
-     (hasValue(r.value)?esc(r.value)+' '+esc(r.unit||'(unit unknown)'):'—')+
+     (hasValue(r.value)?measurement(r.value)+' '+esc(r.unit||'(unit unknown)'):'—')+
        '<small>'+esc(r.depth||'Depth unspecified')+(r.site?' · '+esc(r.site):'')+'</small>'
    ]);
    return info('Field temperatures by depth',
@@ -100,13 +118,24 @@ const lakeOutlook=(()=>{
        coverage+='<p><b>'+sensors[k]+'</b> · '+s.n+' dates from '+s.start+' to '+s.end+(check.length?' · '+[...new Set(check)].map(code=>why[code]||esc(code)).join(' / '):'')+'.</p>';
        if(pair?.test?.n>=3)coverage+='<small>CCI overlap since 2020 · '+pair.test.n+' pairs · rank correlation '+fmt(pair.test.rho,2)+' · mean absolute difference '+fmt(pair.test.mae,2)+(k==='aqua'?' °C':' mg/m³')+'.</small>';
      }
-   }else body+='<p>No satellite samples for this lake since 2023 in the archive.</p>';
+   }else if(!v.alpine)body+='<p>No satellite samples for this lake since 2023 in the archive.</p>';
+   if(v.alpine){
+     const a=v.alpine,match=a.oc3_vs_nn;
+     body+='<h3>Alplakes satellite estimates</h3>'+
+       table(['Product','Last sample','Mean','Pixels'],Object.values(a.series).map(s=>{
+         const [d,x,n,total]=s.latest;
+         return ['<a target="_blank" rel="noopener noreferrer" href="'+esc(s.source)+'">'+esc(s.name)+'</a><small>'+count(s.n)+' dates since '+esc(s.start)+'</small>',stamp(d),measurement(x)+' '+esc(s.unit),count(n)+' / '+count(total)];
+       }))+
+       '<small>Pixels refer to the image subset. These estimates are separate from the chlorophyll outlook and field samples.</small>'+
+       (match?'<p>OC3 and CHL_NN overlap on '+count(match.n)+' dates. Mean absolute difference '+fmt(match.mae,2)+' mg/m³. Both use Sentinel-3 imagery.</p>':'')+
+       '<small><a target="_blank" rel="noopener noreferrer" href="'+esc(a.license)+'">'+esc(a.credit)+'</a></small>';
+   }
    if(Object.keys(fd).length){
      body+='<h3>Field samples · US Water Quality Portal</h3>'+table(['Parameter','Last sample','Reading','Sites'],Object.entries(fd).map(([k,t])=>[metric(k),esc(t.through),fmt(t.latest?.[2],2)+' '+esc(t.latest?.[3])+((k==='temperature'||k==='TEMP')?'<small>'+depthAt(t.latest?.[4],t.latest?.[5])+'</small>':''),t.stations]))+'<small>Each reading covers one station. Depths, methods and units vary.</small>';
    }
    if(v.station_archive){
      const a=v.station_archive;
-     body+='<h3>Regional sampling · '+esc(a.country)+'</h3>'+table(['Metric','Samples','Last date','Reading'],Object.entries(a.metrics).map(([k,r])=>[metric(k),r.n,esc(r.end),esc(r.last.value)+' '+esc(r.last.unit)+'<small>'+depthAt(r.last.depth_top_m,'m',r.last.depth_bottom_m)+'</small>']))+
+     body+='<h3>Regional sampling · '+esc(a.country)+'</h3>'+table(['Metric','Samples','Last date','Reading'],Object.entries(a.metrics).map(([k,r])=>[metric(k),r.n,stamp(r.end),measurement(r.last.value)+' '+esc(r.last.unit)+'<small>'+depthAt(r.last.depth_top_m,'m',r.last.depth_bottom_m)+'</small>']))+
        [...new Set(Object.values(a.metrics).map(r=>'<small>'+esc(r.last.source)+' · '+esc(r.last.station)+' · '+esc(r.last.license)+'</small>'))].join('');
      if(a.station_centres){
        const n=count(a.station_centres),total=a.only_station_centres?'All '+n:n;
@@ -126,13 +155,13 @@ const lakeOutlook=(()=>{
    }
    body+=info(list.length?'Monthly coverage and sources':'Sources and availability',coverage);
    const surveyed=v.station_archive||[...Object.values(v.gems||{}),...Object.values(v.surveys||{})].some(v=>v.end>='2023-01-01');
-   if(server&&(list.length||Object.keys(fd).length||surveyed))body+='<div id="ol-plot">'+button('series','View time series')+'</div>';
+   if(server&&(list.length||Object.keys(fd).length||surveyed||v.alpine))body+='<div id="ol-plot">'+button('series','View time series')+'</div>';
    return body;
  }
  function liveLabel(r){
    if(!r)return server?'Checking for new images…':'Offline snapshot';
    const codes={weather_incomplete:'lagged weather incomplete',updated:'new sample',time_limit:'timed out',up_to_date:'up to date',no_new_scene:'no newer scene',no_scene:'no scene',no_new_composite:'no newer composite',no_usable_pixels:'no usable pixels',source_unavailable:'source unavailable',use_bulk_composites:'requires a multi-tile scan',insufficient_interior:'too few interior cells'};
-   return (r.checked_utc?esc(r.checked_utc.slice(0,16).replace('T',' '))+' UTC · ':'')+Object.entries(r.status||{}).map(([k,v])=>esc(sensors[k]||'Check')+' · '+esc(codes[v]||v)).join(' / ');
+   return (r.checked_utc?esc(r.checked_utc.slice(0,16).replace('T',' '))+' UTC · ':'')+Object.entries(r.status||{}).map(([k,v])=>esc(sensors[k]||(k.startsWith('Alplakes ')?k:'Check'))+' · '+esc(codes[v]||v)).join(' / ');
  }
  async function seriesView(r,g){
    const panel=el('plot');
@@ -158,6 +187,9 @@ const lakeOutlook=(()=>{
          }
          groups.push(...[...stations.entries()].sort((a,b)=>b[1].length-a[1].length));
        }
+     }
+     for(const s of Object.values(payload.alpine||{})){
+       if(s.rows.length)groups.push(['Alplakes · '+s.name+' · '+s.unit,s.rows.map(r=>[r[0],r[1]])]);
      }
      if(!groups.length)throw Error();
      panel.innerHTML='<select id="ol-param" aria-label="Measurement, station and units">'+groups.map(([name,a],i)=>'<option value="'+i+'">'+esc(name)+' · '+a.length+'</option>').join('')+'</select><div id="ol-graph"></div><a class="ol-action" href="'+endpoint+'?lake_id='+r.lake_id+'&amp;series=1" download="AlgaDoc-'+r.lake_id+'-observations.json">Download observations</a>';
@@ -200,10 +232,11 @@ const lakeOutlook=(()=>{
        '<p>Forecasts use satellite surface temperatures. A lake can have readings in several depth groups.</p>'+
        table(['Layer','Lakes','Countries','Period'],m.layers.map(a=>[esc(a.label),count(a.lakes),count(a.countries),period(a)])):
        '<p>'+esc(m.start)+' – '+esc(m.end)+' · '+m.countries+' countries or territories</p><p>'+use[m.metric-1]+'</p>';
-     const linked=m.linked?(m.linked.lakes?'<p>Matched lakes · '+count(m.linked.lakes)+' in '+m.linked.countries+' countries · '+esc(m.linked.start)+' – '+esc(m.linked.end)+'</p>':'<p>No source station is linked to a lake yet.</p>'):'';
+     const linked=m.linked?(m.linked.lakes?'<p>Matched lakes · '+count(m.linked.lakes)+' in '+m.linked.countries+' countries · '+esc(m.linked.start)+' – '+esc(m.linked.end)+'</p>':'<p>No measurements have been matched to a lake yet.</p>'):'';
      const pressure=m.pressure_reports;
      const operation=pressure?'<h3>Reported pressure differences · Oregon</h3><p>'+count(pressure.records)+' station-days with upstream and downstream pressure in psi. Operators submitted daily forms. No confirmed clogging or backwash events.</p>'+
        table(['System','Days','Last report'],pressure.systems.map(x=>['<a href="'+esc(x.source)+'" target="_blank" rel="noopener noreferrer">'+esc(x.system)+'</a>',count(x.site_days),esc(x.end)]))+
+       (pressure.source_waterbodies||[]).map(a=>'<p>'+esc(a.system)+' draws water from '+esc(a.source_name)+' (HydroLAKES '+esc(a.source_hydrolakes_id)+'). The pressure series belongs to the plant.</p>').join('')+
        '<small>'+esc(pressure.credit)+' Downstream pressure was reported as zero on '+count(pressure.systems[0].zero_after)+' Alderwood days. Those zeros have no independent confirmation.</small>':'';
      text+=info(summary,coverage+linked+operation+'<p>'+esc(m.sources.join(' · '))+'</p><small>'+esc(m.country_list.join(', '))+'</small>');
    }
@@ -235,6 +268,7 @@ const lakeOutlook=(()=>{
    const lakes=[1414,9,78,16,1261,792,1698,1361,1591,982,759,1282,1301,117,102,870].filter(i=>book.catalogue[i]).map(i=>[i,book.catalogue[i]]);
    el('view').innerHTML='<div class="ol-heading"><h2 class="ol-title">Chlorophyll outlook</h2>'+issued(book.issued)+'</div>'+
     '<p class="ol-intro">Chance that weekly chlorophyll-a exceeds the lake’s historical 80th percentile. Each week starts 14 or 30 days after issue.</p>'+
+    '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-operator.html">Before irrigation ↗</a> &nbsp; Review reservoir samples and time left for a check.</p>'+
     '<div id="ol-list">'+lakeRows(lakes)+'</div><small class="ol-caption">— &nbsp; No forecast for that week</small>'+
     inventory(total)+taxonReference.panel()+(hosted?'<div class="ol-actions"><a href="/AlgaDoc-outlook.csv" download class="ol-action">Download forecasts (CSV)</a></div>':'');
    taxonReference.connect(null);
@@ -461,6 +495,24 @@ const lakeOutlook=(()=>{
    const ctx=canvas.getContext('2d');
    [...s.recent.map].forEach((cell,i)=>{if(cell==='0')return;ctx.fillStyle=['','#5c7077','#3383a2','#f3c382'][Number(cell)];ctx.fillRect(i%w,Math.floor(i/w),1,1);});
  }
+ function fieldContext(r){
+   if(r.replay)return '';
+   const observed=r.taxon_summary,link=r.water_supply_link;
+   let html='';
+   if(observed){
+     const o=observed;
+     const datesText=o.first===o.last?esc(o.first):esc(o.first)+' – '+esc(o.last);
+     html+=info('Algae recorded here','<p><b>'+count(o.taxa)+(o.taxa===1?' taxon':' taxa')+'</b> · '+count(o.records)+(o.records===1?' record':' records')+
+       ' across '+count(o.lake_days)+(o.lake_days===1?' date':' dates')+' · '+datesText+'</p>'+
+       '<p>These records describe past samples. Current presence and toxin levels are unknown.</p>'+button('records','View dated records'),true);
+   }
+   if(link){
+     html+=info('Water supply connection','<p>'+esc(link.system)+' lists this lake as its water source. The map marker identifies the lake. The intake location is unknown.</p>'+
+       '<p>Plant pressure readings are kept separate. There are no paired lake samples and filter measurements here.</p>'+
+       '<a class="ol-action" target="_blank" rel="noopener noreferrer" href="'+esc(link.inventory)+'">Oregon water system inventory</a>',true);
+   }
+   return html;
+ }
  function draw(r){
    const row=book.catalogue[r.lake_id],name=row?.[0]||selection.name||'Lake '+r.lake_id;
    const forecasts=r.windows.filter(w=>w.status==='ok');
@@ -477,7 +529,7 @@ const lakeOutlook=(()=>{
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
     recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
-    glcdHistory(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
+    glcdHistory(r)+fieldContext(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
     hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
     opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
@@ -486,6 +538,13 @@ const lakeOutlook=(()=>{
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
    paint(r.spatial);
    taxonReference.connect(r.lake_id);
+   if(el('records'))el('records').onclick=()=>{
+     const panel=document.getElementById('taxon-ref');
+     if(!panel)return;
+     panel.open=true;
+     panel.scrollIntoView({block:'start'});
+     panel.querySelector('summary')?.focus({preventScroll:true});
+   };
    if(el('series'))el('series').onclick=()=>seriesView(r,serial);
    el('save').onclick=()=>{
      const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));
@@ -511,7 +570,7 @@ const lakeOutlook=(()=>{
  function saved(i){
    if(book.examples[i])return book.examples[i];
    const row=book.catalogue[i];if(!row)return null;
-   return {lake_id:Number(i),issued:book.issued,scope:'lake',summaryOnly:true,windows:[14,30].map((lead,j)=>({lead,status:row[9+j],probability:row[7+j],p80:j?(row[18]??row[6]):row[6],product:row[16+j],start:date(book.issued,lead),end:date(book.issued,lead+6),mode:row[12+j*2]||'season',input_date:row[13+j*2]}))};
+   return {lake_id:Number(i),issued:book.issued,scope:'lake',summaryOnly:true,taxon_summary:book.taxon_by_lake?.[i],water_supply_link:book.plant_sources?.[i],windows:[14,30].map((lead,j)=>({lead,status:row[9+j],probability:row[7+j],p80:j?(row[18]??row[6]):row[6],product:row[16+j],start:date(book.issued,lead),end:date(book.issued,lead+6),mode:row[12+j*2]||'season',input_date:row[13+j*2]}))};
  }
  async function requestSite(query){
    const response=await fetch(endpoint+'?'+query);

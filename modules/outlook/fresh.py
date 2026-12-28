@@ -1,16 +1,20 @@
 """Assemble and audit post-2022 observations. Never replace NTU by suspended matter."""
 import numpy as np
-import json,gzip,zipfile,re,math,datetime as dt
+import json,gzip,zipfile,re,math,os,datetime as dt
 from collections import defaultdict,Counter
 from .archive import load,day,iso
 from .forecast import read,archive,DATA,CACHE
 from .spatial import utc
 
 START=day('2023-01-01')
+def snapshot(paths):
+    cutoff=os.environ.get('ALGADOC_ARCHIVE_CUTOFF_NS')
+    return sorted(p for p in paths if cutoff is None or p.stat().st_mtime_ns<=int(cutoff))
+
 def olci():
     cases=defaultdict(dict)
     checked=Counter()
-    for fn in sorted(p for folder in ('observations','supplement')for p in (CACHE/'olci'/folder).glob('*/*.json')):
+    for fn in snapshot(p for folder in ('observations','supplement')for p in (CACHE/'olci'/folder).glob('*/*.json')):
         obj=json.loads(fn.read_text())
         d=day(obj['date'])
         checked.update(obj['checked'])
@@ -35,7 +39,7 @@ def thermal():
         for i,coords in mapping.items():denom[i]+=len(coords)
     for mapping in supplement.values():
         for i,coords in mapping.items():denom[i]+=len(coords)
-    for path in sorted(p for folder in ('rows','supplement')for p in (CACHE/'temp'/folder).glob('*/*.json')):
+    for path in snapshot(p for folder in ('rows','supplement')for p in (CACHE/'temp'/folder).glob('*/*.json')):
         obj=json.loads(path.read_text())
         extra=path.parent.parent.name=='supplement'
         tile=(int(path.parent.name),int(path.name.split('_')[0]))
@@ -56,7 +60,7 @@ def thermal():
     return out,checked
 
 def raw_glcd():
-    for p in sorted((CACHE/'modis').glob('*.npz')):
+    for p in snapshot((CACHE/'modis').glob('*.npz')):
         try:
             with np.load(p,allow_pickle=False) as z:
                 x=z['days'].astype(float)

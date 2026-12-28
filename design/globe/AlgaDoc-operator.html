@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AlgaDoc · Before irrigation</title>
+<link rel="stylesheet" href="fonts/latin.css">
+<link rel="stylesheet" href="AlgaDoc-operator.css">
+</head>
+<body>
+<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#performance">Alert results ↓</a><button id="print">Print plan</button></nav></header>
+<main>
+<div class="title">
+  <div><div class="eyebrow">Field Atlas &nbsp;/&nbsp; Operator plan</div><h1>Before irrigation</h1></div>
+  <div class="location"><label for="reservoir">Reservoir or site</label><select id="reservoir"><option value="other">Other reservoir · enter a site</option></select><input id="own" maxlength="80" placeholder="Site name" aria-label="Site name" hidden><small id="archiveNote">Checking the report archive…</small></div>
+</div>
+<section class="plan" aria-label="Time available for a water check">
+  <div class="clock">
+    <div id="planKind" class="eyebrow">Example schedule · local time</div>
+    <h2 id="margin" aria-live="polite"></h2>
+    <div id="buffer"></div>
+    <div id="axis">
+      <div class="track"><div id="work"></div><div id="finish"></div></div>
+      <div class="times"><span id="now"></span><span id="end"></span></div>
+    </div>
+    <p id="next"></p>
+  </div>
+  <div class="controls">
+    <div class="quick"><button id="normal">6 h drill</button><button id="short">1 h drill</button></div>
+    <label for="irrigation">Next irrigation · <span id="zone"></span></label><input type="datetime-local" id="irrigation" required>
+    <label for="turn">Time to collect, test and review (min)</label><input id="turn" type="number" min="1" required step="1" inputmode="numeric" value="120">
+    <small>Use your own turnaround time. The margin is a scheduling calculation, independent of the forecast.</small>
+  </div>
+</section>
+<div class="columns">
+  <section class="evidence">
+    <div class="eyebrow">01 &nbsp; / &nbsp; Water evidence</div>
+    <h2 id="siteName">Site reports</h2>
+    <div id="summary"></div>
+    <div id="recent"></div>
+    <details id="samples" hidden><summary>Browse lab reports</summary>
+      <label for="sample">Sampling date and report</label><select id="sample"></select>
+      <div id="testValues"></div>
+    </details>
+    <details id="manual">
+      <summary>Compare two intake readings</summary>
+      <p>Use chlorophyll a from one intake, depth and method. Use the review level in your site's own procedure. Values stay in this tab.</p>
+      <div class="pairs">
+        <label>Earlier sample<input type="datetime-local" id="earlierDate"></label>
+        <label>Earlier result · µg/L<input type="number" id="earlierResult" min="0" step="any" inputmode="decimal"></label>
+        <label>Later sample<input type="datetime-local" id="laterDate"></label>
+        <label>Later result · µg/L<input type="number" id="laterResult" min="0" step="any" inputmode="decimal"></label>
+      </div>
+      <label>Local review level · µg/L<input type="number" id="siteLimit" min="0" step="any" inputmode="decimal"></label>
+      <p id="change" aria-live="polite"></p><button id="clear">Clear readings</button>
+    </details>
+  </section>
+  <section>
+    <div class="eyebrow">02 &nbsp; / &nbsp; Operator checklist</div><h2>What to verify</h2>
+    <p class="muted">Each conclusion needs its own evidence. A missing test leaves the outcome unknown.</p>
+    <dl class="status">
+      <div><dt>Elevated chlorophyll</dt><dd id="chlState">No intake comparison</dd></div>
+      <div><dt>Algal bloom</dt><dd>Unconfirmed</dd></div>
+      <div><dt>Toxins</dt><dd>No assay linked</dd></div>
+      <div><dt>Filter blockage</dt><dd>No incident linked</dd></div>
+    </dl>
+    <ul class="checks">
+      <li><label><input type="checkbox">Confirm sample time, location and depth at the intake.</label></li>
+      <li><label><input type="checkbox">Review changes in nutrients, inflow and withdrawal with the operator.</label></li>
+      <li><label><input type="checkbox">Check filter pressure drop and recent cleaning logs against site records.</label></li>
+      <li><label><input type="checkbox">Record the duty operator’s decision under the local procedure.</label></li>
+    </ul>
+    <small>Checkmarks track tasks only. This plan cannot certify water quality or authorize irrigation.</small>
+  </section>
+</div>
+<section id="performance">
+  <div class="eyebrow">03 &nbsp; / &nbsp; Historical test</div>
+  <h2>How early was the signal?</h2>
+  <p id="trialIntro">Loading the independent evaluation…</p>
+  <div id="trialOptions"></div><div id="trialData"></div>
+</section>
+<details class="climate">
+  <summary>How to test a climate disruption</summary>
+  <p>Run the six-hour schedule first. Then try one hour to simulate a verification request arriving late after a heatwave or runoff event. Compare the time left to collect a new sample, check the filter and contact the duty operator. Both are planning examples.</p>
+  <p>The <a href="https://directrains.com/hackathon/workshop/en/water">Super El Niño challenge</a> asks how operators can prepare for rapid water-quality changes. Local responses vary by site. AlgaDoc does not attribute a particular event to El Niño. <a href="https://www.epa.gov/habs/what-causes-habs">EPA overview of bloom drivers ↗</a></p>
+</details>
+</main>
+<footer><a class="brand" href="./">AlgaDoc</a><span>Field Atlas &nbsp;/&nbsp; Irrigation planning</span><a href="#top">Back to top ↑</a></footer>
+<script src="AlgaDoc-operator.js"></script>
+</body></html>

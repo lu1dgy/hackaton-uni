@@ -97,7 +97,7 @@ def fit(rows,supply,h):
     baseline=Ridge(alpha=10).fit(X[train,:-3],y[train])
     pred=np.clip(model.predict(X),-2,45)
     ref=np.clip(baseline.predict(X[:,:-3]),-2,45)
-    old=json.loads((DATA.parent/'reference/AlgaDoc-Aqua-ecfb1cf.json').read_bytes())[str(h)]
+    old=json.loads((DATA.parent/'reference/AlgaDoc-Aqua-f43cb80.json').read_bytes())[str(h)]
     prior_pred=np.clip(X@np.array(old['weights'])+old['intercept'],-2,45)
     subsets=[('development',dev),('test',test),('geographic',geo)]
     def audit(p):
@@ -119,7 +119,7 @@ def fit(rows,supply,h):
     out['refit']=dict(**trial,**{k:v for k,v in out.items() if k.startswith(('train','new_'))},
                     weights=model.coef_.tolist(),intercept=model.intercept_)
     out['reference_scores']=reference
-    out['comparison']=dict(reference='ecfb1cf',geographic_gain_ci95=paired['gain_ci95'],replaced=renew,
+    out['comparison']=dict(reference='f43cb80',geographic_gain_ci95=paired['gain_ci95'],replaced=renew,
                            reason='better_on_paired_data' if renew and better else 'only_refit_passed_controls' if renew
                            else 'retained_reference' if reference['enabled'] else 'both_unavailable')
     if renew:

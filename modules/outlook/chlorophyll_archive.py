@@ -41,7 +41,12 @@ def run():
             for r in json.loads(z.read(i)):
                 if r['metric']=='chlorophyll':
                     add('station_centre' if r.get('station_kind')=='station_center_only'else 'field',i,r['date'])
-    collections=('olci','glcd','WQP','GEMS','field','station_centre')
+    with zipfile.ZipFile(DATA/'AlgaDoc-alpine.zip')as z:
+        for name in z.namelist():
+            product,i=name.split('/')
+            if product=='chla':
+                for r in json.loads(z.read(name)):add('Alplakes_OC3',i,r[0])
+    collections=('olci','glcd','Alplakes_OC3','WQP','GEMS','field','station_centre')
     all_days=set().union(*(series[s]for s in collections))
     direct=set().union(*(series[s]for s in collections[:-1]))
     actual_field=set().union(*(series[s]for s in ('WQP','GEMS','field')))

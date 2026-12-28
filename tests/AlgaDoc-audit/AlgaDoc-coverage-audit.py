@@ -81,6 +81,22 @@ def observations(issued):
             eligible[key].add(i)
     require(seen == {(k,i) for i,v in index.items() for k in SENSORS if k in v},
             'Unexpected satellite index entries')
+    if (DATA / 'AlgaDoc-alpine.zip').is_file():
+        idx = read('alpine-index')
+        expected = {f'{k}/{i}' for i, site in idx.items() for k in site['series']}
+        for name, samples in records('alpine'):
+            kind, i = name.split('/')
+            require(name in expected, 'Unexpected Alplakes series')
+            expected.remove(name)
+            require([r[0] for r in samples] == sorted(set(r[0] for r in samples)), 'Duplicate Alplakes date')
+            observed = 0
+            for d, mean, n, total, stamp, scene, p10, p90 in samples:
+                require(d == stamp[:10] and max(3, .25*total) <= n <= total and p10 <= p90, 'Alplakes quality')
+                if d >= start:
+                    register('Alplakes '+kind, i, d)
+                    observed += 1
+            require(idx[i]['series'][kind]['n'] == observed, 'Alplakes totals')
+        require(not expected, 'Missing Alplakes series')
     deep = Counter()
     for src in ('stations', 'GEMS-recent', 'surveys', 'field-samples'):
         for name, rows in records(src):

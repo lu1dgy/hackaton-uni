@@ -490,3 +490,13 @@ header{z-index:5}
  #index:focus-within{max-height:calc(100% - 62px - var(--foot));background:var(--page)}
  #index:focus-within #openForecasts{display:none}
 }
+
+/* Keep both operator routes in the same footprint as the atlas navigation. */
+#forecastRoutes{display:flex;align-items:stretch;gap:7px;flex:none;margin-top:clamp(8px,2vh,24px)}
+#forecastRoutes #openForecasts,#openIrrigation{display:flex;align-items:center;justify-content:center;flex:1;gap:6px;min-width:0;margin:0;padding:12px 3px;border-radius:8px;text-decoration:none;font:500 clamp(12px,1.05vw,15px) var(--sans);white-space:nowrap}
+#forecastRoutes #openForecasts small,#forecastRoutes #openForecasts svg:last-child{display:none}
+#openIrrigation{color:var(--mint);border:1px solid var(--edge)}
+#openIrrigation:hover{background:var(--hover)}
+@media(max-height:760px),(max-width:790px){#forecastRoutes{margin-top:7px}#forecastRoutes #openForecasts,#openIrrigation{padding:9px 3px;font-size:13px}}
+@media(max-width:380px){#openIrrigation span,#forecastRoutes #openForecasts svg:first-child{display:none}}
+@media(max-width:790px){#index:has(#query:focus) #forecastRoutes{display:none}}

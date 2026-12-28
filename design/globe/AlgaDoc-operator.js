@@ -1,0 +1,189 @@
+'use strict';
+(()=>{
+ const $=id=>document.getElementById(id);
+ const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const link=(url,label)=>/^https:\/\//.test(url||'')?'<a target="_blank" rel="noreferrer noopener" href="'+escape(url)+'">'+escape(label)+' ↗</a>':escape(label);
+ const load=async name=>{
+   const path='assets/AlgaDoc-'+name+'.json';
+   if(window.atlasFiles?.[path])return window.atlasFiles[path];
+   const r=await fetch(path);
+   if(!r.ok)throw Error('Unavailable');
+   return await r.json();
+ };
+ const set=(id,text)=>{$(id).textContent=text};
+ const html=(id,text)=>{$(id).innerHTML=text};
+ const option=(v,t)=>'<option value="'+escape(v)+'">'+escape(t)+'</option>';
+ const fmt=(x,n=2)=>Number(x).toLocaleString('en',{maximumFractionDigits:n});
+ const pct=x=>x==null?'—':fmt(x*100,1)+'%';
+ const minute=60000;
+ const duration=m=>[Math.floor(m/60)?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ')||'0 min';
+ const pad=n=>String(n).padStart(2,'0');
+ const local=when=>{
+   const d=new Date(when);
+   return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+ };
+ const stamp=ms=>local(ms).replace('T',' ');
+ function readTime(id){
+   const val=$(id).value;
+   const ms=new Date(val).getTime();
+   return val&&Number.isFinite(ms)&&local(ms)===val?ms:NaN;
+ }
+ const plan=document.querySelector('.plan');
+ let example,archive,site;
+ function drill(hours){
+   example=hours;
+   $('irrigation').value=local(Date.now()+hours*60*minute);
+   $('turn').value='120';
+   renderClock();
+ }
+ function renderClock(){
+   const now=Math.floor(Date.now()/minute)*minute;
+   const due=readTime('irrigation');
+   const turn=$('turn').valueAsNumber;
+   const left=(due-now)/minute;
+   const valid=left>0&&Number.isSafeInteger(turn)&&turn>0&&Number.isFinite(new Date(now+turn*minute).getTime());
+   $('normal').setAttribute('aria-pressed',String(example===6));
+   $('short').setAttribute('aria-pressed',String(example===1));
+   set('planKind',(example?'Example schedule':'Your schedule')+' · '+stamp(now));
+   $('axis').hidden=!valid;
+   plan.classList.toggle('late',!valid||left<=turn);
+   if(!valid){
+     set('margin','Check the schedule');
+     set('buffer','Enter a future irrigation time and a positive whole number of minutes.');
+     set('next','');return;
+   }
+   const buffer=left-turn;
+   set('margin',buffer<0?duration(-buffer)+' short':buffer===0?'No margin':duration(buffer)+' to spare');
+   set('buffer','Start now for a result by '+stamp(now+turn*minute)+'.');
+   set('now','Now · '+local(now).slice(-5));
+   set('end','Irrigation · '+stamp(due));
+   $('work').style.width=$('finish').style.left=Math.min(100,100*turn/left)+'%';
+   set('next',buffer<0?
+     'The planned check would finish after irrigation starts. Contact the duty operator now to review timing under the site procedure.':
+     'Latest start for the full check is '+stamp(due-turn*minute)+'. '+(buffer?'Confirm that sampling and review can finish in the time shown.':'Any delay would put the review past the irrigation start.'));
+ }
+ $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||'local time';
+ for(const id of ['turn','irrigation'])$(id).oninput=()=>{example=0;renderClock()};
+ $('normal').onclick=()=>drill(6);
+ $('short').onclick=()=>drill(1);
+ $('print').onclick=()=>{renderClock();window.print()};
+ drill(6);
+ setInterval(renderClock,30000);
+ const readings=['earlierDate','earlierResult','laterDate','laterResult','siteLimit'];
+ function compare(){
+   const t=readTime('earlierDate'),u=readTime('laterDate');
+   const [a,b,limit]=['earlierResult','laterResult','siteLimit'].map(id=>$(id).valueAsNumber);
+   const reset=status=>{set('chlState',status);$('chlState').classList.remove('crossing')};
+   reset('No intake comparison');
+   if(!readings.some(id=>$(id).value)){set('change','');return}
+   if(!(t<u&&u<=Date.now()&&[a,b,limit].every(Number.isFinite)&&Math.min(a,b)>=0&&limit>0)){
+     set('change','Use two non-negative results in chronological order, no future dates and a positive local review level.');return;
+   }
+   const difference=b-a;
+   const rate=difference*86400000/(u-t);
+   const sign=difference>0?'+':'';
+   const state=b>limit?(a<=limit?'Crossed local level':'Above local level'):'At or below local level';
+   $('chlState').classList.toggle('crossing',b>limit);
+   set('chlState',state+' · '+stamp(u));
+   set('change',state+'. '+sign+fmt(difference,4)+' µg/L over '+duration((u-t)/minute)+
+     ' ('+sign+fmt(rate,4)+' µg/L per day). Two entered readings show a change between samples. They do not establish the time it began or predict the next reading.');
+ }
+ for(const id of readings)$(id).oninput=compare;
+ $('clear').onclick=()=>{readings.forEach(id=>{$(id).value=''});compare()};
+ const result=v=>escape(v.display??((v.qualifier==='='?'':v.qualifier||'')+v.value));
+ const delay=r=>r.reported_date?(Date.parse(r.reported_date)-Date.parse(r.date))/86400000:null;
+ function delaySummary(){
+   const all=archive.reservoirs.flatMap(r=>r.samples);
+   const known=all.map(delay).filter(Number.isFinite).sort((a,b)=>a-b);
+   if(!known.length)return '';
+   const median=(known[Math.floor(known.length/2)]+known[Math.floor((known.length-1)/2)])/2;
+   return '<p class="lag"><strong>'+fmt(median)+' days</strong> median from sample to report date across '+known.length+' of '+all.length+' reports for '+archive.reservoirs.length+' reservoirs. Time of receipt is unknown.</p>';
+ }
+ const quality=v=>v.outside_accreditation?' · Outside accreditation scope':'';
+ function sample(){
+   const item=site.samples[Number($('sample').value)];
+   if(!item)return;
+   const rows=Object.entries(item.results).map(([k,v])=>{
+     const m=archive.metrics[k];
+     return '<tr><td>'+escape(m.label)+'</td><td>'+result(v)+' '+escape(m.unit||'')+'</td></tr><tr><td colspan="2"><small>'+escape(v.method||'Method unavailable')+quality(v)+'</small></td></tr>';
+   });
+   html('testValues','<p>'+link(item.source_url+(item.source_page?'#page='+Number(item.source_page):''),'Source report')+' · '+escape(item.sampling_method||'Sampling method unavailable')+(item.reported_date?' · Reported '+escape(item.reported_date)+' ('+delay(item)+' days after sampling)':' · Report date unknown')+'</p>'+
+     '<table><thead><tr><th>Analyte</th><th>Lab result</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>');
+ }
+ function siteChange(){
+   $('clear').click();
+   document.querySelectorAll('.checks input').forEach(e=>e.checked=false);
+   site=archive?.reservoirs.find(s=>s.id===$('reservoir').value);
+   $('own').hidden=!!site;
+   $('samples').open=false;
+   $('samples').hidden=true;
+   $('manual').open=!site;
+   html('recent','');html('testValues','');html('sample','');
+   if(!site){
+     set('archiveNote',archive?'Independent of the Israel report archive.':'Reports unavailable. Manual planning is available.');
+     set('siteName',$('own').value.trim()||'Your site');
+     set('summary','No reports are linked here. Compare your local intake readings or use the checklist to plan a sample.');
+     return;
+   }
+   set('archiveNote','Maagrey Asher · Israel · '+archive.reservoirs.length+' treated-effluent reservoirs');
+   set('siteName',site.name);
+   const rows=site.samples;
+   const source=link(archive.source_url,'Report archive')+' · '+link(site.source_url,'Reservoir');
+   if(!rows.length){
+     html('summary','No verified sample in this release. '+source);return;
+   }
+   html('summary','<p>'+fmt(rows.length)+' sample '+(rows.length===1?'report':'reports')+' · Latest sample '+escape(site.latest_date)+' · '+source+'</p>'+
+     delaySummary()+'<p class="muted">Archived lab results. Check each date. Intake conditions may differ.</p>');
+   const preferred=['total_p','nitrate_n','ammonium_n','turbidity','tss','ph','conductivity','cod','bod5','kjeldahl_n'];
+   const codes=[...new Set([...preferred,...Object.keys(site.latest)])].filter(k=>site.latest[k]).slice(0,4);
+   const values=codes.map(k=>{
+     const v=site.latest[k],m=archive.metrics[k];
+     return '<div class="tile"><small>'+escape(m.label)+'</small><strong>'+result(v)+' <em>'+escape(m.unit||'')+'</em></strong><small>'+
+       link(v.source_url,v.date)+quality(v)+'</small></div>';
+   });
+   html('recent','<div class="tiles">'+values.join('')+'</div>');
+   const ordered=rows.map((r,i)=>[i,r]).sort((a,b)=>b[1].date.localeCompare(a[1].date));
+   $('samples').hidden=false;
+   html('sample',ordered.map(([i,r],index)=>option(i,r.date+' · Report '+(index+1)+' · '+Object.keys(r.results).length+' results')).join(''));
+   sample();
+ }
+ $('sample').onchange=sample;
+ $('reservoir').onchange=siteChange;
+ $('own').oninput=()=>set('siteName',$('own').value.trim()||'Your site');
+ load('irrigation').then(data=>{
+   if(!Array.isArray(data.reservoirs)||!data.reservoirs.length)throw Error('No records');
+   archive=data;
+   html('reservoir',data.reservoirs.map(r=>option(r.id,r.name)).join('')+option('other','Other reservoir · enter a site'));
+   const requested=new URLSearchParams(location.search).get('site');
+   const id=requested||'afek';
+   $('reservoir').value=[...$('reservoir').options].some(o=>o.value===id)?id:'other';
+   siteChange();
+ }).catch(()=>{archive=null;$('reservoir').value='other';siteChange()});
+ function performance(data){
+   const group=$('group').value,method=$('model').value,lag=Number($('delivery').value);
+   const runs=data.runs.filter(r=>r.assumed_latency_days===lag);
+   const labels=['Found','Missed','False alerts','Unverified','Recall','Precision'];
+   const rows=runs.map(r=>{
+     const z=r[group],m=z.methods[method];
+     const values=[m.detected,m.missed,m.false_alerts,m.unverified,pct(m.recall),pct(m.precision)];
+     return '<tr><td>D + '+r.lead_days+' · '+fmt(z.observed_onsets)+' onsets</td>'+values.map((v,i)=>'<td data-label="'+labels[i]+'">'+v+'</td>').join('')+'</tr>';
+   });
+   const one=runs[0][group],a=one.methods[method],s=one.methods.season;
+   html('trialData','<p><strong>'+fmt(one.event_lakes)+' lakes with observed transitions on the first horizon.</strong> '+
+     (lag?'Inputs stop three days before issue.':'Optimistic scenario. Results are assumed available on the observation date.')+
+     ' Each row targets one calendar date.</p>'+
+     '<div class="table"><table><thead><tr><th>Target date</th>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'+
+     '<small>Recall includes misses when no signal was available. Precision counts only alerts with a verifiable outcome. Unverified alerts lack one or both daily observations. One episode can cross the threshold more than once. Do not add the rows together.</small>'+
+     '<p class="sources">D + 1 · '+fmt(a.alerts)+' alerts, including '+fmt(a.unverified)+' without a verifiable outcome. The seasonal comparison generated '+fmt(s.alerts)+' alerts and found '+fmt(s.detected)+' transitions.</p>'+
+     '<p class="sources">'+link('https://doi.org/10.5281/zenodo.22912781','GLCD250-MOD, Yang et al.')+' · '+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+link('assets/AlgaDoc-alerts.json','Evaluation data')+'</p>');
+ }
+ load('alerts').then(data=>{
+   set('trialIntro','Daily satellite replay across '+fmt(data.base_lakes)+' lakes, evaluated in 2023–24. The event is a rise above the lake’s 2002–16 chlorophyll 80th percentile following a day at or below it. These are independent of the selected reservoir and its lab reports. The archive cannot establish exact hours of warning or confirm a bloom.');
+   html('trialOptions','<div class="filters">'+
+     '<label>Test set<select id="group">'+option('geography','Unseen regions')+option('time','Later years in training regions')+'</select></label>'+
+     '<label>Data delay<select id="delivery">'+option(3,'Three days')+option(0,'Same day')+'</select></label>'+
+     '<label>Predictors<select id="model">'+option('trend','Chlorophyll and trend')+option('last','Latest measurement')+option('season','Season only')+'</select></label></div>');
+   for(const id of ['group','delivery','model'])$(id).onchange=()=>performance(data);
+   performance(data);
+ }).catch(()=>set('trialIntro','Historical results unavailable. No short-term forecast is issued here.'));
+})();

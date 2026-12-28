@@ -70,6 +70,27 @@ def publish(live=False):
             lat,lon,country,name=test['marker']
             index[k]=[lat,lon,country,0,None,0,None,None]
             names[k]=[name,country]
+    dated=read('dated-taxa')
+    supplementary={}
+    for k,m in dated['markers'].items():
+        if k not in index:
+            index[k]=[m['lat'],m['lon'],m['country'],0,None,0,None,None]
+            names[k]=[m['name'],m['country']]
+            supplementary[k]='Plant source' if k in dated['plant_sources'] else 'Taxon records'
+    for k,item in read('alpine-index').items():
+        if k in index:continue
+        m=item['location']
+        index[k]=[m['lat'],m['lon'],m['country'],0,None,0,None,None]
+        names[k]=[m['name'],m['country']]
+        supplementary[k]='Alplakes'
+    for k,item in read('modelled-water').items():
+        if k in index:continue
+        m=item['location']
+        index[k]=[m['lat'],m['lon'],m['country'],0,None,0,None,None]
+        names[k]=[m['name'],m['country']]
+        supplementary[k]='Alplakes model'
+    if not (set(dated['lakes'])|set(dated['plant_sources']))<=index.keys():
+        raise ValueError('Dated records have no verified catalogue coordinates')
     global_rows={}
     scores=Counter(temperature_14=0,temperature_30=0,temperature_reference_14=0,temperature_reference_30=0)
     temperatures={14:set(),30:set()}
@@ -91,7 +112,7 @@ def publish(live=False):
             extra=[a.get('mode'),a.get('input_date'),b.get('mode'),b.get('input_date'),
                    *[updated.get(k,{}).get('end')for k in ('olci','aqua','glcd')],sites.get('turbidity',{}).get('through')]
             products=[w.get('product','Lakes_cci') if w['status']=='ok' else None for w in (a,b)]
-            source='Lakes_cci' if i in read('lakes') else 'GLCD250-MOD' if i in read('GLCD-archive') else 'Sentinel-2' if i in read('optical-sites') else 'DAERA' if i in read('test-index') and 'marker' in read('test-index')[i] else 'Field'
+            source='Lakes_cci' if i in read('lakes') else 'GLCD250-MOD' if i in read('GLCD-archive') else 'Sentinel-2' if i in read('optical-sites') else 'DAERA' if i in read('test-index') and 'marker' in read('test-index')[i] else supplementary.get(i,'Field')
             extra.extend([*products,b.get('p80'),source])
             global_rows[i]=details+extra[:4]+extra[-4:]
             for secondary in (item.get('glcd_outlook')or{}).get('windows',[]):
@@ -129,6 +150,7 @@ def publish(live=False):
     print(scores)
     (DATA/'AlgaDoc-support.json').write_text(json.dumps(dict(issued=date,counts=scores),indent=2))
     payload=dict(issued=date,counts=scores,catalogue=global_rows,examples=snapshots(date,live),monitoring=read("observation-audit"),coverage=read("coverage"),regional=read("regions"),field_audit=read("in-situ-audit")["bristol"])
+    payload.update(taxon_by_lake=dated['lakes'],taxon_coverage=dated['totals'],plant_sources=dated['plant_sources'])
     payload.update(growth=growth,regional_archives=read('surveys'),victoria=read('Victoria-audit'))
     (ASSETS/'AlgaDoc-outlook.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))
 

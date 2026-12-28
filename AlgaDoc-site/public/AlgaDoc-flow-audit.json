@@ -1,0 +1,21 @@
+{
+ "issued": "2026-12-28",
+ "lakes": 21,
+ "counts": {
+  "delft3d-flow": 9,
+  "current_values": 880,
+  "mitgcm": 1,
+  "simstrat": 16,
+  "thermocline_values": 17666,
+  "current_lakes": 10,
+  "thermocline_lakes": 16
+ },
+ "credit": "Alplakes, Eawag (CC BY 4.0). AlgaDoc aggregated three-hourly model output by UTC date.",
+ "source": "https://alplakes-api.eawag.ch/docs",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "excluded": [],
+ "type": "modelled",
+ "model_input": false,
+ "run_initialization_utc": null,
+ "scope": "One grid cell for each velocity product. Simstrat provides lake-scale thermocline depths. No inlet, outlet or intake mapping."
+}

@@ -1,0 +1,76 @@
+{
+ "issued": "2026-12-28",
+ "lakes": 186,
+ "credit": "Alplakes, Eawag (CC BY 4.0). Derived daily selection by AlgaDoc. HydroLAKES, Messager et al. (2016).",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "api": "https://alplakes-api.eawag.ch/docs",
+ "parameters": "https://raw.githubusercontent.com/eawag-surface-waters-research/alplakes-react/b91574c04b07f87b5257597fbbcfd27fc3148206/metadata/satellite_metadata.json",
+ "archive_sha256": "055330955fd51548248321c6fc44a51e975cd2f4b6f3d511b33e1afddfe49cd4",
+ "mapping_sha256": "f5347d262207f4682045f5aa5b79074417e6ed3508cbabd3f64ac2ba419c46d1",
+ "series": {
+  "chla": {
+   "lakes": 55,
+   "countries": 6,
+   "lake_days": 4187,
+   "start": "2023-01-24",
+   "end": "2026-12-12",
+   "skipped": {
+    "coverage": 25798,
+    "repeated_date": 223
+   }
+  },
+  "Zsd_lee": {
+   "lakes": 56,
+   "countries": 6,
+   "lake_days": 4865,
+   "start": "2023-01-16",
+   "end": "2026-12-12",
+   "skipped": {
+    "coverage": 26118,
+    "repeated_date": 245
+   }
+  },
+  "tsm_binding754": {
+   "lakes": 59,
+   "countries": 7,
+   "lake_days": 5017,
+   "start": "2023-01-16",
+   "end": "2026-12-12",
+   "skipped": {
+    "coverage": 25480,
+    "file_identity": 28,
+    "repeated_date": 251
+   }
+  },
+  "ST": {
+   "lakes": 186,
+   "countries": 7,
+   "lake_days": 19348,
+   "start": "2023-01-01",
+   "end": "2026-12-23",
+   "skipped": {
+    "coverage": 15124,
+    "repeated_date": 7416,
+    "flag_r": 1
+   }
+  }
+ },
+ "columns": [
+  "date_utc",
+  "mean",
+  "valid_pixels",
+  "subset_pixels",
+  "observed_utc",
+  "file",
+  "p10",
+  "p90"
+ ],
+ "footprint": "One Eawag lake subset per day. The fraction of valid pixels refers to this image subset, not the entire lake.",
+ "use": "Monitoring only. No substitution into Lakes_cci or GLCD. Satellite Secchi estimates and field depths stay separate.",
+ "comparisons": {
+  "lakes": 15,
+  "days": 85,
+  "same_sensor": true,
+  "transfer": false
+ }
+}

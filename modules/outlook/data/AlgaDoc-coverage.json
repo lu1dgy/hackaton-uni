@@ -4,8 +4,8 @@
   {
    "metric": 1,
    "label": "Water temperature by layer",
-   "lakes": 3386,
-   "countries": 127,
+   "lakes": 3555,
+   "countries": 128,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -107,6 +107,7 @@
     "Rwanda",
     "Senegal",
     "Serbia",
+    "Slovenia",
     "Solomon Islands",
     "South Africa",
     "South Sudan",
@@ -136,9 +137,10 @@
     "Zimbabwe"
    ],
    "start": "1978-05-23",
-   "end": "2026-12-18",
+   "end": "2026-12-23",
    "sources": [
     "ARPAV Base",
+    "Alplakes · Eawag · Landsat surface temperature",
     "Atitlán Weiss G",
     "Australian Capital Territory · Office of Water",
     "LAVIGAS Lake Victoria",
@@ -156,12 +158,13 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 3386,
-    "countries": 123,
+    "lakes": 3555,
+    "countries": 124,
     "start": "1978-05-23",
-    "end": "2026-12-18",
+    "end": "2026-12-23",
     "sources": [
      "ARPAV Base",
+     "Alplakes · Eawag · Landsat surface temperature",
      "Atitlán Weiss G",
      "Australian Capital Territory · Office of Water",
      "LAVIGAS Lake Victoria",
@@ -183,10 +186,10 @@
     {
      "key": "satellite",
      "label": "Satellite surface",
-     "lakes": 3282,
-     "countries": 122,
+     "lakes": 3455,
+     "countries": 123,
      "start": "2002-04-29",
-     "end": "2026-12-18"
+     "end": "2026-12-23"
     },
     {
      "key": "shallow",
@@ -225,8 +228,8 @@
   {
    "metric": 2,
    "label": "Daily NDCI change",
-   "lakes": 35,
-   "countries": 22,
+   "lakes": 41,
+   "countries": 23,
    "country_list": [
     "Argentina",
     "Australia",
@@ -234,6 +237,7 @@
     "Canada",
     "Chile",
     "China",
+    "Ethiopia",
     "Finland",
     "Ghana",
     "Guatemala",
@@ -257,8 +261,8 @@
     "Sentinel-2"
    ],
    "linked": {
-    "lakes": 35,
-    "countries": 22,
+    "lakes": 41,
+    "countries": 23,
     "start": "2023-06-11",
     "end": "2026-12-27",
     "sources": [
@@ -269,14 +273,15 @@
   {
    "metric": 3,
    "label": "Seasonal NDCI anomaly",
-   "lakes": 30,
-   "countries": 20,
+   "lakes": 36,
+   "countries": 21,
    "country_list": [
     "Argentina",
     "Australia",
     "Canada",
     "Chile",
     "China",
+    "Ethiopia",
     "Finland",
     "Ghana",
     "Guatemala",
@@ -299,8 +304,8 @@
     "Sentinel-2"
    ],
    "linked": {
-    "lakes": 30,
-    "countries": 20,
+    "lakes": 36,
+    "countries": 21,
     "start": "2023-06-11",
     "end": "2026-12-27",
     "sources": [
@@ -311,8 +316,8 @@
   {
    "metric": 4,
    "label": "Spatial NDCI standard deviation",
-   "lakes": 37,
-   "countries": 23,
+   "lakes": 43,
+   "countries": 24,
    "country_list": [
     "Argentina",
     "Australia",
@@ -320,6 +325,7 @@
     "Canada",
     "Chile",
     "China",
+    "Ethiopia",
     "Finland",
     "Ghana",
     "Guatemala",
@@ -344,8 +350,8 @@
     "Sentinel-2"
    ],
    "linked": {
-    "lakes": 37,
-    "countries": 23,
+    "lakes": 43,
+    "countries": 24,
     "start": "2020-06-21",
     "end": "2026-12-27",
     "sources": [
@@ -356,8 +362,8 @@
   {
    "metric": 5,
    "label": "Share of paired area with an optical increase",
-   "lakes": 33,
-   "countries": 22,
+   "lakes": 39,
+   "countries": 23,
    "country_list": [
     "Argentina",
     "Australia",
@@ -365,6 +371,7 @@
     "Canada",
     "Chile",
     "China",
+    "Ethiopia",
     "Finland",
     "Ghana",
     "Guatemala",
@@ -388,8 +395,8 @@
     "Sentinel-2"
    ],
    "linked": {
-    "lakes": 33,
-    "countries": 22,
+    "lakes": 39,
+    "countries": 23,
     "start": "2023-06-14",
     "end": "2026-12-27",
     "sources": [
@@ -400,7 +407,7 @@
   {
    "metric": 6,
    "label": "Weather history",
-   "lakes": 3806,
+   "lakes": 4091,
    "countries": 122,
    "country_list": [
     "Afghanistan",
@@ -533,7 +540,7 @@
     "NASA POWER"
    ],
    "linked": {
-    "lakes": 3806,
+    "lakes": 4091,
     "countries": 122,
     "start": "2016-01-01",
     "end": "2026-12-26",
@@ -546,8 +553,8 @@
   {
    "metric": 7,
    "label": "Turbidity",
-   "lakes": 2714,
-   "countries": 123,
+   "lakes": 2756,
+   "countries": 124,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -645,6 +652,7 @@
     "Russia",
     "Rwanda",
     "Senegal",
+    "Slovenia",
     "Solomon Islands",
     "South Africa",
     "South Sudan",
@@ -674,8 +682,9 @@
     "Zimbabwe"
    ],
    "start": "1979-11-01",
-   "end": "2026-11-25",
+   "end": "2026-12-12",
    "sources": [
+    "Alplakes · Eawag · Sentinel-3 turbidity (Binding 754)",
     "Australian Capital Territory · Office of Water",
     "GLORIA",
     "Lakes_cci",
@@ -685,11 +694,12 @@
     "WQP"
    ],
    "linked": {
-    "lakes": 2714,
-    "countries": 121,
+    "lakes": 2756,
+    "countries": 122,
     "start": "2002-04-29",
-    "end": "2026-11-25",
+    "end": "2026-12-12",
     "sources": [
+     "Alplakes · Eawag · Sentinel-3 turbidity (Binding 754)",
      "Australian Capital Territory · Office of Water",
      "GLORIA",
      "Lakes_cci",
@@ -703,8 +713,8 @@
   {
    "metric": 8,
    "label": "Transparency / Secchi depth",
-   "lakes": 2083,
-   "countries": 34,
+   "lakes": 2130,
+   "countries": 35,
    "country_list": [
     "Australia",
     "Austria",
@@ -719,6 +729,7 @@
     "France",
     "Germany",
     "Greece",
+    "Hungary",
     "India",
     "Ireland",
     "Israel",
@@ -745,6 +756,7 @@
    "end": "2026-12-16",
    "sources": [
     "ARPAV Base",
+    "Alplakes · Eawag · Sentinel-3 Secchi depth (Lee)",
     "EPFL LéXPLORE · Secchi",
     "GEISHA",
     "GLORIA",
@@ -759,12 +771,13 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 2083,
-    "countries": 27,
+    "lakes": 2130,
+    "countries": 28,
     "start": "1933-10-05",
     "end": "2026-12-16",
     "sources": [
      "ARPAV Base",
+     "Alplakes · Eawag · Sentinel-3 Secchi depth (Lee)",
      "EPFL LéXPLORE · Secchi",
      "GEISHA",
      "GLORIA",
@@ -964,20 +977,25 @@
   {
    "metric": 10,
    "label": "Currents and mixing indicators",
-   "lakes": 22,
-   "countries": 5,
+   "lakes": 42,
+   "countries": 7,
    "country_list": [
     "Australia",
     "Finland",
+    "France",
     "Guatemala",
+    "Italy",
     "Switzerland",
     "United States"
    ],
    "start": "2010-04-14",
-   "end": "2026-12-10",
+   "end": "2026-12-27",
    "sources": [
     "ACT",
     "Atitlán Weiss G",
+    "Eawag Alplakes · delft3d-flow",
+    "Eawag Alplakes · mitgcm",
+    "Eawag Alplakes · simstrat",
     "LEOFS",
     "Lake Geneva ADCP",
     "Lake Geneva thermistor chain",
@@ -986,13 +1004,16 @@
     "WQP"
    ],
    "linked": {
-    "lakes": 22,
-    "countries": 5,
+    "lakes": 42,
+    "countries": 7,
     "start": "2010-04-14",
-    "end": "2026-12-10",
+    "end": "2026-12-27",
     "sources": [
      "ACT",
      "Atitlán Weiss G",
+     "Eawag Alplakes · delft3d-flow",
+     "Eawag Alplakes · mitgcm",
+     "Eawag Alplakes · simstrat",
      "LEOFS",
      "Lake Geneva ADCP",
      "Lake Geneva thermistor chain",
@@ -1005,7 +1026,7 @@
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 4978,
+   "lakes": 5208,
    "countries": 127,
    "country_list": [
     "Afghanistan",
@@ -1140,11 +1161,13 @@
    "end": "2026-12-26",
    "sources": [
     "ARPAV EQB",
+    "Alplakes · Eawag · Sentinel-3 OC3",
     "Australian Capital Territory · Office of Water",
     "EPFL LéXPLORE · Thetis TRIP2",
     "GEISHA",
     "GEMS × CCI",
     "GLCD250-MOD",
+    "GLCD250-MOD Part 3",
     "GLORIA",
     "Lakes_cci",
     "Matschullat et al. (2026) · PANGAEA",
@@ -1159,17 +1182,19 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 4978,
+    "lakes": 5208,
     "countries": 123,
     "start": "1986-05-20",
     "end": "2026-12-26",
     "sources": [
      "ARPAV EQB",
+     "Alplakes · Eawag · Sentinel-3 OC3",
      "Australian Capital Territory · Office of Water",
      "EPFL LéXPLORE · Thetis TRIP2",
      "GEISHA",
      "GEMS × CCI",
      "GLCD250-MOD",
+     "GLCD250-MOD Part 3",
      "GLORIA",
      "Lakes_cci",
      "Matschullat et al. (2026) · PANGAEA",
@@ -1275,6 +1300,21 @@
      }
     ],
     "records": 1932,
+    "source_waterbodies": [
+     {
+      "relation": "source_waterbody_only",
+      "source_hydrolakes_id": "110704",
+      "source_name": "Woahink Lake",
+      "system_id": "00304",
+      "inventory": "https://yourwater.oregon.gov/inventory.php?pwsno=00304",
+      "geometry_attribution": "HydroLAKES, Messager et al. (2016), CC BY 4.0. USGS NHD. Oregon Department of State Lands.",
+      "matched_raw_filter_pairs": 0,
+      "outlet_observations_are_ambient": false,
+      "system": "Alderwood",
+      "credit": "Oregon Health Authority, Drinking Water Services. Surface Water Treatment Rule filings by Alderwood Water Dev Co and Breitenbush Hot Springs.",
+      "model_input": false
+     }
+    ],
     "linked_lakes": 0,
     "clogging_labels": 0,
     "model_input": false

@@ -33,6 +33,11 @@ def dates(root):
                         add(label+r['country'],key,r['date'])
                 else:
                     for r in rows:add(source,key,r[0])
+    if (root/'AlgaDoc-alpine.zip').exists():
+        with zipfile.ZipFile(root/'AlgaDoc-alpine.zip')as z:
+            for name in z.namelist():
+                product,i=name.split('/')
+                for r in json.loads(z.read(name)):add('Alplakes '+product,i,r[0])
     if (root/'AlgaDoc-optical-history.json.gz').exists():
         for i,a in load(root,'optical-history').items():
             for r in a['days']:add('Sentinel-2',i,r['date'])

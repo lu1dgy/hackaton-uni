@@ -6,6 +6,7 @@ import time,json,datetime as dt,threading,os,tempfile,gzip,zipfile,math
 from .archive import DATA,CACHE,iso,day
 from .spatial import utc,LAND
 from .forecast import read
+from .alpine_live import scan,additions
 import requests
 LIMIT=threading.BoundedSemaphore(2)
 LOCKS=[threading.Lock() for _ in range(31)]
@@ -66,7 +67,7 @@ def merge(obs,update):
                        months=section.get('months',0)+len(set(r[0][:7]for r in values if r[0]>section.get('end','') and r[0][:7]!=section.get('end','')[:7])),
                        missing_months=sorted(missing))
         out[sensor]=section
-    if update:out['refresh']={k:v for k,v in update.items() if k not in ('observations','power')}
+    if update:out['refresh']={k:v for k,v in update.items() if k not in ('observations','power','alpine')}
     return out
 
 def optical(i,pts,newer,stop):
@@ -127,7 +128,7 @@ def temperature(i,pts,newer,stop):
 
 def refresh(i,root,fetch=False,seconds=48):
     key=str(i)
-    if not any(key in read(table)for table in ('lakes','more-lakes','field-index','optical-sites')):return {}
+    if not any(key in read(table)for table in ('lakes','more-lakes','field-index','optical-sites','alpine-index')):return {}
     # Snapshot writes are atomic. Reading a series must never wait behind a
     # network refresh of the same lake (or another lake sharing its lock).
     if not fetch:return cached(i,root)
@@ -153,7 +154,9 @@ def refresh(i,root,fetch=False,seconds=48):
             if power.get('issued')!=issued:power={}
             forecastable=read('lakes').get(key,[0]*6)[5]>=60 or key in read('GLCD-archive')
             weather_status='up_to_date'
-            with ThreadPoolExecutor(3) as pool:
+            site=read('alpine-index').get(key)
+            with ThreadPoolExecutor(4) as pool:
+                alpine=pool.submit(scan,site,state.get('alpine'),stop,issued) if site else None
                 api=None
                 needs_aqua=any(key in model.get('eligible_history',{}) and model.get('enabled') for model in read('aqua-trial').values())
                 if (forecastable or needs_aqua) and not power and (needs_aqua or issued not in read('power-anomalies').get(key,{})):
@@ -167,7 +170,11 @@ def refresh(i,root,fetch=False,seconds=48):
                     except (requests.RequestException,LookupError,ValueError,TypeError,OSError):
                         weather_status='source_unavailable'
             statuses={k:v[1] for k,v in result.items()}
-            if not pts:statuses['all']='insufficient_interior'
+            updated_alpine={}
+            if alpine:
+                updated_alpine,checks=alpine.result()
+                statuses.update({'Alplakes '+k:v for k,v in checks.items()})
+            if not pts and not alpine:statuses['all']='insufficient_interior'
             if forecastable or needs_aqua:statuses['power']=weather_status
             values={}
             for source,(rows,status) in result.items():
@@ -176,7 +183,7 @@ def refresh(i,root,fetch=False,seconds=48):
             retry=1800 if set(statuses.values())&{'source_unavailable','time_limit','weather_incomplete'} else 21600
             now=int(time.time())
             new=dict(issue_utc=issued,checked_at=now,checked_utc=dt.datetime.fromtimestamp(now,dt.timezone.utc).isoformat(timespec='seconds'),
-                     observations=values,status=statuses,retry=retry,power=power)
+                     observations=values,alpine=updated_alpine,status=statuses,retry=retry,power=power)
             persist(i,root,new)
             return new
         finally:LIMIT.release()
@@ -228,7 +235,13 @@ def series(i,update):
             if r[0] not in rows or rows[r[0]][1]<r[1]:rows[r[0]]=r
         if rows:values[k]=sorted(rows.values())
     meta=read('field-index').get(str(i),{})
-    return dict(lake_id=i,field_sources=meta.get('sources',[]),license_notice=meta.get('license_notice'),from_date='2023-01-01',units={'glcd':'mg/m³','olci':'mg/m³ and g/m³','aqua':'°C'},
+    alpine={}
+    if str(i) in read('alpine-index'):
+        with zipfile.ZipFile(DATA/'AlgaDoc-alpine.zip') as z:
+            for var,entry in read('alpine-index')[str(i)]['series'].items():
+                rows=[r for r in json.loads(z.read(var+'/'+str(i))) if r[0]>='2023-01-01']
+                alpine[var]=dict(name=entry['name'],unit=entry['unit'],rows=rows+additions(entry,update,var),source=entry['source'])
+    return dict(lake_id=i,alpine=alpine,alpine_columns=read('alpine')['columns'],alpine_credit=read('alpine')['credit'],field_sources=meta.get('sources',[]),license_notice=meta.get('license_notice'),from_date='2023-01-01',units={'glcd':'mg/m³','olci':'mg/m³ and g/m³','aqua':'°C'},
        satellite_columns=['date_or_composite_end','n','reference_cells','mean','sd'],
        olci_extra=['median','tsm_mean','tsm_sd','tsm_median','scene'],
        field_columns=['date','site','value_or_station_daily_median','unit','depth','depth_unit','method','n','GEMS_quality_if_applicable','GEMS_integrated_if_applicable','sample_id_if_applicable'],series=values)

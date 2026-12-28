@@ -76,6 +76,11 @@ def run():
             a['linked_n']+=int(n)
         if site:a['sites'].add(str(site))
         a['first']=min(a['first'],start[:10]);a['last']=max(a['last'],end[:10])
+    for i,site in read('alpine-index').items():
+        for name,s in site['series'].items():
+            add(s['metric'],'Alplakes · Eawag · '+s['name'],'satellite subset days · '+s['unit'],
+              s['n'],s['start'],s['end'],i,c=country(i) or site['location']['country'],
+              layer='satellite' if s['metric']==1 else None)
     temp=Temperature(add)
     for i in archive().namelist():
         d=load(archive(),i)
@@ -177,6 +182,14 @@ def run():
             src='ARS bathing water' if c=='France' else 'Ontario MECP'
             kind='reported water tests with qualifier' if flag else 'reported water tests'
             add(12,src,kind,1,d,d,i,c,site)
+    for i,entry in read('modelled-water').items():
+        for model,values in entry['models'].items():
+            # Date coverage excludes future output and the current partial UTC day.
+            past=[row[0][:10] for row in values['series'] if row[0][:10]<read('flow-audit')['issued']]
+            if not past:continue
+            kind='modelled daily thermocline depth · m' if model=='simstrat' else 'modelled point velocity vectors · m/s'
+            add(10,'Eawag Alplakes · '+model,kind,len(past),past[0],past[-1],i,
+                c=country(i) or entry['location']['country'])
     for i,profiles in read('contrasts').items():
         for r in profiles:
             add(10,r['source'],'paired-depth temperature contrast, °C',1,r['date'],r['date'],i,r['country'],r['station'])
@@ -207,6 +220,7 @@ def run():
     for st in model['stations']:add(10,'LEOFS','modeled vectors',len(model['time']),model['time'][0],model['time'][-1],'9','United States',st['id'])
     reports=json.loads((DATA.parents[2]/'tasks/AlgaDoc-filters/AlgaDoc-filters-audit.json').read_bytes())
     assert reports['hydrolakes_matches']==0 and sum(v['distinct_days']for v in reports['systems'].values())==reports['records']
+    source_links=read('dated-taxa')['plant_sources']
     operations=[]
     for code,name in [('00304','Alderwood'),('93461','Breitenbush')]:
         sample=reports['systems'][code]
@@ -238,7 +252,7 @@ def run():
                          end=links['last'] or None,sources=sorted(links['sources']))
         if k==13:
             s['pressure_reports']=dict(credit=reports['credit'],rights=reports['rights'],systems=operations,
-                records=reports['records'],linked_lakes=0,clogging_labels=0,model_input=False)
+                records=reports['records'],source_waterbodies=list(source_links.values()),linked_lakes=0,clogging_labels=0,model_input=False)
         if k==1:
             s['layers']=[dict(key=key,label=label,lakes=len(layers[key]['lakes']),countries=len(layers[key]['countries']),
                                start=layers[key]['first'],end=layers[key]['last'])for key,label in DEPTHS.items() if key in layers]

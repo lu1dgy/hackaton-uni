@@ -55,7 +55,11 @@ def export(eligible):
             x,y,name,country=info['x'],info['y'],info['name'],info['country']
             kind='station location'
         else:continue
-        assert -180<=x<=180 and -90<=y<=90 and name
+        if not (-180<=x<=180 and -90<=y<=90):
+            raise ValueError(f'Invalid map coordinates for HydroLAKES {key}')
+        # Some linked stations have no verified lake name. Match the catalogue
+        # fallback, without promoting a sampling station name to a lake name.
+        name=(name or '').strip() or 'Lake '+key
         ext[key]=dict(meta=[y,x,country],name=[name,country,None,None],position_kind=kind)
     save('more-lakes',{i:[*s['meta'],*s['name']]for i,s in ext.items()})
     return ext

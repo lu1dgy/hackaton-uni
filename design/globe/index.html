@@ -73,10 +73,13 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <nav id="matches" aria-label="Search results" hidden></nav>
 <nav id="list" aria-label="Explore lakes"></nav>
 <nav id="following" aria-label="Saved lakes" hidden></nav>
+<div id="forecastRoutes">
 <button id="openForecasts" type="button" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
 <span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
 </button>
+<a id="openIrrigation" href="AlgaDoc-operator.html">Before irrigation <span aria-hidden="true">↗</span></a>
+</div>
 </aside>
 <aside id="detail" hidden>
 <div class="row place-nav"><button id="back"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Globe</button>

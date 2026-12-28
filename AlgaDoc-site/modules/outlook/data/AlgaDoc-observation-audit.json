@@ -1,72 +1,72 @@
 {
  "through": "2026-12-28",
- "distinct_lakes": 3004,
- "indexed_lakes": 2996,
+ "distinct_lakes": 3957,
+ "indexed_lakes": 3949,
  "sources": {
   "olci": {
-   "lakes": 1932,
-   "indexed_lakes": 1932,
-   "days": 6216,
+   "lakes": 2377,
+   "indexed_lakes": 2377,
+   "days": 12309,
    "latest": "2026-12-26",
-   "last30_lakes": 629,
+   "last30_lakes": 642,
    "annual": {
+    "2023": {
+     "observations": 3192,
+     "lakes": 1410
+    },
     "2024": {
-     "observations": 1420,
-     "lakes": 884
+     "observations": 3081,
+     "lakes": 1494
     },
     "2025": {
-     "observations": 1003,
-     "lakes": 654
+     "observations": 2366,
+     "lakes": 1301
     },
     "2026": {
-     "observations": 2489,
-     "lakes": 1183
-    },
-    "2023": {
-     "observations": 1304,
-     "lakes": 767
+     "observations": 3670,
+     "lakes": 1518
     }
    }
   },
   "aqua": {
-   "lakes": 2727,
-   "indexed_lakes": 2722,
-   "days": 29769,
+   "lakes": 2736,
+   "indexed_lakes": 2731,
+   "days": 57618,
    "latest": "2026-12-18",
    "last30_lakes": 1372,
    "annual": {
-    "2023": {
-     "observations": 7256,
-     "lakes": 2541
-    },
-    "2024": {
-     "observations": 8255,
-     "lakes": 2561
-    },
     "2025": {
-     "observations": 4297,
-     "lakes": 1970
+     "observations": 9601,
+     "lakes": 2103
     },
     "2026": {
-     "observations": 9961,
-     "lakes": 2643
+     "observations": 18138,
+     "lakes": 2660
+    },
+    "2023": {
+     "observations": 13616,
+     "lakes": 2549
+    },
+    "2024": {
+     "observations": 16263,
+     "lakes": 2578
     }
    }
   },
   "glcd": {
-   "lakes": 693,
-   "indexed_lakes": 686,
-   "days": 66146,
+   "lakes": 1744,
+   "indexed_lakes": 1737,
+   "days": 116661,
    "latest": "2024-12-31",
    "last30_lakes": 0,
    "annual": {
     "2023": {
-     "observations": 33604,
-     "lakes": 690
+     "observations": 58464,
+     "lakes": 1731
     },
     "2024": {
-     "observations": 32542,
-     "lakes": 691
+     "observations": 58197,
+     "lakes": 1726
     }
    }
   }

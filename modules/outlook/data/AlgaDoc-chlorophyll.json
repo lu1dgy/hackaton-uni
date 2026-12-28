@@ -2,20 +2,20 @@
  "issued": "2026-12-28",
  "scope": "Unique lake and date in the released chlorophyll-a series. Satellite, field and approximate station locations remain separate. Dates do not imply equivalence or publication by that date. Counts exclude undated summaries, optical indices, temperature, levels and non-chlorophyll samples.",
  "all": {
-  "lakes": 4001,
-  "lake_days": 81336,
-  "calendar_dates": 1131,
+  "lakes": 4479,
+  "lake_days": 140799,
+  "calendar_dates": 1315,
   "first": "2023-01-01",
   "last": "2026-12-26",
-  "countries": 113
+  "countries": 117
  },
  "without_station_centres": {
-  "lakes": 3186,
-  "lake_days": 78534,
-  "calendar_dates": 1120,
+  "lakes": 3904,
+  "lake_days": 138025,
+  "calendar_dates": 1314,
   "first": "2023-01-01",
   "last": "2026-12-26",
-  "countries": 112
+  "countries": 116
  },
  "field_without_centres": {
   "lakes": 1062,
@@ -27,20 +27,28 @@
  },
  "sources": {
   "olci": {
-   "lakes": 1932,
-   "lake_days": 6216,
-   "calendar_dates": 235,
+   "lakes": 2377,
+   "lake_days": 12309,
+   "calendar_dates": 350,
    "first": "2023-01-08",
    "last": "2026-12-26",
-   "countries": 106
+   "countries": 110
   },
   "glcd": {
-   "lakes": 686,
-   "lake_days": 66132,
-   "calendar_dates": 729,
+   "lakes": 1737,
+   "lake_days": 116647,
+   "calendar_dates": 730,
    "first": "2023-01-01",
    "last": "2024-12-31",
-   "countries": 24
+   "countries": 34
+  },
+  "Alplakes_OC3": {
+   "lakes": 55,
+   "lake_days": 4187,
+   "calendar_dates": 844,
+   "first": "2023-01-24",
+   "last": "2026-12-12",
+   "countries": 6
   },
   "WQP": {
    "lakes": 41,
@@ -76,75 +84,75 @@
   }
  },
  "recent": {
-  "lakes": 629,
-  "lake_days": 1252,
-  "calendar_dates": 20,
-  "first": "2026-12-07",
+  "lakes": 643,
+  "lake_days": 1381,
+  "calendar_dates": 25,
+  "first": "2026-11-28",
   "last": "2026-12-26",
   "countries": 87
  },
  "annual": {
   "2023": {
-   "lakes": 2258,
-   "lake_days": 37511,
+   "lakes": 3323,
+   "lake_days": 64579,
    "calendar_dates": 365,
    "first": "2023-01-01",
    "last": "2023-12-31",
-   "countries": 74
+   "countries": 87
   },
   "2024": {
-   "lakes": 2227,
-   "lake_days": 36328,
+   "lakes": 3300,
+   "lake_days": 63856,
    "calendar_dates": 366,
    "first": "2024-01-01",
    "last": "2024-12-31",
-   "countries": 74
+   "countries": 91
   },
   "2025": {
-   "lakes": 1464,
-   "lake_days": 3287,
-   "calendar_dates": 223,
+   "lakes": 2112,
+   "lake_days": 5615,
+   "calendar_dates": 295,
    "first": "2025-01-08",
    "last": "2025-12-30",
-   "countries": 65
+   "countries": 84
   },
   "2026": {
-   "lakes": 1889,
-   "lake_days": 4210,
-   "calendar_dates": 177,
+   "lakes": 2251,
+   "lake_days": 6749,
+   "calendar_dates": 289,
    "first": "2026-01-07",
    "last": "2026-12-26",
-   "countries": 95
+   "countries": 97
   }
  },
  "olci_screen": {
   "scope": "At least 3 cells and 25% of sampled grid. Chlorophyll-a 0.01\u2013300 mg/m3. Operational age 3\u201330 days. No cross-product transfer implied.",
   "all": {
-   "lakes": 1631,
-   "lake_days": 4737,
-   "calendar_dates": 233,
+   "lakes": 2116,
+   "lake_days": 9230,
+   "calendar_dates": 344,
    "first": "2023-01-08",
    "last": "2026-12-26",
-   "countries": 101
+   "countries": 104
   },
-  "current_lakes": 511
+  "current_lakes": 530
  },
- "no_record": 3891,
- "continuous_months": 0,
+ "no_record": 3701,
+ "continuous_months": 1,
  "horizons": {
   "14": {
-   "primary_total": 884,
-   "olci_eligible_with_primary": 420,
-   "olci_input": 0,
-   "glcd_post2022_primary": 42,
-   "glcd_post2022_secondary": 58
+   "primary_total": 935,
+   "olci_eligible_with_primary": 432,
+   "olci_input": 417,
+   "glcd_post2022_primary": 85,
+   "glcd_post2022_secondary": 61
   },
   "30": {
-   "primary_total": 893,
-   "olci_eligible_with_primary": 425,
+   "primary_total": 938,
+   "olci_eligible_with_primary": 437,
    "olci_input": 0,
-   "glcd_post2022_primary": 51,
-   "glcd_post2022_secondary": 45
+   "glcd_post2022_primary": 90,
+   "glcd_post2022_secondary": 49
   }
  }
 }
