@@ -95,6 +95,14 @@ window.satelliteHistory = (() => {
               <div id="sh-paired"><span>NDCI · age at cutoff</span><b id="sh-age"></b></div>
             </div>
           </div>
+          <section id="sh-taxon" hidden aria-label="Archived laboratory observation">
+            <strong>Microcystis flos-aquae · C02</strong>
+            <p id="sh-record"></p>
+            <details id="sh-compare">
+              <summary>Compare cell and colony sizes with a filter</summary>
+              <div id="sh-sizes"></div>
+            </details>
+          </section>
           <p id="sh-overlap"></p>
           <p id="sh-shared"></p>
           <p id="sh-weather"></p>
@@ -142,7 +150,12 @@ window.satelliteHistory = (() => {
       if (linked) history.replaceState(null,'','#satellite/' + next.id);
       choose(next);
     };
-    el('year').onchange = draw;
+    el('year').onchange = () => {
+      if(linked&&location.hash.split('/').length===3){
+        history.replaceState(null,'','#satellite/'+point.id);
+      }
+      draw();
+    };
     el('prev').onclick = () => show(selected-1);
     el('next').onclick = () => show(selected+1);
     el('date').onchange = () => show(el('date').selectedIndex);
@@ -157,6 +170,11 @@ window.satelliteHistory = (() => {
       else inspect(date);
     };
     el('era').onclick = () => weatherHistory.open();
+    el('compare').ontoggle=()=>{
+      if(el('compare').open&&!el('sizes').querySelector('input')){
+        taxonReference.compareSample(el('sizes'),'C02','Microcystis flos-aquae');
+      }
+    };
     el('retry').onclick = () => choose(point);
     el('start').onchange = () => { el('end').min = el('start').value; };
     el('form').onsubmit = event => {
@@ -195,6 +213,7 @@ window.satelliteHistory = (() => {
     clearTimeout(timer);
     point = site;
     archive = null;
+    el('sizes').replaceChildren();
     apiReady = false;
     clearSeries();
     el('body').hidden = el('load').hidden = true;
@@ -295,6 +314,21 @@ window.satelliteHistory = (() => {
       (data.checked_at ? ' · Checked ' + stamp(data.checked_at) : '');
     el('body').hidden = false;
     draw();
+    const requested=linked&&location.hash.match(/^#satellite\/kinneret-tal-a\/(\d{4}-\d{2}-\d{2})$/);
+    if(requested&&data.site.site_id==='kinneret-tal-a'&&data.weekly){
+      const menu=el('event');
+      if([...menu.options].some(o=>o.value===requested[1])){
+        menu.value=requested[1];
+        menu.onchange();
+        el('weekly').open=true;
+        el('compare').open=!el('compare').hidden;
+        el('week').scrollIntoView({block:'start'});
+      }else{
+        el('conditions').textContent='No IOLR record for the requested date.';
+        el('weekly').open=true;
+        el('conditions').scrollIntoView({block:'center'});
+      }
+    }
   }
 
   function draw() {
@@ -353,7 +387,7 @@ window.satelliteHistory = (() => {
     const matches = year ? weekly.by_year[year] : weekly.pilot;
     el('overlap').textContent = 'No paired weekly records for ' + year + '.';
     if (matches) {
-      el('overlap').textContent = (year || '2018–2020') + ' · ' + matches.satellite_dates + '/' + matches.iolr_dates +
+      el('overlap').textContent = (year || 'Historical study · 2018–2020') + ' · ' + matches.satellite_dates + '/' + matches.iolr_dates +
         ' weeks have a satellite reading and ' + matches.weather_complete + ' have complete weather. ' +
         matches.matched_dates + '/' + matches.biomass_dates + ' biomass dates have both. ' +
         'Confirmed available by 00:00 UTC on the sampling date · ' + matches.matched_as_of_dates + '.' +
@@ -372,6 +406,7 @@ window.satelliteHistory = (() => {
 
   function pairedDates(weeks) {
     const menu = el('event');
+    el('taxon').hidden=true;
     el('week').hidden = !weeks.length;
     menu.replaceChildren(...weeks.map(w => new Option(label(w.event),w.event)));
     if (!weeks.length) return;
@@ -381,9 +416,22 @@ window.satelliteHistory = (() => {
     };
     const latest = weeks.findLast(w => w.biomass_normalized != null && w.observed_at && w.weather_complete);
     menu.value = (latest || weeks.at(-1)).event;
-    menu.onchange = () => {
+    menu.onchange = event => {
       const w = weeks[menu.selectedIndex];
       el('biomass').textContent = w.biomass_normalized ?? 'Missing';
+      // Only the IOLR Station A series has a verified taxon for this field.
+      const known=archive.site.site_id==='kinneret-tal-a';
+      el('taxon').hidden=!known;
+      const v=w.biomass_normalized;
+      el('compare').hidden=!known||!Number.isFinite(v)||v<=0;
+      if(el('compare').hidden)el('compare').open=false;
+      el('record').textContent='Lake Kinneret · Station A · IOLR · '+label(w.event)+' · '+
+        (!Number.isFinite(v)?'No biomass result for this date.':
+          v===0?'Zero normalized biomass was recorded. This does not establish absence.':
+          'Archived biomass measurement. Current presence and toxin levels are unknown.');
+      if(event&&linked&&known&&location.hash.split('/').length===3){
+        history.replaceState(null,'','#satellite/kinneret-tal-a/'+w.event);
+      }
       el('complete').textContent = w.weather_complete ? 'Complete' : 'Incomplete';
       const pick = el('pick');
       pick.hidden = el('paired').hidden = !w.observed_at;
@@ -518,7 +566,8 @@ window.satelliteHistory = (() => {
 
   // Open the data sheet even while the globe is loading, or without WebGL.
   function route() {
-    const preset = presets.find(p => location.hash === '#satellite/' + p.id);
+    const path=location.hash.replace(/^(#satellite\/kinneret-tal-a)\/\d{4}-\d{2}-\d{2}$/,'$1');
+    const preset = presets.find(p => path === '#satellite/' + p.id);
     if (preset) open(null,preset);
     else if (box?.open) box.close();
   }

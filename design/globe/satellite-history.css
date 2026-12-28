@@ -65,6 +65,16 @@
 #satellite-history #sh-pick:enabled {text-decoration:underline; text-underline-offset:2px}
 #satellite-history #sh-pick:disabled {opacity:1}
 #sh-paired b {white-space:nowrap}
+#sh-taxon {margin:14px 0 18px; padding:4px 0 0 14px; border-left:3px solid var(--sh-copper)}
+#sh-taxon strong {font:500 19px/1.25 var(--serif, Georgia, serif)}
+#sh-taxon #sh-record {margin:5px 0 10px}
+#sh-taxon #sh-compare {border:0; padding-bottom:0}
+#sh-taxon summary {padding:6px 0; color:var(--sh-copper)}
+#sh-sizes label {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0}
+#satellite-history #sh-sizes input {border:1px solid var(--sh-rule); padding:0 9px; width:105px; cursor:text}
+#sh-sizes small {display:block; font:11px/1.3 var(--sans); color:var(--sh-sub)}
+#satellite-history #sh-sizes :is(td,th) {white-space:normal; position:static}
+#sh-sizes p {line-height:1.5}
 #satellite-history .sh-table {max-height:220px; overflow:auto}
 #satellite-history table {width:100%; border-collapse:collapse; text-align:right; font:12px/1.3 var(--mono)}
 #satellite-history tr {border-bottom:1px solid var(--sh-rule)}
