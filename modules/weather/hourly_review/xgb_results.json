@@ -1,0 +1,1876 @@
+{
+  "xgboost": "3.5.0",
+  "params": {
+    "n_estimators": 100,
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "min_child_weight": 5,
+    "reg_lambda": 5,
+    "random_state": 42,
+    "n_jobs": 1,
+    "tree_method": "hist"
+  },
+  "original": "0e19e300253ca37081e9be75f0e2c75003436a3fadac3abe118862be375e0833",
+  "rows": [
+    {
+      "lead": 24,
+      "lag": 1,
+      "year": 2025,
+      "results": {
+        "lr90": {
+          "events": 44,
+          "alerts": 757,
+          "detected": 19,
+          "missed": 25,
+          "false_alerts": 727,
+          "unverified": 11,
+          "precision": 0.02546916890080429,
+          "total_recall": 0.4318181818181818,
+          "grouped": {
+            "cards": 317,
+            "positive": 18,
+            "false": 291,
+            "unknown": 8,
+            "hits_in_updates": 12
+          }
+        },
+        "lr90_24h": {
+          "events": 44,
+          "alerts": 317,
+          "detected": 7,
+          "missed": 37,
+          "false_alerts": 304,
+          "unverified": 6,
+          "precision": 0.022508038585209004,
+          "total_recall": 0.1590909090909091
+        },
+        "lr95": {
+          "events": 44,
+          "alerts": 396,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 378,
+          "unverified": 7,
+          "precision": 0.028277634961439587,
+          "total_recall": 0.25,
+          "grouped": {
+            "cards": 208,
+            "positive": 11,
+            "false": 192,
+            "unknown": 5,
+            "hits_in_updates": 6
+          }
+        },
+        "lr95_24h": {
+          "events": 44,
+          "alerts": 208,
+          "detected": 5,
+          "missed": 39,
+          "false_alerts": 198,
+          "unverified": 5,
+          "precision": 0.024630541871921183,
+          "total_recall": 0.11363636363636363
+        },
+        "xgb90": {
+          "events": 44,
+          "alerts": 823,
+          "detected": 22,
+          "missed": 22,
+          "false_alerts": 786,
+          "unverified": 15,
+          "precision": 0.027227722772277228,
+          "total_recall": 0.5,
+          "grouped": {
+            "cards": 338,
+            "positive": 22,
+            "false": 305,
+            "unknown": 11,
+            "hits_in_updates": 9
+          }
+        },
+        "xgb90_24h": {
+          "events": 44,
+          "alerts": 338,
+          "detected": 13,
+          "missed": 31,
+          "false_alerts": 318,
+          "unverified": 7,
+          "precision": 0.03927492447129909,
+          "total_recall": 0.29545454545454547
+        },
+        "xgb95": {
+          "events": 44,
+          "alerts": 390,
+          "detected": 12,
+          "missed": 32,
+          "false_alerts": 369,
+          "unverified": 9,
+          "precision": 0.031496062992125984,
+          "total_recall": 0.2727272727272727,
+          "grouped": {
+            "cards": 191,
+            "positive": 12,
+            "false": 171,
+            "unknown": 8,
+            "hits_in_updates": 4
+          }
+        },
+        "xgb95_24h": {
+          "events": 44,
+          "alerts": 191,
+          "detected": 8,
+          "missed": 36,
+          "false_alerts": 177,
+          "unverified": 6,
+          "precision": 0.043243243243243246,
+          "total_recall": 0.18181818181818182
+        },
+        "lr90_rank": {
+          "events": 44,
+          "alerts": 757,
+          "detected": 18,
+          "missed": 26,
+          "false_alerts": 725,
+          "unverified": 14,
+          "precision": 0.024226110363391656,
+          "total_recall": 0.4090909090909091
+        },
+        "xgb90_rank": {
+          "events": 44,
+          "alerts": 757,
+          "detected": 17,
+          "missed": 27,
+          "false_alerts": 726,
+          "unverified": 14,
+          "precision": 0.02288021534320323,
+          "total_recall": 0.38636363636363635
+        },
+        "lr95_rank": {
+          "events": 44,
+          "alerts": 396,
+          "detected": 10,
+          "missed": 34,
+          "false_alerts": 379,
+          "unverified": 7,
+          "precision": 0.02570694087403599,
+          "total_recall": 0.22727272727272727
+        },
+        "xgb95_rank": {
+          "events": 44,
+          "alerts": 396,
+          "detected": 12,
+          "missed": 32,
+          "false_alerts": 373,
+          "unverified": 11,
+          "precision": 0.03116883116883117,
+          "total_recall": 0.2727272727272727
+        }
+      }
+    },
+    {
+      "lead": 24,
+      "lag": 1,
+      "year": 2026,
+      "results": {
+        "lr90": {
+          "events": 27,
+          "alerts": 370,
+          "detected": 17,
+          "missed": 10,
+          "false_alerts": 348,
+          "unverified": 5,
+          "precision": 0.04657534246575343,
+          "total_recall": 0.6296296296296297,
+          "grouped": {
+            "cards": 151,
+            "positive": 16,
+            "false": 132,
+            "unknown": 3,
+            "hits_in_updates": 6
+          }
+        },
+        "lr90_24h": {
+          "events": 27,
+          "alerts": 151,
+          "detected": 11,
+          "missed": 16,
+          "false_alerts": 138,
+          "unverified": 2,
+          "precision": 0.0738255033557047,
+          "total_recall": 0.4074074074074074
+        },
+        "lr95": {
+          "events": 27,
+          "alerts": 208,
+          "detected": 10,
+          "missed": 17,
+          "false_alerts": 195,
+          "unverified": 3,
+          "precision": 0.04878048780487805,
+          "total_recall": 0.37037037037037035,
+          "grouped": {
+            "cards": 110,
+            "positive": 10,
+            "false": 98,
+            "unknown": 2,
+            "hits_in_updates": 3
+          }
+        },
+        "lr95_24h": {
+          "events": 27,
+          "alerts": 110,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 101,
+          "unverified": 2,
+          "precision": 0.06481481481481481,
+          "total_recall": 0.25925925925925924
+        },
+        "xgb90": {
+          "events": 27,
+          "alerts": 387,
+          "detected": 12,
+          "missed": 15,
+          "false_alerts": 367,
+          "unverified": 8,
+          "precision": 0.0316622691292876,
+          "total_recall": 0.4444444444444444,
+          "grouped": {
+            "cards": 159,
+            "positive": 12,
+            "false": 141,
+            "unknown": 6,
+            "hits_in_updates": 7
+          }
+        },
+        "xgb90_24h": {
+          "events": 27,
+          "alerts": 159,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 150,
+          "unverified": 4,
+          "precision": 0.03225806451612903,
+          "total_recall": 0.18518518518518517
+        },
+        "xgb95": {
+          "events": 27,
+          "alerts": 191,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 179,
+          "unverified": 4,
+          "precision": 0.0427807486631016,
+          "total_recall": 0.2962962962962963,
+          "grouped": {
+            "cards": 92,
+            "positive": 8,
+            "false": 81,
+            "unknown": 3,
+            "hits_in_updates": 1
+          }
+        },
+        "xgb95_24h": {
+          "events": 27,
+          "alerts": 92,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 82,
+          "unverified": 3,
+          "precision": 0.07865168539325842,
+          "total_recall": 0.25925925925925924
+        },
+        "lr90_rank": {
+          "events": 27,
+          "alerts": 370,
+          "detected": 19,
+          "missed": 8,
+          "false_alerts": 342,
+          "unverified": 9,
+          "precision": 0.05263157894736842,
+          "total_recall": 0.7037037037037037
+        },
+        "xgb90_rank": {
+          "events": 27,
+          "alerts": 370,
+          "detected": 15,
+          "missed": 12,
+          "false_alerts": 348,
+          "unverified": 7,
+          "precision": 0.04132231404958678,
+          "total_recall": 0.5555555555555556
+        },
+        "lr95_rank": {
+          "events": 27,
+          "alerts": 208,
+          "detected": 12,
+          "missed": 15,
+          "false_alerts": 194,
+          "unverified": 2,
+          "precision": 0.05825242718446602,
+          "total_recall": 0.4444444444444444
+        },
+        "xgb95_rank": {
+          "events": 27,
+          "alerts": 208,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 195,
+          "unverified": 5,
+          "precision": 0.03940886699507389,
+          "total_recall": 0.2962962962962963
+        }
+      }
+    },
+    {
+      "lead": 24,
+      "lag": 6,
+      "year": 2025,
+      "results": {
+        "lr90": {
+          "events": 44,
+          "alerts": 659,
+          "detected": 17,
+          "missed": 27,
+          "false_alerts": 628,
+          "unverified": 14,
+          "precision": 0.02635658914728682,
+          "total_recall": 0.38636363636363635,
+          "grouped": {
+            "cards": 257,
+            "positive": 17,
+            "false": 231,
+            "unknown": 9,
+            "hits_in_updates": 13
+          }
+        },
+        "lr90_24h": {
+          "events": 44,
+          "alerts": 257,
+          "detected": 4,
+          "missed": 40,
+          "false_alerts": 247,
+          "unverified": 6,
+          "precision": 0.01593625498007968,
+          "total_recall": 0.09090909090909091
+        },
+        "lr95": {
+          "events": 44,
+          "alerts": 359,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 343,
+          "unverified": 5,
+          "precision": 0.031073446327683617,
+          "total_recall": 0.25,
+          "grouped": {
+            "cards": 172,
+            "positive": 10,
+            "false": 159,
+            "unknown": 3,
+            "hits_in_updates": 6
+          }
+        },
+        "lr95_24h": {
+          "events": 44,
+          "alerts": 172,
+          "detected": 5,
+          "missed": 39,
+          "false_alerts": 164,
+          "unverified": 3,
+          "precision": 0.029585798816568046,
+          "total_recall": 0.11363636363636363
+        },
+        "xgb90": {
+          "events": 44,
+          "alerts": 801,
+          "detected": 24,
+          "missed": 20,
+          "false_alerts": 760,
+          "unverified": 17,
+          "precision": 0.030612244897959183,
+          "total_recall": 0.5454545454545454,
+          "grouped": {
+            "cards": 320,
+            "positive": 22,
+            "false": 286,
+            "unknown": 12,
+            "hits_in_updates": 17
+          }
+        },
+        "xgb90_24h": {
+          "events": 44,
+          "alerts": 320,
+          "detected": 7,
+          "missed": 37,
+          "false_alerts": 305,
+          "unverified": 8,
+          "precision": 0.022435897435897436,
+          "total_recall": 0.1590909090909091
+        },
+        "xgb95": {
+          "events": 44,
+          "alerts": 401,
+          "detected": 13,
+          "missed": 31,
+          "false_alerts": 378,
+          "unverified": 10,
+          "precision": 0.03324808184143223,
+          "total_recall": 0.29545454545454547,
+          "grouped": {
+            "cards": 204,
+            "positive": 12,
+            "false": 183,
+            "unknown": 9,
+            "hits_in_updates": 8
+          }
+        },
+        "xgb95_24h": {
+          "events": 44,
+          "alerts": 204,
+          "detected": 5,
+          "missed": 39,
+          "false_alerts": 192,
+          "unverified": 7,
+          "precision": 0.025380710659898477,
+          "total_recall": 0.11363636363636363
+        },
+        "lr90_rank": {
+          "events": 44,
+          "alerts": 659,
+          "detected": 14,
+          "missed": 30,
+          "false_alerts": 631,
+          "unverified": 14,
+          "precision": 0.021705426356589147,
+          "total_recall": 0.3181818181818182
+        },
+        "xgb90_rank": {
+          "events": 44,
+          "alerts": 659,
+          "detected": 20,
+          "missed": 24,
+          "false_alerts": 624,
+          "unverified": 15,
+          "precision": 0.031055900621118012,
+          "total_recall": 0.45454545454545453
+        },
+        "lr95_rank": {
+          "events": 44,
+          "alerts": 359,
+          "detected": 10,
+          "missed": 34,
+          "false_alerts": 340,
+          "unverified": 9,
+          "precision": 0.02857142857142857,
+          "total_recall": 0.22727272727272727
+        },
+        "xgb95_rank": {
+          "events": 44,
+          "alerts": 359,
+          "detected": 13,
+          "missed": 31,
+          "false_alerts": 338,
+          "unverified": 8,
+          "precision": 0.037037037037037035,
+          "total_recall": 0.29545454545454547
+        }
+      }
+    },
+    {
+      "lead": 24,
+      "lag": 6,
+      "year": 2026,
+      "results": {
+        "lr90": {
+          "events": 27,
+          "alerts": 347,
+          "detected": 14,
+          "missed": 13,
+          "false_alerts": 327,
+          "unverified": 6,
+          "precision": 0.04105571847507331,
+          "total_recall": 0.5185185185185185,
+          "grouped": {
+            "cards": 137,
+            "positive": 14,
+            "false": 119,
+            "unknown": 4,
+            "hits_in_updates": 6
+          }
+        },
+        "lr90_24h": {
+          "events": 27,
+          "alerts": 137,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 126,
+          "unverified": 3,
+          "precision": 0.05970149253731343,
+          "total_recall": 0.2962962962962963
+        },
+        "lr95": {
+          "events": 27,
+          "alerts": 209,
+          "detected": 12,
+          "missed": 15,
+          "false_alerts": 195,
+          "unverified": 2,
+          "precision": 0.057971014492753624,
+          "total_recall": 0.4444444444444444,
+          "grouped": {
+            "cards": 100,
+            "positive": 12,
+            "false": 86,
+            "unknown": 2,
+            "hits_in_updates": 4
+          }
+        },
+        "lr95_24h": {
+          "events": 27,
+          "alerts": 100,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 90,
+          "unverified": 2,
+          "precision": 0.08163265306122448,
+          "total_recall": 0.2962962962962963
+        },
+        "xgb90": {
+          "events": 27,
+          "alerts": 386,
+          "detected": 15,
+          "missed": 12,
+          "false_alerts": 364,
+          "unverified": 7,
+          "precision": 0.0395778364116095,
+          "total_recall": 0.5555555555555556,
+          "grouped": {
+            "cards": 162,
+            "positive": 15,
+            "false": 142,
+            "unknown": 5,
+            "hits_in_updates": 6
+          }
+        },
+        "xgb90_24h": {
+          "events": 27,
+          "alerts": 162,
+          "detected": 9,
+          "missed": 18,
+          "false_alerts": 150,
+          "unverified": 3,
+          "precision": 0.05660377358490566,
+          "total_recall": 0.3333333333333333
+        },
+        "xgb95": {
+          "events": 27,
+          "alerts": 185,
+          "detected": 11,
+          "missed": 16,
+          "false_alerts": 170,
+          "unverified": 4,
+          "precision": 0.06077348066298342,
+          "total_recall": 0.4074074074074074,
+          "grouped": {
+            "cards": 102,
+            "positive": 11,
+            "false": 87,
+            "unknown": 4,
+            "hits_in_updates": 3
+          }
+        },
+        "xgb95_24h": {
+          "events": 27,
+          "alerts": 102,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 90,
+          "unverified": 4,
+          "precision": 0.08163265306122448,
+          "total_recall": 0.2962962962962963
+        },
+        "lr90_rank": {
+          "events": 27,
+          "alerts": 347,
+          "detected": 13,
+          "missed": 14,
+          "false_alerts": 327,
+          "unverified": 7,
+          "precision": 0.03823529411764706,
+          "total_recall": 0.48148148148148145
+        },
+        "xgb90_rank": {
+          "events": 27,
+          "alerts": 347,
+          "detected": 15,
+          "missed": 12,
+          "false_alerts": 326,
+          "unverified": 6,
+          "precision": 0.04398826979472141,
+          "total_recall": 0.5555555555555556
+        },
+        "lr95_rank": {
+          "events": 27,
+          "alerts": 209,
+          "detected": 11,
+          "missed": 16,
+          "false_alerts": 197,
+          "unverified": 1,
+          "precision": 0.052884615384615384,
+          "total_recall": 0.4074074074074074
+        },
+        "xgb95_rank": {
+          "events": 27,
+          "alerts": 209,
+          "detected": 13,
+          "missed": 14,
+          "false_alerts": 191,
+          "unverified": 5,
+          "precision": 0.06372549019607843,
+          "total_recall": 0.48148148148148145
+        }
+      }
+    },
+    {
+      "lead": 48,
+      "lag": 1,
+      "year": 2025,
+      "results": {
+        "lr90": {
+          "events": 44,
+          "alerts": 704,
+          "detected": 23,
+          "missed": 21,
+          "false_alerts": 666,
+          "unverified": 15,
+          "precision": 0.033381712626995644,
+          "total_recall": 0.5227272727272727,
+          "grouped": {
+            "cards": 321,
+            "positive": 23,
+            "false": 285,
+            "unknown": 13,
+            "hits_in_updates": 13
+          }
+        },
+        "lr90_24h": {
+          "events": 44,
+          "alerts": 321,
+          "detected": 10,
+          "missed": 34,
+          "false_alerts": 300,
+          "unverified": 11,
+          "precision": 0.03225806451612903,
+          "total_recall": 0.22727272727272727
+        },
+        "lr95": {
+          "events": 44,
+          "alerts": 390,
+          "detected": 15,
+          "missed": 29,
+          "false_alerts": 369,
+          "unverified": 6,
+          "precision": 0.0390625,
+          "total_recall": 0.3409090909090909,
+          "grouped": {
+            "cards": 215,
+            "positive": 15,
+            "false": 195,
+            "unknown": 5,
+            "hits_in_updates": 5
+          }
+        },
+        "lr95_24h": {
+          "events": 44,
+          "alerts": 215,
+          "detected": 10,
+          "missed": 34,
+          "false_alerts": 200,
+          "unverified": 5,
+          "precision": 0.047619047619047616,
+          "total_recall": 0.22727272727272727
+        },
+        "xgb90": {
+          "events": 44,
+          "alerts": 875,
+          "detected": 20,
+          "missed": 24,
+          "false_alerts": 837,
+          "unverified": 18,
+          "precision": 0.023337222870478413,
+          "total_recall": 0.45454545454545453,
+          "grouped": {
+            "cards": 357,
+            "positive": 20,
+            "false": 324,
+            "unknown": 13,
+            "hits_in_updates": 12
+          }
+        },
+        "xgb90_24h": {
+          "events": 44,
+          "alerts": 357,
+          "detected": 8,
+          "missed": 36,
+          "false_alerts": 337,
+          "unverified": 12,
+          "precision": 0.02318840579710145,
+          "total_recall": 0.18181818181818182
+        },
+        "xgb95": {
+          "events": 44,
+          "alerts": 439,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 417,
+          "unverified": 11,
+          "precision": 0.02570093457943925,
+          "total_recall": 0.25,
+          "grouped": {
+            "cards": 232,
+            "positive": 11,
+            "false": 213,
+            "unknown": 8,
+            "hits_in_updates": 5
+          }
+        },
+        "xgb95_24h": {
+          "events": 44,
+          "alerts": 232,
+          "detected": 6,
+          "missed": 38,
+          "false_alerts": 218,
+          "unverified": 8,
+          "precision": 0.026785714285714284,
+          "total_recall": 0.13636363636363635
+        },
+        "lr90_rank": {
+          "events": 44,
+          "alerts": 704,
+          "detected": 17,
+          "missed": 27,
+          "false_alerts": 673,
+          "unverified": 14,
+          "precision": 0.02463768115942029,
+          "total_recall": 0.38636363636363635
+        },
+        "xgb90_rank": {
+          "events": 44,
+          "alerts": 704,
+          "detected": 14,
+          "missed": 30,
+          "false_alerts": 674,
+          "unverified": 16,
+          "precision": 0.020348837209302327,
+          "total_recall": 0.3181818181818182
+        },
+        "lr95_rank": {
+          "events": 44,
+          "alerts": 390,
+          "detected": 13,
+          "missed": 31,
+          "false_alerts": 368,
+          "unverified": 9,
+          "precision": 0.03412073490813648,
+          "total_recall": 0.29545454545454547
+        },
+        "xgb95_rank": {
+          "events": 44,
+          "alerts": 390,
+          "detected": 10,
+          "missed": 34,
+          "false_alerts": 370,
+          "unverified": 10,
+          "precision": 0.02631578947368421,
+          "total_recall": 0.22727272727272727
+        }
+      }
+    },
+    {
+      "lead": 48,
+      "lag": 1,
+      "year": 2026,
+      "results": {
+        "lr90": {
+          "events": 27,
+          "alerts": 356,
+          "detected": 14,
+          "missed": 13,
+          "false_alerts": 335,
+          "unverified": 7,
+          "precision": 0.04011461318051576,
+          "total_recall": 0.5185185185185185,
+          "grouped": {
+            "cards": 154,
+            "positive": 14,
+            "false": 136,
+            "unknown": 4,
+            "hits_in_updates": 3
+          }
+        },
+        "lr90_24h": {
+          "events": 27,
+          "alerts": 154,
+          "detected": 11,
+          "missed": 16,
+          "false_alerts": 139,
+          "unverified": 4,
+          "precision": 0.07333333333333333,
+          "total_recall": 0.4074074074074074
+        },
+        "lr95": {
+          "events": 27,
+          "alerts": 203,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 194,
+          "unverified": 1,
+          "precision": 0.039603960396039604,
+          "total_recall": 0.2962962962962963,
+          "grouped": {
+            "cards": 107,
+            "positive": 8,
+            "false": 98,
+            "unknown": 1,
+            "hits_in_updates": 2
+          }
+        },
+        "lr95_24h": {
+          "events": 27,
+          "alerts": 107,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 100,
+          "unverified": 1,
+          "precision": 0.05660377358490566,
+          "total_recall": 0.2222222222222222
+        },
+        "xgb90": {
+          "events": 27,
+          "alerts": 418,
+          "detected": 10,
+          "missed": 17,
+          "false_alerts": 396,
+          "unverified": 12,
+          "precision": 0.024630541871921183,
+          "total_recall": 0.37037037037037035,
+          "grouped": {
+            "cards": 173,
+            "positive": 10,
+            "false": 156,
+            "unknown": 7,
+            "hits_in_updates": 4
+          }
+        },
+        "xgb90_24h": {
+          "events": 27,
+          "alerts": 173,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 161,
+          "unverified": 6,
+          "precision": 0.03592814371257485,
+          "total_recall": 0.2222222222222222
+        },
+        "xgb95": {
+          "events": 27,
+          "alerts": 217,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 204,
+          "unverified": 6,
+          "precision": 0.03317535545023697,
+          "total_recall": 0.25925925925925924,
+          "grouped": {
+            "cards": 110,
+            "positive": 7,
+            "false": 99,
+            "unknown": 4,
+            "hits_in_updates": 2
+          }
+        },
+        "xgb95_24h": {
+          "events": 27,
+          "alerts": 110,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 101,
+          "unverified": 4,
+          "precision": 0.04716981132075472,
+          "total_recall": 0.18518518518518517
+        },
+        "lr90_rank": {
+          "events": 27,
+          "alerts": 356,
+          "detected": 15,
+          "missed": 12,
+          "false_alerts": 333,
+          "unverified": 8,
+          "precision": 0.04310344827586207,
+          "total_recall": 0.5555555555555556
+        },
+        "xgb90_rank": {
+          "events": 27,
+          "alerts": 356,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 337,
+          "unverified": 11,
+          "precision": 0.02318840579710145,
+          "total_recall": 0.2962962962962963
+        },
+        "lr95_rank": {
+          "events": 27,
+          "alerts": 203,
+          "detected": 10,
+          "missed": 17,
+          "false_alerts": 192,
+          "unverified": 1,
+          "precision": 0.04950495049504951,
+          "total_recall": 0.37037037037037035
+        },
+        "xgb95_rank": {
+          "events": 27,
+          "alerts": 203,
+          "detected": 4,
+          "missed": 23,
+          "false_alerts": 192,
+          "unverified": 7,
+          "precision": 0.02040816326530612,
+          "total_recall": 0.14814814814814814
+        }
+      }
+    },
+    {
+      "lead": 48,
+      "lag": 6,
+      "year": 2025,
+      "results": {
+        "lr90": {
+          "events": 44,
+          "alerts": 620,
+          "detected": 20,
+          "missed": 24,
+          "false_alerts": 582,
+          "unverified": 18,
+          "precision": 0.03322259136212625,
+          "total_recall": 0.45454545454545453,
+          "grouped": {
+            "cards": 263,
+            "positive": 20,
+            "false": 231,
+            "unknown": 12,
+            "hits_in_updates": 13
+          }
+        },
+        "lr90_24h": {
+          "events": 44,
+          "alerts": 263,
+          "detected": 7,
+          "missed": 37,
+          "false_alerts": 247,
+          "unverified": 9,
+          "precision": 0.027559055118110236,
+          "total_recall": 0.1590909090909091
+        },
+        "lr95": {
+          "events": 44,
+          "alerts": 352,
+          "detected": 13,
+          "missed": 31,
+          "false_alerts": 333,
+          "unverified": 6,
+          "precision": 0.03757225433526012,
+          "total_recall": 0.29545454545454547,
+          "grouped": {
+            "cards": 176,
+            "positive": 13,
+            "false": 158,
+            "unknown": 5,
+            "hits_in_updates": 3
+          }
+        },
+        "lr95_24h": {
+          "events": 44,
+          "alerts": 176,
+          "detected": 10,
+          "missed": 34,
+          "false_alerts": 162,
+          "unverified": 4,
+          "precision": 0.05813953488372093,
+          "total_recall": 0.22727272727272727
+        },
+        "xgb90": {
+          "events": 44,
+          "alerts": 854,
+          "detected": 26,
+          "missed": 18,
+          "false_alerts": 804,
+          "unverified": 24,
+          "precision": 0.03132530120481928,
+          "total_recall": 0.5909090909090909,
+          "grouped": {
+            "cards": 360,
+            "positive": 25,
+            "false": 321,
+            "unknown": 14,
+            "hits_in_updates": 19
+          }
+        },
+        "xgb90_24h": {
+          "events": 44,
+          "alerts": 360,
+          "detected": 7,
+          "missed": 37,
+          "false_alerts": 344,
+          "unverified": 9,
+          "precision": 0.019943019943019943,
+          "total_recall": 0.1590909090909091
+        },
+        "xgb95": {
+          "events": 44,
+          "alerts": 424,
+          "detected": 14,
+          "missed": 30,
+          "false_alerts": 396,
+          "unverified": 14,
+          "precision": 0.03414634146341464,
+          "total_recall": 0.3181818181818182,
+          "grouped": {
+            "cards": 213,
+            "positive": 13,
+            "false": 189,
+            "unknown": 11,
+            "hits_in_updates": 8
+          }
+        },
+        "xgb95_24h": {
+          "events": 44,
+          "alerts": 213,
+          "detected": 6,
+          "missed": 38,
+          "false_alerts": 200,
+          "unverified": 7,
+          "precision": 0.02912621359223301,
+          "total_recall": 0.13636363636363635
+        },
+        "lr90_rank": {
+          "events": 44,
+          "alerts": 620,
+          "detected": 16,
+          "missed": 28,
+          "false_alerts": 589,
+          "unverified": 15,
+          "precision": 0.026446280991735537,
+          "total_recall": 0.36363636363636365
+        },
+        "xgb90_rank": {
+          "events": 44,
+          "alerts": 620,
+          "detected": 15,
+          "missed": 29,
+          "false_alerts": 586,
+          "unverified": 19,
+          "precision": 0.024958402662229616,
+          "total_recall": 0.3409090909090909
+        },
+        "lr95_rank": {
+          "events": 44,
+          "alerts": 352,
+          "detected": 15,
+          "missed": 29,
+          "false_alerts": 327,
+          "unverified": 10,
+          "precision": 0.043859649122807015,
+          "total_recall": 0.3409090909090909
+        },
+        "xgb95_rank": {
+          "events": 44,
+          "alerts": 352,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 328,
+          "unverified": 13,
+          "precision": 0.032448377581120944,
+          "total_recall": 0.25
+        }
+      }
+    },
+    {
+      "lead": 48,
+      "lag": 6,
+      "year": 2026,
+      "results": {
+        "lr90": {
+          "events": 27,
+          "alerts": 329,
+          "detected": 11,
+          "missed": 16,
+          "false_alerts": 311,
+          "unverified": 7,
+          "precision": 0.034161490683229816,
+          "total_recall": 0.4074074074074074,
+          "grouped": {
+            "cards": 141,
+            "positive": 11,
+            "false": 126,
+            "unknown": 4,
+            "hits_in_updates": 4
+          }
+        },
+        "lr90_24h": {
+          "events": 27,
+          "alerts": 141,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 130,
+          "unverified": 4,
+          "precision": 0.051094890510948905,
+          "total_recall": 0.25925925925925924
+        },
+        "lr95": {
+          "events": 27,
+          "alerts": 208,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 197,
+          "unverified": 4,
+          "precision": 0.03431372549019608,
+          "total_recall": 0.25925925925925924,
+          "grouped": {
+            "cards": 103,
+            "positive": 7,
+            "false": 93,
+            "unknown": 3,
+            "hits_in_updates": 3
+          }
+        },
+        "lr95_24h": {
+          "events": 27,
+          "alerts": 103,
+          "detected": 4,
+          "missed": 23,
+          "false_alerts": 96,
+          "unverified": 3,
+          "precision": 0.04,
+          "total_recall": 0.14814814814814814
+        },
+        "xgb90": {
+          "events": 27,
+          "alerts": 417,
+          "detected": 12,
+          "missed": 15,
+          "false_alerts": 389,
+          "unverified": 16,
+          "precision": 0.029925187032418952,
+          "total_recall": 0.4444444444444444,
+          "grouped": {
+            "cards": 183,
+            "positive": 12,
+            "false": 161,
+            "unknown": 10,
+            "hits_in_updates": 6
+          }
+        },
+        "xgb90_24h": {
+          "events": 27,
+          "alerts": 183,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 167,
+          "unverified": 10,
+          "precision": 0.03468208092485549,
+          "total_recall": 0.2222222222222222
+        },
+        "xgb95": {
+          "events": 27,
+          "alerts": 217,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 202,
+          "unverified": 7,
+          "precision": 0.0380952380952381,
+          "total_recall": 0.2962962962962963,
+          "grouped": {
+            "cards": 119,
+            "positive": 8,
+            "false": 104,
+            "unknown": 7,
+            "hits_in_updates": 2
+          }
+        },
+        "xgb95_24h": {
+          "events": 27,
+          "alerts": 119,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 106,
+          "unverified": 7,
+          "precision": 0.05357142857142857,
+          "total_recall": 0.2222222222222222
+        },
+        "lr90_rank": {
+          "events": 27,
+          "alerts": 329,
+          "detected": 13,
+          "missed": 14,
+          "false_alerts": 307,
+          "unverified": 9,
+          "precision": 0.040625,
+          "total_recall": 0.48148148148148145
+        },
+        "xgb90_rank": {
+          "events": 27,
+          "alerts": 329,
+          "detected": 9,
+          "missed": 18,
+          "false_alerts": 308,
+          "unverified": 12,
+          "precision": 0.028391167192429023,
+          "total_recall": 0.3333333333333333
+        },
+        "lr95_rank": {
+          "events": 27,
+          "alerts": 208,
+          "detected": 8,
+          "missed": 19,
+          "false_alerts": 198,
+          "unverified": 2,
+          "precision": 0.038834951456310676,
+          "total_recall": 0.2962962962962963
+        },
+        "xgb95_rank": {
+          "events": 27,
+          "alerts": 208,
+          "detected": 9,
+          "missed": 18,
+          "false_alerts": 191,
+          "unverified": 8,
+          "precision": 0.045,
+          "total_recall": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "lead": 72,
+      "lag": 1,
+      "year": 2025,
+      "results": {
+        "lr90": {
+          "events": 44,
+          "alerts": 683,
+          "detected": 19,
+          "missed": 25,
+          "false_alerts": 645,
+          "unverified": 19,
+          "precision": 0.0286144578313253,
+          "total_recall": 0.4318181818181818,
+          "grouped": {
+            "cards": 311,
+            "positive": 18,
+            "false": 282,
+            "unknown": 11,
+            "hits_in_updates": 10
+          }
+        },
+        "lr90_24h": {
+          "events": 44,
+          "alerts": 311,
+          "detected": 9,
+          "missed": 35,
+          "false_alerts": 293,
+          "unverified": 9,
+          "precision": 0.029801324503311258,
+          "total_recall": 0.20454545454545456
+        },
+        "lr95": {
+          "events": 44,
+          "alerts": 391,
+          "detected": 12,
+          "missed": 32,
+          "false_alerts": 369,
+          "unverified": 10,
+          "precision": 0.031496062992125984,
+          "total_recall": 0.2727272727272727,
+          "grouped": {
+            "cards": 216,
+            "positive": 12,
+            "false": 196,
+            "unknown": 8,
+            "hits_in_updates": 6
+          }
+        },
+        "lr95_24h": {
+          "events": 44,
+          "alerts": 216,
+          "detected": 6,
+          "missed": 38,
+          "false_alerts": 202,
+          "unverified": 8,
+          "precision": 0.028846153846153848,
+          "total_recall": 0.13636363636363635
+        },
+        "xgb90": {
+          "events": 44,
+          "alerts": 781,
+          "detected": 17,
+          "missed": 27,
+          "false_alerts": 743,
+          "unverified": 21,
+          "precision": 0.02236842105263158,
+          "total_recall": 0.38636363636363635,
+          "grouped": {
+            "cards": 318,
+            "positive": 17,
+            "false": 288,
+            "unknown": 13,
+            "hits_in_updates": 8
+          }
+        },
+        "xgb90_24h": {
+          "events": 44,
+          "alerts": 318,
+          "detected": 9,
+          "missed": 35,
+          "false_alerts": 296,
+          "unverified": 13,
+          "precision": 0.029508196721311476,
+          "total_recall": 0.20454545454545456
+        },
+        "xgb95": {
+          "events": 44,
+          "alerts": 399,
+          "detected": 7,
+          "missed": 37,
+          "false_alerts": 380,
+          "unverified": 12,
+          "precision": 0.01808785529715762,
+          "total_recall": 0.1590909090909091,
+          "grouped": {
+            "cards": 211,
+            "positive": 7,
+            "false": 193,
+            "unknown": 11,
+            "hits_in_updates": 4
+          }
+        },
+        "xgb95_24h": {
+          "events": 44,
+          "alerts": 211,
+          "detected": 3,
+          "missed": 41,
+          "false_alerts": 198,
+          "unverified": 10,
+          "precision": 0.014925373134328358,
+          "total_recall": 0.06818181818181818
+        },
+        "lr90_rank": {
+          "events": 44,
+          "alerts": 683,
+          "detected": 14,
+          "missed": 30,
+          "false_alerts": 652,
+          "unverified": 17,
+          "precision": 0.021021021021021023,
+          "total_recall": 0.3181818181818182
+        },
+        "xgb90_rank": {
+          "events": 44,
+          "alerts": 683,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 651,
+          "unverified": 21,
+          "precision": 0.01661631419939577,
+          "total_recall": 0.25
+        },
+        "lr95_rank": {
+          "events": 44,
+          "alerts": 391,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 370,
+          "unverified": 10,
+          "precision": 0.028871391076115485,
+          "total_recall": 0.25
+        },
+        "xgb95_rank": {
+          "events": 44,
+          "alerts": 391,
+          "detected": 5,
+          "missed": 39,
+          "false_alerts": 374,
+          "unverified": 12,
+          "precision": 0.013192612137203167,
+          "total_recall": 0.11363636363636363
+        }
+      }
+    },
+    {
+      "lead": 72,
+      "lag": 1,
+      "year": 2026,
+      "results": {
+        "lr90": {
+          "events": 27,
+          "alerts": 370,
+          "detected": 9,
+          "missed": 18,
+          "false_alerts": 345,
+          "unverified": 16,
+          "precision": 0.025423728813559324,
+          "total_recall": 0.3333333333333333,
+          "grouped": {
+            "cards": 161,
+            "positive": 9,
+            "false": 141,
+            "unknown": 11,
+            "hits_in_updates": 5
+          }
+        },
+        "lr90_24h": {
+          "events": 27,
+          "alerts": 161,
+          "detected": 4,
+          "missed": 23,
+          "false_alerts": 147,
+          "unverified": 10,
+          "precision": 0.026490066225165563,
+          "total_recall": 0.14814814814814814
+        },
+        "lr95": {
+          "events": 27,
+          "alerts": 218,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 206,
+          "unverified": 7,
+          "precision": 0.023696682464454975,
+          "total_recall": 0.18518518518518517,
+          "grouped": {
+            "cards": 117,
+            "positive": 5,
+            "false": 107,
+            "unknown": 5,
+            "hits_in_updates": 2
+          }
+        },
+        "lr95_24h": {
+          "events": 27,
+          "alerts": 117,
+          "detected": 3,
+          "missed": 24,
+          "false_alerts": 109,
+          "unverified": 5,
+          "precision": 0.026785714285714284,
+          "total_recall": 0.1111111111111111
+        },
+        "xgb90": {
+          "events": 27,
+          "alerts": 386,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 352,
+          "unverified": 27,
+          "precision": 0.019498607242339833,
+          "total_recall": 0.25925925925925924,
+          "grouped": {
+            "cards": 158,
+            "positive": 7,
+            "false": 136,
+            "unknown": 15,
+            "hits_in_updates": 4
+          }
+        },
+        "xgb90_24h": {
+          "events": 27,
+          "alerts": 158,
+          "detected": 3,
+          "missed": 24,
+          "false_alerts": 141,
+          "unverified": 14,
+          "precision": 0.020833333333333332,
+          "total_recall": 0.1111111111111111
+        },
+        "xgb95": {
+          "events": 27,
+          "alerts": 204,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 184,
+          "unverified": 15,
+          "precision": 0.026455026455026454,
+          "total_recall": 0.18518518518518517,
+          "grouped": {
+            "cards": 110,
+            "positive": 5,
+            "false": 95,
+            "unknown": 10,
+            "hits_in_updates": 2
+          }
+        },
+        "xgb95_24h": {
+          "events": 27,
+          "alerts": 110,
+          "detected": 3,
+          "missed": 24,
+          "false_alerts": 97,
+          "unverified": 10,
+          "precision": 0.03,
+          "total_recall": 0.1111111111111111
+        },
+        "lr90_rank": {
+          "events": 27,
+          "alerts": 370,
+          "detected": 13,
+          "missed": 14,
+          "false_alerts": 337,
+          "unverified": 20,
+          "precision": 0.037142857142857144,
+          "total_recall": 0.48148148148148145
+        },
+        "xgb90_rank": {
+          "events": 27,
+          "alerts": 370,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 338,
+          "unverified": 26,
+          "precision": 0.01744186046511628,
+          "total_recall": 0.2222222222222222
+        },
+        "lr95_rank": {
+          "events": 27,
+          "alerts": 218,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 205,
+          "unverified": 8,
+          "precision": 0.023809523809523808,
+          "total_recall": 0.18518518518518517
+        },
+        "xgb95_rank": {
+          "events": 27,
+          "alerts": 218,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 194,
+          "unverified": 19,
+          "precision": 0.02512562814070352,
+          "total_recall": 0.18518518518518517
+        }
+      }
+    },
+    {
+      "lead": 72,
+      "lag": 6,
+      "year": 2025,
+      "results": {
+        "lr90": {
+          "events": 44,
+          "alerts": 610,
+          "detected": 18,
+          "missed": 26,
+          "false_alerts": 573,
+          "unverified": 19,
+          "precision": 0.030456852791878174,
+          "total_recall": 0.4090909090909091,
+          "grouped": {
+            "cards": 264,
+            "positive": 17,
+            "false": 235,
+            "unknown": 12,
+            "hits_in_updates": 7
+          }
+        },
+        "lr90_24h": {
+          "events": 44,
+          "alerts": 264,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 243,
+          "unverified": 10,
+          "precision": 0.04330708661417323,
+          "total_recall": 0.25
+        },
+        "lr95": {
+          "events": 44,
+          "alerts": 343,
+          "detected": 13,
+          "missed": 31,
+          "false_alerts": 320,
+          "unverified": 10,
+          "precision": 0.03903903903903904,
+          "total_recall": 0.29545454545454547,
+          "grouped": {
+            "cards": 175,
+            "positive": 13,
+            "false": 154,
+            "unknown": 8,
+            "hits_in_updates": 5
+          }
+        },
+        "lr95_24h": {
+          "events": 44,
+          "alerts": 175,
+          "detected": 8,
+          "missed": 36,
+          "false_alerts": 159,
+          "unverified": 8,
+          "precision": 0.04790419161676647,
+          "total_recall": 0.18181818181818182
+        },
+        "xgb90": {
+          "events": 44,
+          "alerts": 828,
+          "detected": 17,
+          "missed": 27,
+          "false_alerts": 785,
+          "unverified": 26,
+          "precision": 0.02119700748129676,
+          "total_recall": 0.38636363636363635,
+          "grouped": {
+            "cards": 372,
+            "positive": 16,
+            "false": 337,
+            "unknown": 19,
+            "hits_in_updates": 13
+          }
+        },
+        "xgb90_24h": {
+          "events": 44,
+          "alerts": 372,
+          "detected": 4,
+          "missed": 40,
+          "false_alerts": 354,
+          "unverified": 14,
+          "precision": 0.0111731843575419,
+          "total_recall": 0.09090909090909091
+        },
+        "xgb95": {
+          "events": 44,
+          "alerts": 400,
+          "detected": 9,
+          "missed": 35,
+          "false_alerts": 375,
+          "unverified": 16,
+          "precision": 0.0234375,
+          "total_recall": 0.20454545454545456,
+          "grouped": {
+            "cards": 229,
+            "positive": 9,
+            "false": 206,
+            "unknown": 14,
+            "hits_in_updates": 4
+          }
+        },
+        "xgb95_24h": {
+          "events": 44,
+          "alerts": 229,
+          "detected": 5,
+          "missed": 39,
+          "false_alerts": 211,
+          "unverified": 13,
+          "precision": 0.023148148148148147,
+          "total_recall": 0.11363636363636363
+        },
+        "lr90_rank": {
+          "events": 44,
+          "alerts": 610,
+          "detected": 14,
+          "missed": 30,
+          "false_alerts": 582,
+          "unverified": 14,
+          "precision": 0.02348993288590604,
+          "total_recall": 0.3181818181818182
+        },
+        "xgb90_rank": {
+          "events": 44,
+          "alerts": 610,
+          "detected": 12,
+          "missed": 32,
+          "false_alerts": 582,
+          "unverified": 16,
+          "precision": 0.020202020202020204,
+          "total_recall": 0.2727272727272727
+        },
+        "lr95_rank": {
+          "events": 44,
+          "alerts": 343,
+          "detected": 11,
+          "missed": 33,
+          "false_alerts": 323,
+          "unverified": 9,
+          "precision": 0.03293413173652695,
+          "total_recall": 0.25
+        },
+        "xgb95_rank": {
+          "events": 44,
+          "alerts": 343,
+          "detected": 5,
+          "missed": 39,
+          "false_alerts": 325,
+          "unverified": 13,
+          "precision": 0.015151515151515152,
+          "total_recall": 0.11363636363636363
+        }
+      }
+    },
+    {
+      "lead": 72,
+      "lag": 6,
+      "year": 2026,
+      "results": {
+        "lr90": {
+          "events": 27,
+          "alerts": 350,
+          "detected": 10,
+          "missed": 17,
+          "false_alerts": 328,
+          "unverified": 12,
+          "precision": 0.029585798816568046,
+          "total_recall": 0.37037037037037035,
+          "grouped": {
+            "cards": 147,
+            "positive": 10,
+            "false": 127,
+            "unknown": 10,
+            "hits_in_updates": 6
+          }
+        },
+        "lr90_24h": {
+          "events": 27,
+          "alerts": 147,
+          "detected": 4,
+          "missed": 23,
+          "false_alerts": 134,
+          "unverified": 9,
+          "precision": 0.028985507246376812,
+          "total_recall": 0.14814814814814814
+        },
+        "lr95": {
+          "events": 27,
+          "alerts": 207,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 195,
+          "unverified": 6,
+          "precision": 0.029850746268656716,
+          "total_recall": 0.2222222222222222,
+          "grouped": {
+            "cards": 111,
+            "positive": 6,
+            "false": 100,
+            "unknown": 5,
+            "hits_in_updates": 3
+          }
+        },
+        "lr95_24h": {
+          "events": 27,
+          "alerts": 111,
+          "detected": 3,
+          "missed": 24,
+          "false_alerts": 103,
+          "unverified": 5,
+          "precision": 0.02830188679245283,
+          "total_recall": 0.1111111111111111
+        },
+        "xgb90": {
+          "events": 27,
+          "alerts": 427,
+          "detected": 11,
+          "missed": 16,
+          "false_alerts": 382,
+          "unverified": 34,
+          "precision": 0.027989821882951654,
+          "total_recall": 0.4074074074074074,
+          "grouped": {
+            "cards": 185,
+            "positive": 11,
+            "false": 159,
+            "unknown": 15,
+            "hits_in_updates": 4
+          }
+        },
+        "xgb90_24h": {
+          "events": 27,
+          "alerts": 185,
+          "detected": 7,
+          "missed": 20,
+          "false_alerts": 166,
+          "unverified": 12,
+          "precision": 0.04046242774566474,
+          "total_recall": 0.25925925925925924
+        },
+        "xgb95": {
+          "events": 27,
+          "alerts": 222,
+          "detected": 5,
+          "missed": 22,
+          "false_alerts": 196,
+          "unverified": 21,
+          "precision": 0.024875621890547265,
+          "total_recall": 0.18518518518518517,
+          "grouped": {
+            "cards": 125,
+            "positive": 5,
+            "false": 108,
+            "unknown": 12,
+            "hits_in_updates": 1
+          }
+        },
+        "xgb95_24h": {
+          "events": 27,
+          "alerts": 125,
+          "detected": 4,
+          "missed": 23,
+          "false_alerts": 111,
+          "unverified": 10,
+          "precision": 0.034782608695652174,
+          "total_recall": 0.14814814814814814
+        },
+        "lr90_rank": {
+          "events": 27,
+          "alerts": 350,
+          "detected": 9,
+          "missed": 18,
+          "false_alerts": 329,
+          "unverified": 12,
+          "precision": 0.026627218934911243,
+          "total_recall": 0.3333333333333333
+        },
+        "xgb90_rank": {
+          "events": 27,
+          "alerts": 350,
+          "detected": 10,
+          "missed": 17,
+          "false_alerts": 307,
+          "unverified": 33,
+          "precision": 0.031545741324921134,
+          "total_recall": 0.37037037037037035
+        },
+        "lr95_rank": {
+          "events": 27,
+          "alerts": 207,
+          "detected": 6,
+          "missed": 21,
+          "false_alerts": 195,
+          "unverified": 6,
+          "precision": 0.029850746268656716,
+          "total_recall": 0.2222222222222222
+        },
+        "xgb95_rank": {
+          "events": 27,
+          "alerts": 207,
+          "detected": 3,
+          "missed": 24,
+          "false_alerts": 187,
+          "unverified": 17,
+          "precision": 0.015789473684210527,
+          "total_recall": 0.1111111111111111
+        }
+      }
+    }
+  ]
+}
