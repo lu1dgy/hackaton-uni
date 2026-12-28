@@ -1,0 +1,725 @@
+[
+  {
+    "id": "A",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake",
+      "ndci_review": {
+        "issued": "2026-12-28",
+        "max_age_days": 10,
+        "lake": {
+          "day": "2026-12-27",
+          "status": "ok",
+          "delta": 0.08,
+          "flag": true
+        }
+      }
+    },
+    "entry": null,
+    "heading": "Verify the optical rise first",
+    "why": "Sentinel-2 detected an NDCI increase of +0.08 on 2026-12-27. It cannot identify the cause.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "gap",
+        "reason": "No local evidence links the dominant algae to a shortage of native grazers.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "gap",
+        "reason": "There is no local evidence that fish predation limits grazing. Stocking the wrong fish could further reduce grazers.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": null
+  },
+  {
+    "id": "B",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "no",
+      "load": "yes",
+      "feasible": "yes"
+    },
+    "heading": "No intervention indicated by the survey",
+    "why": "Continue local monitoring and check new changes.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "hold",
+        "reason": "The local survey did not confirm a nuisance bloom.",
+        "next": "Have an engineer compare filters against the measured nutrient forms. Restricting flow with a dam can prolong water retention."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "The local survey did not confirm a nuisance bloom.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "hold",
+        "reason": "The local survey did not confirm a nuisance bloom.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "no",
+      "load": "yes",
+      "feasible": "yes",
+      "edible": "unknown",
+      "constraint": "unknown",
+      "habitat": "unknown"
+    }
+  },
+  {
+    "id": "C",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake",
+      "ndci_review": {
+        "issued": "2026-12-28",
+        "max_age_days": 10,
+        "lake": {
+          "day": "2026-12-27",
+          "status": "ok",
+          "delta": 0.08,
+          "flag": true
+        }
+      }
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "no"
+    },
+    "heading": "No intervention indicated by the survey",
+    "why": "Continue local monitoring and check new changes.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "hold",
+        "reason": "The local survey did not confirm a nuisance bloom.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "The local survey did not confirm a nuisance bloom.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "hold",
+        "reason": "The local survey did not confirm a nuisance bloom.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "no",
+      "load": "unknown",
+      "feasible": "unknown",
+      "edible": "unknown",
+      "constraint": "unknown",
+      "habitat": "unknown"
+    }
+  },
+  {
+    "id": "D",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "no",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Insufficient evidence to choose a measure",
+    "why": "Start with lake and inlet samples and a local food-web survey. There is no current lake-wide comparison.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "Local grazers cannot consume the dominant algae reported here.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "hold",
+        "reason": "Local grazers cannot consume the dominant algae reported here.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "yes",
+      "load": "unknown",
+      "feasible": "unknown",
+      "edible": "no",
+      "constraint": "fish",
+      "habitat": "yes"
+    }
+  },
+  {
+    "id": "E",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Consider fish stocking",
+    "why": "Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "The survey links grazer losses to fish. Adding grazers leaves that pressure in place.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "candidate",
+        "reason": "Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [
+      "fish"
+    ],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "yes",
+      "load": "unknown",
+      "feasible": "unknown",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    }
+  },
+  {
+    "id": "F",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "load": "yes",
+      "feasible": "yes",
+      "edible": "yes",
+      "constraint": "scarce"
+    },
+    "heading": "Compare two options with a specialist",
+    "why": "Inflow control & filtration and Zooplankton support. The available evidence does not rank their effectiveness.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "candidate",
+        "reason": "The site report identifies an incoming nutrient load and a feasible way to intercept it.",
+        "next": "Have an engineer compare filters against the measured nutrient forms. Restricting flow with a dam can prolong water retention."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "candidate",
+        "reason": "The survey found too few grazers for reasons other than fish predation. They can consume the dominant algae.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "hold",
+        "reason": "The survey links grazer losses to causes other than fish predation.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [
+      "inflow",
+      "zoo"
+    ],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "yes",
+      "load": "yes",
+      "feasible": "yes",
+      "edible": "yes",
+      "constraint": "scarce",
+      "habitat": "unknown"
+    }
+  },
+  {
+    "id": "G",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-11-27",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Insufficient evidence to choose a measure",
+    "why": "Start with lake and inlet samples and a local food-web survey. There is no current lake-wide comparison.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "gap",
+        "reason": "No local evidence links the dominant algae to a shortage of native grazers.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "gap",
+        "reason": "There is no local evidence that fish predation limits grazing. Stocking the wrong fish could further reduce grazers.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": null
+  },
+  {
+    "id": "H",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 78,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Insufficient evidence to choose a measure",
+    "why": "Start with lake and inlet samples and a local food-web survey. There is no current lake-wide comparison.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "gap",
+        "reason": "No local evidence links the dominant algae to a shortage of native grazers.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "gap",
+        "reason": "There is no local evidence that fish predation limits grazing. Stocking the wrong fish could further reduce grazers.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": null
+  },
+  {
+    "id": "I",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "unknown",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Investigate fish predation",
+    "why": "Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat. Confirm the bloom locally before comparing interventions.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "The survey links grazer losses to fish. Adding grazers leaves that pressure in place.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "investigate",
+        "reason": "Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat. Confirm the bloom locally before comparing interventions.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "unknown",
+      "load": "unknown",
+      "feasible": "unknown",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    }
+  },
+  {
+    "id": "J",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "no",
+      "load": "no"
+    },
+    "heading": "Insufficient evidence to choose a measure",
+    "why": "The site findings weigh against all three options. Review other causes with a specialist.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "hold",
+        "reason": "Local samples do not identify a major incoming nutrient load.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "The survey links grazer losses to fish. Adding grazers leaves that pressure in place.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "hold",
+        "reason": "The survey does not support a native predator shortage with suitable habitat.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "yes",
+      "load": "no",
+      "feasible": "unknown",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "no"
+    }
+  },
+  {
+    "id": "K",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-11-28",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Consider fish stocking",
+    "why": "Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "hold",
+        "reason": "The survey links grazer losses to fish. Adding grazers leaves that pressure in place.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "candidate",
+        "reason": "Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [
+      "fish"
+    ],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-11-28",
+      "source": "Synthetic audit",
+      "bloom": "yes",
+      "load": "unknown",
+      "feasible": "unknown",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    }
+  },
+  {
+    "id": "L",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-29",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Insufficient evidence to choose a measure",
+    "why": "Start with lake and inlet samples and a local food-web survey. There is no current lake-wide comparison.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "gap",
+        "reason": "No local evidence links the dominant algae to a shortage of native grazers.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "gap",
+        "reason": "There is no local evidence that fish predation limits grazing. Stocking the wrong fish could further reduce grazers.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": null
+  },
+  {
+    "id": "M",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": " ",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "fish",
+      "habitat": "yes"
+    },
+    "heading": "Insufficient evidence to choose a measure",
+    "why": "Start with lake and inlet samples and a local food-web survey. There is no current lake-wide comparison.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "gap",
+        "reason": "No local evidence links the dominant algae to a shortage of native grazers.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "gap",
+        "reason": "There is no local evidence that fish predation limits grazing. Stocking the wrong fish could further reduce grazers.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": null
+  },
+  {
+    "id": "N",
+    "input": {
+      "lake_id": 77,
+      "issued": "2026-12-28",
+      "scope": "lake"
+    },
+    "entry": {
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "lake_id": 77,
+      "bloom": "yes",
+      "edible": "yes",
+      "constraint": "unknown",
+      "habitat": "yes"
+    },
+    "heading": "Investigate local grazing",
+    "why": "The dominant algae are edible to local grazers. The cause of weak grazing is unknown.",
+    "options": [
+      {
+        "id": "inflow",
+        "name": "Inflow control & filtration",
+        "status": "gap",
+        "reason": "No recent inflow with matching nutrient concentrations is linked.",
+        "next": "Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time."
+      },
+      {
+        "id": "zoo",
+        "name": "Zooplankton support",
+        "status": "investigate",
+        "reason": "The dominant algae are edible to local grazers. The cause of weak grazing is unknown.",
+        "next": "Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction."
+      },
+      {
+        "id": "fish",
+        "name": "Fish stocking",
+        "status": "gap",
+        "reason": "There is no local evidence that fish predation limits grazing. Stocking the wrong fish could further reduce grazers.",
+        "next": "Review the local food web, oxygen, habitat and ecological risks with a fisheries specialist. Stocking alone has uncertain benefits."
+      }
+    ],
+    "candidate": [],
+    "local": {
+      "lake_id": 77,
+      "date": "2026-12-26",
+      "source": "Synthetic audit",
+      "bloom": "yes",
+      "load": "unknown",
+      "feasible": "unknown",
+      "edible": "yes",
+      "constraint": "unknown",
+      "habitat": "yes"
+    }
+  }
+]
