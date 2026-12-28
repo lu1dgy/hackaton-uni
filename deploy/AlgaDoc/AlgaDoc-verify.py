@@ -123,6 +123,11 @@ def verify(revision, kpi=False):
     assets = [*reports.values(), "AlgaDoc-outlook.csv", "AlgaDoc-coverage.json",
               "AlgaDoc-optical.csv", "outlook.js", "index.html", "taxa.js", "assets/AlgaDoc-taxa.json"]
     published = git("ls-tree", "--name-only", sha + ":AlgaDoc-site/public").decode().splitlines()
+    if "AlgaDoc-intake.js" in published:
+        assets.extend(["AlgaDoc-intake.js", "AlgaDoc-intake-view.js", "AlgaDoc-intake.css",
+                       "AlgaDoc-transport.js", "assets/AlgaDoc-transit-observations.json",
+                       "AlgaDoc-coastal.js", "AlgaDoc-coastal.css", "AlgaDoc-operator.html",
+                       "outlook.css", "assets/AlgaDoc-outlook.json"])
     if "AlgaDoc-periods.csv" in published:
         assets.extend(["AlgaDoc-periods.csv", "AlgaDoc-growth.json"])
     if kpi:

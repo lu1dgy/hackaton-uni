@@ -1,0 +1,99 @@
+{
+  "Microcystis aeruginosa": {
+    "note": "The cell and colony diameters come from the Lake Kinneret atlas."
+  },
+  "Microcystis flos-aquae": {
+    "note": "The colony range is an approximation for Lake Kinneret. The cell range comes from another source."
+  },
+  "Microcystis wesenbergii": {
+    "note": "The Lake Kinneret atlas gives one approximate colony diameter. Its spread is unknown."
+  },
+  "Microcystis ichthyoblabe": {
+    "note": "The colony size class is the fraction where this form predominated in Lake Taihu. Other sizes may occur."
+  },
+  "Dolichospermum circinale": {
+    "linear": "filament",
+    "note": "The published mean length describes straight filaments in a Brazilian laboratory sample. The span of a coil is a separate dimension."
+  },
+  "Dolichospermum flos-aquae": {"linear": "filament"},
+  "Dolichospermum lemmermannii": {"linear": "filament"},
+  "Aphanizomenon flos-aquae": {
+    "linear": "filament",
+    "extra": {"bundle_length": [null, 20000, "upper_bound", "MORPH-10"]},
+    "note": "The key on page 9 gives a limit of 2 cm for bundles of parallel filaments. The mean lengths for single filaments come from Lake Yogo, Japan."
+  },
+  "Aphanizomenon gracile": {"linear": "filament"},
+  "Umezakia ovalisporum": {"linear": "filament"},
+  "Raphidiopsis raciborskii": {"linear": "filament"},
+  "Sphaerospermopsis aphanizomenoides": {"linear": "filament"},
+  "Planktothrix agardhii": {"linear": "filament"},
+  "Planktothrix rubescens": {"linear": "filament"},
+  "Nodularia spumigena": {"linear": "filament"},
+  "Gloeotrichia echinulata": {"linear": "filament"},
+  "Microcoleus autumnalis": {"linear": "filament"},
+  "Tychonema bourrellyi": {"linear": "filament"},
+  "Trichodesmium erythraeum": {
+    "linear": "filament",
+    "extra": {"colony_length": [700, 1450, "reported_range", "MORPH-26"]},
+    "note": "Both colony axes were measured at Kankesanthurai, Sri Lanka, in March 2021 (30 colonies, Table 1). Other studies supplied the filament and cell sizes."
+  },
+  "Trichodesmium thiebautii": {
+    "linear": "filament",
+    "extra": {"colony_length": [910, 2140, "reported_range", "MORPH-26"]},
+    "note": "Both colony axes were measured at Kankesanthurai, Sri Lanka, in March 2021 (10 colonies, Table 1). Other studies supplied the filament and cell sizes."
+  },
+  "Woronichinia naegeliana": {
+    "extra": {"colony_length": [155.2, 177.7, "reported_range", "SIZE-24"]},
+    "note": "The authors report two colony axes for material from Center Lake, Iowa, USA."
+  },
+  "Aulacoseira granulata": {
+    "linear": "chain",
+    "note": "Chain width was defined as valve diameter in a Czech pond study. Chain length comes from Lake Kinneret."
+  },
+  "Asterionella formosa": {
+    "linear": "chain",
+    "extra": {"colony_span": [140, 140, "reported_mean", "MORPH-31"]},
+    "note": "Pearson and Duggan report the mean greatest linear dimension of the whole star-shaped colony (standard deviation 17.3 µm, Table 2)."
+  },
+  "Stephanodiscus hantzschii": {"linear": "chain"},
+  "Uroglena americana": {
+    "note": "The Lake Biwa institute reports an approximate range for colony diameter in Japan."
+  },
+  "Synura uvella": {
+    "note": "The colony entry is a typical lower bound from a review. The cell measurements come from a separate study."
+  },
+  "Botryococcus braunii": {
+    "sources": {"BR-COL": "https://repositorio.cetesb.sp.gov.br/server/api/core/bitstreams/2bc1978e-dc33-4b38-b405-265bb021c365/content#page=85"},
+    "extra": {
+      "colony_width": [52.6, 60, "reported_range", "BR-COL"],
+      "colony_length": [56.7, 70, "reported_range", "BR-COL"]
+    },
+    "note": "The Brazilian atlas lists colony length and width. The independent diameter limit comes from Lake Kaylana, India."
+  },
+  "Alexandrium catenella": {"linear": "chain"},
+  "Alexandrium pacificum": {"linear": "chain"},
+  "Alexandrium monilatum": {"linear": "chain"},
+  "Gymnodinium catenatum": {"linear": "chain"},
+  "Pyrodinium bahamense": {"linear": "chain"},
+  "Margalefidinium polykrikoides": {"linear": "chain"},
+  "Margalefidinium fulvescens": {"linear": "chain"},
+  "Pseudo-nitzschia australis": {"linear": "chain"},
+  "Pseudo-nitzschia multiseries": {"linear": "chain"},
+  "Pseudo-nitzschia seriata": {"linear": "chain"},
+  "Pseudo-nitzschia pungens": {
+    "linear": "chain",
+    "note": "The reported mean includes single cells counted as chains of one. It does not give a minimum or maximum."
+  },
+  "Pseudo-nitzschia fraudulenta": {"linear": "chain"},
+  "Pseudo-nitzschia cuspidata": {"linear": "chain"},
+  "Pseudo-nitzschia calliantha": {"linear": "chain"},
+  "Chaetoceros convolutus": {"linear": "chain", "note": "Chain width excludes the span of the bristles."},
+  "Chaetoceros concavicornis": {"linear": "chain", "note": "Chain width excludes the span of the bristles."},
+  "Phaeocystis globosa": {
+    "sources": {"YS-2021": "https://doi.org/10.3389/fmars.2022.880984"},
+    "examples": [
+      {"region": "Southern Yellow Sea, China", "period": "2021-12", "dimension": "colony_diameter", "min_um": 5000, "max_um": 20000, "mean_um": 10000, "source": "YS-2021"}
+    ],
+    "note": "The WoRMS upper bound applies to that description. Larger colonies have been observed elsewhere."
+  }
+}

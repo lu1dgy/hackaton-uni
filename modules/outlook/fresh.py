@@ -92,10 +92,14 @@ def coverage(a):
     if not len(new):return dict(n=0,prior=len(a))
     return dict(n=len(new),prior=len(a)-len(new),start=iso(new[0,0]),end=iso(new[-1,0]),months=len({iso(d)[:7] for d in new[:,0]}))
 
-def package():
+def package(*,olci_only=False):
     sat,checked,scenes=olci()
-    heat,hchecked=thermal()
-    gl,meta=glcd()
+    feeds=[('olci',sat)]
+    hchecked={}
+    if not olci_only:
+        heat,hchecked=thermal()
+        gl,meta=glcd()
+        feeds.extend([('aqua',heat),('glcd',gl)])
     summary={};support=defaultdict(dict)
     catalogue=set(read('lakes'))|(set(read('more-lakes'))&set(read('GLCD-archive')))|set(read('field-index'))|set(read('optical-sites'))
     months=12*(utc().year-2023)+utc().month
@@ -103,7 +107,26 @@ def package():
     tmp=CACHE/'daily-new.zip'
     all_sites=set()
     with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
-        for name,rows in [('olci',sat),('aqua',heat),('glcd',gl)]:
+        if olci_only:
+            # Never lose a previously published day on a partial research cache.
+            # Preserve non-optical feeds and their observation metadata verbatim.
+            summary.update(read('observation-audit')['sources'])
+            for key,record in read('observation-index').items():
+                support[key].update({k:v for k,v in record.items() if k not in ('olci','olci_examined')})
+            with zipfile.ZipFile(DATA/'AlgaDoc-measurements.zip') as previous:
+                for path in previous.namelist():
+                    sensor,key=path.split('/')
+                    if sensor!='olci':
+                        z.writestr(path,previous.read(path))
+                        all_sites.add(key)
+                        continue
+                    for date,*old,scene in json.loads(previous.read(path)):
+                        d=day(date)
+                        if d not in scenes[key] or old[0]>scenes[key][d][1][1]:
+                            scenes[key][d]=(scene,[d,*old])
+                    sat[key]=np.array([pair[1] for _,pair in sorted(scenes[key].items())])
+                    checked[key]=max(checked[key],read('observation-index')[key].get('olci_examined',0))
+        for name,rows in feeds:
             years=defaultdict(Counter)
             last=[];samples=0;ids=0;recent=0
             for key,a in rows.items():
@@ -135,4 +158,6 @@ def package():
     (DATA/'AlgaDoc-observation-audit.json').write_text(json.dumps(info,indent=1))
     print('total',len(all_sites))
 
-if __name__=='__main__':package()
+if __name__=='__main__':
+    import sys
+    package(olci_only='--olci-only' in sys.argv)

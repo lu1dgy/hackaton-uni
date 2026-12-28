@@ -37,7 +37,7 @@ for module in ['scenes','observations','outlook']:
     add(app/(module+'.py'),out/f'design/globe/{module}.py')
 for f in (root/'modules').rglob('*.py'):
     if any(s in f.parts for s in ('tests','history','examples','reference')):continue
-    if f.parent.name=='outlook' and f.stem not in {'__init__','forecast','ndci','enso','enso_index','enso_weather','features','sources','prepare','archive','score','field','spatial','evidence','fresh','thermal','updated','olci','coastal','live','modelfeatures','secondary','align','anomalies','watertrend','water_weather','power','relative','aqua_model','alpine_live'}:continue
+    if f.parent.name=='outlook' and f.stem not in {'__init__','forecast','level_series','level_effect','ndci','enso','enso_index','enso_weather','features','sources','prepare','archive','score','field','spatial','evidence','fresh','thermal','updated','olci','coastal','live','modelfeatures','secondary','align','anomalies','watertrend','water_weather','power','relative','aqua_model','alpine_live'}:continue
     add(f,out/f.relative_to(root))
 add(root/'modules/risk/config.json',out/'modules/risk/config.json')
 add(root/'modules/risk/species.json',out/'modules/risk/species.json')
@@ -45,7 +45,7 @@ for f in (root/'modules/outlook/data').iterdir():
     if f.name.startswith('AlgaDoc-') and f.name.endswith(('.json','.json.gz','.zip')) and f.name not in ('AlgaDoc-ERA5.zip','AlgaDoc-regional.zip','AlgaDoc-POWER.zip','AlgaDoc-GFQA.zip','AlgaDoc-Ontario.json.gz','AlgaDoc-Atitlan.json.gz','AlgaDoc-Africa.json.gz','AlgaDoc-Yangtze.json.gz'):
         add(f,out/'modules/outlook/data'/f.name)
 add(root/'modules/outlook/data/AlgaDoc-outlook.csv',out/'public/AlgaDoc-outlook.csv')
-for suffix in ['enso-test.json','roni.json','water-audit.json','coverage.csv','growth.json','hydrology.json','periods.csv','aqua-trial.json','aqua-season.json','season-check.json','history-age.json','lag-test.json','alpine.json','OC3-alerts.json','flow-audit.json','GLCD-history.json','GLCD-comparison.csv','chlorophyll.csv','chlorophyll.json','monitoring.json','optical.csv','2024-test.json','relative.json','optical-audit.json','station-import.json','surveys.json','water-weather.json','Victoria-audit.json','coverage.json','support.json','observation-audit.json','GEMS-audit.json','regions.json','water-trends.json','anomalies.json','benchmarks.json','water-scores.json','GLCD-validation.json','alignment.json','transfer.json']:
+for suffix in ['level-test.json','enso-test.json','roni.json','water-audit.json','coverage.csv','growth.json','hydrology.json','periods.csv','aqua-trial.json','aqua-season.json','season-check.json','history-age.json','lag-test.json','alpine.json','OC3-alerts.json','flow-audit.json','GLCD-history.json','GLCD-comparison.csv','chlorophyll.csv','chlorophyll.json','monitoring.json','optical.csv','2024-test.json','relative.json','optical-audit.json','station-import.json','surveys.json','water-weather.json','Victoria-audit.json','coverage.json','support.json','observation-audit.json','GEMS-audit.json','regions.json','water-trends.json','anomalies.json','benchmarks.json','water-scores.json','GLCD-validation.json','alignment.json','transfer.json']:
     name='AlgaDoc-'+suffix
     add(root/'modules/outlook/data'/name,out/'public'/name)
 print('AlgaDoc',sum(f.stat().st_size for f in out.rglob('*') if f.is_file())//1024,'KiB')

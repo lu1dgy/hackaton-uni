@@ -90,9 +90,28 @@ class AlgaDocENSO(unittest.TestCase):
         with patch.object(forecast,'utc',return_value=date.fromisoformat(issued)):
             live=forecast.evaluate(1414,issued,update=dict(observations=dict(olci=[scene])))
             archived=forecast.evaluate(1414,issued)
+            # The refreshed package already contains the 24 December scene.
+            # Replay the previous package independently to check both input dates.
+            original=forecast.read
+            def previous(name):
+                data=original(name)
+                if name!='observation-index':
+                    return data
+                lake=data['1414']
+                olci=lake['olci']
+                # The old 22 December pass failed the 25% screen. A different
+                # pass from that same day now has 134 valid cells, versus 25.
+                tail=[r for r in olci['tail'] if r[0]<='2026-12-21']
+                tail.append(['2026-12-22',25,160,5.74729,.4048,5.7004,8.83886,1.16438,8.61335,
+                             'S3B_OL_2_WFR_20261222T071920_20261222T072220_0179_128_163_2340'])
+                return {**data,'1414':{**lake,'olci':dict(olci,tail=tail,latest=tail[-1])}}
+            with patch.object(forecast,'read',side_effect=previous):
+                earlier=forecast.evaluate(1414,issued)
         self.assertEqual(live['enso']['value'],1.4)
+        self.assertEqual([w['probability'] for w in archived['windows']],
+                         [w['probability'] for w in live['windows']])
         for response,expected in [(live,[(.29006,.51149),(.44698,.67656)]),
-                                  (archived,[(.31904,.54559),(.45592,.68441)])]:
+                                  (earlier,[(.31904,.54559),(.45592,.68441)])]:
             for w,(baseline,candidate) in zip(response['windows'],expected):
                 self.assertEqual(w['probability'], baseline)
                 self.assertEqual(w['enso']['baseline'],baseline)

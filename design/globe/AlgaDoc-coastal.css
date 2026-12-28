@@ -97,8 +97,28 @@ body[data-theme=paper] #coastal{--surface:var(--page);--leaf:#186247;--dim:var(-
 #coastal details[open] summary:after{content:'−'}
 #coastal details[open] summary,#coastal summary:hover{color:var(--text)}
 #coastal #co-taxa select{max-width:460px;margin-top:12px;font-style:italic}
+#coastal #co-taxa label{display:inline-flex;align-items:center;gap:10px;margin-top:12px}
+#coastal #co-taxa input{width:110px}
+@media(min-width:801px){#coastal #co-taxa label{margin-left:12px}}
+#coastal #co-taxa p,#coastal #co-weather p{margin:6px 0}
+#coastal #co-taxa table{border-collapse:collapse;width:100%;max-width:590px;margin:10px 0;table-layout:fixed}
+#coastal #co-taxa :is(th,td){font-size:13px;text-align:left;border-bottom:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top;overflow-wrap:anywhere}
+#coastal #co-taxa small{display:block;color:var(--sub);font-size:12px;overflow-wrap:anywhere}
+#coastal .co-wx-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}
+#coastal #co-wx-load{color:var(--surface);background:var(--leaf);border-radius:7px;padding:10px 14px}
+#coastal #co-wx-hour{max-width:300px;font-variant-numeric:tabular-nums}
+#coastal #co-wx-csv{color:var(--leaf);padding:8px 0}
+#coastal #co-wx-csv:hover{text-decoration:underline}
+#coastal #co-wx-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+#coastal #co-wx-metrics>div{border-radius:8px;padding:12px;background:var(--hover)}
+#coastal #co-wx-metrics dt{font-size:12px}
+#coastal #co-wx-metrics dd{color:var(--text);font-size:16px;line-height:1.25;margin:6px 0 0;font-variant-numeric:tabular-nums}
+#coastal #co-wx-grid{font:12px/1.5 var(--mono);white-space:pre-line}
 #coastal #co-scene{font:12px var(--mono);display:inline-block;margin-top:10px}
 @media(max-width:800px){
+ #coastal #co-wx-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #coastal #co-wx-metrics>div{padding:9px}
+ #coastal #co-wx-metrics dd{font-size:14px}
  #coastal{width:min(96vw,540px);max-height:96dvh}
  #coastal .co-columns{grid-template-columns:minmax(0,1fr);gap:18px}
  #coastal .co-left,#coastal .co-right{display:contents}

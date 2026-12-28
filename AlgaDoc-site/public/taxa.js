@@ -2,7 +2,18 @@
 // Keep the operator's optional size comparison on this device.
 const taxonReference=(()=>{
   const file='assets/AlgaDoc-taxa.json';
-  const dims={cell_diameter:'Cell diameter',cell_length:'Cell length',cell_width:'Cell width',filament_width:'Filament width',filament_length:'Filament length',colony_diameter:'Colony diameter'};
+  const dims={
+    cell_diameter:'Cell diameter',cell_length:'Cell length',cell_width:'Cell width',
+    filament_width:'Filament width',filament_length:'Filament length',
+    chain_width:'Chain width',chain_length:'Chain length',bundle_length:'Bundle length',
+    colony_diameter:'Colony diameter',colony_length:'Colony length',colony_width:'Colony width',colony_span:'Colony span'
+  };
+  const estimates={
+    reported_mean:'Mean',sample_means_range:'Range of means',reported_point:'Single value',
+    approx_reported_point:'Approximate value',size_class:'Size class',typical_range:'Typical range',
+    approx_reported_range:'Approximate range',reported_range:'Reported range',
+    upper_bound:'Upper bound',lower_bound:'Lower bound',approx_upper_bound:'Approximate upper bound'
+  };
   const habitats={fresh:'Freshwater',brackish:'Brackish water',marine:'Marine',hypersaline:'Hypersaline water',inland_mineralized:'Mineralized inland waters'};
   const regionalLabels={regional_series:'Regional time series',dated_event:'Dated observation',continuous_event:'Continuous event',no_season:'Seasonality unknown'};
   const habitat=r=>r.habitat.split(',').map(v=>habitats[v.trim()]||v.trim().replaceAll('_',' ')).join(' · ');
@@ -41,7 +52,7 @@ const taxonReference=(()=>{
     picker.onchange();
   }
   async function loadCatalogue(){
-    const valid=data=>data&&Object.keys(data).length&&!/\p{Script=Cyrillic}/u.test(JSON.stringify(data));
+    const valid=data=>data&&Object.keys(data).length&&Object.values(data).every(r=>r.size_gaps&&r.size_unit==='\u00b5m')&&!/\p{Script=Cyrillic}/u.test(JSON.stringify(data));
     const read=async(url,cache)=>{
       const response=await fetch(url,{cache,signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw Error('Taxon reference unavailable');
@@ -49,7 +60,7 @@ const taxonReference=(()=>{
     };
     const data=window.atlasFiles?.[file]??await read(file,'default');
     if(valid(data))return data;
-    // Earlier builds served mixed-language profiles at the same URL.
+    // Earlier profiles at the same URL lacked size gaps or included untranslated text.
     if(location.protocol!=='file:'){
       const fresh=await read(file+'?lang=en','reload');
       if(valid(fresh))return fresh;
@@ -62,15 +73,26 @@ const taxonReference=(()=>{
       throw error;
     });
   }
-  function dimensions(r,pore){
+  function renderSizes(r,pore){
     const compare=Number.isFinite(pore)&&pore>0;
-    const val=n=>n==null?'—':String(n);
+    const cite=key=>linked(r.sources[key],key)||text(key);
+    let skipped=false;
     const tr=Object.entries(r.size).map(([k,[lo,hi,status,source]])=>{
-      const relation=!compare||lo==null||hi==null?'—':pore<lo?'Larger':pore>hi?'Smaller':'Overlaps';
-      const span=lo===hi?val(lo):val(lo)+' – '+val(hi);
-      return '<tr><td>'+text(dims[k])+'<small>'+text(status.replaceAll('_',' '))+'</small></td><td>'+text(span)+'<small>'+text(source)+'</small></td>'+(compare?'<td>'+relation+'</td>':'')+'</tr>';
+      // A mean, a size fraction or a one-sided limit is not a particle-size range.
+      const range=['reported_range','approx_reported_range','typical_range'].includes(status);
+      if(!range)skipped=true;
+      const relation=!compare||!range?'—':pore<lo?'Larger':pore>hi?'Smaller':'Overlaps';
+      const span=lo==null?'Up to '+hi:hi==null?'Over '+lo:lo===hi?lo:lo+'–'+hi;
+      return '<tr><td>'+text(dims[k])+'<small>'+text(estimates[status])+'</small></td><td>'+text(span)+'<small>'+cite(source)+'</small></td>'+(compare?'<td>'+relation+'</td>':'')+'</tr>';
     }).join('');
-    return '<table><thead><tr><th>Dimension</th><th>Size · µm</th>'+(compare?'<th>vs opening</th>':'')+'</tr></thead><tbody>'+tr+'</tbody></table>';
+    const gaps=Object.entries(r.size_gaps).map(([key,refs])=>text(dims[key])+(refs.length?' ('+refs.map(cite).join(', ')+')':''));
+    const examples=(r.size_examples||[]).map(ex=>'<p><strong>Regional study</strong> · '+text(ex.region)+' · '+text(ex.period)+'<br>'+
+      text(dims[ex.dimension])+' '+text(ex.min_um)+'–'+text(ex.max_um)+' µm, mean '+text(ex.mean_um)+' µm · '+cite(ex.source)+'</p>').join('');
+    return '<div class="ol-table"><table><thead><tr><th>Reference</th><th>Size · µm</th>'+(compare?'<th>vs opening</th>':'')+'</tr></thead><tbody>'+tr+'</tbody></table></div>'+
+      (compare&&skipped?'<small>Only size ranges are compared with the opening.</small>':'')+
+      (gaps.length?'<p><strong>Missing measurements</strong><br>'+gaps.join('<br>')+'</p>':'')+
+      (r.size_note?'<p>'+text(r.size_note)+'</p>':'')+examples+
+      '<p>Published values may come from different samples. They cannot establish local sizes or predict clogging.</p>';
   }
   // Only call this for a named, dated source record. NDCI cannot supply the taxon code.
   async function compareSample(target,code,name){
@@ -82,14 +104,14 @@ const taxonReference=(()=>{
       if(!r||r.name!==name)throw Error('Reference name mismatch');
       if(!view.isConnected)return;
       view.innerHTML='<label>Filter opening (µm) <input type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 20"></label>'+
-        '<div aria-live="polite"></div><p>These sizes are reference ranges. They do not measure this sample or predict clogging.</p>'+
+        '<div aria-live="polite"></div>'+
         '<p>'+text(r.filter)+'</p><p>'+text(r.analyte)+'</p>'+
         '<p>'+Object.entries(r.sources).filter(([k,u])=>/^https?:\/\//i.test(u)).map(([k,u])=>'<a target="_blank" rel="noopener" href="'+text(u)+'">'+text(k)+' ↗</a>').join(' · ')+'</p>';
       const input=view.querySelector('input'),result=view.querySelector('[aria-live]');
       input.oninput=()=>{
         const valid=input.validity.valid&&(input.value===''||input.valueAsNumber>0);
         input.setAttribute('aria-invalid',String(!valid));
-        result.innerHTML=valid?dimensions(r,input.valueAsNumber):'<p>Enter an opening greater than zero.</p>';
+        result.innerHTML=valid?renderSizes(r,input.valueAsNumber):'<p>Enter an opening greater than zero.</p>';
       };
       input.oninput();
     }catch{view.textContent='Size reference unavailable. Reopen to retry.'}
@@ -133,10 +155,11 @@ const taxonReference=(()=>{
           }
           if(!r){detail.textContent='No matching taxa.';return}
           const pore=size.valueAsNumber;
+          const valid=size.validity.valid&&(size.value===''||pore>0);
+          size.setAttribute('aria-invalid',String(!valid));
           const links=Object.entries(r.sources).filter(([k,u])=>/^https?:\/\//i.test(u)).map(([k,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+text(u)+'">'+text(k)+' ↗</a>').join(' ');
           detail.innerHTML='<h3><i>'+text(r.name)+'</i></h3><small>'+text(habitat(r))+'</small><p>'+text(r.group)+' · '+text(r.shape)+'</p>'+
-            dimensions(r,pore)+
-            '<p>Size alone cannot predict blockage. Shape, orientation, clumping and filter operation affect retention.</p>'+
+            (valid?'':'<p>Enter an opening greater than zero.</p>')+renderSizes(r,pore)+
             '<div class="ol-label">'+(r.evidence==='field_case'?'Documented filter impact':'Inferred from morphology')+'</div><p>'+text(r.filter)+'</p>'+
             '<div class="ol-label">Laboratory tests</div><p>'+text(r.analyte)+'</p>'+
             '<div class="ol-label">'+text(regionalLabels[r.season_status]||'Regional evidence')+'</div><p>'+text(r.regional)+'</p>'+
@@ -160,5 +183,5 @@ const taxonReference=(()=>{
     box.ontoggle=show;
     show();
   }
-  return {panel,connect,compareSample,catalogue};
+  return {panel,connect,compareSample,catalogue,renderSizes};
 })();

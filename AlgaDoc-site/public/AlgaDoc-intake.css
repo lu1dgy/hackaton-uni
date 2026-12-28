@@ -1,0 +1,36 @@
+/* AlgaDoc · Field Atlas / plant and river records */
+:is(#outlook,#coastal) .ai-panel{color:var(--text);overflow-wrap:anywhere;container-type:inline-size}
+:is(#outlook,#coastal) .ai-panel form{margin-top:12px}
+:is(#outlook,#coastal) .ai-panel h3,.ai-panel legend{font:500 15px var(--sans);color:var(--leaf);margin:18px 0 6px;letter-spacing:0}
+.ai-panel fieldset{margin:14px 0;padding:0;border:0;min-width:0}
+.ai-panel legend{padding:0}
+.ai-panel .ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;margin:10px 0 14px}
+.ai-panel label{display:block;min-width:0;color:var(--dim);font:400 13px/1.4 var(--sans)}
+.ai-panel label span{display:block;margin-bottom:5px}
+:is(#outlook,#coastal) .ai-panel :is(input,select){width:100%;height:40px;color:var(--text);text-overflow:ellipsis;min-width:0;font:400 14px var(--sans)}
+.ai-panel select option{background:var(--surface)}
+.ai-panel .ai-confirm{display:flex;gap:9px;align-items:center;cursor:pointer;width:fit-content}
+:is(#outlook,#coastal) .ai-panel .ai-confirm input{width:17px;height:17px;flex:none;margin:0;accent-color:var(--leaf)}
+.ai-panel .ai-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0}
+:is(#outlook,#coastal) .ai-actions button{color:var(--leaf);padding:10px 13px;font:500 14px var(--sans);border-radius:7px}
+:is(#outlook,#coastal) .ai-actions button:hover,.ai-panel .ai-actions [data-add]{background:var(--hover)}
+:is(#outlook,#coastal) .ai-actions button[type=submit]{background:var(--leaf);color:var(--surface);font-weight:600}
+.ai-actions button:hover{filter:brightness(1.07)}
+:is(#outlook,#coastal) .ai-panel p{margin:7px 0;line-height:1.48}
+.ai-panel :is(.ai-answer,.ai-archive):not(:empty){margin:14px 0;padding:15px;border-left:2px solid var(--leaf);background:var(--hover)}
+.ai-panel strong{font:500 18px var(--sans);letter-spacing:-.02em}
+.ai-weeks,.ai-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;font:12px/1.5 var(--mono);margin:12px 0 4px}
+.ai-days{grid-template-columns:repeat(14,minmax(0,1fr));margin:0;gap:2px}
+.ai-days span{border-top:4px solid var(--line);padding-top:5px;text-align:center}
+.ai-days .ai-active{color:var(--leaf);border-color:var(--leaf)}
+#coastal .ai-sample:not([open])>summary:after{content:'+'}
+#ol-river{margin-bottom:14px}
+@container (max-width:630px){
+ .ai-panel .ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#outlook,#coastal) .ai-panel :is(input,select){font-size:16px}
+}
+@container (max-width:390px){
+ .ai-panel .ai-grid{grid-template-columns:minmax(0,1fr)}
+ .ai-weeks,.ai-days{font-size:11px}
+ .ai-panel :is(.ai-answer,.ai-archive):not(:empty){padding:10px}
+}

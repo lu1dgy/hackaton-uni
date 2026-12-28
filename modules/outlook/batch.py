@@ -7,6 +7,7 @@ from .sources import meteo
 from .evidence import evidence
 from .archive import load
 from .enso import Portable, CSV_HEADER, csv_fields
+from . import level_effect
 
 SITES=(1414,9,78,1261,1282,792,11,16)
 ASSETS=DATA.parents[2]/'design/globe/assets'
@@ -26,7 +27,7 @@ def weather_cache(i,date,live=False):
             except Exception:return None
     return get('ec46'),get('now')
 
-def snapshots(date,live=False):
+def snapshots(date,live=False,keep_spatial=False):
     examples={}
     for i in SITES:
         p=CACHE/f'p{i}'
@@ -35,7 +36,7 @@ def snapshots(date,live=False):
             feature=lake(i=i)
             p.write_text(json.dumps(feature))
         sp=DATA/f'AlgaDoc-spatial-{i}.json'
-        if (CACHE/f'frame{i}_s2').exists() or (CACHE/f'frame{i}_ls').exists():
+        if not keep_spatial and ((CACHE/f'frame{i}_s2').exists() or (CACHE/f'frame{i}_ls').exists()):
             spatial=from_cache(i)
             sp.write_text(json.dumps(spatial,separators=(',',':')))
         else:spatial=read(f'spatial-{i}') if sp.exists() else None
@@ -67,13 +68,15 @@ def add_ndci(payload):
 
 def save_atlas(payload):
     from .solutions import build as build_solutions
+    from .transit_observations import save as save_transit
     add_ndci(payload)
+    save_transit(payload['issued'],payload['catalogue'])
     solutions=build_solutions(payload['issued'],payload['catalogue'])
     (ASSETS/'AlgaDoc-solutions.json').write_text(json.dumps(solutions,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
     (ASSETS/'AlgaDoc-outlook.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))
 
 
-def publish(live=False):
+def publish(live=False,keep_spatial=False):
     date=utc().isoformat()
     index=dict(read('lakes'))
     names=dict(read('names'))
@@ -127,6 +130,7 @@ def publish(live=False):
     if not (set(dated['lakes'])|set(dated['plant_sources']))<=index.keys():
         raise ValueError('Dated records have no verified catalogue coordinates')
     global_rows={}
+    levels={}
     scores=Counter(temperature_14=0,temperature_30=0,temperature_reference_14=0,temperature_reference_30=0)
     climate=Portable()
     scores['enso_groups_worse']=sum(
@@ -135,9 +139,16 @@ def publish(live=False):
     temperatures={14:set(),30:set()}
     with (DATA/'AlgaDoc-outlook.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
-        writer.writerow(['hydrolakes','name','country','lat','lon','raw_days','quality_days','issue_UTC','baseline_p80_mg_m3','week14_start','week14_end','p14','status14','week30_start','week30_end','p30','status30','last_joint_CCI_day','mode14','input14','mode30','input30','last_OLCI','last_Aqua','last_GLCD','last_in_situ_turbidity','product14','product30','reference_p80_day30','history_source',*CSV_HEADER])
+        writer.writerow(['hydrolakes','name','country','lat','lon','raw_days','quality_days','issue_UTC','baseline_p80_mg_m3','week14_start','week14_end','p14','status14','week30_start','week30_end','p30','status30','last_joint_CCI_day','mode14','input14','mode30','input30','last_OLCI','last_Aqua','last_GLCD','last_in_situ_turbidity','product14','product30','reference_p80_day30','history_source',*CSV_HEADER,*level_effect.CSV_HEADER])
         for i,meta in index.items():
             item=evaluate(int(i),date)
+            if 'level_forecast' in item:
+                record=levels[i]=item['level_forecast']
+                scores['level_series']+=1
+                scores['level_candidate_any']+=int(any(v['candidate'] is not None for v in record['windows']))
+                scores['level_applied_any']+=int(any(v['applied'] for v in record['windows']))
+                for v in record['windows']:
+                    scores['level_'+str(v['lead'])+'_'+v['status']]+=1
             climate.add(item,scores)
             a,b=item['windows']
             name,country,*_=names.get(i,[None,meta[2]])
@@ -180,7 +191,7 @@ def publish(live=False):
                     scores[prop+'_'+str(w['lead'])]+=1
             scores['water_used']+=int(any(w.get('mode') in ('olci','aqua','glcd','recent') for w in (a,b)))
             scores['property_forecasts']+=int(any(w.get('water_forecasts') for w in (a,b)))
-            writer.writerow([i,*details[:6],date,p80,a['start'],a['end'],details[7],details[9],b['start'],b['end'],details[8],details[10],last,*extra,*csv_fields(item)])
+            writer.writerow([i,*details[:6],date,p80,a['start'],a['end'],details[7],details[9],b['start'],b['end'],details[8],details[10],last,*extra,*csv_fields(item),*level_effect.csv_fields(item)])
             for w in [a,b]:
                 if w['status']=='ok':scores[str(w['lead'])+'_'+w.get('product','Lakes_cci')]+=1
             scores['both']+=int(a['status']==b['status']=='ok')
@@ -192,8 +203,9 @@ def publish(live=False):
     growth=update(scores,date,temperatures)
     print(scores)
     (DATA/'AlgaDoc-support.json').write_text(json.dumps(dict(issued=date,counts=scores),indent=2))
-    payload=dict(issued=date,counts=scores,catalogue=global_rows,examples=snapshots(date,live),monitoring=read("observation-audit"),coverage=read("coverage"),regional=read("regions"),field_audit=read("in-situ-audit")["bristol"])
+    payload=dict(issued=date,counts=scores,catalogue=global_rows,examples=snapshots(date,live,keep_spatial),monitoring=read("observation-audit"),coverage=read("coverage"),regional=read("regions"),field_audit=read("in-situ-audit")["bristol"])
     payload.update(climate.export(date))
+    payload['level_forecasts']=levels
     payload.update(taxon_by_lake=dated['lakes'],taxon_coverage=dated['totals'],plant_sources=dated['plant_sources'])
     payload.update(growth=growth,regional_archives=read('surveys'),victoria=read('Victoria-audit'))
     save_atlas(payload)
@@ -204,4 +216,4 @@ if __name__=='__main__':
     if sys.argv[1:] == ['--ndci-only']:
         save_atlas(json.loads((ASSETS/'AlgaDoc-outlook.json').read_bytes()))
     else:
-        publish('--live' in sys.argv)
+        publish('--live' in sys.argv,'--keep-spatial' in sys.argv)

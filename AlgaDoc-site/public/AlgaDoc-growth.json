@@ -12,8 +12,8 @@
  },
  "dates": {
   "current": {
-   "lakes": 5820,
-   "lake_days": 676722,
+   "lakes": 5830,
+   "lake_days": 679725,
    "calendar_dates": 1457,
    "first": "2023-01-01",
    "last": "2026-12-27"
@@ -26,8 +26,8 @@
    "last": "2026-12-27"
   },
   "added": {
-   "lakes": 5768,
-   "lake_days": 617259,
+   "lakes": 5779,
+   "lake_days": 620262,
    "calendar_dates": 1457,
    "first": "2023-01-01",
    "last": "2026-12-27"
@@ -39,7 +39,7 @@
    "first": null,
    "last": null
   },
-  "newly_observed_lakes": 4060
+  "newly_observed_lakes": 4070
  },
  "sources": {
   "Alplakes ST": {
@@ -819,9 +819,9 @@
   },
   "olci": {
    "current": {
-    "lakes": 2575,
-    "lake_days": 21637,
-    "calendar_dates": 551,
+    "lakes": 2684,
+    "lake_days": 25921,
+    "calendar_dates": 635,
     "first": "2023-01-08",
     "last": "2026-12-26"
    },
@@ -833,9 +833,9 @@
     "last": "2026-12-26"
    },
    "added": {
-    "lakes": 2563,
-    "lake_days": 19965,
-    "calendar_dates": 536,
+    "lakes": 2679,
+    "lake_days": 24249,
+    "calendar_dates": 621,
     "first": "2023-01-08",
     "last": "2026-12-26"
    },
@@ -846,7 +846,7 @@
     "first": null,
     "last": null
    },
-   "newly_observed_lakes": 1889
+   "newly_observed_lakes": 1998
   },
   "surveys": {
    "current": {
@@ -882,50 +882,50 @@
  },
  "annual": {
   "2023": {
-   "lakes": 5212,
-   "lake_days": 269701,
+   "lakes": 5219,
+   "lake_days": 270132,
    "calendar_dates": 365,
    "first": "2023-01-01",
    "last": "2023-12-31"
   },
   "2024": {
-   "lakes": 4808,
-   "lake_days": 268241,
+   "lakes": 4824,
+   "lake_days": 268696,
    "calendar_dates": 366,
    "first": "2024-01-01",
    "last": "2024-12-31"
   },
   "2025": {
-   "lakes": 3783,
-   "lake_days": 55231,
+   "lakes": 3794,
+   "lake_days": 56173,
    "calendar_dates": 365,
    "first": "2025-01-01",
    "last": "2025-12-31"
   },
   "2026": {
-   "lakes": 3753,
-   "lake_days": 83549,
+   "lakes": 3827,
+   "lake_days": 84724,
    "calendar_dates": 361,
    "first": "2026-01-01",
    "last": "2026-12-27"
   }
  },
  "excluding_levels": {
-  "lakes": 5820,
-  "lake_days": 667918,
+  "lakes": 5830,
+  "lake_days": 670938,
   "calendar_dates": 1457,
   "first": "2023-01-01",
   "last": "2026-12-27"
  },
  "excluding_station_centres": {
-  "lakes": 4820,
-  "lake_days": 669661,
+  "lakes": 4832,
+  "lake_days": 672664,
   "calendar_dates": 1457,
   "first": "2023-01-01",
   "last": "2026-12-27"
  },
  "new_ids_with_water": 2956,
- "last30_with_forecast": 997,
+ "last30_with_forecast": 1073,
  "forecasts": {
   "14": {
    "previous": 885,
@@ -934,7 +934,7 @@
    "removed": 1,
    "new_catalogue_ids": 248,
    "recent_weather": 299,
-   "recent_water": 417,
+   "recent_water": 448,
    "temperature_new_ids": 0,
    "aqua_temperature": {
     "lakes": 1327,
@@ -959,7 +959,7 @@
    "removed": 5,
    "new_catalogue_ids": 241,
    "recent_weather": 0,
-   "recent_water": 421,
+   "recent_water": 451,
    "temperature_new_ids": 0,
    "aqua_temperature": {
     "lakes": 1316,

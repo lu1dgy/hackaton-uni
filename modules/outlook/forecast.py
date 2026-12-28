@@ -11,6 +11,7 @@ from .spatial import utc
 from .prepare import held
 from .ndci import attach as attach_ndci
 from .enso import attach as attach_enso
+from .level_effect import attach as attach_level
 
 @lru_cache(80)
 def read(name):
@@ -297,6 +298,9 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None,*,live_en
             if not end:continue
             reference=read('history-age')[product][str(w['lead'])]
             w['history_check']=dict(**reference,last_archive_day=end,age_days=when-day(end),live_score=None)
+    # Level corrections are conditional on the selected product and actual input mode.
+    # ENSO scenarios always start at the published (possibly level-adjusted) risk.
+    attach_level(result)
     attach_enso(result, live=live_enso)
     attach_ndci(result,read('point'),read('optical-history').get(str(i)),read('optical-audit')['as_of'],spatial)
     if spatial:result['spatial']=spatial

@@ -17,17 +17,21 @@ def phase(days):
     return np.remainder(np.asarray(days)+1,365.2425)
 
 def weather_array(d,issues):
+    """ERA5 means over complete D−13…D−7 and D−34…D−14 calendar windows."""
+    issues=np.atleast_1d(issues).astype(int)
     out=np.full((len(issues),len(WX)),np.nan)
-    if not d: return out
+    if not d or d.get('time') is None or not len(d['time']):return out
     days=np.array([day(x) for x in d['time']])
-    if not np.all(np.diff(days)==1): raise ValueError('Non-contiguous ERA5 dates')
+    if np.any(np.diff(days)<=0):raise ValueError('Duplicate or unsorted ERA5 dates')
+    if any(d.get(k) is None or len(d[k])!=len(days) for k in DAILY):return out
     a=np.array([d[k] for k in DAILY],float).T
     theta=np.deg2rad(a[:,5])
     v=np.column_stack([a[:,:5],a[:,2]*np.sin(theta),a[:,2]*np.cos(theta),a[:,2]**3])
-    # Reanalysis is delayed. Last completed day used is D-7 inclusive.
-    for j,(first,last) in enumerate([(13,7),(34,14)]):
-        idx=issues[:,None]-days[0]-np.arange(first,last+1,-1)
-        good=(idx[:,0]>=0)&(idx[:,-1]<len(days))
+    # Match each UTC date. A missing date cannot be replaced by the next observation.
+    for j,(oldest,newest) in enumerate([(13,7),(34,14)]):
+        wanted=issues[:,None]-np.arange(oldest,newest-1,-1)
+        idx=np.minimum(np.searchsorted(days,wanted),len(days)-1)
+        good=(days[idx]==wanted).all(axis=1)
         out[good,8*j:8*j+8]=v[idx[good]].mean(axis=1)
     return out
 

@@ -21,7 +21,7 @@ const lakeOutlook=(()=>{
  const button=(id,text)=>'<button class="ol-action" id="ol-'+id+'">'+text+'</button>';
  const info=(title,body,open=false)=>'<details'+(open?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';
  const table=(heads,rows)=>'<div class="ol-table"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
- const sensors={olci:'Sentinel-3',aqua:'Aqua LST',glcd:'GLCD · MODIS',recent:'Lakes_cci',season:'Rolling seasonal frequency',enso:'Seasonal + NOAA RONI',power:'NASA POWER',atmosphere:'Seasonal + NASA POWER departures'};
+ const sensors={olci:'Sentinel-3',aqua:'Aqua LST',glcd:'GLCD · MODIS',recent:'Lakes_cci',season:'Rolling seasonal frequency',enso:'Seasonal + NOAA RONI',level:'Seasonal + water level',power:'NASA POWER',atmosphere:'Seasonal + NASA POWER departures'};
  const why={older_than_30_days:'over 30 days old',within_processing_delay:'processing delay',no_observation:'no usable sample',low_coverage:'limited coverage',insufficient_validation:'no consistent gain in validation',insufficient_training:'limited overlap for training',eligible:'eligible',temperature_range:'outside training range',optical_range:'outside training range'};
  const byMonth=(start,end)=>{
    const result=[];let d=new Date(start+'-01T00:00:00Z');
@@ -213,7 +213,7 @@ const lakeOutlook=(()=>{
      'Historical weather is tested against seasonality. The ensemble outlook is contextual.',
      'CCI history contributes to model training. Suspended solids are reported separately.',
      'Field observations, retained with their original source.',
-     'Gauge and satellite series use different height references. Included as context.',
+     'Gauges and satellite tracks use different height references. Each lake’s forecast lists any level adjustment and distinguishes experimental comparisons.',
      'Measured profiles, temperature contrasts and modeled flow remain distinct. Intake exposure requires local observations.',
      'The two satellite products have distinct local thresholds. Station corrections are evaluated on later dates.',
      'Laboratory and surveillance records. Sampling stages differ. No toxin concentration is inferred from satellite images.',
@@ -222,7 +222,8 @@ const lakeOutlook=(()=>{
    const c=book.counts,days=book.growth?.dates?.current?.lake_days;
    let text='<p>'+count(total-c.unavailable)+' of '+count(total)+' lakes have a forecast for at least one week. '+count(c.both)+' have both. At '+count(c.unavailable)+' lakes there are too few records for a forecast.</p>'+
      (c.observed_since_2023!=null?'<p>Observations since 2023 cover '+count(c.observed_since_2023)+' lakes'+(days!=null?' and '+count(days)+' lake-days':'')+'.</p>':'')+
-     '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Weekly water forecasts on the Lakes_cci scale cover '+count(c.property_forecasts)+' lakes. Seasonal temperature references are listed separately at '+count(c.temperature_reference_any||0)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
+     '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent satellite water data at '+count(c.water_used)+' lakes, recent weather or level data without recent satellite water quality at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Weekly water forecasts on the Lakes_cci scale cover '+count(c.property_forecasts)+' lakes. Seasonal temperature references are listed separately at '+count(c.temperature_reference_any||0)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
+     (c.level_series!=null?'<p>Water level records cover '+count(c.level_series)+' lakes. A comparison with and without water level is available at '+count(c.level_candidate_any)+' lakes. The issued forecast uses the adjustment at '+count(c.level_applied_any)+'.</p>':'')+
      (c.glcd_2023_primary_14!=null?'<p>GLCD data from 2023–24 inform '+count(c.glcd_2023_primary_14)+' primary and '+count(c.glcd_2023_additional_14||0)+' additional seasonal estimates at 14 days. At 30 days the counts are '+count(c.glcd_2023_primary_30||0)+' and '+count(c.glcd_2023_additional_30||0)+'.</p>':'')+
      (c.enso_candidate_any!=null?'<p>NOAA RONI · '+count(c.enso_candidate_any)+' lakes have a chlorophyll comparison with and without the index. The issued forecast includes the adjustment at '+count(c.enso_applied_any)+' lakes. Historical weather comparisons cover '+count(c.enso_weather_any)+' lakes.</p>':'')+
      '<p>Each metric counts lakes with a HydroLAKES ID. Countries may include additional stations.</p>';
@@ -277,19 +278,28 @@ const lakeOutlook=(()=>{
     '<p class="ol-intro">Chance that weekly chlorophyll-a exceeds the lake’s historical 80th percentile. Each week starts 14 or 30 days after issue.</p>'+
     '<p class="ol-intro">Select a lake to compare bloom management options using its local evidence.</p>'+
     '<p class="ol-intro"><a class="ol-action" href="AlgaDoc-operator.html">Before irrigation ↗</a> &nbsp; Review reservoir samples and time left for a check.</p>'+
+    '<div id="ol-river"></div>'+
     '<div id="ol-list">'+lakeRows(lakes)+'</div><small class="ol-caption">— &nbsp; No forecast for that week</small>'+
     inventory(total)+taxonReference.panel()+(hosted?'<div class="ol-actions"><a href="/AlgaDoc-outlook.csv" download class="ol-action">Download forecasts (CSV)</a></div>':'');
    taxonReference.connect(null);
+   window.AlgaDocIntake?.mount(el('river'),{type:'river',name:'Independent assessment'});
+   for(const panel of el('river').children){
+     if(location.hash==='#outlook/'+panel.dataset.tool){
+       panel.open=true;
+       requestAnimationFrame(()=>panel.isConnected&&panel.scrollIntoView({block:'start'}));
+     }
+   }
    el('list').onclick=selectLake;
  }
  const reason={sparse_season:'Fewer than 12 days of data for this season.',no_history:'Insufficient historical data for a chlorophyll-a forecast.',insufficient_reference:'Too little local data to set a chlorophyll-a threshold.'};
- function card(w,showThreshold){
+ function card(w,showThreshold,level){
    const range=dates.formatRange(day(w.start),day(w.end));
    return '<article><h3>In '+w.lead+' days</h3><time>'+range+'</time>'+
     (w.status==='ok'?'<span class="ol-num">'+probabilityLabel(w.probability)+'</span><div class="ol-track"><i style="width:'+pct(w.probability,2)+'"></i></div>'+
       (w.probability===0&&w.mode==='season'?'<small>No exceedance in the seasonal sample. Risk remains possible.</small>':'')+
       (w.probability===1&&w.mode==='season'?'<small>Every seasonal sample exceeded the threshold. The outcome is still uncertain.</small>':'')+
       (w.enso?.applied?'<small class="ol-key">Includes NOAA RONI</small>':'')+
+      (level?.applied?'<small class="ol-key">Includes water level'+(level.provisional?' · preliminary':'')+'</small>':'')+
       (showThreshold?'<small>'+esc(w.product||'Lakes_cci')+' · above '+fmt(w.p80,2)+' mg/m³</small>':'')+
       (w.observed?'<small class="ol-key">Observed '+fmt(w.observed.median,2)+' mg/m³ · '+w.observed.days+' days · '+(w.observed.exceeded?'above':'at or below')+' threshold</small>':''):
       '<span class="ol-num">—</span><small>'+esc(reason[w.status]||'No forecast available.')+'</small>')+'</article>';
@@ -637,9 +647,11 @@ const lakeOutlook=(()=>{
    return '<p class="ol-note">'+[...grouped.values()].map(a=>esc(a.product)+' chlorophyll archive ends '+esc(a.last_archive_day)+' ('+count(a.age_days)+' days ago).').join(' ')+
      ' Current accuracy is unknown. Historical AUC with a similar gap · '+audits.map(w=>'+'+w.lead+' days '+fmt(w.history_check.auc_gap,3)).join(' · ')+'.</p>';
  }
+ const levelFor=(r,w)=>r.replay?null:r.level_forecast?.windows?.find(a=>a.lead===w.lead);
  function checks(v){
-   const days=v.windows.filter(w=>w.validation&&!w.enso?.applied);
-   const climate=v.windows.some(w=>w.enso?.applied)?'<p>See El Niño &amp; La Niña for the local tests of the RONI adjustment.</p>':'';
+   const days=v.windows.filter(w=>w.validation&&!w.enso?.applied&&!levelFor(v,w)?.applied);
+   const climate=(v.windows.some(w=>w.enso?.applied)?'<p>See El Niño &amp; La Niña for the local tests of the RONI adjustment.</p>':'')+
+     (v.windows.some(w=>levelFor(v,w)?.applied)?'<p>See Water level and chlorophyll for the tests of the level adjustment.</p>':'');
    if(!days.length)return climate||'<p>Model tests are unavailable for these weeks.</p>';
    const history=days.filter(w=>w.history_check);
    const stress=history.length?'<p>Historical seasonal estimates. AUC measures how well forecasts rank weeks. Lower Brier scores mean smaller probability errors. Each comparison uses the same weeks, with at least two target days. Current forecast accuracy is unknown.</p>'+
@@ -804,9 +816,64 @@ const lakeOutlook=(()=>{
    }
    return {render,connect};
  })();
+ function levelForecast(r,context){
+   const data=r.level_forecast;
+   if(!data||r.replay)return '';
+   const labels={no_forecast:'No chlorophyll forecast',insufficient_history:'Too little history',
+     stale:'Level reading too old',out_of_range:'Outside training range',unsupported_mode:'Forecast method untested',
+     missing_window:'Incomplete level record',experimental:'Experimental only',no_change:'No change'};
+   const windows=[14,30].map(lead=>data.windows?.find(w=>w.lead===lead)||{lead,status:'missing_window'});
+   const used=windows.filter(w=>w.applied);
+   const status=used.length?'In forecast · '+used.map(w=>'+'+w.lead).join(' and ')+' days':
+     windows.some(w=>w.status==='experimental')?'Experimental only':'No adjustment';
+   const source=sourceURL(data.url,data.source||'Water level observations');
+   const value=data.latest_m??data.last_m;
+   const readings=n=>count(n)+(n===1?' reading':' readings');
+   const latest=[Number.isFinite(value)?'Latest level <b>'+fmt(value,3)+' m</b>':'Level unavailable',
+     esc(data.last),data.provisional?'Preliminary':'',esc(data.datum),Number.isFinite(data.n)?readings(data.n):''].filter(Boolean).join(' · ');
+   // A single gauge or satellite track usually supplies both horizons.
+   const samples=windows.map(w=>{
+     if(!Number.isFinite(w.level_m))return '';
+     const width=w.window_days||data.window_days;
+     const mean=(width?count(width)+'-day mean':'Mean level')+' <b>'+fmt(w.level_m,3)+' m</b>';
+     const delta=Number.isFinite(w.change_m)?' · '+(w.change_m>0?'+':'')+fmt(w.change_m,3)+' m vs. the window '+count(w.shift_days??28)+' days earlier':'';
+     return mean+(w.through?' through '+stamp(w.through):'')+delta+
+       (w.counts?' ('+readings(w.counts[0])+' vs. '+count(w.counts[1])+')':'');
+   });
+   const sampleText=samples[0]===samples[1]?samples[0]:samples.map((s,i)=>s?'+'+windows[i].lead+' days · '+s:'').filter(Boolean).join('<br>');
+   const rows=[];
+   const add=(label,fn)=>rows.push([label,...windows.map(fn)]);
+   add('Without level',w=>pct(w.baseline,1));
+   add('With level',w=>pct(w.candidate,1));
+   add('Use',w=>(w.applied?'<b>In forecast</b>':labels[w.status]||'Unavailable')+
+     (w.provisional?'<small class="ol-warn">Preliminary readings</small>':'')+
+     (w.status==='experimental'&&w.complete===false?'<small>Sparse readings</small>':''));
+   const sample=windows.find(w=>w.window_end);
+   const tests=windows.filter(w=>w.validation).map(w=>{
+     const v=w.validation;
+     const years=Object.keys(v.years||{}).sort();
+     return '<p>+'+w.lead+' days'+(years.length?' · '+esc(years.join(', ')):'')+' · '+count(v.weeks)+' weeks · '+count(v.events)+' exceedances. Brier error '+
+       fmt(v.baseline_brier,4)+' → '+fmt(v.brier,4)+'.'+
+       (Number.isFinite(v.auc)&&Number.isFinite(v.baseline_auc)?' AUC '+fmt(v.baseline_auc,3)+' → '+fmt(v.auc,3)+'.':'')+
+       (v.passed===false?' The level adjustment did not pass all checks.':'')+'</p>';
+   });
+   return '<details id="ol-level" data-context="'+esc(context)+'"><summary><span>Water level and chlorophyll</span>'+
+     '<span class="ol-level-summary">'+status+'</span></summary>'+
+     '<p>'+latest+' · '+source+'</p>'+(sampleText?'<p>'+sampleText+'</p>':'')+
+     (sample?'<small>Only readings through '+esc(sample.window_end)+' are eligible ('+count(sample.lag_days)+' days before issue).</small>':'')+
+     table(['High chlorophyll','+14 days','+30 days'],rows)+
+     (windows.some(w=>w.status==='experimental')?'<small>Experimental estimates leave the issued probability unchanged.</small>':'')+
+     (r.windows.some(w=>w.enso?.support)&&windows.some(w=>Number.isFinite(w.candidate))?'<small>ENSO scenarios start from the issued forecast. Keep the two comparisons separate.</small>':'')+
+     (tests.length?info('Historical checks without and with water level',
+       '<p>Lower Brier error means better probability estimates. Higher AUC means better ranking. Performance can change over time.</p>'+tests.join('')):'')+
+     (data.limitations?'<small>'+esc(data.limitations)+'</small>':'')+
+     '</details>';
+ }
  function draw(r){
+   const previousIntake=el('intake');
+   const activeIntake=previousIntake?.contains(document.activeElement)?document.activeElement:null;
    // A user may start reading the cached taxon list before the full API card arrives.
-   const prior=document.getElementById('taxon-ref'),climate=el('enso');
+   const prior=document.getElementById('taxon-ref'),climate=el('enso'),previousLevel=el('level');
    const solutions=r.replay?null:window.AlgaDocSolutionView;
    const previousSolutions=el('solutions');
    const activeSolution=previousSolutions?.contains(document.activeElement)?document.activeElement:null;
@@ -819,7 +886,7 @@ const lakeOutlook=(()=>{
    const forecasts=r.windows.filter(w=>w.status==='ok');
    const products=new Set(forecasts.map(w=>w.product||'Lakes_cci'));
    const sameGap=!forecasts.length&&r.windows.every(w=>w.status===r.windows[0].status);
-   const seasonal=forecasts.length&&forecasts.every(w=>w.mode==='season');
+   const seasonal=forecasts.length&&forecasts.every(w=>w.mode==='season'&&!levelFor(r,w)?.applied);
    const headline=products.size>1?'Chance of high chlorophyll-a. Each satellite product has a different local threshold.':
      forecasts.length?'Chance of weekly chlorophyll-a above <b>'+fmt(forecasts[0].p80,2)+' mg/m³</b>.'+(seasonal?' Based on seasonal records.':''):
      sameGap?esc(reason[r.windows[0].status]||'No chlorophyll forecast for these weeks.'):'No chlorophyll forecast for these weeks.';
@@ -828,10 +895,11 @@ const lakeOutlook=(()=>{
    const definition='<p>Each week uses the median of available daily satellite estimates. The threshold is the 80th percentile of this lake’s daily chlorophyll-a in 2002–2016.</p>';
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
-    '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
+    '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1,levelFor(r,w))).join('')+'</div>')+
     (r.replay?'':'<p><a id="ol-plan" class="ol-action" href="AlgaDoc-operator.html?lake='+encodeURIComponent(r.lake_id)+'">Plan a check before irrigation ↗</a></p>')+
     (solutions?.shell()||'')+
-    ensoPanel.render(r,context)+recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
+    (r.replay?'':'<div id="ol-intake"></div>')+
+    ensoPanel.render(r,context)+levelForecast(r,context)+recentChlorophyll(r)+archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
     ndciReview(r)+glcdHistory(r)+fieldContext(r)+(r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
     hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
@@ -840,14 +908,34 @@ const lakeOutlook=(()=>{
     '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast')+'<div class="ol-replay"><input aria-label="Replay issue date" id="ol-date" type="date" min="2021-01-01" max="2022-11-25" value="'+(r.replay?r.issued:'2022-06-05')+'">'+button('replay','Replay')+'</div>':'')+'</div>'+
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
    const assessment=solutions?.connect(el('solutions'),r,previousSolutions);
+   if(el('intake')&&window.AlgaDocIntake){
+     const reuse=previousIntake?.dataset.context===context;
+     if(reuse)el('intake').replaceWith(previousIntake);
+     el('intake').dataset.context=context;
+     window.AlgaDocIntake.mount(el('intake'),{type:'lake',id:r.lake_id,name},r);
+     if(reuse)activeIntake?.focus({preventScroll:true});
+     else for(const panel of el('intake').children){
+       if(location.hash==='#outlook/'+r.lake_id+'/'+panel.dataset.tool){
+         panel.open=true;
+         requestAnimationFrame(()=>panel.isConnected&&panel.scrollIntoView({block:'start'}));
+       }
+     }
+   }
    if(assessment&&activeSolution&&previousSolutions.dataset.solutionLake===String(r.lake_id)){
      const focusable='summary,button,input,select';
      const n=[...previousSolutions.querySelectorAll(focusable)].indexOf(activeSolution);
      if(n>=0)el('solutions').querySelectorAll(focusable)[n]?.focus({preventScroll:true});
    }
    ensoPanel.connect(r,climate);
-   if(!climate&&el('enso')&&location.hash==='#outlook/'+r.lake_id+'/enso'){
-     const panel=el('enso');
+   if(el('level')&&previousLevel?.dataset.context===context){
+     el('level').open=previousLevel.open;
+     const test=el('level').querySelector('details');
+     if(test)test.open=!!previousLevel.querySelector('details')?.open;
+   }
+   const linkedPanel=location.hash==='#outlook/'+r.lake_id+'/level'&&!previousLevel?el('level'):
+     location.hash==='#outlook/'+r.lake_id+'/enso'&&!climate?el('enso'):null;
+   if(linkedPanel){
+     const panel=linkedPanel;
      panel.open=true;
      requestAnimationFrame(()=>{
        if(panel.isConnected&&panel.open)dialog.scrollTop+=panel.getBoundingClientRect().top-dialog.querySelector('.ol-bar').getBoundingClientRect().bottom-12;
@@ -899,9 +987,16 @@ const lakeOutlook=(()=>{
    }
    el('save').onclick=async e=>{
      const button=e.currentTarget;
+     const intake=el('intake');
      const report=assessment?{...r,solutions:await assessment()}:r;
-     if(!button.isConnected||!dialog.open)return;
-     const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+     const local=await window.AlgaDocIntake?.reports(intake);
+     if(!dialog.open)return;
+     if(!button.isConnected){
+       // A fresh card reused the same sample form while the archive was loading.
+       if(intake?.isConnected&&intake===el('intake'))el('save')?.click();
+       return;
+     }
+     const url=URL.createObjectURL(new Blob([JSON.stringify({...report,...local},null,2)],{type:'application/json'}));
      const a=document.createElement('a');a.href=url;a.download='AlgaDoc-'+r.lake_id+'-'+r.issued+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
    };
    if(el('refresh'))el('refresh').onclick=()=>loadSite(selection,'refresh');
@@ -926,7 +1021,7 @@ const lakeOutlook=(()=>{
    const row=book.catalogue[i];if(!row)return null;
    const climate=book.enso_windows?.[i],cells=climate?book.enso_cells[climate[0]]:null;
    const localClimate=j=>climate?{...(climate[j+1]||{status:'no_forecast',baseline:null,candidate:null,applied:false,scenarios:{neutral:null,warm:null,cold:null},support:null,validation:null}),weather:cells[cells.length===1?0:j]}:undefined;
-   return {lake_id:Number(i),issued:book.issued,scope:'lake',summaryOnly:true,enso:book.enso,ndci_review:book.ndci_reviews?.[i],taxon_summary:book.taxon_by_lake?.[i],water_supply_link:book.plant_sources?.[i],windows:[14,30].map((lead,j)=>({lead,enso:localClimate(j),status:row[9+j],probability:row[7+j],p80:j?(row[18]??row[6]):row[6],product:row[16+j],start:date(book.issued,lead),end:date(book.issued,lead+6),mode:row[12+j*2]||'season',input_date:row[13+j*2]}))};
+   return {lake_id:Number(i),issued:book.issued,scope:'lake',summaryOnly:true,level_forecast:book.level_forecasts?.[i],enso:book.enso,ndci_review:book.ndci_reviews?.[i],taxon_summary:book.taxon_by_lake?.[i],water_supply_link:book.plant_sources?.[i],windows:[14,30].map((lead,j)=>({lead,enso:localClimate(j),status:row[9+j],probability:row[7+j],p80:j?(row[18]??row[6]):row[6],product:row[16+j],start:date(book.issued,lead),end:date(book.issued,lead+6),mode:row[12+j*2]||'season',input_date:row[13+j*2]}))};
  }
  async function requestSite(query){
    const response=await fetch(endpoint+'?'+query);
@@ -1057,7 +1152,7 @@ const lakeOutlook=(()=>{
  });
  dialog.addEventListener('close',()=>{++serial;clearTimeout(poll);if(location.hash.startsWith('#outlook'))history.replaceState(null,'',location.pathname+location.search)});
  document.getElementById('openOutlook').onclick=()=>{if(chosen)open(chosen)};
- const linked=()=>{if(location.hash==='#outlook')return open();const m=location.hash.match(/^#outlook\/(\d{1,7})(?:\/(?:enso|solutions))?$/);if(m)open({lakeId:Number(m[1])})};
+ const linked=()=>{if(['#outlook','#outlook/transport','#outlook/intake'].includes(location.hash))return open();const m=location.hash.match(/^#outlook\/(\d{1,7})(?:\/(?:enso|solutions|level|intake|transport))?$/);if(m)open({lakeId:Number(m[1])})};
  window.addEventListener('hashchange',linked);linked();
  return {open};
 })();

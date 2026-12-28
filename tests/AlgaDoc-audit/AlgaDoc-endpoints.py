@@ -80,6 +80,20 @@ def audit(folder):
                     check(c['reference_median'] == round(median(v['median'] for v in seasons), 6), 'Season weighting')
             check([w['lead'] for w in windows] == [14, 30], 'Missing horizons')
             check(result['enso'] == atlas['enso'], 'NOAA release mismatch')
+            stage = result.get('level_forecast')
+            check(stage == atlas['level_forecasts'].get(str(i)), 'Level result differs offline')
+            if stage:
+                report['level_series'] += 1
+                report['level_applied_any'] += any(v['applied'] for v in stage['windows'])
+                report['level_candidate_any'] += any(v['candidate'] is not None for v in stage['windows'])
+                for w, rec in zip(windows, stage['windows']):
+                    h = str(w['lead'])
+                    check(row['stage_status'+h] == rec['status'], 'Level status')
+                    check(rec['lead'] == w['lead'], 'Level horizon')
+                    value = rec['candidate'] if rec['applied'] else rec['baseline']
+                    check(w['enso']['baseline'] == value, 'Wrong order of forecast adjustments')
+                    check(not rec['applied'] or (rec['complete'] and rec['validation']['passed']),
+                          'Unvalidated level correction')
             check(result['enso']['month'] == row['roni_month'], 'RONI centre')
             cell, *estimates = atlas['enso_windows'][str(i)]
             weather = atlas['enso_cells'][cell]
@@ -125,8 +139,9 @@ def audit(folder):
     print(json.dumps(dict(issued=str(issued), lakes=len(seen), counts=report,
                           errors=len(failures), examples=failures[:10]), ensure_ascii=False))
     check(not failures, 'Invalid lake responses')
-    for label in ('enso_candidate_any','enso_weather_any','enso_applied_any'):
-        check(report[label] == counts[label], 'ENSO total mismatch')
+    for label in ('enso_candidate_any','enso_weather_any','enso_applied_any',
+                  'level_series','level_candidate_any','level_applied_any'):
+        check(report[label] == counts[label], label+' total mismatch')
     check(report['aqua_outlook'] == counts.get('aqua_temperature_any', 0), 'Aqua total mismatch')
 
 

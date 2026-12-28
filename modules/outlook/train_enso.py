@@ -41,7 +41,7 @@ def fit_slope(x, y, month):
     return np.round((score+12.*overall)/(info+12.), 8)
 
 
-def seasonal(a, p80, target, lead, product):
+def seasonal(a, p80, target, lead, product, *, cutoff_days=60):
     """Same local rolling rates as features.build and modelfeatures.build; no future records."""
     t = a[:,0]
     recent = t >= START
@@ -54,7 +54,7 @@ def seasonal(a, p80, target, lead, product):
     reference = in_season & ~recent
     n = reference.sum(axis=1)
     prior = (reference & exceed).sum(axis=1)/np.maximum(n, 1)
-    use = in_season & recent & (t <= target[:,None]-lead-60)
+    use = in_season & recent & (t <= target[:,None]-lead-cutoff_days)
     p = ((use & exceed).sum(axis=1)+prior*15)/(use.sum(axis=1)+15)
     return np.round(p, 5), n >= MIN_SEASON
 

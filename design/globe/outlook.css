@@ -201,10 +201,14 @@ body[data-theme=paper] #outlook{
 #outlook .ol-ndci dd{font:500 clamp(19px,2.5vw,26px)/1.2 var(--ser);margin:5px 0 0;font-variant-numeric:tabular-nums}
 #outlook .ol-ndci-action{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
 #outlook .ol-ndci-gap{font-size:13px}
-/* Local sensitivity to the Pacific index, separate from the issued probabilities. */
-#outlook #ol-enso{margin:12px 0;border-bottom:1px solid var(--line)}
-#outlook #ol-enso>summary{flex-wrap:wrap;gap:3px 16px}
-#outlook .ol-enso-summary{margin-left:auto;font:13px/1.45 var(--mono);color:var(--leaf)}
+/* Forecast comparisons keep their source and status next to the figures. */
+#outlook :is(#ol-enso,#ol-level){margin:12px 0;border-bottom:1px solid var(--line)}
+#outlook #ol-enso:has(+#ol-level){margin-bottom:0}
+#outlook #ol-enso+#ol-level{margin-top:0;border-top:0}
+#outlook :is(#ol-enso,#ol-level)>summary{flex-wrap:wrap;gap:3px 16px}
+#outlook :is(.ol-enso-summary,.ol-level-summary){margin-left:auto;font:13px/1.45 var(--mono);color:var(--leaf)}
+#outlook #ol-level small{overflow-wrap:anywhere}
+#outlook #ol-level a{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 #outlook .ol-enso-options{
  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 10px
 }
@@ -218,14 +222,14 @@ body[data-theme=paper] #outlook{
  border-color:var(--leaf);color:var(--leaf);background:var(--hover);font-weight:600
 }
 #outlook .ol-enso-options button:disabled{cursor:default}
-#outlook #ol-enso table{table-layout:fixed}
-#outlook #ol-enso :is(th,td){overflow-wrap:anywhere}
-#outlook #ol-enso :is(th,td):first-child{width:38%}
-#outlook #ol-enso details{margin-top:14px}
-#outlook #ol-enso details:not([open]) summary{padding-bottom:0}
+#outlook :is(#ol-enso,#ol-level) table{table-layout:fixed}
+#outlook :is(#ol-enso,#ol-level) :is(th,td){overflow-wrap:anywhere}
+#outlook :is(#ol-enso,#ol-level) :is(th,td):first-child{width:38%}
+#outlook :is(#ol-enso,#ol-level) details{margin-top:14px}
+#outlook :is(#ol-enso,#ol-level) details:not([open]) summary{padding-bottom:0}
 @media(max-width:600px){
- #outlook #ol-enso>summary:after{order:1;margin-left:auto}
- #outlook .ol-enso-summary{order:2;flex-basis:100%;font-size:12px}
+ #outlook :is(#ol-enso,#ol-level)>summary:after{order:1;margin-left:auto}
+ #outlook :is(.ol-enso-summary,.ol-level-summary){order:2;flex-basis:100%;font-size:12px}
  #outlook .ol-enso-options{grid-template-columns:repeat(2,minmax(0,1fr))}
  #outlook .ol-enso-options button{font-size:13px}
 }
