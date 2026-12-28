@@ -188,6 +188,46 @@
    $('reservoir').value=[...$('reservoir').options].some(o=>o.value===id)?id:'other';
    siteChange();
  }).catch(()=>{archive=null;$('reservoir').value='other';siteChange()});
+ const grid=(headers,rows)=>'<table><thead><tr>'+headers.map(v=>'<th scope="col">'+escape(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ function timing(data){
+   const item=data.sites[data.primary],lag=Number($('waitHours').value);
+   const stats=item['lag_'+lag],daily=$('routine').value==='daily',r=daily?stats.daily:stats.four;
+   const diff=r.median_minutes;
+   const headline=diff===null?'No comparable events':diff===0?'Same time':duration(Math.abs(diff))+(diff>0?' earlier':' later');
+   const tile=(v,label)=>'<div class="tile"><strong>'+escape(v)+'</strong><small>'+escape(label)+'</small></div>';
+   html('timingResult','<div class="timingHero"><div><strong id="leadTime">'+escape(headline)+'</strong>'+
+     '<span>Median difference across '+r.pairs+' paired events</span></div>'+
+     '<p>'+r.earlier+' earlier · '+r.tied+' tied · '+r.later+' later.<br>In '+r.enough_for_two_hours+' of '+r.pairs+' pairs, a two-hour check could fit before the routine review.</p></div>'+
+     '<div class="tiles">'+tile(item.confirmed+' / '+item.requests,'Review requests followed by a third high reading')+
+     tile(item.false_requests+' false requests',item.unverified+' requests without a third reading')+'</div>'+
+     '<p>Of '+item.confirmed+' sustained rises, '+r.returned_below+' ended before the scheduled reading and '+r.unknown+' lacked follow-up. Only '+r.pairs+' could be compared.</p>'+
+     '<p class="lag">With '+(daily?'four reviews per day':'one review at 07:00')+' and the same delay, the median difference was '+
+     duration(Math.abs((daily?stats.four:stats.daily).median_minutes))+' across '+(daily?stats.four:stats.daily).pairs+' pairs.</p>'+
+     '<p class="muted">Simulated review times on real readings. This is not a measured saving on a shift or a forecast of a bloom.</p>');
+   $('episodeLog').hidden=!daily||lag!==1;
+ }
+ function hours(runs){
+   const subset=runs.filter(r=>r.year===$('testYear').value&&r.lag===Number($('testLag').value)&&r.model===$('testMethod').value);
+   html('hourReport','<p>'+subset[0].sites+' US stations with follow-up. Each test station was held out of model fitting. Its local reference was set using an earlier year.</p><div class="table">'+
+     grid(['Lead','Detected','Missed','False','Unverified','Precision'],subset.map(r=>[
+       r.lead+' h',r.detected+' / '+r.events,r.missed,r.false_alerts,r.unverified,pct(r.precision)]))+'</div>'+
+     '<p class="muted">Precision counts only alerts with known outcomes. This exploratory test added earlier sensor history after a smaller first study had too few events.</p>');
+ }
+ load('intake').then(({timing:data,hourly})=>{
+   const s=data.sites[data.primary];
+   const stamp=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:s.timezone});
+   html('timingIntro',link(s.url,s.name)+' · '+s.first.slice(0,10)+' to '+s.last.slice(0,10)+'. A real US station provides '+fmt(s.followup_hours)+' hourly observations. The schedule is simulated. This site is separate from the selected reservoir.');
+   set('methodText','Six hours at or below the '+s.reference+' local 80th percentile ('+fmt(s.p80,4)+' RFU), then two consecutive hourly readings above it, trigger a review request. A third high reading confirms a sustained signal. This threshold is specific to this instrument. USGS 32315 measures relative chlorophyll fluorescence.');
+   html('episodeRows',grid(['First high','Three readings','Request','Routine review','Earlier by'],s.events.filter(e=>e.outcome==='paired').map(e=>
+     [stamp.format(new Date(e.start_utc)),e.signal_rfu.join(' / '),stamp.format(new Date(e.review_request_utc)),stamp.format(new Date(e.scheduled_review_utc)),e.difference_hours+' h'])));
+   html('stationDetails','<p>All six channels in the comparison, with a separate reference for each depth</p><div class="table">'+
+     grid(['Sensor','Hours in test','Sustained rises','False requests','Pairs at 07:00'],Object.values(data.sites).map(q=>[
+       q.name+(q.placement?' · '+q.placement:''),q.followup_hours??'Insufficient reference',q.confirmed??'—',q.false_requests??'—',q.lag_1?.daily.pairs??'—']))+'</div>');
+   $('timingInputs').hidden=$('timingMethod').hidden=false;
+   for(const id of ['routine','waitHours'])$(id).onchange=()=>timing(data);
+   for(const id of ['testYear','testLag','testMethod'])$(id).onchange=()=>hours(hourly);
+   timing(data);hours(hourly);
+ }).catch(()=>{set('timingIntro','Historical sensor replay unavailable. No time advantage can be calculated.');set('hourReport','Test results unavailable.')});
  function performance(data){
    const group=$('group').value,method=$('model').value,lag=Number($('delivery').value);
    const runs=data.runs.filter(r=>r.assumed_latency_days===lag);

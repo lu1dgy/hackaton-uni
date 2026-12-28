@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="AlgaDoc-operator.css">
 </head>
 <body>
-<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#performance">Alert results ↓</a><button id="print">Print plan</button></nav></header>
+<header><a href="./" class="brand">AlgaDoc</a><nav><a href="./#outlook">World atlas ↗</a><a href="#timing">Alert results ↓</a><button id="print">Print plan</button></nav></header>
 <main>
 <div class="title">
   <div><div class="eyebrow">Field Atlas &nbsp;/&nbsp; Operator plan</div><h1>Before irrigation</h1></div>
@@ -74,8 +74,47 @@
     <small>Checkmarks track tasks only. This plan cannot certify water quality or authorize irrigation.</small>
   </section>
 </div>
+<section id="timing">
+  <div class="eyebrow">03 &nbsp; / &nbsp; Raw water intake · Historical replay</div>
+  <h2>Would the shift see a rise sooner?</h2>
+  <p id="timingIntro">Loading the independent intake replay…</p>
+  <div class="filters" id="timingInputs" hidden>
+    <label>Routine checks · local time<select id="routine">
+      <option value="daily">Once daily at 07:00</option>
+      <option value="four">Four times at 01, 07, 13 and 19</option>
+    </select></label>
+    <label>Assumed sensor delay<select id="waitHours">
+      <option value="1">One hour</option><option value="6">Six hours</option>
+    </select></label>
+  </div>
+  <div id="timingResult" aria-live="polite"></div>
+  <details id="episodeLog" hidden>
+    <summary>Inspect the paired events</summary>
+    <p>Once-daily 07:00 review, one-hour delay, station local time. The first three high readings are in relative fluorescence units (RFU).</p>
+    <div class="table" id="episodeRows"></div>
+  </details>
+  <details id="timingMethod" hidden>
+    <summary>How the comparison works</summary>
+    <p id="methodText"></p>
+    <p>Both paths use the same sensor delay. The scheduled review reads the latest available value. A pair requires continuous high readings until the sample seen at that review. A return below the threshold or missing data ends the comparison.</p>
+    <p>Changing the schedule changes the set of comparable events. A longer assumed delay can increase the gap in a smaller or different set of pairs. The exercise measures detection after a rise. Actual staff schedules, response times, irrigation deadlines and filter outcomes are unknown.</p>
+    <div id="stationDetails"></div>
+  </details>
+</section>
+<section id="hourTests">
+  <div class="eyebrow">04 &nbsp; / &nbsp; Short-term forecast · Research only</div>
+  <h2>Can we anticipate a new signal?</h2>
+  <p>In a separate USGS test we forecast rises in phycocyanin fluorescence. The false alert count is too high for operational use. No alarms are sent from this experiment.</p>
+  <div class="filters">
+    <label>Test year<select id="testYear"><option>2026</option><option>2025</option></select></label>
+    <label>Assumed delay<select id="testLag"><option value="1">One hour</option><option value="6">Six hours</option></select></label>
+    <label>Predictors<select id="testMethod"><option value="water">Water readings and calendar</option><option value="calendar">Calendar only</option></select></label>
+  </div>
+  <div id="hourReport" aria-live="polite"></div>
+  <small>Every six hours, estimate whether a sustained rise will begin in the six-hour window starting at the stated lead. Missing follow-up stays unverified. The same events can appear at different horizons. Do not add the rows.</small>
+</section>
 <section id="performance">
-  <div class="eyebrow">03 &nbsp; / &nbsp; Historical test</div>
+  <div class="eyebrow">05 &nbsp; / &nbsp; Satellite test</div>
   <h2>How early was the signal?</h2>
   <p id="trialIntro">Loading the independent evaluation…</p>
   <div id="trialOptions"></div><div id="trialData"></div>
