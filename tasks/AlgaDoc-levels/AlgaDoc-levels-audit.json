@@ -1,0 +1,119 @@
+{
+  "absolute_change_over_5m_review": 9,
+  "by_catalogue_country": {
+    "Argentina": 4,
+    "Armenia": 1,
+    "Australia": 5,
+    "Bolivia": 1,
+    "Brazil": 5,
+    "Canada": 6,
+    "Chad": 1,
+    "Chile": 4,
+    "China": 8,
+    "Democratic Republic of the Congo": 7,
+    "Egypt": 1,
+    "Ethiopia": 2,
+    "Finland": 2,
+    "Hungary": 2,
+    "India": 3,
+    "Indonesia": 2,
+    "Iran": 1,
+    "Iraq": 1,
+    "Italy": 1,
+    "Kazakhstan": 3,
+    "Kenya": 2,
+    "Kyrgyzstan": 1,
+    "Malawi": 1,
+    "Mongolia": 2,
+    "Netherlands": 1,
+    "New Zealand": 2,
+    "Nicaragua": 1,
+    "Norway": 1,
+    "Peru": 2,
+    "Russia": 10,
+    "Rwanda": 1,
+    "Sudan": 1,
+    "Sweden": 4,
+    "Switzerland": 1,
+    "Syria": 1,
+    "Tajikistan": 1,
+    "Thailand": 2,
+    "Turkey": 8,
+    "Uganda": 3,
+    "United Republic of Tanzania": 2,
+    "United States of America": 17,
+    "Venezuela": 1,
+    "Zambia": 1
+  },
+  "by_source_region": {
+    "Africa": 22,
+    "Asia": 31,
+    "Australasia": 7,
+    "Central America": 1,
+    "Europe": 26,
+    "North America": 23,
+    "South America": 17
+  },
+  "by_year": {
+    "2023": {
+      "lake_days": 2837,
+      "lakes": 126
+    },
+    "2024": {
+      "lake_days": 2712,
+      "lakes": 126
+    },
+    "2025": {
+      "lake_days": 2785,
+      "lakes": 126
+    },
+    "2026": {
+      "lake_days": 2738,
+      "lakes": 125
+    }
+  },
+  "catalogue_geometry_ids": 5997,
+  "catalogue_ids": 7843,
+  "combined_countries": 43,
+  "consecutive_pairs": 10282,
+  "credit": "Lake/Reservoir surface elevation products are courtesy of NASA and the USDA/FAS and provided via the Water Measurements web portal https://earth.gsfc.nasa.gov/gwm/lake/Index",
+  "date_range": [
+    "2023-01-01",
+    "2026-12-25"
+  ],
+  "decisions": {
+    "accepted": 132,
+    "invalid_geometry": 81,
+    "near_shore": 27,
+    "no_matching_polygon": 18,
+    "unconfirmed_name": 2
+  },
+  "inspected_products": 260,
+  "issued": "2026-12-28",
+  "lake_days": 11072,
+  "lakes": 126,
+  "license_url": "https://earth.gsfc.nasa.gov/gwm/",
+  "max_relative_error_m": 0.5,
+  "min_shore_screen_m": 500,
+  "products": 132,
+  "provisional": 146,
+  "recent_change_lakes": 64,
+  "recent_change_nonprovisional_lakes": 2,
+  "recent_lakes": 66,
+  "recent_latest_nonprovisional_lakes": 2,
+  "recent_only_provisional_latest_lakes": 64,
+  "recent_start": "2026-11-28",
+  "recent_without_provisional": 2,
+  "records": 11093,
+  "rejected_rows": {
+    "ambiguous_day_or_cycle": 0,
+    "freeze_window": 33,
+    "ice_flag": 2884,
+    "missing_height": 354,
+    "undated_placeholders_all_years": 2538,
+    "unknown_or_high_error": 20,
+    "unresolved_corrections_or_mode": 18
+  },
+  "sha256": "26773da1232929977d9652e1ea706a32db7d958f11c8c4aebed5023a2cbdf7cc",
+  "source": "https://earth.gsfc.nasa.gov/gwm/lake/Index"
+}

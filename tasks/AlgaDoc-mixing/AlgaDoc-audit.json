@@ -1,0 +1,482 @@
+{
+ "total": {
+  "pairs": 1263,
+  "lakes": 18,
+  "lake_days": 553,
+  "stations": 125,
+  "first": "2023-01-17",
+  "last": "2026-11-04"
+ },
+ "countries": {
+  "Australia": {
+   "pairs": 2,
+   "lakes": 1,
+   "lake_days": 2,
+   "stations": 1,
+   "first": "2024-01-23",
+   "last": "2025-10-07"
+  },
+  "Finland": {
+   "pairs": 1127,
+   "lakes": 10,
+   "lake_days": 499,
+   "stations": 99,
+   "first": "2023-01-17",
+   "last": "2026-11-04"
+  },
+  "United States": {
+   "pairs": 134,
+   "lakes": 7,
+   "lake_days": 52,
+   "stations": 25,
+   "first": "2023-06-06",
+   "last": "2026-08-13"
+  }
+ },
+ "by_year": {
+  "2023": 300,
+  "2024": 322,
+  "2025": 335,
+  "2026": 306
+ },
+ "vesla_raw": {
+  "temperature_results": 5682,
+  "stations": 105,
+  "visits": 1280,
+  "depth_gt_2m": 4399
+ },
+ "output_json_sha256": "ec59c1917bf8737e5a75e5035cc99aba2dafe8e9397854d04c9f64c8fe36a694",
+ "source_archives_sha256": {
+  "AlgaDoc-VESLA.zip": "9f6fcf26bab7675268e67d224812aef03c2831a89837b5cc4110042a870eca45",
+  "temp-2023-01-01_2023-03-31.zip": "17a358b1a54543ef3fb60b9354cd0d6e6ccfbddb943f6191e83cc2db415df8b3",
+  "temp-2023-04-01_2023-06-30.zip": "3e1ea7219f93c06274f2a8b3d8352addd9a6910ac561edb5f437894b611d990d",
+  "temp-2023-07-01_2023-09-30.zip": "4b887df08c7dac4eacea36d0974955dad76193fc5b5dc50c57091ee451aad225",
+  "temp-2023-10-01_2023-12-31.zip": "9b67306b35b20cedbda29a982787fde5f1418e31b57e2504167887a158d78a12",
+  "temp-2024-01-01_2024-03-31.zip": "d195085a8ce48cc086f7d55277fccd3a241b2a56cd0a2f72ad59280fbaed8428",
+  "temp-2024-04-01_2024-06-30.zip": "572b36623fc8cee86c123a694e8230ffec28339dd8d72feacd981de953793a12",
+  "temp-2024-07-01_2024-09-30.zip": "1fa688d2e2f5823032bccb0d89ac05a3cc93e02c2ceeaa0f2fbb0967cb9682b3",
+  "temp-2024-10-01_2024-12-31.zip": "9e338340cfa1c694af5cb877089a9a60be2da63f51a547d08af1a9f26eced3db",
+  "temp-2025-01-01_2025-03-31.zip": "ffabf963d5dfe70cf972a4d0d9a4fb6d23e476c3d2fe1ae4e4acd42176c8c203",
+  "temp-2025-04-01_2025-06-30.zip": "bb250d30800f66a65ebfa373a5e84d4c5df6dbceb78d06e37519bb65c364c1f4",
+  "temp-2025-07-01_2025-09-30.zip": "bf61b42e364017e37c8da0609a6e7481341657f704e7a1e62a2566251f76c502",
+  "temp-2025-10-01_2025-12-31.zip": "ada3c8863d614de055d35bc5ccf3e26d109372ea7fef057831fedf22da4df300",
+  "temp-2026-01-01_2026-03-31.zip": "447ff9f2207b6e8716d72b790893e54768cd24bf41ee996d1bc55b37f02f3534",
+  "temp-2026-04-01_2026-06-30.zip": "176f214b2c994ef23c8bd1634180905710a34310119019f92bfc89c306edb598",
+  "temp-2026-07-01_2026-09-30.zip": "0bac407c07fc3ce36286b0d49beb91793b310a9ddaba298e093cdd694082a730",
+  "temp-2026-10-01_2026-12-27.zip": "b3f475c918ce263fee5efe2e8ee4f463d47ead09a5892052c82c3b65d683d159"
+ },
+ "withheld_counts": {
+  "possible_placeholder_time": 30,
+  "strong_inversion_above_4C_review": 5,
+  "same_time_at_multiple_ACT_sites": 2
+ },
+ "withheld": [
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "107019",
+   "station": "MNPCA-56-0749-00-101",
+   "date": "2023-08-07",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-56-0749-00-101.2308070001.000F",
+    "MNPCA-56-0749-00-101.2308070001.110F"
+   ]
+  },
+  {
+   "reason": "strong_inversion_above_4C_review",
+   "lake": "1126",
+   "station": "VESLA:69241",
+   "date": "2026-08-03",
+   "time_local": "14:50:00",
+   "ids": [
+    "1693969/3637619/383",
+    "1693969/3637622/383"
+   ]
+  },
+  {
+   "reason": "strong_inversion_above_4C_review",
+   "lake": "1126",
+   "station": "VESLA:8259",
+   "date": "2023-02-28",
+   "time_local": "13:00:00",
+   "ids": [
+    "1609154/3475739/383",
+    "1609154/3475744/383"
+   ]
+  },
+  {
+   "reason": "strong_inversion_above_4C_review",
+   "lake": "1126",
+   "station": "VESLA:8259",
+   "date": "2024-02-29",
+   "time_local": "11:50:00",
+   "ids": [
+    "1636326/3525896/383",
+    "1636326/3525901/383"
+   ]
+  },
+  {
+   "reason": "strong_inversion_above_4C_review",
+   "lake": "1126",
+   "station": "VESLA:8259",
+   "date": "2025-03-13",
+   "time_local": "11:00:00",
+   "ids": [
+    "1652074/3556115/383",
+    "1652074/3556120/383"
+   ]
+  },
+  {
+   "reason": "same_time_at_multiple_ACT_sites",
+   "lake": "1426357",
+   "station": "ACT:LGN318",
+   "date": "2024-12-24",
+   "time_local": "07:22:00",
+   "ids": [
+    "eb62313996c817f5e4faeb90",
+    "8a6d2a19eec38daacd2a62a4"
+   ]
+  },
+  {
+   "reason": "same_time_at_multiple_ACT_sites",
+   "lake": "1426401",
+   "station": "ACT:LTG249",
+   "date": "2024-12-24",
+   "time_local": "07:22:00",
+   "ids": [
+    "bb03b3059a3f5f94ce093802",
+    "e34d92348a85defd62e45fab"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "718",
+   "station": "MNPCA-69-0224-00-213",
+   "date": "2024-08-04",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0224-00-213.2408040001.000F",
+    "MNPCA-69-0224-00-213.2408040001.305F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "718",
+   "station": "MNPCA-69-0224-00-213",
+   "date": "2025-06-26",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0224-00-213.2506260001.000F",
+    "MNPCA-69-0224-00-213.2506260001.305F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "718",
+   "station": "MNPCA-69-0224-00-213",
+   "date": "2025-07-31",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0224-00-213.2507310001.000F",
+    "MNPCA-69-0224-00-213.2507310001.390F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "722",
+   "station": "MNPCA-69-0378-01-208",
+   "date": "2023-07-31",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0378-01-208.2307310001.000F",
+    "MNPCA-69-0378-01-208.2307310001.210F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "722",
+   "station": "MNPCA-69-0378-01-208",
+   "date": "2024-08-05",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0378-01-208.2408050001.000F",
+    "MNPCA-69-0378-01-208.2408050001.220F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "722",
+   "station": "MNPCA-69-0378-01-208",
+   "date": "2025-08-04",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0378-01-208.2508040001.000F",
+    "MNPCA-69-0378-01-208.2508040001.220F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "722",
+   "station": "MNPCA-69-0378-02-223",
+   "date": "2023-07-31",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0378-02-223.2307310001.000F",
+    "MNPCA-69-0378-02-223.2307310001.140F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "722",
+   "station": "MNPCA-69-0378-02-223",
+   "date": "2024-08-05",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0378-02-223.2408050001.000F",
+    "MNPCA-69-0378-02-223.2408050001.140F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "722",
+   "station": "MNPCA-69-0378-02-223",
+   "date": "2025-08-04",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-69-0378-02-223.2508040001.000F",
+    "MNPCA-69-0378-02-223.2508040001.140F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "735",
+   "station": "MNPCA-31-0857-01-102",
+   "date": "2023-06-26",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-31-0857-01-102.2306260001.000F",
+    "MNPCA-31-0857-01-102.2306260001.183F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "735",
+   "station": "MNPCA-31-0857-01-102",
+   "date": "2025-07-28",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-31-0857-01-102.2507280001.000F",
+    "MNPCA-31-0857-01-102.2507280001.137F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2023-06-27",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2306270001.000F",
+    "MNPCA-11-0203-01-214.2306270001.305F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2023-07-12",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2307120001.000F",
+    "MNPCA-11-0203-01-214.2307120001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2023-08-10",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2308100001.000F",
+    "MNPCA-11-0203-01-214.2308100001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2023-09-11",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2309110001.000F",
+    "MNPCA-11-0203-01-214.2309110001.302F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2024-06-10",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2406100001.000F",
+    "MNPCA-11-0203-01-214.2406100001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2024-06-26",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2406260001.000F",
+    "MNPCA-11-0203-01-214.2406260001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2024-07-15",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2407150001.000F",
+    "MNPCA-11-0203-01-214.2407150001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2024-08-20",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2408200001.000F",
+    "MNPCA-11-0203-01-214.2408200001.302F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2024-09-23",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2409230001.000F",
+    "MNPCA-11-0203-01-214.2409230001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2025-06-18",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2506180001.000F",
+    "MNPCA-11-0203-01-214.2506180001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2025-07-14",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2507140001.000F",
+    "MNPCA-11-0203-01-214.2507140001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2025-08-11",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2508110001.000F",
+    "MNPCA-11-0203-01-214.2508110001.283F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "738",
+   "station": "MNPCA-11-0203-01-214",
+   "date": "2025-09-16",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0203-01-214.2509160001.000F",
+    "MNPCA-11-0203-01-214.2509160001.293F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "8496",
+   "station": "MNPCA-04-0130-02-205",
+   "date": "2025-08-07",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-04-0130-02-205.2508070001.000F",
+    "MNPCA-04-0130-02-205.2508070001.240F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "8514",
+   "station": "MNPCA-11-0415-00-203",
+   "date": "2024-07-30",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0415-00-203.2407300001.000F",
+    "MNPCA-11-0415-00-203.2407300001.308F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "8514",
+   "station": "MNPCA-11-0415-00-204",
+   "date": "2025-08-05",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-11-0415-00-204.2508050001.000F",
+    "MNPCA-11-0415-00-204.2508050001.300F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "8638",
+   "station": "MNPCA-56-0760-01-101",
+   "date": "2025-06-09",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-56-0760-01-101.2506090001.000F",
+    "MNPCA-56-0760-01-101.2506090001.128F"
+   ]
+  },
+  {
+   "reason": "possible_placeholder_time",
+   "lake": "8641",
+   "station": "MNPCA-56-0747-02-206",
+   "date": "2024-07-29",
+   "time_local": "00:01:00",
+   "ids": [
+    "MNPCA-56-0747-02-206.2407290001.000F",
+    "MNPCA-56-0747-02-206.2407290001.091F"
+   ]
+  },
+  {
+   "reason": "strong_inversion_above_4C_review",
+   "lake": "98",
+   "station": "VESLA:25263",
+   "date": "2023-03-22",
+   "time_local": "09:20:00",
+   "ids": [
+    "1576368/3414946/383",
+    "1576368/3414947/383"
+   ]
+  }
+ ]
+}

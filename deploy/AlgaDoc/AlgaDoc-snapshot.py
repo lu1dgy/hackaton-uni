@@ -29,6 +29,8 @@ GROUPS = {
     "monitoring": "environment/*.csv environment/*.json environment/*.gz",
     "parallel": """AlgaDoc-field/AlgaDoc-*.json AlgaDoc-field/AlgaDoc-*.csv
         AlgaDoc-field/AlgaDoc-*.npz AlgaDoc-field/AlgaDoc-*.xlsx AlgaDoc-field/AlgaDoc-*.bin
+        AlgaDoc-field/AlgaDoc-v2-tana.zip AlgaDoc-levels/AlgaDoc-lake*.txt
+        AlgaDoc-levels/AlgaDoc-WATER-MONITOR.*.xlsx AlgaDoc-mixing/AlgaDoc-*.json
         AlgaDoc-optical/lakes/**/* AlgaDoc-optical/api/**/* AlgaDoc-optical/ranges/**/*.bin
         AlgaDoc-optical/AlgaDoc-queue*.json AlgaDoc-learning/AlgaDoc-inputs.zip
         AlgaDoc-learning/AlgaDoc-*.json.gz""",
@@ -43,12 +45,14 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def snapshot(folder):
+def snapshot(folder, groups=None):
     folder.mkdir(parents=True, exist_ok=True)
     if any(folder.iterdir()):
         raise ValueError("Choose an empty snapshot directory")
     record = {}
     for group, patterns in GROUPS.items():
+        if groups and group not in groups:
+            continue
         base = CACHE / ("parallel" if group == "parallel" else "research")
         paths = sorted({p for pattern in patterns.split() for p in base.glob(pattern)
                         if p.is_file() and not p.name.startswith(".")
@@ -76,7 +80,8 @@ def snapshot(folder):
                 tar.addfile(info, io.BytesIO(data))
         record[name] = dict(sha256=digest(out), bytes=out.stat().st_size, files=len(paths))
         print(group, record[name]["files"], record[name]["bytes"], flush=True)
-    for source in sorted((CACHE / "research").glob("000????-000????.tar.zst")):
+    glcd = [] if groups else sorted((CACHE / "research").glob("000????-000????.tar.zst"))
+    for source in glcd:
         expected = json.loads((CACHE / "research/zenMOD2").read_text())["files"]
         entry = next(r for r in expected if r["key"] == source.name)
         with source.open("rb") as f:
@@ -85,6 +90,8 @@ def snapshot(folder):
         name = "AlgaDoc-" + source.name
         shutil.copyfile(source, folder / name)
         record[name] = dict(sha256=digest(folder / name), bytes=entry["size"], files=1)
+    if groups and len(record) != len(set(groups)):
+        raise ValueError("Requested input group missing or empty")
     (folder / MANIFEST).write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
 
 
@@ -138,7 +145,11 @@ if __name__ == "__main__":
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--restore", type=Path)
     action.add_argument("--create", action="store_true")
+    parser.add_argument("--groups", choices=sorted(GROUPS), nargs="+",
+                        help="Create only selected input archives in an empty directory, without GLCD")
     args = parser.parse_args()
+    if args.groups and not args.create:
+        parser.error("--groups requires --create")
     if args.create:
-        snapshot(args.folder)
+        snapshot(args.folder, args.groups)
     verify(args.folder, args.restore)

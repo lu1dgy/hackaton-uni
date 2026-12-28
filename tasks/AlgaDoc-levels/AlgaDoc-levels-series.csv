@@ -1,0 +1,133 @@
+﻿hydrolakes,catalogue_name,catalogue_country,source_region,target,mission,version,pass,dates,start,end,height_EGM2008_m,relative_error_m,provisional,delta_from,elapsed_days,delta_m,delta_provisional,source_url
+10,Ladoga,Russia,Europe,000396,SEN6A,TPJOJS.2.5,66,94,2023-01-02,2026-12-20,3.96,0.042,1,2026-12-10,10,0.11,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000396.10d.2.txt
+11,Baikal,Russia,Asia,000316,SEN6A,TPJOJS.2.5,62,83,2023-06-10,2026-12-10,456.49,0.05,1,2026-11-30,10,-0.08,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000316.10d.2.txt
+12,Balkhash,Kazakhstan,Asia,000278,SEN6A,TPJOJS.2.5,90,73,2023-05-02,2026-10-22,341.35,0.043,0,2026-10-12,10,-0.18,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000278.10d.2.txt
+12,Balkhash,Kazakhstan,Asia,000622,SEN6A,TPJOJS.2.5,166,71,2023-05-05,2026-10-25,341.88,0.043,0,2026-10-15,10,0.0,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000622.10d.2.txt
+15,Chad,Chad,Africa,000068,SEN6A,TPJOJS.2.5,248,136,2023-01-09,2026-12-17,281.53,0.048,1,2026-12-07,10,-0.08,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000068.10d.2.txt
+30,Kasba,Canada,North America,000429,SEN6A,TPJOJS.2.5,247,59,2023-06-07,2026-10-28,331.92,0.068,0,2026-10-19,9,-0.07,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000429.10d.2.txt
+65,Oahe,United States of America,North America,001465,SEN6A,TPJOJS.2.5,204,89,2023-04-17,2026-12-15,485.5,0.054,1,2026-12-05,10,-0.27,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001465.10d.2.txt
+72,Nicaragua,Nicaragua,Central America,000351,SEN6A,TPJOJS.2.5,243,141,2023-01-09,2026-12-17,32.13,0.042,1,2026-12-07,10,-0.02,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000351.10d.2.txt
+77,Sobradinho Reservoir,Brazil,South America,000345,SEN6A,TPJOJS.2.5,24,141,2023-01-01,2026-12-18,390.84,0.056,1,2026-12-08,10,-0.14,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000345.10d.2.txt
+79,Poopo,Bolivia,South America,100051,S3A,S3A.3.1,463,53,2023-01-16,2026-12-17,3685.41,0.293,1,2026-11-20,27,-0.41,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100051.27a.2.txt
+87,Buenos Aires,Chile,South America,100037,S3A,S3A.3.1,20,36,2023-03-22,2026-10-08,205.26,0.043,0,2026-09-11,27,0.2,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100037.27a.2.txt
+90,Argentino,Argentina,South America,000753,SEN6A,TPJOJS.2.5,189,120,2023-01-07,2026-12-25,179.25,0.043,1,2026-12-15,10,0.38,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000753.10d.2.txt
+101,Beloye,Russia,Europe,000953,SEN6A,TPJOJS.2.5,161,73,2023-05-05,2026-10-25,113.68,0.047,0,2026-10-15,10,0.03,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000953.10d.2.txt
+104,Vattern,Sweden,Europe,000268,SEN6A,TPJOJS.2.5,220,107,2023-04-07,2026-12-16,88.57,0.064,1,2026-12-06,10,0.45,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000268.10d.2.txt
+105,Vanern,Sweden,Europe,000026,SEN6A,TPJOJS.2.5,220,83,2023-05-07,2026-11-26,44.75,0.043,0,2026-11-16,10,-0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000026.10d.2.txt
+117,Ijsselmeer,Netherlands,Europe,000340,SEN6A,TPJOJS.2.5,196,93,2023-03-08,2026-10-26,-0.42,0.043,0,2026-10-16,10,0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000340.10d.2.txt
+118,Saratov Reservoir,Russia,Europe,001462,SEN6A,TPJOJS.2.5,83,85,2023-05-02,2026-11-21,28.12,0.077,0,2026-11-11,10,-0.16,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001462.10d.2.txt
+118,Saratov Reservoir,Russia,Asia,101462,S3A,S3A.3.1,709,31,2023-05-12,2026-11-28,28.36,0.043,0,2026-11-01,27,0.19,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake101462.27a.2.txt
+123,Hulun,China,Asia,000385,SEN6A,TPJOJS.2.5,36,49,2023-06-09,2026-09-30,545.31,0.043,0,2026-09-20,10,-0.04,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000385.10d.2.txt
+128,Tsimlyanskoye Reservoir,Russia,Europe,000592,SEN6A,TPJOJS.2.5,83,97,2023-04-02,2026-11-21,34.36,0.062,0,2026-11-11,10,0.06,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000592.10d.2.txt
+134,Khanka,Russia,Asia,000224,SEN6A,TPJOJS.2.5,86,72,2023-05-02,2026-10-22,70.45,0.045,0,2026-10-12,10,-0.05,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000224.10d.2.txt
+136,Issyk Kul,Kyrgyzstan,Asia,000338,SEN6A,TPJOJS.2.5,131,141,2023-01-05,2026-12-22,1606.34,0.042,1,2026-12-12,10,0.02,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000338.10d.2.txt
+139,Sevan,Armenia,Europe,000260,S3A,S3A.3.1,754,52,2023-01-26,2026-11-30,1900.92,0.043,1,2026-11-03,27,0.01,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000260.27a.2.txt
+142,Urmia,Iran,Asia,000115,SEN6A,TPJOJS.2.5,133,141,2023-01-05,2026-12-22,1270.93,0.044,1,2026-12-13,9,0.03,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000115.10d.2.txt
+142,Urmia,Iran,Asia,001829,S3A,S3A.3.1,453,53,2023-01-15,2026-12-16,1269.11,0.043,1,2026-11-19,27,0.03,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001829.27a.2.txt
+157,Abaya,Ethiopia,Africa,200097,S3B,S3B.3.1,169,51,2023-01-15,2026-11-19,1180.45,0.044,0,2026-10-23,27,-0.03,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake200097.27b.2.txt
+158,Turkana,Kenya,Africa,000093,SEN6A,TPJOJS.2.5,31,142,2023-01-01,2026-12-18,369.46,0.042,1,2026-12-09,9,-0.03,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000093.10d.2.txt
+159,Albert,Uganda,Africa,000405,S3A,S3A.3.1,184,53,2023-01-06,2026-12-07,619.88,0.042,1,2026-11-10,27,-0.07,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000405.27a.2.txt
+160,Toba,Indonesia,Asia,100371,S3B,S3B.3.1,535,52,2023-01-01,2026-11-05,903.57,0.043,0,2026-10-09,27,0.12,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100371.27b.2.txt
+161,Kyoga,Uganda,Africa,000398,SEN6A,TPJOJS.2.5,120,136,2023-01-04,2026-12-22,1034.87,0.05,1,2026-12-12,10,-0.21,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000398.10d.2.txt
+162,Edward,Democratic Republic of the Congo,Africa,000004,S3A,S3A.3.1,70,54,2023-01-02,2026-12-03,911.84,0.043,1,2026-11-06,27,-0.06,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000004.27a.2.txt
+163,Kivu,Rwanda,Africa,000069,S3A,S3A.3.1,70,54,2023-01-02,2026-12-03,1461.88,0.042,1,2026-11-06,27,-0.03,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000069.27a.2.txt
+166,Rukwa,United Republic of Tanzania,Africa,000082,SEN6A,TPJOJS.2.5,31,141,2023-01-01,2026-12-18,807.81,0.067,1,2026-12-09,9,-0.17,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000082.10d.2.txt
+167,Mweru,Democratic Republic of the Congo,Africa,000416,SEN6A,TPJOJS.2.5,209,141,2023-01-08,2026-12-16,925.02,0.042,1,2026-12-06,10,0.06,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000416.10d.2.txt
+168,Mweru wa Ntipa,Zambia,Africa,000564,S3A,S3A.3.1,227,52,2023-01-07,2026-12-08,933.29,0.044,1,2026-11-11,27,-0.04,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000564.27a.2.txt
+193,Teshekpuk,United States of America,North America,001009,S3B,S3B.3.1,258,10,2023-08-22,2026-09-29,1.09,0.044,0,2026-09-02,27,-0.07,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001009.27b.2.txt
+193,Teshekpuk,United States of America,North America,101009,S3A,S3A.3.1,258,8,2023-08-12,2026-09-19,1.2,0.044,0,2026-08-23,27,-0.09,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake101009.27a.2.txt
+297,Mallery,Canada,North America,000498,SEN6A,TPJOJS.2.5,176,6,2023-08-03,2025-09-04,137.03,0.043,0,,,,,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000498.10d.2.txt
+345,Carey,Canada,North America,101121,S3A,S3A.3.1,624,13,2023-07-02,2026-09-05,286.51,0.066,0,2026-08-09,27,0.09,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake101121.27a.2.txt
+375,Aropuk Lake,United States of America,North America,001061,S3B,S3B.3.1,258,19,2023-06-02,2026-09-29,0.81,0.044,0,2026-09-02,27,-0.3,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001061.27b.2.txt
+402,Tustumena Lake,United States of America,North America,001074,S3A,S3A.3.1,97,29,2023-06-14,2026-12-04,33.79,0.046,1,2026-11-07,27,0.0,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001074.27a.2.txt
+406,Lake Clark,United States of America,North America,101073,S3B,S3B.3.1,525,23,2023-06-12,2026-11-05,76.87,0.044,0,2026-10-09,27,-0.21,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake101073.27b.2.txt
+547,Dore,Canada,North America,000484,SEN6A,TPJOJS.2.5,145,46,2023-06-03,2026-09-25,458.74,0.047,0,2026-09-15,10,0.15,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000484.10d.2.txt
+569,Talbot,Canada,North America,000003,SEN6A,TPJOJS.2.5,119,72,2023-05-03,2026-10-23,257.71,0.047,0,2026-10-14,9,0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000003.10d.2.txt
+589,Tobin,Canada,North America,001172,SEN6A,TPJOJS.2.5,102,85,2023-05-03,2026-11-21,313.13,0.163,0,2026-11-12,9,-0.43,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001172.10d.2.txt
+721,Fort Peck,United States of America,North America,000682,SEN6A,TPJOJS.2.5,52,101,2023-04-01,2026-12-19,676.41,0.1,1,2026-12-09,10,-0.24,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000682.10d.2.txt
+723,Devils Lake,United States of America,North America,001869,SEN6A,TPJOJS.2.5,93,141,2023-01-03,2026-12-21,441.9,0.043,1,2026-12-11,10,0.09,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001869.10d.2.txt
+760,Yellowstone Lake,United States of America,North America,000486,SEN6A,TPJOJS.2.5,154,46,2023-06-03,2026-09-25,2357.58,0.048,0,2026-09-15,10,0.41,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000486.10d.2.txt
+762,Winnebago,United States of America,North America,000480,SEN6A,TPJOJS.2.5,219,70,2023-06-06,2026-11-26,227.3,0.043,0,2026-11-16,10,-0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000480.10d.2.txt
+764,Lake Sharpe,United States of America,North America,001857,SEN6A,TPJOJS.2.5,169,139,2023-01-06,2026-12-24,432.35,0.056,1,2026-12-14,10,0.04,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001857.10d.2.txt
+775,American Falls,United States of America,North America,000677,S3B,S3B.3.1,665,49,2023-01-06,2026-11-10,1317.36,0.042,0,2026-10-14,27,3.36,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000677.27b.2.txt
+776,Lake Abert,United States of America,North America,000018,SEN6A,TPJOJS.2.5,104,126,2023-01-04,2026-12-21,1295.23,0.114,1,,,,,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000018.10d.2.txt
+792,Tahoe,United States of America,North America,000010,S3B,S3B.3.1,710,51,2023-01-07,2026-11-11,1897.99,0.042,0,2026-10-15,27,-0.08,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000010.27b.2.txt
+801,Kentucky,United States of America,North America,001495,SEN6A,TPJOJS.2.5,117,142,2023-01-04,2026-12-22,107.7,0.136,1,2026-12-12,10,-0.52,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001495.10d.2.txt
+809,Mead,United States of America,North America,200461,S3B,S3B.3.1,209,52,2023-01-17,2026-11-21,317.66,0.045,0,2026-10-25,27,1.15,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake200461.27b.2.txt
+873,Valencia,Venezuela,South America,000055,S3B,S3B.3.1,306,51,2023-01-20,2026-11-24,414.73,0.044,0,2026-10-28,27,0.1,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000055.27b.2.txt
+916,Junin,Peru,South America,000032,SEN6A,TPJOJS.2.5,128,143,2023-01-05,2026-12-22,4082.42,0.086,1,2026-12-12,10,-0.15,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000032.10d.2.txt
+924,Arapa,Peru,South America,000034,SEN6A,TPJOJS.2.5,165,142,2023-01-06,2026-12-24,3809.79,0.136,1,2026-12-14,10,-0.01,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000034.10d.2.txt
+928,Tres Marias Reservoir,Brazil,South America,000463,S3B,S3B.3.1,119,52,2023-01-14,2026-11-18,568.13,0.061,0,2026-10-22,27,-0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000463.27b.2.txt
+931,Sao Simao Reservoir,Brazil,South America,001479,SEN6A,TPJOJS.2.5,228,141,2023-01-08,2026-12-16,397.88,0.053,1,2026-12-06,10,0.53,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001479.10d.2.txt
+946,Promissao Reservoir,Brazil,South America,100798,S3A,S3A.3.1,205,52,2023-01-07,2026-12-08,383.98,0.137,1,2026-11-11,27,-0.06,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100798.27a.2.txt
+984,Huechulafquen,Argentina,South America,000735,SEN6A,TPJOJS.2.5,215,136,2023-01-08,2026-12-16,893.65,0.044,1,2026-12-06,10,-0.11,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000735.10d.2.txt
+989,Rupanco,Chile,South America,000746,SEN6A,TPJOJS.2.5,78,141,2023-01-03,2026-12-20,122.2,0.045,1,2026-12-10,10,0.58,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000746.10d.2.txt
+991,Todos los Santos,Chile,South America,000744,SEN6A,TPJOJS.2.5,78,141,2023-01-03,2026-12-20,188.09,0.167,1,2026-12-10,10,-0.26,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000744.10d.2.txt
+994,General Vintter,Argentina,South America,000038,S3A,S3A.3.1,676,53,2023-01-23,2026-12-24,923.05,0.043,1,2026-11-27,27,-0.04,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000038.27a.2.txt
+994,General Vintter,Argentina,South America,100038,SEN6A,TPJOJS.2.5,37,132,2023-01-01,2026-12-19,923.04,0.046,1,2026-12-09,10,0.13,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100038.10d.2.txt
+996,Colhue Huapi,Argentina,South America,000439,SEN6A,TPJOJS.2.5,78,141,2023-01-03,2026-12-20,250.79,0.069,1,2026-12-10,10,0.01,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000439.10d.2.txt
+999,Cochrane,Chile,South America,000036,SEN6A,TPJOJS.2.5,113,88,2023-03-04,2026-10-23,154.6,0.053,0,2026-10-13,10,-0.58,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000036.10d.2.txt
+1104,Storsjon,Sweden,Europe,000474,SEN6A,TPJOJS.2.5,87,39,2023-06-11,2026-10-22,293.89,0.119,0,2026-10-12,10,-0.33,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000474.10d.2.txt
+1113,Pielinen,Finland,Europe,000357,SEN6A,TPJOJS.2.5,218,59,2023-06-06,2026-10-27,94.42,0.155,0,2026-10-17,10,0.13,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000357.10d.2.txt
+1137,Pyhajarvi,Finland,Europe,001408,SEN6A,TPJOJS.2.5,213,87,2023-03-08,2026-10-17,77.61,0.044,0,2026-10-07,10,-0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001408.10d.2.txt
+1152,Mjosa,Norway,Europe,000482,SEN6A,TPJOJS.2.5,163,94,2023-03-06,2026-10-25,122.86,0.208,0,2026-10-15,10,-0.05,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000482.10d.2.txt
+1162,Skagern,Sweden,Europe,000911,SEN6A,TPJOJS.2.5,137,73,2023-06-03,2026-11-23,69.21,0.046,0,2026-11-13,10,0.04,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000911.10d.2.txt
+1179,Saitlan,Russia,Asia,000231,SEN6A,TPJOJS.2.5,216,88,2023-03-08,2026-10-27,111.04,0.061,0,2026-10-17,10,0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000231.10d.2.txt
+1196,Kushmurun,Kazakhstan,Asia,000249,SEN6A,TPJOJS.2.5,14,99,2023-03-01,2026-10-29,104.92,0.059,0,2026-10-19,10,0.03,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000249.10d.2.txt
+1204,Chukchagirskoye,Russia,Asia,000587,SEN6A,TPJOJS.2.5,136,60,2023-06-03,2026-10-24,70.75,0.058,0,2026-10-14,10,0.22,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000587.10d.2.txt
+1227,El'ton,Russia,Europe,000259,SEN6A,TPJOJS.2.5,168,142,2023-01-06,2026-12-24,-16.61,0.045,1,2026-12-14,10,-0.06,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000259.10d.2.txt
+1236,Har,Mongolia,Asia,000411,SEN6A,TPJOJS.2.5,114,72,2023-05-03,2026-10-23,1132.37,0.052,0,2026-10-13,10,0.3,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000411.10d.2.txt
+1239,Dorgon,Mongolia,Asia,000372,SEN6A,TPJOJS.2.5,114,84,2023-05-03,2026-11-22,1132.24,0.054,0,2026-11-12,10,0.04,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000372.10d.2.txt
+1242,Neusiedl,Hungary,Europe,000342,SEN6A,TPJOJS.2.5,94,94,2023-03-04,2026-10-22,114.57,0.087,0,2026-10-13,9,-0.08,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000342.10d.2.txt
+1251,Balaton,Hungary,Europe,000395,SEN6A,TPJOJS.2.5,94,117,2023-03-04,2026-12-21,104.36,0.045,1,2026-12-11,10,0.56,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000395.10d.2.txt
+1254,Sasykkol,Kazakhstan,Asia,000234,SEN6A,TPJOJS.2.5,131,72,2023-05-04,2026-10-24,350.26,0.048,0,2026-10-14,10,-0.04,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000234.10d.2.txt
+1261,Geneva,Switzerland,Europe,000407,SEN6A,TPJOJS.2.5,44,140,2023-01-01,2026-12-09,371.96,0.043,1,2026-11-29,10,-0.18,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000407.10d.2.txt
+1282,Garda,Italy,Europe,000487,SEN6A,TPJOJS.2.5,120,117,2023-01-04,2026-12-22,64.39,0.11,1,2026-12-12,10,-0.18,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000487.10d.2.txt
+1289,Tshchikskoye,Russia,Asia,000600,SEN6A,TPJOJS.2.5,118,85,2023-04-03,2026-10-23,29.06,0.071,0,2026-10-13,10,-0.05,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000600.10d.2.txt
+1304,Bosten,China,Asia,000347,SEN6A,TPJOJS.2.5,64,85,2023-04-11,2026-10-31,1046.07,0.045,0,2026-10-21,10,0.09,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000347.10d.2.txt
+1319,Iznik,Turkey,Europe,000390,S3A,S3A.3.1,356,54,2023-01-12,2026-12-13,81.94,0.046,1,2026-11-16,27,0.26,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000390.27a.2.txt
+1320,Kayrakkumskoye,Tajikistan,Asia,000479,SEN6A,TPJOJS.2.5,233,92,2023-03-09,2026-10-28,345.49,0.049,0,2026-10-18,10,0.41,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000479.10d.2.txt
+1321,Ulubat,Turkey,Europe,000523,S3A,S3A.3.1,242,52,2023-01-08,2026-12-09,3.54,0.118,1,2026-11-12,27,-0.03,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000523.27a.2.txt
+1322,Kus,Turkey,Europe,000522,S3A,S3A.3.1,711,48,2023-01-24,2026-11-28,15.48,0.19,0,2026-11-01,27,-0.51,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000522.27a.2.txt
+1326,Hirfanli,Turkey,Europe,000524,S3A,S3A.3.1,156,53,2023-01-05,2026-12-06,847.87,0.043,1,2026-11-09,27,0.45,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000524.27a.2.txt
+1333,Ercek,Turkey,Europe,000111,SEN6A,TPJOJS.2.5,57,140,2023-01-02,2026-12-19,1808.07,0.052,1,2026-12-10,9,-0.01,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000111.10d.2.txt
+1340,Egridir,Turkey,Europe,000106,S3B,S3B.3.1,283,51,2023-01-19,2026-11-23,913.2,0.046,0,2026-10-27,27,-0.02,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000106.27b.2.txt
+1342,Burdur,Turkey,Europe,000109,S3B,S3B.3.1,584,52,2023-01-03,2026-11-07,835.54,0.043,0,2026-10-11,27,-0.04,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000109.27b.2.txt
+1343,Beysehir,Turkey,Europe,000107,SEN6A,TPJOJS.2.5,7,144,2023-01-10,2026-12-18,1121.3,0.067,1,2026-12-08,10,-0.07,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000107.10d.2.txt
+1365,Assad,Syria,Asia,000527,S3A,S3A.3.1,70,54,2023-01-02,2026-12-03,300.29,0.044,1,2026-11-06,27,-0.82,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000527.27a.2.txt
+1377,Ngoring,China,Asia,000285,SEN6A,TPJOJS.2.5,216,80,2023-05-07,2026-11-26,4272.73,0.049,0,2026-11-16,10,-0.08,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000285.10d.2.txt
+1389,Dogai Coring,China,Asia,000189,SEN6A,TPJOJS.2.5,79,96,2023-04-02,2026-11-21,4826.41,0.063,0,2026-11-11,10,-0.01,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000189.10d.2.txt
+1404,Migriggyangzham,China,Asia,000171,SEN6A,TPJOJS.2.5,242,88,2023-03-10,2026-10-28,4945.02,0.067,0,2026-10-18,10,0.28,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000171.10d.2.txt
+1407,Habbaniyah,Iraq,Asia,100387,S3B,S3B.3.1,111,49,2023-01-13,2026-11-17,47.62,0.044,0,2026-10-21,27,1.73,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100387.27b.2.txt
+1447,Ang-tzu,China,Asia,000156,SEN6A,TPJOJS.2.5,79,96,2023-04-02,2026-11-21,4691.06,0.052,0,2026-11-11,10,-0.09,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000156.10d.2.txt
+1449,Zhari Namco,China,Asia,000152,SEN6A,TPJOJS.2.5,90,93,2023-05-02,2026-12-21,4617.53,0.134,1,2026-12-11,10,-0.59,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000152.10d.2.txt
+1452,La-ang,China,Asia,000141,SEN6A,TPJOJS.2.5,181,94,2023-01-07,2026-12-24,4565.67,0.043,1,2026-12-14,10,0.09,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000141.10d.2.txt
+1468,Qarun,Egypt,Africa,000060,S3B,S3B.3.1,711,51,2023-01-07,2026-11-11,-42.51,0.043,0,2026-10-15,27,0.07,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000060.27b.2.txt
+1481,Rana Pratap,India,Asia,000642,S3A,S3A.3.1,352,54,2023-01-12,2026-12-13,347.85,0.046,1,2026-11-16,27,-1.02,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000642.27a.2.txt
+1481,Rana Pratap,India,Asia,100642,SEN6A,TPJOJS.2.5,105,129,2023-01-04,2026-12-21,348.1,0.073,1,,,,,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100642.10d.2.txt
+1517,Ubol Ratana,Thailand,Asia,000971,S3A,S3A.3.1,36,54,2023-01-01,2026-12-02,180.58,0.05,1,2026-11-05,27,-0.2,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000971.27a.2.txt
+1524,Srisailam Reservoir,India,Asia,001500,SEN6A,TPJOJS.2.6.1,218,121,2023-01-08,2026-12-16,266.47,0.167,1,2026-12-06,10,-0.3,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001500.10d.2.txt
+1526,Tungabhadra,India,Asia,100496,S3B,S3B.3.1,451,43,2023-01-25,2026-11-02,492.07,0.077,0,2026-10-06,27,-3.35,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100496.27b.2.txt
+1527,Jebel Aulia Reservoir,Sudan,Africa,301437,S3B,S3B.3.1,483,48,2023-01-26,2026-11-03,380.59,0.077,0,2026-10-07,27,0.3,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake301437.27b.2.txt
+1530,Pasak Chonlasit,Thailand,Asia,001831,S3A,S3A.3.1,335,53,2023-01-11,2026-12-12,44.15,0.095,1,2026-11-15,27,-0.8,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001831.27a.2.txt
+1562,Ziway,Ethiopia,Africa,000349,SEN6A,TPJOJS.2.5,94,142,2023-01-03,2026-12-21,1637.47,0.05,1,2026-12-11,10,-0.11,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000349.10d.2.txt
+1586,George,Uganda,Africa,000339,S3B,S3B.3.1,569,51,2023-01-02,2026-11-06,927.27,0.043,0,2026-10-10,27,0.0,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000339.27b.2.txt
+1590,Tumba,Democratic Republic of the Congo,Africa,000554,S3B,S3B.3.1,627,51,2023-01-04,2026-11-08,299.66,0.042,0,2026-10-12,27,1.06,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000554.27b.2.txt
+1591,Naivasha,Kenya,Africa,000091,SEN6A,TPJOJS.2.5,196,138,2023-01-07,2026-12-15,1888.56,0.097,1,2026-12-05,10,-0.36,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000091.10d.2.txt
+1602,Towuti,Indonesia,Asia,000514,SEN6A,TPJOJS.2.5,101,136,2023-01-04,2026-12-21,317.73,0.044,1,2026-12-11,10,-0.07,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000514.10d.2.txt
+1605,Kikuletwa,United Republic of Tanzania,Africa,000558,SEN6A,TPJOJS.2.5,196,140,2023-01-07,2026-12-15,686.94,0.075,1,2026-12-05,10,-0.1,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000558.10d.2.txt
+1615,Zimbambo,Democratic Republic of the Congo,Africa,000075,S3A,S3A.3.1,726,53,2023-01-25,2026-11-29,559.26,0.049,1,2026-11-02,27,-0.23,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000075.27a.2.txt
+1617,Upemba,Democratic Republic of the Congo,Africa,100073,S3B,S3B.3.1,655,50,2023-01-05,2026-11-09,566.24,0.043,0,2026-10-13,27,-0.13,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100073.27b.2.txt
+1618,Kabele,Democratic Republic of the Congo,Africa,000072,S3A,S3A.3.1,541,54,2023-01-18,2026-12-19,569.61,0.044,1,2026-11-22,27,0.24,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000072.27a.2.txt
+1627,Malombe,Malawi,Africa,000566,S3B,S3B.3.1,440,52,2023-01-25,2026-11-02,476.11,0.043,0,2026-10-06,27,-0.15,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000566.27b.2.txt
+1690,Victoria,Australia,Australasia,000758,SEN6A,TPJOJS.2.5,88,134,2023-01-03,2026-12-21,27.06,0.114,1,2026-12-11,10,-0.35,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000758.10d.2.txt
+1692,Alexandrina,Australia,Australasia,001440,SEN6A,TPJOJS.2.5,12,137,2023-01-10,2026-12-18,1.36,0.043,1,2026-12-08,10,0.11,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001440.10d.2.txt
+1697,Corangamite,Australia,Australasia,000267,S3B,S3B.3.1,133,50,2023-01-14,2026-11-18,112.89,0.153,0,2026-10-22,27,0.07,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000267.27b.2.txt
+1698,Taupo,New Zealand,Australasia,000511,SEN6A,TPJOJS.2.5,223,141,2023-01-08,2026-12-16,357.28,0.057,1,2026-12-06,10,0.02,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000511.10d.2.txt
+1701,Pedder,Australia,Australasia,001392,S3B,S3B.3.1,288,50,2023-01-19,2026-11-23,307.02,0.157,0,2026-10-27,27,-0.36,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001392.27b.2.txt
+1706,Wakatipu,New Zealand,Australasia,100265,SEN6A,TPJOJS.2.5,147,143,2023-01-05,2026-12-23,310.97,0.07,1,2026-12-13,10,-0.76,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake100265.10d.2.txt
+4974,Lake Aleknagik,United States of America,North America,001067,S3A,S3A.3.1,172,26,2023-06-16,2026-11-09,4.12,0.054,0,2026-10-13,27,0.05,False,https://earth.gsfc.nasa.gov/gwm/timeseries/lake001067.27a.2.txt
+8339,Hungry Horse,United States of America,North America,101905,S3B,S3B.3.1,282,23,2023-05-07,2026-10-27,1078.81,0.203,0,,,,,https://earth.gsfc.nasa.gov/gwm/timeseries/lake101905.27b.2.txt
+10255,Baia Grande,Brazil,South America,000303,SEN6A,TPJOJS.2.5,254,140,2023-01-09,2026-12-17,199.5,0.051,1,2026-12-07,10,0.12,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000303.10d.2.txt
+16111,Kabwe,Democratic Republic of the Congo,Africa,000071,S3A,S3A.3.1,541,54,2023-01-18,2026-12-19,571.88,0.061,1,2026-11-22,27,0.25,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000071.27a.2.txt
+16471,Narran,Australia,Australasia,000757,SEN6A,TPJOJS.2.5,73,142,2023-01-02,2026-12-20,118.9,0.065,1,2026-12-10,10,-0.03,True,https://earth.gsfc.nasa.gov/gwm/timeseries/lake000757.10d.2.txt
