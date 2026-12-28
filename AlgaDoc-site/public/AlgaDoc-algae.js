@@ -107,6 +107,82 @@ const AlgaDocAlgae=(()=>{
    }
    return [...seen.values()].map(t=>({...t,forecasts:windows.map(w=>w.composition?.estimates.find(r=>r.code===t.code)||null)}));
  }
+ // A station estimate stays attached to its sampling protocol. It never modifies the lake-wide model.
+ const measures={density:'cell density',biovolume:'biovolume',biomass:'biomass',chlorophyll:'chlorophyll'};
+ function stationEstimate(s,issued,names,asOf=today()){
+   if(!s||!issued||issued>asOf||add(issued,36)<asOf||s.last>Number(issued.slice(0,4)))return null;
+   const windows=[14,30].map(lead=>{
+     const start=add(issued,lead),end=add(start,6);
+     const w=end>=asOf&&s.windows.find(a=>a.lead===lead);
+     const valid=x=>x&&x.n>=rules.weeks&&x.seasons>=rules.seasons;
+     const group=x=>valid(x)?{...x,estimates:x.estimates.filter(e=>names[e.code]&&Number.isFinite(e.chance)&&e.chance>=0&&e.chance<=1).map(e=>({...e,name:names[e.code]}))}:null;
+     const signal=valid(w?.signal)&&Number.isFinite(w.signal.chance)&&w.signal.chance>=0&&w.signal.chance<=1?w.signal:null;
+     return {lead,start,end,season:group(w?.season),high:group(w?.high),signal,probability:signal?.chance??null};
+   });
+   const active=windows.filter(w=>w.season?.estimates.length);
+   if(!active.length)return null;
+   const elevated=active.every(w=>w.high?.estimates.length&&(w.signal||s.indicator==='lake'));
+   const selected=windows.map(w=>({...w,composition:w[elevated?'high':'season']}));
+   const list=candidates(selected);
+   const measure=measures[s.measure]||'chlorophyll';
+   return {site:s.id,issued,windows,measure,elevated,list,hasSignal:windows.some(w=>w.signal),
+     precision:s.precision,name:s.name,location:s.location,country:s.country,medium:s.medium,lakeId:s.lakeId,
+     first:s.first,last:s.last,samples:s.samples,coords:s.coords,threshold:s.threshold,indicator:s.indicator,
+     url:s.url,source:s.source,dataset:s.dataset,archive:s.archive};
+ }
+ function stationMethods(v,showSignal=true){
+   const monthly=v.precision==='month';
+   const sampling=monthly?'The archive gives months only. We compare the month of the target week’s midpoint and its two neighbouring months. Both windows can share the same estimate.':
+     'We use the first eligible sample per week within 45 calendar days of the same time of year.';
+   const event=v.elevated?'Only samples above the local '+v.measure+' threshold enter these species estimates.':
+     'Species chances cover the season, including ordinary weeks. Too few comparable high samples are available to estimate bloom composition.';
+   const source='<a target="_blank" rel="noopener noreferrer" href="'+esc(v.url)+'">'+esc(v.source)+' ↗</a>';
+   const extra=v.archive?'<a target="_blank" rel="noopener noreferrer" href="'+esc(v.archive)+'">'+esc(v.dataset)+' ↗</a>':esc(v.dataset);
+   return '<p>'+esc(v.location)+' · '+esc(v.country)+(v.coords&&!/^-?[0-9]/.test(v.location)?' · '+v.coords.map(n=>n.toFixed(4)+'°').join(', '):'')+'</p>'+
+     '<p>'+v.samples+' archived samples · '+v.first+'–'+v.last+' · '+source+' · '+extra+'</p>'+
+     (showSignal&&v.hasSignal?'<p>High '+v.measure+' means above the station’s historical 80th percentile. '+(v.measure==='chlorophyll'?'Threshold '+amount(v.threshold)+' mg/m³.':'The total covers only taxa reported in this archive.')+' This is a seasonal indicator. A local sample is needed to confirm a bloom.</p>':'')+
+     '<p>'+sampling+' Each season has equal weight. '+event+'</p>'+
+     '<p>At least 10 samples in 5 seasons and records of the species in 2 seasons are required. These are historical estimates for planning samples. Current presence and local prediction accuracy are unknown.</p>'+
+     v.windows.map(w=>'<p><b>'+w.lead+' days</b> · '+(showSignal&&w.signal?w.signal.hits+' of '+w.signal.n+' samples were high. ':'')+
+       (w.season?w.season.n+' seasonal samples across '+w.season.seasons+' seasons.':'No seasonal estimate for this window.')+'</p>').join('');
+ }
+ function addProfiles(container,taxa){
+   for(const row of container.querySelectorAll('.ab-local .ab-species')){
+     const t=taxa[row.dataset.code],box=row.querySelector('.ab-profile');
+     if(!t||t.name!==row.querySelector('summary i').textContent||box.querySelector('.ab-traits'))continue;
+     const impact=t.evidence==='field_case'?'Reported filter impact':'Possible filter impact';
+     box.insertAdjacentHTML('afterbegin','<p class="ab-traits"><b>'+esc(t.group)+'</b> · '+esc(t.shape)+'</p><p><b>'+impact+'</b> · '+esc(t.filter)+'</p>');
+   }
+ }
+ function stationTable(v,link=false){
+   if(!v?.list?.length)return '';
+   const group=v.elevated?'high':'season';
+   const title=v.elevated?'If '+v.measure+' is high':'Seasonal species';
+   const items=v.list.map(item=>{
+     const cells=item.forecasts.map((t,j)=>'<b aria-label="'+v.windows[j].lead+' days · '+(t?percent(t.chance):'no estimate')+'">'+percent(t?.chance)+'</b>').join('');
+     const note=item.forecasts.map((t,i)=>{
+       const w=v.windows[i],g=w[group];
+       return '<p><b>'+w.lead+' days</b> · '+(t?'Recorded in '+t.hits+' of '+g.n+(v.elevated?' high':'')+' samples across '+g.seasons+' seasons. Omitting one season at a time gives '+percent(t.low)+'–'+percent(t.high)+'.':'Insufficient local records.')+'</p>';
+     }).join('');
+     return '<details class="ab-species" data-code="'+esc(item.code)+'"><summary><i>'+esc(item.name)+'</i>'+cells+'</summary><div class="ab-profile">'+note+'</div></details>';
+   }).join('');
+   const origin=esc(v.name)+' · '+esc(v.location)+(v.stationCount>1?' · '+v.stationCount+' stations':'');
+   const site=link?'<a href="AlgaDoc-bloom.html?site='+encodeURIComponent(v.site)+'">'+origin+' ↗</a>':'';
+   return '<div class="ab-record ab-conditional ab-local"><span class="ab-table-head"><span>'+title+'</span><span>14 d</span><span>30 d</span></span>'+
+     items+'<small class="ab-definition">'+(v.elevated?'Chance of detecting each species':'Chance of detection this season')+'</small>'+
+     '<small class="ab-support">'+(v.precision==='month'?'Monthly records':'Local samples')+' · '+v.first+'–'+v.last+'</small>'+site+'</div>';
+ }
+ async function localSpecies(id,issued){
+   const db=await load('species');
+   if(db.issued!==issued)return null;
+   const sites=db.stations.filter(s=>s.lakeId===Number(id));
+   if(!sites.length)return null;
+   const taxa=await load('taxa'),names=Object.fromEntries(Object.entries(taxa).map(([k,t])=>[k,t.name]));
+   // Display a named station, never a pooled estimate over the different parts of a lake.
+   const local=stationEstimate(sites[0],db.issued,names);
+   if(local)local.stationCount=sites.length;
+   return local;
+ }
  function stationHistory(s,names,target){
    if(!s)return null;
    const rows=s.rows.filter(r=>r[0].slice(5,7)===target.slice(5,7)&&r[0]<target);
@@ -168,7 +244,7 @@ const AlgaDocAlgae=(()=>{
    info.past=await history(id,book,target).catch(()=>null);
    return info;
  }
- async function enrich(info){
+ async function enrich(info,includeLocal=true){
    const {id}=info;
    const evidence=info.hasForecast?await load('bloom-evidence').catch(()=>null):null;
    const linked=evidence?.lakes?.[id];
@@ -179,6 +255,7 @@ const AlgaDocAlgae=(()=>{
      w.composition=participation(w,info.issued,station,series?.names,evidence,id);
    }
    info.candidates=candidates(info.windows);
+   if(includeLocal&&!info.candidates.length)info.local=await localSpecies(id,info.issued).catch(()=>null);
    return info;
  }
  const seasonLabel=p=>p.month?'Past '+p.month+' samples':'Recorded '+when(p.last,true);
@@ -281,15 +358,18 @@ const AlgaDocAlgae=(()=>{
  function compact(v){
    if(!v)return '<div class="ab-heading">Bloom outlook</div><p>No matching lake record. Species unknown.</p>';
    const sample=v.latest,p=v.past;
-   const caption=v.hasForecast?'High chlorophyll can indicate a bloom.':'No current bloom estimate.';
-   const speciesList=conditional(v,true)||(p?'<p class="ab-gap">Species forecast unavailable.</p>'+species(p):
+   const localSignal=!v.hasForecast&&v.local?.hasSignal;
+   const caption=v.hasForecast?'High chlorophyll can indicate a bloom.':localSignal?'Seasonal chance of high '+v.local.measure+' at this station.':'No current bloom estimate.';
+   const speciesList=conditional(v,true)||stationTable(v.local,true)||(p?'<p class="ab-gap">Species forecast unavailable.</p>'+species(p):
      '<p class="ab-gap">Too few local samples to estimate species.</p>');
+   const more=(v.hasForecast?confidence(v):'')+(v.local?stationMethods(v.local,localSignal):'');
    return '<div class="ab-heading"><b>Bloom outlook</b><span>Issued '+when(v.issued,true)+'</span></div>'+
      '<p class="ab-caption">'+caption+'</p>'+
-     (v.hasForecast?'<div class="ab-grid">'+metrics(v)+'</div>':'')+
+     (v.hasForecast||localSignal?'<div class="ab-grid">'+metrics(localSignal?v.local:v)+'</div>':'')+
      (v.seasonal?'<p class="ab-gap">Seasonal history only. The outcome is uncertain.</p>':'')+speciesList+
+     (!v.local&&!v.candidates.length?'<button type="button" class="ab-browse">Find sites with species estimates →</button>':'')+
      (sample?'<div class="ab-observation"><span>Chlorophyll · '+when(sample.date)+'</span><strong>'+amount(sample.value)+' mg/m³</strong></div>':'')+
-     (v.hasForecast?'<details class="ab-checks"><summary>How reliable is this?</summary>'+confidence(v)+'</details>':'');
+     (more?'<details class="ab-checks"><summary>How reliable is this?</summary>'+more+'</details>':'');
  }
  let active;
  function show(site){
@@ -304,9 +384,17 @@ const AlgaDocAlgae=(()=>{
    lake(site).then(v=>{
      if(site!==active)return;
      el.innerHTML=compact(v);
-     if(v?.past||v?.candidates?.length)connectSpecies(el,v);
+     if(v?.local)load('taxa').then(taxa=>addProfiles(el,taxa)).catch(()=>{});
+     const browse=el.querySelector('.ab-browse');
+     if(browse)browse.onclick=()=>{
+       document.getElementById('back').click();
+       document.getElementById('explore').click();
+       const query=document.getElementById('query');
+       query.value='species';query.dispatchEvent(new Event('input',{bubbles:true}));
+     };
+     if(!v?.local&&(v?.past||v?.candidates?.length))connectSpecies(el,v);
      el.dataset.lake=String(v?.id||'');
    }).catch(()=>{if(active===site)el.textContent='Algae outlook unavailable. Try again in Lake outlook.'});
  }
- return {rules,classify,performance,confidence,conditional,participation,calibration,candidates,load,lake,enrich,fromOutlook,stationHistory,metrics,compact,show,when,amount,seasonLabel};
+ return {rules,week,addProfiles,stationMethods,stationTable,stationEstimate,classify,performance,confidence,conditional,participation,calibration,candidates,load,lake,enrich,fromOutlook,stationHistory,metrics,compact,show,when,amount,seasonLabel};
 })();

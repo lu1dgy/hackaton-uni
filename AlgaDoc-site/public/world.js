@@ -55,7 +55,7 @@ function followAnchor(){
  if(abs(target-zoom)<.0001)anchor=null;
 }
 
-let catalog=[],pending=null,pick=null,extraMap=null,regionRequest=null,regionTimer=0;
+let speciesSearch=[],catalog=[],pending=null,pick=null,extraMap=null,regionRequest=null,regionTimer=0;
 const normalizeName=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 function initWorld(rows,shores,depths){
  for(const s of data){
@@ -75,6 +75,14 @@ function initWorld(rows,shores,depths){
    s.source=s.demo?'HydroLAKES':'Natural Earth';
    return s;
  });
+ // Search the same named stations as the card. Never infer a station from proximity.
+ Promise.all([AlgaDocAlgae.load('species'),AlgaDocAlgae.load('taxa')]).then(([db,taxa])=>{
+   const names=Object.fromEntries(Object.entries(taxa).map(([k,t])=>[k,t.name]));
+   speciesSearch=db.stations.map(row=>AlgaDocAlgae.stationEstimate(row,db.issued,names)).filter(Boolean)
+     .sort((a,b)=>Number(b.elevated)-Number(a.elevated)||a.name.localeCompare(b.name))
+     .map(v=>({...v,terms:normalizeName([v.name,v.country,v.location,v.medium,...v.list.map(x=>x.name)].join(' '))}));
+   if($('query').value.trim()&&!chosen)searchWorld();
+ }).catch(()=>{/* Missing station data should not prevent a lake or coordinate search. */});
  $('query').oninput=searchWorld;
  $('clear').onclick=()=>{clearSearch();$('query').focus()};
  $('search').onsubmit=e=>{
@@ -98,7 +106,7 @@ function searchWorld(){
  if(!text)return;
  function entry(name,point,select){
    const btn=document.createElement('button'),title=document.createElement('b'),sub=document.createElement('small');
-   title.textContent=name;sub.textContent=formatPoint(...point);
+   title.textContent=name;sub.textContent=typeof point==='string'?point:formatPoint(...point);
    btn.className='site';btn.append(title,sub);btn.onclick=()=>{stopSearch();$('query').blur();select()};
    node.append(btn);return btn;
  }
@@ -114,6 +122,16 @@ function searchWorld(){
      entry(s.name+' · Coastal waters',[s.lon,s.lat],()=>AlgaDocCoastal.open(s.id));
  }
  const parts=text.split(' ').filter(w=>!['lake','озеро','אגם','lago'].includes(w));
+ const found=new Set();
+ if(text.length>=3&&parts.length)for(const s of speciesSearch){
+   if(!parts.every(w=>w==='species'||s.terms.includes(w)))continue;
+   const key=s.name+' · '+s.country;
+   if(found.has(key))continue;
+   found.add(key);
+   const caption=(s.medium==='sea'?'Sea':'Lake')+' · '+(s.elevated?'Bloom indicator':'Seasonal species')+' ↗';
+   const btn=entry(key,caption,()=>location.assign('AlgaDoc-bloom.html?site='+encodeURIComponent(s.site)));
+   btn.dataset.species=s.site;
+ }
  const matches=catalog.filter(s=>s.name&&(parts.length?parts:[text]).every(w=>s.search.includes(w)));
  matches.sort((a,b)=>Number(b.search.startsWith(text))-Number(a.search.startsWith(text))||a.name.length-b.name.length);
  for(const s of matches.slice(0,24)){
@@ -123,7 +141,7 @@ function searchWorld(){
  const tip=document.createElement('p');
  const help=()=>{tip.textContent=coord?'Latitude must be within ±90° and longitude within ±180°.':'No matches. Try another name or enter coordinates.'};
  if(!node.childElementCount){help();node.append(tip)}
- if(!coord&&text.length>=3&&matches.length<10&&navigator.onLine&&/\p{L}/u.test(text)&&!matches.some(s=>s.demo)){
+ if(!coord&&text!=='species'&&text.length>=3&&matches.length<10&&navigator.onLine&&/\p{L}/u.test(text)&&!matches.some(s=>s.demo)){
    tip.textContent='Searching…';
    const ctrl=nameRequest=new AbortController();
    nameTimer=setTimeout(async()=>{
@@ -161,7 +179,7 @@ function cancelPick(){
 function offlineMessage(){notice('Offline. Only saved lakes are available.','Show lakes',()=>{cancelPick();clearSearch()})}
 function stopRegion(){
  if(regionRequest&&!chosen)updateSource(null);
- clearTimeout(regionTimer);regionRequest?.abort();regionRequest=null;
+ clearTimeout(regionTimer);regionTimer=0;regionRequest?.abort();regionRequest=null;
 }
 function drawPicker(){
  const marker=$('target'),pos=pick&&onGlobe(pick);
@@ -169,8 +187,10 @@ function drawPicker(){
  if(pos){marker.style.left=pos[0]+'px';marker.style.top=pos[1]+'px'}
 }
 function queueRegion(){
- clearTimeout(regionTimer);
- if(zoom<6||chosen||pending||regionRequest||touch.size||!navigator.onLine)return;
+ if(regionTimer)return;
+ if(zoom<3||chosen||pending||regionRequest||touch.size||!navigator.onLine)return;
+ // The camera is already covered by a full-resolution local image.
+ if(atlasNavigation.detail()?.texture&&zoom<100)return;
  if(extraMap&&abs(wrap(lon-extraMap.x*rad))<.13*extraMap.w*rad&&abs(lat-extraMap.y*rad)<.13*extraMap.h*rad&&zoom/extraMap.zoom<1.7&&zoom/extraMap.zoom>.72)return;
  regionTimer=setTimeout(async()=>{
    stopRegion();
@@ -189,7 +209,7 @@ function queueRegion(){
    }catch{
      if(!q.signal.aborted&&!chosen)$('byline').textContent='Detail unavailable';
    }finally{if(regionRequest===q)regionRequest=null}
- },380);
+ },115);
 }
 // Keep only the shoreline and elevation of followed remote sites on this
 // device. Observation freshness is handled separately from map availability.
@@ -370,7 +390,7 @@ function updateSource(s){
  if(sat.disabled&&layer===0){layer=1;updateLayer()}
  $('byline').textContent=remote?((s.imageSource??'Loading image…')||'Terrain only')+' · Mapzen':
    s?(s.i===4?'NASA GIBS · Mapzen':'EOX · Copernicus 2016 · Mapzen'):
-   extraMap&&target>=6?extraMap.source:'NASA Earth Observatory';
+   extraMap&&target>=3?extraMap.source:'NASA Earth Observatory';
  if(s&&layer===5)$('byline').textContent=s.i===0?'UFZ · Reference level −210 m':'GLOBathy · Modelled depths';
 }
 function positionTag(){
@@ -411,7 +431,8 @@ function updateStatus(){
 // touch target, not a polygon purporting to show the area of a water change.
 function positionStation(){
  const el=$('station'),s=chosen;
- el.hidden=!(s&&phase>.94&&layer!==5&&el.dataset.on==='yes');
+ // A sample marker belongs to Water. The overview uses just the shoreline status arrow.
+ el.hidden=!(s&&phase>.94&&layer!==5&&el.classList.contains('active')&&el.dataset.on==='yes');
  if(el.hidden)return;
  const u=wrap(s.x*rad-s.lon)*cos(s.lat)/s.span,v=(s.lat-s.y*rad)/s.span;
  const a=cos(yaw)*u-sin(yaw)*v,b=sin(yaw)*u+cos(yaw)*v;

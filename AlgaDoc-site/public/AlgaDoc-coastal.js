@@ -11,7 +11,7 @@ const AlgaDocCoastal=(()=>{
   '<div class="co-content"><div class="co-tools">'+
   '<select id="co-sites" aria-label="Saved coastal areas"><option>Loading coastal areas…</option></select>'+
   '<button id="co-pick">Pick on globe</button></div>'+
-  '<p class="co-bloom"><a href="AlgaDoc-bloom.html?site=nokomis">Florida bloom forecasts ↗</a></p>'+
+  '<p class="co-bloom"><a href="AlgaDoc-bloom.html?site=ca-scrippspier">Marine species · California ↗</a> <a href="AlgaDoc-bloom.html?site=port-hacking">Australia ↗</a> <a href="AlgaDoc-bloom.html?site=nokomis">Florida ↗</a></p>'+
   '<div id="co-layout" hidden><div class="co-heading"><div><span id="co-sea" class="mono"></span><h2 id="co-name"></h2></div>'+
   '<span class="mono" id="co-mode"></span></div>'+
   '<div class="co-columns"><div class="co-left"><div id="co-map"></div>'+

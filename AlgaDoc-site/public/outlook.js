@@ -876,9 +876,10 @@ const lakeOutlook=(()=>{
      const result=section.querySelector('[data-horizon="'+w.lead+'"] .ol-verdict');
      if(result&&w.check)result.insertAdjacentHTML('afterend','<span class="ol-accuracy">Past accuracy '+pct(w.check.accuracy)+'</span>');
    }
-   target.innerHTML=AlgaDocAlgae.conditional(v);
+   target.innerHTML=AlgaDocAlgae.conditional(v)||AlgaDocAlgae.stationTable(v.local,true);
+   if(v.local)AlgaDocAlgae.load('taxa').then(taxa=>AlgaDocAlgae.addProfiles(target,taxa)).catch(()=>{});
    const explain=section.querySelector('#ol-confidence');
-   if(explain&&(v.candidates.length||v.windows.some(w=>w.check)))explain.innerHTML=info('Bloom signal and species estimates',AlgaDocAlgae.confidence(v,true));
+   if(explain&&(v.local||v.candidates.length||v.windows.some(w=>w.check)))explain.innerHTML=info('Bloom signal and species estimates',AlgaDocAlgae.confidence(v,true)+(v.local?AlgaDocAlgae.stationMethods(v.local,false):''));
  }
  function draw(r){
    const previousIntake=el('intake');
@@ -907,7 +908,7 @@ const lakeOutlook=(()=>{
    const prev=el('view').dataset.context===context?new Set([...el('view').querySelectorAll('details.ol-group[open]')].map(e=>e.id)):new Set();
    el('view').dataset.context=context;
    const group=(id,label,body)=>body?'<details class="ol-group" id="ol-'+id+'"'+(prev.has('ol-'+id)?' open':'')+'><summary>'+label+'</summary>'+body+'</details>':'';
-   const model=!r.replay&&forecasts.length&&typeof AlgaDocAlgae!=='undefined'?AlgaDocAlgae.fromOutlook(r.lake_id,book,r):null;
+   const model=!r.replay&&typeof AlgaDocAlgae!=='undefined'?AlgaDocAlgae.fromOutlook(r.lake_id,book,r):null;
    const stationLink=Number(r.lake_id)===1414&&!r.replay?'<a href="AlgaDoc-bloom.html?site=kinneret">Species and sample history ↗</a>':'';
    const chl=r.olci_comparison?.screened;
    const last=!r.replay&&Number.isFinite(chl?.mean)&&chl.date>=date(r.issued,-30)&&chl.date<=r.issued?
@@ -916,7 +917,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+(model?.hasForecast?'<b>Bloom signal</b> · ':'')+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1,levelFor(r,w),model?.windows.some(t=>t.lead===w.lead&&t.probability!=null))).join('')+'</div>')+
-    (model?.hasForecast?'<div id="ol-algae"></div>':'')+
+    (model?'<div id="ol-algae"></div>':'')+
     (last||stationLink?'<div class="ol-snapshot">'+last+stationLink+'</div>':'')+
     archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">A lake-wide estimate cannot confirm a bloom, identify toxins or predict filter blockage at an intake.</p>':'')+
     fieldContext(r)+(solutions?.shell()||'')+
@@ -935,7 +936,7 @@ const lakeOutlook=(()=>{
       (stationLink?'':'<a href="AlgaDoc-bloom.html?upload=1">Test a station record ↗</a>')+'</div>')+
     '<div class="ol-actions">'+button('save','Download JSON')+(server?button('refresh',r.replay?'Latest forecast':'Refresh forecast'):'')+'</div>'+
     '<p id="ol-note" role="status">'+(r.unavailable?.length?'Unavailable · '+r.unavailable.map(k=>esc(({ec46:'ECMWF forecast',era5:'ERA5 weather',gauge:'Water level'})[k]||k)).join(', '):'')+'</p>';
-   if(model?.hasForecast)showAlgae(el('algae'),model).catch(()=>{/* Primary satellite estimates remain available. */});
+   if(model)showAlgae(el('algae'),model).catch(()=>{/* Primary satellite estimates remain available. */});
    const assessment=solutions?.connect(el('solutions'),r,previousSolutions);
    if(el('intake')&&window.AlgaDocIntake){
      const reuse=previousIntake?.dataset.context===context;

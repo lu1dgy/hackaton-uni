@@ -246,3 +246,9 @@ body[data-theme=paper] .ab-grid [data-tone=high] .ab-verdict{color:#9d351e}
  #reading .ab-grid .ab-accuracy{font-size:12px}
  #reading .ab-table-head span:first-child{font-size:15px}
 }
+.ab-local>a{display:block;margin-top:5px;color:var(--mint,var(--leaf));font-size:13px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#algaeBrief .ab-checks a{color:var(--mint)}
+#coastal .co-bloom{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px}
+#matches .site[data-species] small,#detail .ab-browse{color:var(--mint);font-size:13px}
+#detail .ab-browse{margin:0 0 10px;white-space:normal;text-align:left;line-height:1.35;padding:4px 0}
+#matches .site[data-species] small{font-family:var(--sans)}

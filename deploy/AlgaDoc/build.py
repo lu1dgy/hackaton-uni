@@ -44,7 +44,7 @@ index=public/'index.html'
 bootstrap='<script>window.AlgaDocHosted=true;</script>'
 if shutil.which('node') and subprocess.run(['node','-e',"require.resolve('sharp')"],cwd=here,stderr=subprocess.DEVNULL).returncode==0:
     subprocess.run(['node',str(here/'textures.cjs'),str(out/'public/assets')],check=True)
-    bootstrap+='<script>window.AlgaDocProgressive=true;</script><link rel="preload" href="assets/earth.start.webp" as="image">'
+    bootstrap+='<script>window.AlgaDocProgressive=true;</script>'
 index.write_text(index.read_text().replace('</head>',bootstrap+'</head>'))
 for module in ['scenes','observations','outlook']:
     add(app/(module+'.py'),out/f'design/globe/{module}.py')

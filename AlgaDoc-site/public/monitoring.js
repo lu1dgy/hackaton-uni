@@ -121,9 +121,9 @@ const monitor=(()=>{
    const saved=ordered();
    for(const s of data){
      const a=assessment(s);
-     s.pin.dataset.state=simulated(s)||a.live?a.status:'neutral';
+     s.pin.dataset.state=a.status;
      s.pin.classList.toggle('saved',streams.isFollowing(s));
-     s.pin.title=s.name+(simulated(s)?' · '+label(s,a)+' · Simulation':a.live?' · '+label(s,a):'');
+     s.pin.title=s.name+' · '+label(s,a)+(simulated(s)?' · Simulation':'');
      s.item.querySelector('.go,.badge')?.remove();s.item.insertAdjacentHTML('beforeend',badge(s));
      s.item.classList.toggle('saved',streams.isFollowing(s));
    }
@@ -421,8 +421,9 @@ const monitor=(()=>{
    const a=assessment(s),on=(simulated(s)||a.live)&&view!=='water'&&view!=='weather';
    waterState=on?kinds[a.status].number:4;
    $('atlas').style.setProperty('--alert',kinds[a.status].ink);
-   if(!on)$('tag').hidden=true;
-   $('tag').textContent=label(s,a)+(a.live?'':' · Demo');$('tag').dataset.on=on?'yes':'no';
+   const showTag=s.rings.length>0&&view!=='water'&&view!=='weather';
+   if(!showTag)$('tag').hidden=true;
+   $('tag').textContent=label(s,a)+(simulated(s)?' · Demo':'');$('tag').dataset.on=showTag?'yes':'no';
    $('signal').querySelector('span').textContent=on?'Lake status':'Shoreline';
    $('station').querySelector('span').textContent=stationUI.find(s)?.station.role==='intake'?'Intake':'Sample';
    $('station').title='Water observations at '+stationUI.name(s);

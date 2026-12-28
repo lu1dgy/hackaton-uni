@@ -17,6 +17,20 @@
  const names=Object.fromEntries(Object.entries(taxa).map(([k,v])=>[k,v.name]));
  if(Object.entries(book.names).some(([k,v])=>names[k]!==v))throw Error('Station archive and taxon catalogue differ. Refresh both files.');
  const series=new Map(book.stations.map(s=>[s.id,s]));
+ const db=await AlgaDocAlgae.load('species').catch(()=>null);
+ const localSites=[];
+ if(db?.issued===book.asOf){
+   const atlas=await AlgaDocAlgae.load('outlook').catch(()=>null);
+   for(const r of db.stations){
+     const local=AlgaDocAlgae.stationEstimate(r,db.issued,names);
+     if(!local||series.has(r.id))continue;
+     const linked=r.lakeId&&atlas?.issued===db.issued?AlgaDocAlgae.fromOutlook(r.lakeId,atlas):null;
+     if(linked?.hasForecast)await AlgaDocAlgae.enrich(linked,false);
+     const columns=[...new Set(local.windows.flatMap(w=>(w.season?.estimates||[]).map(e=>e.code)))];
+     const site={...r,local,linked,columns,area:r.country};
+     localSites.push(site);series.set(r.id,site);
+   }
+ }
  const medium={sea:'Sea',lake:'Lake',river:'River'};
  const starting={kinneret:'2012-03-26',hamp10:'2012-08-06',hamp13:'2007-07-16',freeport:'2023-03-13'};
  const stations=$('station'),issues=$('issue'),view=$('view');
@@ -30,7 +44,7 @@
  // Available stations are determined from actual dated measurements and out-of-sample checks.
  const eligibility=new Map();
  function eligible(r){
-   if(r.lakeId||r.confirmed)return true;
+   if(r.lakeId||r.local||r.confirmed)return true;
    if(!eligibility.has(r.id)){
      const age=m.day(newest())-m.day(r.rows.at(-1)[0]);
      const ok=age>=0&&age<=21&&book.asOf<=newest()&&[14,7,30].some(h=>{
@@ -46,6 +60,13 @@
    for(const k of ['lake','sea','river']){
      const g=document.createElement('optgroup');g.label=medium[k];
      for(const r of series.values())if(r.medium===k&&(archive||r.id===selected||eligible(r))){
+       if(r.local){
+         const group=sitesOf(r);
+         if(r!==group[0])continue;
+         const active=group.find(x=>x.id===selected)||r;
+         g.append(new Option(r.name+' · '+r.country,active.id));
+         continue;
+       }
        g.append(new Option(r.name+' · '+(!archive&&r.lakeId?r.area.split(', ').at(-1):r.area),r.id));
      }
      if(g.children.length)stations.append(g);
@@ -61,7 +82,7 @@
      return [esc(k.replaceAll('_',' ')),span,t.sources?.[src]?link(t.sources[src],src):'—'];
    });
    $('profile').innerHTML='<i>'+esc(t.name)+'</i> · '+esc(t.group)+
-     '<p class="'+(has?'':'amber')+'">'+(has?'Measured in this station series.':'No species-specific measurements in this series. Local presence is unknown.')+'</p>'+
+     '<p class="'+(has?'':'amber')+'">'+(s.local?(has?'Recorded at this station in comparable seasons.':'No supported seasonal estimate for this species here.'):has?'Measured in this station series.':'No species-specific measurements in this series. Local presence is unknown.')+'</p>'+
      '<p>'+esc(t.shape)+'</p>'+(measures.length?table(['Dimension','Reference range','Source'],measures):'<p>No reference dimensions available.</p>')+
      '<p>Reference dimensions vary by life stage. Colony size, aggregates and site conditions can change filter behaviour.</p>';
  }
@@ -100,13 +121,48 @@
    report={product:'AlgaDoc',type:'lake-chlorophyll',lake:s.name,...v};
    $('save').disabled=false;
  }
+ // Sites that share a water body stay separate. A change of sampling point recalculates the whole card.
+ const sitesOf=r=>r?.local?localSites.filter(x=>x.name===r.name&&x.country===r.country&&x.medium===r.medium):[];
+ function displayLocal(site){
+   const v=site.local,signal=v.hasSignal;
+   const point=esc(v.location)+' · '+esc(v.country);
+   const visible=site.linked?.hasForecast?site.linked:signal?v:null;
+   const title=visible===v?'Chance of high '+v.measure:'Chance of high chlorophyll';
+   const intro=visible?'<h3>'+title+'</h3><div class="ab-grid">'+AlgaDocAlgae.metrics(visible)+'</div>':
+     '<h3>Species outlook</h3><p class="local-note">Local samples support a seasonal estimate. There is no reliable bloom forecast for these weeks.</p>'+
+     '<div class="ab-grid local-period">'+v.windows.map(w=>'<div><span>'+w.lead+' days</span><small>'+AlgaDocAlgae.week(w,v.issued)+'</small></div>').join('')+'</div>';
+   const origin=visible===v?'Local seasonal estimate':visible?'Lake satellite forecast · seasonal species':'Seasonal estimate';
+   const guide=v.elevated?'The species percentages apply when '+v.measure+' is high. Multiple species can occur together.':
+     'The percentages show the chance of recording each species this season. Bloom composition is unknown.';
+   const method=AlgaDocAlgae.stationMethods(v,visible===v)+(visible&&visible!==v?AlgaDocAlgae.confidence(visible,true):'');
+   const rows={};
+   for(const w of v.windows)for(const e of w.season?.estimates||[])rows[e.code]=e.name;
+   const tableRows=Object.entries(rows).map(([k,n])=>[esc(n),...v.windows.map(w=>{
+     const rec=w.season?.estimates.find(t=>t.code===k);
+     return rec?pct(rec.chance)+' · '+rec.hits+' / '+w.season.n:'—';
+   })]);
+   const counts=table(['Taxon','14 days','30 days'],tableRows);
+   const samples='<p>Seasonal chance of detection and sample counts. The percentage weights seasons equally. Counts include all eligible samples, even when the bloom indicator was low.</p>'+counts;
+   const reportTitle='<div class="head"><h2>'+esc(v.name)+'</h2><span>'+point+'</span></div>';
+   view.innerHTML='<section id="reading" class="lake-reading local-reading">'+reportTitle+
+      (archive?'<h3>Seasonal sample archive · '+v.first+'–'+v.last+'</h3>'+samples:
+      '<div class="lake-grid"><div>'+intro+'</div><div class="lake-species">'+AlgaDocAlgae.stationTable(v)+'</div></div>'+
+      '<div class="lake-observation"><span>'+origin+'</span><span>Issued '+when(v.issued)+'</span></div>')+'</section>'+
+      (archive?method:'<div id="readout"><p>'+guide+' Estimates use historical observations. Current presence is unknown.</p></div>'+
+        detail('How reliable is this?',method)+detail('Seasonal sample counts',samples))+reference();
+   AlgaDocAlgae.addProfiles(view,taxa);
+   bindTaxa(v.list[0].code);
+   report={product:'AlgaDoc',type:archive?'species-archive':'seasonal-species',issued:v.issued,station:v,
+     satellite:site.linked?.hasForecast?site.linked.windows:undefined};
+   $('save').disabled=false;
+ }
  function changeMode(next){
-   const current=stations.value;
+   const current=stations.value||initial;
    archive=next;
    $('includeOcean').checked=false;
    stationsMenu(current);
    stations.value=current;
-   reload();
+   reload();shareLocation();
  }
  function draw(){
    revealed=false;render();
@@ -226,6 +282,16 @@
    $('archiveDate').hidden=!archive;$('leadControl').hidden=!archive&&!!s.lakeId;
    $('controls').dataset.mode=archive?'archive':s.lakeId?'lake':'station';
    $('ocean').hidden=!archive||!s.species;
+   $('samplingPoint').hidden=true;
+   if(s.local){
+     $('archiveDate').hidden=$('leadControl').hidden=true;
+     const group=sitesOf(s);
+     $('controls').dataset.mode=group.length>1?'local':'lake';
+     $('samplingPoint').hidden=group.length<2;
+     $('localStation').replaceChildren(...group.map(r=>new Option(r.location,r.id)));
+     $('localStation').value=s.id;
+     displayLocal(s);return;
+   }
    const selected=leadOptions();
    if(!archive&&s.lakeId){lakeForecast(key);return}
    try{
@@ -265,9 +331,17 @@
  for(const b of document.querySelectorAll('[data-lead]'))b.onclick=()=>{lead=+b.dataset.lead;reload(issues.value)};
  $('archive').onclick=()=>{if(!archive)changeMode(true)};
  $('current').onclick=()=>{if(archive)changeMode(false)};
- stations.onchange=()=>{$('includeOcean').checked=false;reload()};issues.onchange=draw;
+ function shareLocation(){
+   const url=new URL(location.href);
+   for(const key of ['site','lead','archive','ocean','issue','upload'])url.searchParams.delete(key);
+   url.searchParams.set('site',stations.value);
+   if(archive)url.searchParams.set('archive','1');
+   try{history.replaceState(null,'',url)}catch{/* Local file browsers may disallow URL changes. */}
+ }
+ $('localStation').onchange=()=>{const id=$('localStation').value;stationsMenu(id);stations.value=id;reload();shareLocation()};
+ stations.onchange=()=>{$('includeOcean').checked=false;reload();shareLocation()};issues.onchange=draw;
  $('includeOcean').onchange=()=>reload(issues.value);
- $('save').onclick=()=>{if(report)download(JSON.stringify(report,null,2),'assessment-'+s.id+'-'+(report.type==='lake-chlorophyll'?report.issued:issues.value+'-'+lead+'d')+'.json','application/json')};
+ $('save').onclick=()=>{if(report)download(JSON.stringify(report,null,2),'assessment-'+s.id+'-'+(report.issued?report.issued:issues.value+'-'+lead+'d')+'.json','application/json')};
  $('print').onclick=()=>window.print();
  $('upload').onclick=()=>{$('custom').open=!$('custom').open;if($('custom').open)$('stationName').focus()};
  $('template').onclick=()=>download(['date','available','bloom',...Object.keys(m.features),...Object.keys(names),'other'].join(',')+'\n','station.csv','text/csv');
@@ -280,9 +354,15 @@
      m.run(custom,names,lead,newest());series.set(custom.id,custom);archive=true;stationsMenu();stations.value=custom.id;$('includeOcean').checked=false;reload();$('custom').open=false;document.body.classList.remove('importing');
    }catch(err){$('feedback').textContent=err.message}
  };
- const initial=series.has(params.get('site'))?params.get('site'):'kinneret';
+ const requested=params.get('site');
+ const initial=series.has(requested)?requested:'kinneret';
  stationsMenu(initial);stations.value=initial;
  $('includeOcean').checked=params.get('ocean')==='1';reload(params.get('issue'));
+ if(requested&&!series.has(requested)){
+   ++revision;stations.selectedIndex=-1;report=null;$('save').disabled=true;
+   $('archiveDate').hidden=$('leadControl').hidden=$('ocean').hidden=true;
+   view.innerHTML='<section id="reading" class="empty"><h2>Station unavailable</h2><p>This location has no current estimate. Choose another location above.</p></section>';
+ }
  if(params.has('upload')){
    $('custom').open=true;document.body.classList.add('importing');
    $('custom').addEventListener('toggle',()=>{if(!$('custom').open)document.body.classList.remove('importing')});
