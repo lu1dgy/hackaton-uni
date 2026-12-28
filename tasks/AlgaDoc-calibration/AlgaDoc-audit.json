@@ -1,0 +1,953 @@
+{
+  "chronological_checks": [
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          4,
+          8.36571,
+          9.305,
+          10.37
+        ],
+        "2018": [
+          6,
+          6.13762,
+          12.69333,
+          7.77333
+        ]
+      },
+      "dates": 43,
+      "dates_to_18": 0,
+      "depth": "0.75 m",
+      "enough_dates": true,
+      "error_adjusted": 7.02886,
+      "error_median": 8.812,
+      "error_raw": 11.338,
+      "first": "2014-06-16",
+      "fit": 33,
+      "fit_end": "2016-10-17",
+      "fit_start": "2014-06-16",
+      "lake": "9",
+      "last": "2018-09-04",
+      "mae_raw": 22.29209,
+      "method": "extracted chlorophyll a",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 0,
+      "retrospective_screen": false,
+      "rho": 0.20061,
+      "source": "GLERL",
+      "station": "WE12",
+      "test": 10,
+      "test_end": "2018-09-04",
+      "test_start": "2017-07-05"
+    },
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          4,
+          6.54162,
+          4.44,
+          6.375
+        ],
+        "2018": [
+          6,
+          4.0551,
+          8.42333,
+          3.59
+        ]
+      },
+      "dates": 39,
+      "dates_to_18": 0,
+      "depth": "0.75 m",
+      "enough_dates": true,
+      "error_adjusted": 5.04971,
+      "error_median": 4.704,
+      "error_raw": 6.83,
+      "first": "2014-06-16",
+      "fit": 29,
+      "fit_end": "2016-10-17",
+      "fit_start": "2014-06-16",
+      "lake": "9",
+      "last": "2018-09-04",
+      "mae_raw": 17.25692,
+      "method": "extracted chlorophyll a",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 2,
+      "retrospective_screen": false,
+      "rho": 0.55927,
+      "source": "GLERL",
+      "station": "WE13",
+      "test": 10,
+      "test_end": "2018-09-04",
+      "test_start": "2017-07-05"
+    },
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          4,
+          7.58875,
+          13.32,
+          4.3
+        ],
+        "2018": [
+          4,
+          11.35,
+          10.67,
+          7.3
+        ]
+      },
+      "dates": 63,
+      "dates_to_18": 0,
+      "depth": "0.75 m",
+      "enough_dates": true,
+      "error_adjusted": 9.46937,
+      "error_median": 5.8,
+      "error_raw": 11.995,
+      "first": "2012-05-31",
+      "fit": 55,
+      "fit_end": "2016-10-17",
+      "fit_start": "2012-05-31",
+      "lake": "9",
+      "last": "2018-09-04",
+      "mae_raw": 26.94302,
+      "method": "extracted chlorophyll a",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 0,
+      "retrospective_screen": false,
+      "rho": 0.10779,
+      "source": "GLERL",
+      "station": "WE2",
+      "test": 8,
+      "test_end": "2018-09-04",
+      "test_start": "2017-07-05"
+    },
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          4,
+          4.6175,
+          3.7175,
+          4.5425
+        ],
+        "2018": [
+          5,
+          7.80712,
+          12.864,
+          7.594
+        ]
+      },
+      "dates": 62,
+      "dates_to_18": 0,
+      "depth": "0.75 m",
+      "enough_dates": true,
+      "error_adjusted": 6.38951,
+      "error_median": 6.23778,
+      "error_raw": 8.79889,
+      "first": "2012-05-15",
+      "fit": 53,
+      "fit_end": "2016-10-17",
+      "fit_start": "2012-05-15",
+      "lake": "9",
+      "last": "2018-09-04",
+      "mae_raw": 12.00855,
+      "method": "extracted chlorophyll a",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 3,
+      "retrospective_screen": false,
+      "rho": 0.41005,
+      "source": "GLERL",
+      "station": "WE4",
+      "test": 9,
+      "test_end": "2018-09-04",
+      "test_start": "2017-07-05"
+    },
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          4,
+          24.04287,
+          13.58,
+          33.595
+        ],
+        "2018": [
+          7,
+          16.01161,
+          29.83143,
+          19.55429
+        ]
+      },
+      "dates": 54,
+      "dates_to_18": 0,
+      "depth": "0.75 m",
+      "enough_dates": true,
+      "error_adjusted": 18.93207,
+      "error_median": 24.66,
+      "error_raw": 23.92182,
+      "first": "2012-05-15",
+      "fit": 43,
+      "fit_end": "2016-10-17",
+      "fit_start": "2012-05-15",
+      "lake": "9",
+      "last": "2018-10-09",
+      "mae_raw": 45.49037,
+      "method": "extracted chlorophyll a",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 1,
+      "retrospective_screen": false,
+      "rho": 0.30524,
+      "source": "GLERL",
+      "station": "WE6",
+      "test": 11,
+      "test_end": "2018-10-09",
+      "test_start": "2017-07-05"
+    },
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          4,
+          17.94163,
+          16.2875,
+          23.3275
+        ],
+        "2018": [
+          6,
+          8.03593,
+          21.145,
+          12.59167
+        ]
+      },
+      "dates": 63,
+      "dates_to_18": 0,
+      "depth": "0.75 m",
+      "enough_dates": true,
+      "error_adjusted": 11.99821,
+      "error_median": 16.886,
+      "error_raw": 19.202,
+      "first": "2012-05-15",
+      "fit": 53,
+      "fit_end": "2016-10-17",
+      "fit_start": "2012-05-15",
+      "lake": "9",
+      "last": "2018-09-04",
+      "mae_raw": 35.46984,
+      "method": "extracted chlorophyll a",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 6,
+      "retrospective_screen": true,
+      "rho": 0.47417,
+      "source": "GLERL",
+      "station": "WE8",
+      "test": 10,
+      "test_end": "2018-09-04",
+      "test_start": "2017-07-05"
+    },
+    {
+      "by_year_n_adjusted_raw_median": {
+        "2017": [
+          21,
+          6.36287,
+          5.35071,
+          4.87833
+        ],
+        "2018": [
+          11,
+          7.49123,
+          3.18182,
+          5.71
+        ],
+        "2019": [
+          22,
+          7.32791,
+          7.92909,
+          7.78364
+        ],
+        "2020": [
+          16,
+          4.24124,
+          5.92494,
+          2.89631
+        ],
+        "2021": [
+          29,
+          5.01876,
+          5.40586,
+          5.08828
+        ],
+        "2022": [
+          31,
+          3.30719,
+          3.56935,
+          4.43161
+        ]
+      },
+      "dates": 201,
+      "dates_to_18": 0,
+      "depth": "0-2 m",
+      "enough_dates": true,
+      "error_adjusted": 5.33204,
+      "error_median": 5.13674,
+      "error_raw": 5.26172,
+      "first": "2015-05-20",
+      "fit": 71,
+      "fit_end": "2016-10-17",
+      "fit_start": "2015-05-20",
+      "lake": "9",
+      "last": "2022-10-04",
+      "mae_raw": 8.53487,
+      "method": "0-2 meter intergraded / GFF DMSO",
+      "product": "Lakes_cci v2.1",
+      "retained_if_one_test_date_omitted": 0,
+      "retrospective_screen": false,
+      "rho": 0.4209,
+      "source": "Stone",
+      "station": "SL Buoy (-82.82308,41.65912)",
+      "test": 130,
+      "test_end": "2022-10-04",
+      "test_start": "2017-05-15"
+    }
+  ],
+  "comparisons": [
+    {
+      "bias_satellite_minus_field": -0.81141,
+      "first": "2015-08-13",
+      "lake_days": 53,
+      "lakes": 10,
+      "last": "2021-08-30",
+      "mae_equal_lake_day": 5.14975,
+      "max_days_in_one_series": 12,
+      "product": "GLCD250-MOD Part 2",
+      "row_mae": 5.08338,
+      "rows": 62,
+      "source": "GEMS",
+      "station_days": 62
+    },
+    {
+      "bias_satellite_minus_field": 6.56938,
+      "first": "2002-07-29",
+      "lake_days": 824,
+      "lakes": 71,
+      "last": "2022-12-12",
+      "mae_equal_lake_day": 12.63857,
+      "max_days_in_one_series": 56,
+      "product": "Lakes_cci v2.1",
+      "row_mae": 12.37887,
+      "rows": 1313,
+      "source": "GEMS",
+      "station_days": 1313
+    },
+    {
+      "bias_satellite_minus_field": -4.0607,
+      "first": "2019-06-16",
+      "lake_days": 2,
+      "lakes": 2,
+      "last": "2019-10-31",
+      "mae_equal_lake_day": 5.30899,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3A unverified",
+      "row_mae": 5.30899,
+      "rows": 2,
+      "source": "GEMS",
+      "station_days": 2
+    },
+    {
+      "bias_satellite_minus_field": 0.32398,
+      "first": "2021-09-13",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2021-09-13",
+      "mae_equal_lake_day": 0.32398,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3B MAR_O_NT_003",
+      "row_mae": 0.32398,
+      "rows": 2,
+      "source": "GEMS",
+      "station_days": 2
+    },
+    {
+      "bias_satellite_minus_field": -3.1916,
+      "first": "2021-03-30",
+      "lake_days": 2,
+      "lakes": 2,
+      "last": "2021-04-20",
+      "mae_equal_lake_day": 3.45703,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3B unverified",
+      "row_mae": 3.1916,
+      "rows": 3,
+      "source": "GEMS",
+      "station_days": 3
+    },
+    {
+      "bias_satellite_minus_field": -27.40823,
+      "first": "2012-05-15",
+      "lake_days": 72,
+      "lakes": 1,
+      "last": "2018-10-09",
+      "mae_equal_lake_day": 28.05559,
+      "max_days_in_one_series": 63,
+      "product": "Lakes_cci v2.1",
+      "row_mae": 27.75106,
+      "rows": 368,
+      "source": "GLERL",
+      "station_days": 368
+    },
+    {
+      "bias_satellite_minus_field": -0.42163,
+      "first": "2023-04-04",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2024-02-03",
+      "mae_equal_lake_day": 0.42163,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN MAR_O_NT_003 pixel S3A",
+      "row_mae": 0.42163,
+      "rows": 2,
+      "source": "LeXPLORE",
+      "station_days": 2
+    },
+    {
+      "bias_satellite_minus_field": -0.078,
+      "first": "2023-09-09",
+      "lake_days": 3,
+      "lakes": 1,
+      "last": "2024-06-13",
+      "mae_equal_lake_day": 0.17498,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3A MAR_O_NT_003",
+      "row_mae": 0.22346,
+      "rows": 4,
+      "source": "LeXPLORE",
+      "station_days": 3
+    },
+    {
+      "bias_satellite_minus_field": -0.36111,
+      "first": "2024-07-23",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2024-07-23",
+      "mae_equal_lake_day": 0.36111,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3B MAR_O_NT_003",
+      "row_mae": 0.36111,
+      "rows": 2,
+      "source": "LeXPLORE",
+      "station_days": 1
+    },
+    {
+      "bias_satellite_minus_field": -19.59725,
+      "first": "2013-06-24",
+      "lake_days": 234,
+      "lakes": 1,
+      "last": "2022-10-10",
+      "mae_equal_lake_day": 16.02593,
+      "max_days_in_one_series": 201,
+      "product": "Lakes_cci v2.1",
+      "row_mae": 19.83775,
+      "rows": 324,
+      "source": "Stone",
+      "station_days": 293
+    },
+    {
+      "bias_satellite_minus_field": -3.73843,
+      "first": "2019-06-21",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2019-09-18",
+      "mae_equal_lake_day": 4.85894,
+      "max_days_in_one_series": 2,
+      "product": "OLCI WFR CHL_NN S3A MAR_O_NT_002",
+      "row_mae": 3.73843,
+      "rows": 3,
+      "source": "Stone",
+      "station_days": 2
+    },
+    {
+      "bias_satellite_minus_field": -11.40016,
+      "first": "2024-06-11",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2024-06-11",
+      "mae_equal_lake_day": 11.40016,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3A MAR_O_NT_003",
+      "row_mae": 11.40016,
+      "rows": 4,
+      "source": "Stone",
+      "station_days": 4
+    },
+    {
+      "bias_satellite_minus_field": -4.31463,
+      "first": "2022-09-08",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2023-09-18",
+      "mae_equal_lake_day": 3.85707,
+      "max_days_in_one_series": 2,
+      "product": "OLCI WFR CHL_NN S3B MAR_O_NT_003",
+      "row_mae": 4.31463,
+      "rows": 3,
+      "source": "Stone",
+      "station_days": 2
+    },
+    {
+      "bias_satellite_minus_field": -2.53888,
+      "first": "2019-10-09",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2021-10-18",
+      "mae_equal_lake_day": 2.53888,
+      "max_days_in_one_series": 2,
+      "product": "OLCI WFR CHL_NN S3B unverified",
+      "row_mae": 2.53888,
+      "rows": 2,
+      "source": "Stone",
+      "station_days": 2
+    },
+    {
+      "bias_satellite_minus_field": -1.10365,
+      "first": "2023-05-29",
+      "lake_days": 29,
+      "lakes": 8,
+      "last": "2024-10-03",
+      "mae_equal_lake_day": 3.29703,
+      "max_days_in_one_series": 8,
+      "product": "GLCD250-MOD Part 2",
+      "row_mae": 3.06995,
+      "rows": 48,
+      "source": "VESLA",
+      "station_days": 48
+    },
+    {
+      "bias_satellite_minus_field": 0.12437,
+      "first": "2024-07-10",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2024-07-10",
+      "mae_equal_lake_day": 0.12437,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3B MAR_O_NT_003",
+      "row_mae": 0.12437,
+      "rows": 1,
+      "source": "VESLA",
+      "station_days": 1
+    },
+    {
+      "bias_satellite_minus_field": -10.47735,
+      "first": "2023-06-21",
+      "lake_days": 2,
+      "lakes": 2,
+      "last": "2024-06-11",
+      "mae_equal_lake_day": 6.189,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN S3A MAR_O_NT_003",
+      "row_mae": 10.52388,
+      "rows": 10,
+      "source": "WQP",
+      "station_days": 10
+    },
+    {
+      "bias_satellite_minus_field": 6.49041,
+      "first": "2023-11-01",
+      "lake_days": 3,
+      "lakes": 2,
+      "last": "2023-11-25",
+      "mae_equal_lake_day": 6.66619,
+      "max_days_in_one_series": 1,
+      "product": "GLCD250-MOD Part 2",
+      "row_mae": 6.49041,
+      "rows": 49,
+      "source": "Zhai",
+      "station_days": 49
+    },
+    {
+      "bias_satellite_minus_field": 3.16036,
+      "first": "2023-11-24",
+      "lake_days": 2,
+      "lakes": 1,
+      "last": "2023-11-25",
+      "mae_equal_lake_day": 3.17861,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN MAR_O_NT_003 pixel S3A",
+      "row_mae": 3.16036,
+      "rows": 23,
+      "source": "Zhai",
+      "station_days": 23
+    },
+    {
+      "bias_satellite_minus_field": 0.69176,
+      "first": "2023-11-24",
+      "lake_days": 1,
+      "lakes": 1,
+      "last": "2023-11-24",
+      "mae_equal_lake_day": 0.96567,
+      "max_days_in_one_series": 1,
+      "product": "OLCI WFR CHL_NN MAR_O_NT_003 pixel S3B",
+      "row_mae": 0.96567,
+      "rows": 2,
+      "source": "Zhai",
+      "station_days": 2
+    }
+  ],
+  "counts": {
+    "GEMS": {
+      "depth_or_value": 62,
+      "eligible_field_rows": 7091,
+      "qualifying_lake_days": 3953,
+      "qualifying_lakes": 106,
+      "quality_integration_or_depth": 239,
+      "rows": 57481,
+      "unlinked": 50089
+    },
+    "GLERL": {
+      "depth_or_unknown_station": 45,
+      "eligible_field_rows": 765,
+      "over_1km_from_master": 57,
+      "qualifying_lake_days": 137,
+      "qualifying_lakes": 1,
+      "rows": 1244,
+      "value_or_coordinates": 377
+    },
+    "LeXPLORE": {
+      "eligible_field_rows": 336,
+      "qualifying_lake_days": 325,
+      "qualifying_lakes": 1
+    },
+    "NLA": {
+      "overlap_excluded_depth_unknown": 9,
+      "unflagged_linked": 28
+    },
+    "Stone": {
+      "depth_or_unknown_station": 2242,
+      "eligible_field_rows": 745,
+      "outside_Erie_or_shore": 2,
+      "qualifying_lake_days": 498,
+      "qualifying_lakes": 1,
+      "rows": 3074,
+      "value_or_coordinates": 85
+    },
+    "VESLA": {
+      "eligible_field_rows": 7389,
+      "qualifying_lake_days": 4881,
+      "qualifying_lakes": 943
+    },
+    "WQP": {
+      "depth_method_or_value": 915,
+      "depth_unit_or_depth": 1415,
+      "eligible_field_rows": 1200,
+      "qualifying_lake_days": 232,
+      "qualifying_lakes": 9,
+      "rows": 3530
+    },
+    "Zhai": {
+      "eligible_field_rows": 103,
+      "qualifying_lake_days": 7,
+      "qualifying_lakes": 6
+    },
+    "field_import": {
+      "ancillary_missing_depth": 374,
+      "chlorophyll_all": 12982
+    },
+    "field_v3": {
+      "centre_only": 4208,
+      "chlorophyll": 12608,
+      "depth": 545,
+      "event_coordinates": 67,
+      "flag_or_value": 27
+    },
+    "surveys": {
+      "secchi": 777,
+      "temperature": 5547
+    }
+  },
+  "date_split": "2017-01-01",
+  "deployed_new": 0,
+  "input_sha256": {
+    "cache/erie.tar.gz": "c52b9f6e2917f884763c90753f71b8c49d6726d59a81eb20dbd79846ffc8a0bf",
+    "cache/gemmeta": "1d5dfa0fc6c2d3f23b3b4637db01cbab7c4f4ce7dfecaff0114b588f2503e24c",
+    "cache/modis/1044.npz": "e48ad85fed9de1f1e0e9be1590ab238bde6d403c6fa68d57aed193b733d6e852",
+    "cache/modis/1049.npz": "e1a4ae70e9b2f38cd76583237a5532aa976c59fad376878ae0a6c1919a1c7b3a",
+    "cache/modis/1065.npz": "9ac879a4d2f30e08d08c972e5ecf6ef30b15024822b0d87afb41387d63365344",
+    "cache/modis/1067.npz": "f0730ca583dbf1b1db412fd16dcff8fab9258c8cf1fea61228c6911d3acaaf8f",
+    "cache/modis/1069.npz": "0c294d43b1e059c56d128947d096cf27a16e02f7f9d18ef1b985a61eda55093c",
+    "cache/modis/1073.npz": "a7c4188257437b9dabf70004f9ba70d8bea5428eb2fbe37b6ebcb1510df1d844",
+    "cache/modis/1084.npz": "f79c49caf81e68b59638b59685a564257904ddb99ca9527a431194a4a09cab43",
+    "cache/modis/1089.npz": "dc947b7b508e18efe468948220ca62d6b8eff9e4ceb4ca7168aebb3b55f1900e",
+    "cache/modis/1093.npz": "ecae3e8074630aedc6bb008ebc119dd16c346253f46098c7dfc480ae5743b847",
+    "cache/modis/1099.npz": "aa015a5ee854bf8a3d139414706edc3d1a346dd49a7af60d8194630fd4f5082d",
+    "cache/modis/1416.npz": "c1d4bc22ecd001dc262eafcc93ace2665ca8177fb95b9fb1d9ac415ca25244cb",
+    "cache/modis/1430.npz": "718f009b3b9759992d0666e20cf387846acccff47a98ded82ab24772af4beedf",
+    "cache/modis/1479.npz": "3696ddbc7fc62db840f46c1d47f0a24ed3ed62dbcfa17343ec40837ddcd6015e",
+    "cache/nla22_waterchem_wide.csv": "4234eed70205a19dbf418046bb578da67fd7171dd16e5298c2e6b07841461418",
+    "cache/olci/observations/2019/S3A_OL_2_WFR_20190616T092212_20190616T092512_0179_046_036_1800.json": "08fe8fb2d581022c738580b146be7f38980561ac4d16afab926d95cdfeee3c1c",
+    "cache/olci/observations/2019/S3A_OL_2_WFR_20190621T154214_20190621T154514_0179_046_111_2160.json": "e74b81b544c4520895f9f6959081f948df023afca46b70d352809d3fff270906",
+    "cache/olci/observations/2019/S3A_OL_2_WFR_20190918T153442_20190918T153742_0179_049_225_2160.json": "c92212a0d24ebd14e37cfebd4e3441705c347f093e74222c394972299049e5ec",
+    "cache/olci/observations/2019/S3A_OL_2_WFR_20191031T101348_20191031T101648_0179_051_065_1980.json": "e6d07b737886acf9bb31ea774bc10d4317312244bad86b03bc3f0c36b5cdcc19",
+    "cache/olci/observations/2019/S3B_OL_2_WFR_20191009T155113_20191009T155413_0180_030_382_2160.json": "6bcc865293daf69647f03a5625c63ac996c5fee1fbd070c888f260e3e192b4cb",
+    "cache/olci/observations/2021/S3B_OL_2_WFR_20210330T095953_20210330T100253_0179_050_350_2160.json": "51ab3f1372d72590a8e6a2ed53e453ad071462f21e95ad8ca66c2e892d022e27",
+    "cache/olci/observations/2021/S3B_OL_2_WFR_20210420T091159_20210420T091459_0179_051_264_1980.json": "88e8acbe55a07eaab3668b01989106c1d094e7fe682caaeb88291356b0e1fab6",
+    "cache/olci/observations/2021/S3B_OL_2_WFR_20210913T093008_20210913T093308_0179_057_036_2160.json": "f53fa63a022bf696cf340707a5b4caf79653295f4477c382f6e445416d49291f",
+    "cache/olci/observations/2021/S3B_OL_2_WFR_20211018T160630_20211018T160930_0179_058_154_2160.json": "1da1b5b8eea124f82d66daa717e7ced210b35990845a5e62eb443621df5effae",
+    "cache/olci/observations/2022/S3B_OL_2_WFR_20220908T154034_20220908T154334_0179_070_168_2160.json": "1dd0684a4814932b3f8283a9b95d3f0c53a083f1cf898acb77666803af406ee0",
+    "cache/olci/observations/2023/S3A_OL_2_WFR_20230621T160444_20230621T160744_0179_100_154_2160.json": "e715817c51bc4c223ba8179653675e2fa3354586bd0368762778c764985b5e37",
+    "cache/olci/observations/2023/S3A_OL_2_WFR_20230909T094655_20230909T094955_0179_103_136_2160.json": "0e4450de72a61e6c629063dfbe57b50ae9d9ba763b7e4fd3519efe0cc2dae079",
+    "cache/olci/observations/2023/S3B_OL_2_WFR_20230918T151813_20230918T152113_0179_084_125_2160.json": "267d35b2f42f8d525cca638b2e8df2c90308a8a874745a8acfa3b04978ebdf89",
+    "cache/olci/observations/2024/S3A_OL_2_WFR_20240412T094702_20240412T095002_0179_111_136_2160.json": "cb0e0fdcc8fe19762ef4fac5981487f854742262ec1e827955773c6bfd0b32fc",
+    "cache/olci/observations/2024/S3A_OL_2_WFR_20240611T153454_20240611T153754_0179_113_225_2160.json": "de33b09bbd6d7f5fb03e9da05d872a431ffc130e7b65d314ed460e6a6a21e4de",
+    "cache/olci/observations/2024/S3A_OL_2_WFR_20240613T093935_20240613T094235_0179_113_250_2160.json": "c2c31dcfa85e245444c3ce20a2a7cb53f3bf9202efcb97153d8c44be0de0bd01",
+    "cache/olci/observations/2024/S3B_OL_2_WFR_20240710T085743_20240710T090043_0179_095_107_1980.json": "89f382624efeee2e2b2c838a3c42aa919100cb66c73a1537fc6434a8717d9ad7",
+    "cache/olci/observations/2024/S3B_OL_2_WFR_20240723T100420_20240723T100720_0179_095_293_2160.json": "396fc9596edb89f62f9242597aa1792a4d363d838603ebfd5527741699a74777",
+    "cache/processed-1001.json": "1bee372fa77877afa986cba48c7e438a01a0fc09bc55c49c5425a43da5329435",
+    "cache/stone.tar.gz": "8dd34738a5527f5608d850fbca658e2924e7f2869fca86b6850a4393f35d682b",
+    "cache/wqp/chlorophyll.zip": "44310b9661f4fe76a02aa647a53bd6c81cb200985c09e202531892786026c469",
+    "cache/zenCCI": "24f2bc78cd1d70c08cb247dbde860daf62bc3d75211fcdef92ebb40339a2a7b2",
+    "cache/zenMOD2": "6a6524b549e4685f7297c01a1d5eac9310140e41ce9de849f64cc1a2b56de8f9",
+    "modules/outlook/archive.py": "6e2ea7394a09c4fc7a61447350ce4c00fa97cb5b04e4b1dc3326f0b293ee62f8",
+    "modules/outlook/data/AlgaDoc-GEMS-audit.json": "3e081c2f296737d37d3faec51f76bc1d2ad3608a87289924aee4aa0b13d265a4",
+    "modules/outlook/data/AlgaDoc-GFQA.zip": "9e55518f90d505da052126805f94e10d74f8af1849193496c1fce0b4dbde47d4",
+    "modules/outlook/data/AlgaDoc-GLCD-archive.json.gz": "efe6c546317668dd0dd51bb488fe47a0b446dd20e76fc0f5159aa1a420551569",
+    "modules/outlook/data/AlgaDoc-GLCD.zip": "67b8a5d0f7f05c06035162a61ca96f6e55a96d38f5218186325fcc9a5f78375e",
+    "modules/outlook/data/AlgaDoc-GLERL.json.gz": "d98abc95b24cbae50a581f008c84444cd09b078c2a48219831b9c6d5dceef971",
+    "modules/outlook/data/AlgaDoc-Stone.json.gz": "1d3bfddb984d31eedff5353db198c41766767ba5df7967c8d7f48dedb5ee931d",
+    "modules/outlook/data/AlgaDoc-field-samples.zip": "a0af38ad36b442270e7cfb7f84f2ebf7220fc843c979f611a1b19b1c07997d62",
+    "modules/outlook/data/AlgaDoc-measurements.zip": "66cc1efd8476f4a3a684d6406620b4be8378994d83d2a7db376b0a74c363e370",
+    "modules/outlook/data/AlgaDoc-stations.zip": "bc924680e12cfe146e51a41fea686402fc59c99419077bfefebc7c96cbbf9edd",
+    "modules/outlook/data/AlgaDoc-survey-index.json.gz": "f3cca40d659715c1b87d5acc8e53e049932ba2c0e6913545e5c54f819b526d20",
+    "modules/outlook/data/AlgaDoc-surveys.zip": "8b5bd128c4e27af2664bb06ae8d30b4f669c86344932bff596c0acbeec705ed8",
+    "modules/outlook/data/AlgaDoc-water.zip": "48a5d7852424006450991d74d12db8fd990ac313a42b4d5ce9d5be6bf054e032",
+    "modules/outlook/fresh.py": "8aa5016c7fb6c0aa32dfd861684fb3630ac2a35960ef4c1f15f9aa4e01f34c94",
+    "modules/outlook/insitu.py": "79b880c3ac3a7980195777b53b45a0e2554e8b11929f0e87e9ed38e1bb77d3e8",
+    "tasks/AlgaDoc-calibration/AlgaDoc-calibration.py": "ed82ac91b102ab4eb82e58c81a07488a9b97fedc3943da35d6e11561931e60c1",
+    "tasks/AlgaDoc-calibration/AlgaDoc-protocol.md": "a70d0e794c9fd7064ea1d842e586dc3b022d5cfaa6b577f06b8ddbf034f9234c",
+    "tasks/AlgaDoc-field/AlgaDoc-v2-pair-audit.json": "aeb77d4ce00af105a58b7fa69bed53b237733f17b28adb54b8963eed2eacfff1",
+    "tasks/AlgaDoc-field/AlgaDoc-v2-pairs.csv": "e2b460227f70895b7a1f72583c06f06f50f43fa52b8260500c60f21b7f9093ac",
+    "tasks/AlgaDoc-field/AlgaDoc-v3-pair-audit.json": "44f1a99110afa6e9cd2cbd60dd026d868f946a76feab11b735e8c825f11277fa",
+    "tasks/AlgaDoc-field/AlgaDoc-v3-pairs.csv": "624a94a41cc908a2989a95bd10e2c878a7867bbd3a57bd48c24c0fabc704a51f",
+    "tasks/AlgaDoc-field/AlgaDoc-v3/AlgaDoc-audit.json": "e27f5b5aee06386ef0499b8d77ddb3b3fccf4222a5328de79257e5c7a446b021",
+    "tasks/AlgaDoc-field/AlgaDoc-v3/AlgaDoc-event-coordinates.csv.gz": "767d7d302cb589bf7890d99e2402ccbd119ec3e4e28a7c5cbee016ac2767e2fc",
+    "tasks/AlgaDoc-field/AlgaDoc-v3/AlgaDoc-field.csv.gz": "89f79ed874c2d51ccb6cb176c39392440070d2ad70760a223f862e9cb858766f"
+  },
+  "metadata": {
+    "GEMS": {
+      "created": "2026-02-02T16:10:38.898965+00:00",
+      "doi": "10.5281/zenodo.18459694",
+      "method_0": "Undefined Analysis Method",
+      "possible_default_times": [
+        "12:00",
+        "00:00"
+      ],
+      "publication": "2026-02-02",
+      "updated": "2026-02-02T16:10:39.132355+00:00"
+    },
+    "GLCD250-MOD Part 2": {
+      "batch": [
+        "0001001-0001100.tar.zst",
+        "md5:ed4249b18de0e14a99f8fd93c92de07c",
+        591714319
+      ],
+      "cache_lakes": 698,
+      "created": "2026-10-02T00:06:44.576658+00:00",
+      "doi": "10.5281/zenodo.22912781",
+      "package_lakes": 586,
+      "publication": "2026-10-02",
+      "updated": "2026-10-02T00:06:45.374284+00:00"
+    },
+    "Lakes_cci v2.1": {
+      "created": "2026-05-22T17:59:09.509282+00:00",
+      "doi": "10.5281/zenodo.20347115",
+      "publication": "2026-05-22",
+      "updated": "2026-07-09T13:39:37.419771+00:00"
+    },
+    "NOAA": {
+      "GLERL": "0187718 v2.2",
+      "Stone": "0276941 v2.2",
+      "result_publication_time": null
+    }
+  },
+  "pixel_audits": [
+    {
+      "bias_satellite_minus_field": -0.55487,
+      "date": "2023-04-04",
+      "flags_inland": 1,
+      "flags_land": 1,
+      "lake": "1261",
+      "row_mae": 0.55487,
+      "rows": 1
+    },
+    {
+      "bias_satellite_minus_field": -0.28839,
+      "date": "2024-02-03",
+      "flags_inland": 1,
+      "flags_land": 1,
+      "lake": "1261",
+      "row_mae": 0.28839,
+      "rows": 1
+    },
+    {
+      "bias_satellite_minus_field": 3.15137,
+      "date": "2023-11-24",
+      "flags_inland": 13,
+      "flags_land": 13,
+      "lake": "1479",
+      "row_mae": 3.19351,
+      "rows": 13
+    },
+    {
+      "bias_satellite_minus_field": 2.75866,
+      "date": "2023-11-25",
+      "flags_inland": 12,
+      "flags_land": 12,
+      "lake": "1479",
+      "row_mae": 2.75866,
+      "rows": 12
+    }
+  ],
+  "previous_GEMS_cci_passes": [
+    {
+      "depth_counts": {
+        "1.0 m": 11,
+        "1.8 m": 1,
+        "2.0 m": 10
+      },
+      "first_test": "2020-01-13",
+      "fit_end": "2019-09-02",
+      "lake": "1301",
+      "last_test": "2022-09-05",
+      "method": "0 undefined",
+      "station": "ITA01962",
+      "test_days": 8
+    },
+    {
+      "depth_counts": {
+        "0.5 m": 39
+      },
+      "first_test": "2016-12-27",
+      "fit_end": "2016-10-05",
+      "lake": "117",
+      "last_test": "2019-12-18",
+      "method": "0 undefined",
+      "station": "NLD00137",
+      "test_days": 13
+    },
+    {
+      "depth_counts": {
+        "0.0 m": 21
+      },
+      "first_test": "2021-05-19",
+      "fit_end": "2021-04-20",
+      "lake": "102",
+      "last_test": "2022-08-18",
+      "method": "0 undefined",
+      "station": "SWE00216",
+      "test_days": 7
+    }
+  ],
+  "sha256": {
+    "AlgaDoc-MIT.txt": "4d8282dff63a05c13c98718599162f33e19db456eb6ec1485105c388f3130e40",
+    "AlgaDoc-comparisons.csv": "a30ddd6891568bbb56dbd60e993a1fb68fc906b5ff9d76b732532df352af3d68",
+    "AlgaDoc-series.csv": "fcd6dbfb8f58df1015ebd6022ecfb8c999d6407965582b0a50971cb396ede9fc"
+  },
+  "since_2023": {
+    "all": {
+      "dates": 33,
+      "distinct_field_refs": 122,
+      "lake_days": 43,
+      "lakes": 15,
+      "last": "2024-10-03",
+      "matches": 147,
+      "maximum_support": 8
+    },
+    "by_origin": {
+      "AlgaDoc-field v2": {
+        "dates": 2,
+        "distinct_field_refs": 25,
+        "lake_days": 2,
+        "lakes": 1,
+        "last": "2023-11-25",
+        "matches": 25,
+        "maximum_support": 1
+      },
+      "AlgaDoc-field v3": {
+        "dates": 2,
+        "distinct_field_refs": 2,
+        "lake_days": 2,
+        "lakes": 1,
+        "last": "2024-02-03",
+        "matches": 2,
+        "maximum_support": 1
+      },
+      "local_cache": {
+        "dates": 24,
+        "distinct_field_refs": 51,
+        "lake_days": 31,
+        "lakes": 10,
+        "last": "2024-10-03",
+        "matches": 51,
+        "maximum_support": 8
+      },
+      "package": {
+        "dates": 9,
+        "distinct_field_refs": 69,
+        "lake_days": 10,
+        "lakes": 7,
+        "last": "2024-07-23",
+        "matches": 69,
+        "maximum_support": 1
+      }
+    },
+    "by_year": {
+      "2023": {
+        "dates": 14,
+        "distinct_field_refs": 70,
+        "lake_days": 17,
+        "lakes": 11,
+        "last": "2023-11-25",
+        "matches": 95,
+        "maximum_support": 4
+      },
+      "2024": {
+        "dates": 19,
+        "distinct_field_refs": 52,
+        "lake_days": 26,
+        "lakes": 11,
+        "last": "2024-10-03",
+        "matches": 52,
+        "maximum_support": 4
+      },
+      "2025": {
+        "dates": 0,
+        "distinct_field_refs": 0,
+        "lake_days": 0,
+        "lakes": 0,
+        "last": null,
+        "matches": 0,
+        "maximum_support": 0
+      },
+      "2026": {
+        "dates": 0,
+        "distinct_field_refs": 0,
+        "lake_days": 0,
+        "lakes": 0,
+        "last": null,
+        "matches": 0,
+        "maximum_support": 0
+      }
+    },
+    "daily_lake": {
+      "dates": 31,
+      "distinct_field_refs": 120,
+      "lake_days": 41,
+      "lakes": 15,
+      "last": "2024-10-03",
+      "matches": 120,
+      "maximum_support": 8
+    },
+    "point": {
+      "dates": 4,
+      "distinct_field_refs": 27,
+      "lake_days": 4,
+      "lakes": 2,
+      "last": "2024-02-03",
+      "matches": 27,
+      "maximum_support": 1
+    }
+  }
+}
