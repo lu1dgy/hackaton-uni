@@ -1,0 +1,70 @@
+{
+ "active_excluded": 1202,
+ "asof": "2026-12-28T00:39:18.240543+00:00",
+ "calendar": {
+  "dev": 213,
+  "excluded": 97,
+  "fit": 157,
+  "geo": 20,
+  "time": 128
+ },
+ "first10": 182,
+ "first20": 298,
+ "held_out_tiles": [
+  "24:43",
+  "25:42",
+  "26:20",
+  "27:39",
+  "28:18",
+  "28:20",
+  "32:53"
+ ],
+ "importer": {
+  "accepted": 80,
+  "rejected": [],
+  "rows": 80,
+  "sha256": "014a73392a6d0de44074663683061e2a4cf046885ad262d141c6120000b48403",
+  "used_network": false
+ },
+ "lead": {
+  "14": 379,
+  "30": 236
+ },
+ "live_importer": {
+  "accepted": 80,
+  "rejected": [],
+  "rows": 80,
+  "sha256": "014a73392a6d0de44074663683061e2a4cf046885ad262d141c6120000b48403",
+  "used_network": false
+ },
+ "queue_sha256": "44abc79980db64164cc071e41eec477f562fe97d18423cee5d35fb8b49cac28c",
+ "role": {
+  "input": 180,
+  "target": 435
+ },
+ "snapshot": "release-v2",
+ "spatial": {
+  "bbox": 349,
+  "query": 18,
+  "repeat": 248
+ },
+ "stats": {
+  "candidates": 266,
+  "eligible_pool": 565,
+  "geo_fraction": 1.0,
+  "not_reserved": 3218,
+  "opportunities": 1510,
+  "optimum": 518,
+  "selected_lakes": 215,
+  "selected_scenes": 80,
+  "selected_windows": 615,
+  "time_fraction": 0.9,
+  "unique_windows": 675
+ },
+ "year": {
+  "2023": 212,
+  "2024": 255,
+  "2025": 86,
+  "2026": 62
+ }
+}

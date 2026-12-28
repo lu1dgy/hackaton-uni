@@ -1,0 +1,170 @@
+{
+ "as_of": "2026-12-28T00:35:48.329806+00:00",
+ "by_lead": {
+  "14": {
+   "held": 22,
+   "input_dates": 22,
+   "issue_dates": 10,
+   "lake_inputs": 70,
+   "lakes": 64,
+   "mixed_grid_sizes": 67,
+   "multiday": 0,
+   "seasonal3": 2,
+   "seasonal_strict": 0,
+   "target_dates": 15,
+   "using_supplement": 0,
+   "version": {
+    "NT_003": 63,
+    "NT_004": 15
+   },
+   "windows": 78,
+   "year": {
+    "2023": 29,
+    "2024": 25,
+    "2025": 9,
+    "2026": 15
+   }
+  },
+  "30": {
+   "held": 15,
+   "input_dates": 17,
+   "issue_dates": 10,
+   "lake_inputs": 70,
+   "lakes": 56,
+   "mixed_grid_sizes": 60,
+   "multiday": 0,
+   "seasonal3": 0,
+   "seasonal_strict": 0,
+   "target_dates": 18,
+   "using_supplement": 0,
+   "version": {
+    "NT_003": 62,
+    "NT_004": 8
+   },
+   "windows": 70,
+   "year": {
+    "2023": 22,
+    "2024": 25,
+    "2025": 15,
+    "2026": 8
+   }
+  }
+ },
+ "countries": {
+  "Austria": 1,
+  "Bolivia": 8,
+  "Canada": 21,
+  "Egypt": 2,
+  "France": 4,
+  "Germany": 1,
+  "Iraq": 2,
+  "Israel": 1,
+  "Italy": 4,
+  "Jordan": 1,
+  "Mozambique": 1,
+  "Poland": 1,
+  "Switzerland": 1,
+  "Syria": 1,
+  "Tanzania": 5,
+  "Turkey": 10,
+  "Uganda": 1,
+  "United States": 12,
+  "Zambia": 3
+ },
+ "delta": {
+  "added": 13
+ },
+ "eligible_lakes": 1131,
+ "eligible_supplement_lake_days": 35,
+ "first_input": "2023-06-09",
+ "first_queue": {
+  "contributing_exact": 18,
+  "contributing_scenes": 26,
+  "new_by_lead": {
+   "14": 77,
+   "30": 70
+  },
+  "new_by_role": {
+   "input": 12,
+   "target": 49
+  },
+  "new_lakes_vs_no_53": 79,
+  "new_vs_no_fill_job": 129,
+  "new_windows_vs_no_53": 147,
+  "requests": {
+   "checked_no_valid_value": 143,
+   "exact_scene": 61,
+   "not_in_swath_or_grid": 40,
+   "not_observed": 26,
+   "other_scene": 4,
+   "quality_or_metadata": 15
+  },
+  "states": {
+   "already_observed": 8,
+   "fill_windows": 31,
+   "pending_or_unavailable": 14
+  },
+  "windows_without_53": 1
+ },
+ "flags": {
+  "accepted_observations": 2627,
+  "accepted_supplement": 38,
+  "no_verified_processing": 57,
+  "not_ready": 50,
+  "rejected_quality": 848,
+  "retrievals": 3620
+ },
+ "geometry_lakes": 80,
+ "geometry_points": 12260,
+ "independent_dates": 2649,
+ "inputs": {
+  "catalogue": 4388,
+  "files": 558,
+  "observations": 532,
+  "point_version": {
+   "1339": 26,
+   "2144": 83,
+   "5551": 418,
+   "5986": 31
+  },
+  "retained_legacy": {
+   "supplement-1339": 1339
+  },
+  "scenes": 544,
+  "supplement": 26
+ },
+ "last_target": "2026-09-12",
+ "overall": {
+  "held": 37,
+  "input_dates": 34,
+  "issue_dates": 18,
+  "lake_inputs": 129,
+  "lakes": 80,
+  "mixed_grid_sizes": 127,
+  "multiday": 0,
+  "seasonal3": 2,
+  "seasonal_strict": 0,
+  "target_dates": 28,
+  "using_supplement": 0,
+  "version": {
+   "NT_003": 125,
+   "NT_004": 23
+  },
+  "windows": 148,
+  "year": {
+   "2023": 51,
+   "2024": 50,
+   "2025": 24,
+   "2026": 23
+  }
+ },
+ "prior_snapshot": "warmup-v2",
+ "qc_lakes": 1194,
+ "reason": "No same-product 2002–2016 reference and inadequate matched seasonal support, train and holdout sizes.",
+ "same_platform": 66,
+ "sha256": "82fa6e6b807df8fa902b69f1d9b4d340390760e00155bbe2e380fad891b56968",
+ "snapshot": "interim-v2",
+ "strict_test": false,
+ "supplement_only_lake_days": 35,
+ "without_metadata_screen": 148
+}

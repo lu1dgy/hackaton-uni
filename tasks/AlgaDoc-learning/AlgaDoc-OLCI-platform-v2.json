@@ -1,0 +1,349 @@
+{
+ "as_of": "2026-12-28T00:39:18.240543+00:00",
+ "combined_size": {
+  "held": 13,
+  "input_dates": 19,
+  "issue_dates": 16,
+  "lake_inputs": 60,
+  "lakes": 48,
+  "mixed_grid_sizes": 52,
+  "multiday": 0,
+  "seasonal3": 0,
+  "seasonal_strict": 0,
+  "target_dates": 15,
+  "using_supplement": 0,
+  "version": {
+   "NT_003": 58,
+   "NT_004": 8
+  },
+  "windows": 66,
+  "year": {
+   "2023": 28,
+   "2024": 23,
+   "2025": 7,
+   "2026": 8
+  }
+ },
+ "fixed_spaceships": {
+  "S3A": {
+   "14": {
+    "held": 5,
+    "input_dates": 7,
+    "issue_dates": 6,
+    "lake_inputs": 22,
+    "lakes": 20,
+    "mixed_grid_sizes": 22,
+    "multiday": 0,
+    "seasonal3": 0,
+    "seasonal_strict": 0,
+    "target_dates": 7,
+    "using_supplement": 0,
+    "version": {
+     "NT_003": 15,
+     "NT_004": 7
+    },
+    "windows": 22,
+    "year": {
+     "2023": 3,
+     "2024": 11,
+     "2025": 1,
+     "2026": 7
+    }
+   },
+   "30": {
+    "held": 0,
+    "input_dates": 4,
+    "issue_dates": 4,
+    "lake_inputs": 7,
+    "lakes": 7,
+    "mixed_grid_sizes": 7,
+    "multiday": 0,
+    "seasonal3": 0,
+    "seasonal_strict": 0,
+    "target_dates": 4,
+    "using_supplement": 0,
+    "version": {
+     "NT_003": 6,
+     "NT_004": 1
+    },
+    "windows": 7,
+    "year": {
+     "2023": 1,
+     "2024": 4,
+     "2025": 1,
+     "2026": 1
+    }
+   }
+  },
+  "S3B": {
+   "14": {
+    "held": 4,
+    "input_dates": 8,
+    "issue_dates": 6,
+    "lake_inputs": 24,
+    "lakes": 23,
+    "mixed_grid_sizes": 15,
+    "multiday": 0,
+    "seasonal3": 0,
+    "seasonal_strict": 0,
+    "target_dates": 7,
+    "using_supplement": 0,
+    "version": {
+     "NT_003": 24
+    },
+    "windows": 24,
+    "year": {
+     "2023": 18,
+     "2024": 4,
+     "2025": 2
+    }
+   },
+   "30": {
+    "held": 4,
+    "input_dates": 4,
+    "issue_dates": 4,
+    "lake_inputs": 21,
+    "lakes": 19,
+    "mixed_grid_sizes": 12,
+    "multiday": 0,
+    "seasonal3": 0,
+    "seasonal_strict": 0,
+    "target_dates": 5,
+    "using_supplement": 0,
+    "version": {
+     "NT_003": 21
+    },
+    "windows": 21,
+    "year": {
+     "2023": 14,
+     "2024": 4,
+     "2025": 3
+    }
+   }
+  }
+ },
+ "separate_series_rows": 74,
+ "separate_series_unique_keys": 74,
+ "strict_selected": {
+  "14": {
+   "size": {
+    "held": 9,
+    "input_dates": 14,
+    "issue_dates": 9,
+    "lake_inputs": 40,
+    "lakes": 36,
+    "mixed_grid_sizes": 33,
+    "multiday": 0,
+    "seasonal3": 0,
+    "seasonal_strict": 0,
+    "target_dates": 10,
+    "using_supplement": 0,
+    "version": {
+     "NT_003": 33,
+     "NT_004": 7
+    },
+    "windows": 40,
+    "year": {
+     "2023": 15,
+     "2024": 15,
+     "2025": 3,
+     "2026": 7
+    }
+   },
+   "support": {
+    "dev": {
+     "held": 0,
+     "input_dates": 4,
+     "issue_dates": 3,
+     "lake_inputs": 11,
+     "lakes": 11,
+     "mixed_grid_sizes": 11,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 3,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 11
+     },
+     "windows": 11,
+     "year": {
+      "2024": 11
+     }
+    },
+    "fit": {
+     "held": 0,
+     "input_dates": 3,
+     "issue_dates": 1,
+     "lake_inputs": 11,
+     "lakes": 11,
+     "mixed_grid_sizes": 4,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 2,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 11
+     },
+     "windows": 11,
+     "year": {
+      "2023": 11
+     }
+    },
+    "geo": {
+     "held": 1,
+     "input_dates": 1,
+     "issue_dates": 1,
+     "lake_inputs": 1,
+     "lakes": 1,
+     "mixed_grid_sizes": 1,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 1,
+     "using_supplement": 0,
+     "version": {
+      "NT_004": 1
+     },
+     "windows": 1,
+     "year": {
+      "2026": 1
+     }
+    },
+    "time": {
+     "held": 0,
+     "input_dates": 5,
+     "issue_dates": 4,
+     "lake_inputs": 9,
+     "lakes": 9,
+     "mixed_grid_sizes": 9,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 4,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 3,
+      "NT_004": 6
+     },
+     "windows": 9,
+     "year": {
+      "2025": 3,
+      "2026": 6
+     }
+    }
+   }
+  },
+  "30": {
+   "size": {
+    "held": 4,
+    "input_dates": 8,
+    "issue_dates": 7,
+    "lake_inputs": 26,
+    "lakes": 24,
+    "mixed_grid_sizes": 19,
+    "multiday": 0,
+    "seasonal3": 0,
+    "seasonal_strict": 0,
+    "target_dates": 8,
+    "using_supplement": 0,
+    "version": {
+     "NT_003": 25,
+     "NT_004": 1
+    },
+    "windows": 26,
+    "year": {
+     "2023": 13,
+     "2024": 8,
+     "2025": 4,
+     "2026": 1
+    }
+   },
+   "support": {
+    "dev": {
+     "held": 0,
+     "input_dates": 2,
+     "issue_dates": 2,
+     "lake_inputs": 8,
+     "lakes": 8,
+     "mixed_grid_sizes": 8,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 2,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 8
+     },
+     "windows": 8,
+     "year": {
+      "2024": 8
+     }
+    },
+    "fit": {
+     "held": 0,
+     "input_dates": 3,
+     "issue_dates": 2,
+     "lake_inputs": 10,
+     "lakes": 9,
+     "mixed_grid_sizes": 4,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 3,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 10
+     },
+     "windows": 10,
+     "year": {
+      "2023": 10
+     }
+    },
+    "geo": {
+     "held": 1,
+     "input_dates": 1,
+     "issue_dates": 1,
+     "lake_inputs": 1,
+     "lakes": 1,
+     "mixed_grid_sizes": 1,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 1,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 1
+     },
+     "windows": 1,
+     "year": {
+      "2025": 1
+     }
+    },
+    "time": {
+     "held": 0,
+     "input_dates": 3,
+     "issue_dates": 3,
+     "lake_inputs": 4,
+     "lakes": 4,
+     "mixed_grid_sizes": 4,
+     "multiday": 0,
+     "seasonal3": 0,
+     "seasonal_strict": 0,
+     "target_dates": 3,
+     "using_supplement": 0,
+     "version": {
+      "NT_003": 3,
+      "NT_004": 1
+     },
+     "windows": 4,
+     "year": {
+      "2025": 3,
+      "2026": 1
+     }
+    }
+   }
+  }
+ }
+}

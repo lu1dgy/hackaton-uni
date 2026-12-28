@@ -1,0 +1,88 @@
+{
+ "as_of": "2026-12-28T00:31:13.493154+00:00",
+ "flags": {
+  "accepted_observations": 2551,
+  "accepted_supplement": 34,
+  "no_verified_processing": 53,
+  "not_ready": 50,
+  "rejected_quality": 813,
+  "retrievals": 3501
+ },
+ "leads": {
+  "14": {
+   "held": 20,
+   "input_dates": 19,
+   "issue_dates": 8,
+   "lake_inputs": 64,
+   "lakes": 59,
+   "mixed_grid_sizes": 62,
+   "multiday": 0,
+   "seasonal3": 1,
+   "seasonal_strict": 0,
+   "target_dates": 13,
+   "using_supplement": 0,
+   "version": {
+    "NT_003": 57,
+    "NT_004": 15
+   },
+   "windows": 72,
+   "year": {
+    "2023": 29,
+    "2024": 21,
+    "2025": 7,
+    "2026": 15
+   }
+  },
+  "30": {
+   "held": 13,
+   "input_dates": 15,
+   "issue_dates": 10,
+   "lake_inputs": 63,
+   "lakes": 51,
+   "mixed_grid_sizes": 53,
+   "multiday": 0,
+   "seasonal3": 0,
+   "seasonal_strict": 0,
+   "target_dates": 16,
+   "using_supplement": 0,
+   "version": {
+    "NT_003": 55,
+    "NT_004": 8
+   },
+   "windows": 63,
+   "year": {
+    "2023": 22,
+    "2024": 21,
+    "2025": 12,
+    "2026": 8
+   }
+  }
+ },
+ "overall": {
+  "held": 33,
+  "input_dates": 29,
+  "issue_dates": 17,
+  "lake_inputs": 116,
+  "lakes": 73,
+  "mixed_grid_sizes": 115,
+  "multiday": 0,
+  "seasonal3": 1,
+  "seasonal_strict": 0,
+  "target_dates": 24,
+  "using_supplement": 0,
+  "version": {
+   "NT_003": 112,
+   "NT_004": 23
+  },
+  "windows": 135,
+  "year": {
+   "2023": 51,
+   "2024": 42,
+   "2025": 19,
+   "2026": 23
+  }
+ },
+ "raw_windows": 135,
+ "scenes_v1_in_original": 35,
+ "snapshot_sha256": "77a60e47ed7ec7bb774e8171db14684be7f9b291c2c775b3088ba2946c846b6e"
+}

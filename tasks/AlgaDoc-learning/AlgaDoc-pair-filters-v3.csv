@@ -1,0 +1,15 @@
+period,lead,split,available_inputs,unfinished,no_target,target_quality,target_processing_unverified,target_grid_unknown,version_or_grid,different_satellite,one_overpass_pair
+earlier,14,excluded,853,0,821,7,25,0,0,0,0
+earlier,14,fit,3370,0,3244,17,109,0,0,0,0
+earlier,30,excluded,853,0,808,7,34,0,0,0,4
+earlier,30,fit,3370,0,3217,18,132,0,0,0,3
+post2022,14,dev,1488,0,1451,10,0,0,0,14,13
+post2022,14,excluded,939,0,911,7,0,0,0,13,8
+post2022,14,fit,1598,0,1565,9,0,0,0,10,14
+post2022,14,geo,807,113,688,1,0,0,0,4,1
+post2022,14,time,3401,782,2592,5,0,0,0,12,10
+post2022,30,dev,1488,0,1448,6,0,0,0,24,10
+post2022,30,excluded,939,0,922,2,0,0,0,10,5
+post2022,30,fit,1598,0,1574,3,0,0,0,9,12
+post2022,30,geo,807,113,683,0,0,0,0,7,4
+post2022,30,time,3401,782,2587,5,0,0,0,19,8

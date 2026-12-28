@@ -1,0 +1,35 @@
+{
+ "checks": {
+  "candidate_windows": 335,
+  "confirmed_overpasses": 92,
+  "leakage_checks": 92,
+  "prior_scene_overlap": 0,
+  "scenes": 60,
+  "search_windows": 759,
+  "spatial_overlap": 0
+ },
+ "code": {
+  "AlgaDoc-capture-v3.py": "8b931479cb31a6ff2518e9a58b87cc72f3280f0a8155bf2e08f2c14b34871299",
+  "AlgaDoc-diagnose-v3.py": "dc49ed01bda6cd39a6df6272b0e777b87c41a9eee0358845427ccc15c6d7055f",
+  "AlgaDoc-queue-v3.py": "0d3ed8df23d4bc4c719680515cb990f964a5ffc5c807bb9b8c4a2cc87f1579b8",
+  "AlgaDoc-refresh-v3.py": "a55d255a081359e24577108ba29e207ee4be1a70634756845ac47e6601b81e3a"
+ },
+ "extra_sha256": "ccf4330d7d3c722b35920c82ff55be0dd6e2d2152f6689f8cd522044c99835e9",
+ "outputs": {
+  "AlgaDoc-OLCI-efficiency-v3.csv": "4c4204e9aa70abb68558d5abc8a909bb21b5f70b8f9f047cb2df4052fb968f29",
+  "AlgaDoc-OLCI-geometry-v3.csv": "1a85e5e5ae94a135d3f8c1b73e74fd2734eba6ead67b65b2d4d2f7312c98aa6c",
+  "AlgaDoc-OLCI-priority-v3.csv": "98417c161ff92d5ce786f306af00b1051a921132a1e952b9a61a77171fd1e2f3",
+  "AlgaDoc-OLCI-queue-v3.json": "40651d947f51536640a321f0f307b3e77fa732f596ef2559689bc1305f1ffad0",
+  "AlgaDoc-OLCI-recovery-v3.csv": "b27c48034a73b7825fbe0cee8469fe5c319a0107f16c19ff4d392716c82594c3",
+  "AlgaDoc-OLCI-scenes-v3.csv": "d12b6ebf9658d874e3b467e1a67465e78f523ecfb93e0248e9dd3e715362bca0",
+  "AlgaDoc-OLCI-search-ids-v3.csv": "4c5e7fb3059fd26c401bfdfe4a20af60bfd5c0fd0e84e0c20e44eda66c74c2fe",
+  "AlgaDoc-OLCI-search-v3.csv": "36f4e8d80bc7b494d68bdc4f2a1d0698dcc23f5b4404d5119f3947635da588c7",
+  "AlgaDoc-change-deficits-v3.csv": "3bcc26d0bf83448bb5db7ffd1c3ce753c8d37ab3e091aaa7a6036779f6f71509",
+  "AlgaDoc-independent-v3.json": "cfbe2b2e201d8e9ba7835eb70ec0a316f5a5a0c009737d91e1c14f94fa998368",
+  "AlgaDoc-overpass-changes-v3.csv": "9eef211dfdb70ed517b8a3228ad02e31903819dc5af021842275a20789477b6e",
+  "AlgaDoc-pair-filters-v3.csv": "035932e28c9737b11f4c1ba61063fc8e1c895ac4053e05e8e40085c8097cd695",
+  "AlgaDoc-water-gates-v3.csv": "e594a8fbbd17318451665683020974833c7ff28d25f2a0ffd9b11160281d1b49"
+ },
+ "snapshot": "active-v3",
+ "source_sha256": "7c537238a7309fa0313147c5ddfdb5972015e82933485e200e203ae1606b8d9c"
+}

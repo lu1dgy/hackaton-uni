@@ -1,0 +1,64 @@
+{
+  "accepted": 26348,
+  "additional_samples": 1928,
+  "core_lake_days": 8379,
+  "core_lakes": 997,
+  "core_samples": 24420,
+  "first": "2023-01-03",
+  "importer_sha256": "1761ef60d1897fa239f8ce7a49e481dbd8a39d0d3a8f1931c463fc890cf48953",
+  "input_sha256": "97d1b9a2ea35cb1afcba3cd8aed054b261e06cbf8c640bca71b9573151d791b0",
+  "lake_days": 9385,
+  "lakes": 1050,
+  "last": "2026-12-16",
+  "new_ids": 1011,
+  "shared": {
+    "GLCD-archive.json.gz": "efe6c546317668dd0dd51bb488fe47a0b446dd20e76fc0f5159aa1a420551569",
+    "lakes.json": "f33d1e479fb39bd45b53bfb94fd233c28a922048f326b9caa6aaacb387bbbbf3",
+    "monitoring.json": "8e9abe65df63df5833be269b78f10804af4a1e4ae71a6be86d74e2065834ae48",
+    "monitoring.zip": "a0d7d019e259ee8d6da39268f094d606b393624e945ed11460f7bbafeeb0a4f2",
+    "optical-sites.json.gz": "3cc4856392c989a7435188e8266387d458013215427ffcba84daac02b0501ef6"
+  },
+  "skipped": {},
+  "sources": [
+    [
+      "ARPAV Base",
+      "https://opendata.arpa.veneto.it/dataset/laghi-concentrazione-dei-parametri-di-base",
+      "CC BY 4.0"
+    ],
+    [
+      "ARPAV EQB",
+      "https://opendata.arpa.veneto.it/dataset/laghi-eqb-clorofilla",
+      "CC BY 4.0"
+    ],
+    [
+      "Australian Capital Territory · Office of Water",
+      "https://www.data.act.gov.au/d/kcii-s5em",
+      "CC BY 3.0 AU (portal); CC BY 4.0 (description)"
+    ],
+    [
+      "EPFL LéXPLORE · Secchi",
+      "https://api.datalakes-eawag.ch/datasets/851",
+      "MIT"
+    ],
+    [
+      "EPFL LéXPLORE · Thetis TRIP2",
+      "https://api.datalakes-eawag.ch/datasets/809",
+      "MIT"
+    ],
+    [
+      "Ministère chargé de la santé · ARS",
+      "https://www.data.gouv.fr/datasets/resultats-du-controle-sanitaire-des-eaux-de-baignade-naturelle-vis-a-vis-des-parametres-relatifs-aux-cyanobacteries-et-aux-cyanotoxines",
+      "Licence Ouverte 2.0"
+    ],
+    [
+      "Syke ja ELY-keskukset · VESLA",
+      "https://rajapinnat.ymparisto.fi/api/vesla/2.0/odata/Result_Wide",
+      "CC BY 4.0"
+    ],
+    [
+      "Zhai et al. (2024)",
+      "https://doi.org/10.5281/zenodo.12730086",
+      "CC BY 4.0"
+    ]
+  ]
+}

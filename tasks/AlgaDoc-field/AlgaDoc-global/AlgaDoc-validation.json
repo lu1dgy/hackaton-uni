@@ -1,0 +1,71 @@
+{
+  "accepted": 37690,
+  "additional_samples": 1928,
+  "core_lake_days": 12879,
+  "core_lakes": 1855,
+  "core_samples": 35762,
+  "first": "2023-01-03",
+  "importer_sha256": "a46f06361d35a563fe767d2d4a9fcdc0d1a91ce1fb5ac29d1fbbf59955f54e10",
+  "input_sha256": "763ba83e9f7e0217e56821eb78e011d3aadb521197705385fa40b85851dc667d",
+  "lake_days": 13885,
+  "lakes": 1908,
+  "lakes_only_station_centres": 857,
+  "last": "2026-12-16",
+  "new_ids": 1868,
+  "shared": {
+    "GLCD-archive.json.gz": "efe6c546317668dd0dd51bb488fe47a0b446dd20e76fc0f5159aa1a420551569",
+    "lakes.json": "f33d1e479fb39bd45b53bfb94fd233c28a922048f326b9caa6aaacb387bbbbf3",
+    "monitoring.json": "8e9abe65df63df5833be269b78f10804af4a1e4ae71a6be86d74e2065834ae48",
+    "monitoring.zip": "a0d7d019e259ee8d6da39268f094d606b393624e945ed11460f7bbafeeb0a4f2",
+    "optical-sites.json.gz": "3cc4856392c989a7435188e8266387d458013215427ffcba84daac02b0501ef6"
+  },
+  "skipped": {},
+  "sources": [
+    [
+      "ARPAV Base",
+      "https://opendata.arpa.veneto.it/dataset/laghi-concentrazione-dei-parametri-di-base",
+      "CC BY 4.0"
+    ],
+    [
+      "ARPAV EQB",
+      "https://opendata.arpa.veneto.it/dataset/laghi-eqb-clorofilla",
+      "CC BY 4.0"
+    ],
+    [
+      "Australian Capital Territory · Office of Water",
+      "https://www.data.act.gov.au/d/kcii-s5em",
+      "CC BY 3.0 AU (portal); CC BY 4.0 (description)"
+    ],
+    [
+      "EPFL LéXPLORE · Secchi",
+      "https://api.datalakes-eawag.ch/datasets/851",
+      "MIT"
+    ],
+    [
+      "EPFL LéXPLORE · Thetis TRIP2",
+      "https://api.datalakes-eawag.ch/datasets/809",
+      "MIT"
+    ],
+    [
+      "Matschullat et al. (2026) · PANGAEA",
+      "https://doi.org/10.1594/PANGAEA.974320",
+      "CC BY 4.0"
+    ],
+    [
+      "Ministère chargé de la santé · ARS",
+      "https://www.data.gouv.fr/datasets/resultats-du-controle-sanitaire-des-eaux-de-baignade-naturelle-vis-a-vis-des-parametres-relatifs-aux-cyanobacteries-et-aux-cyanotoxines",
+      "Licence Ouverte 2.0"
+    ],
+    [
+      "Syke ja ELY-keskukset · VESLA",
+      "https://rajapinnat.ymparisto.fi/api/vesla/2.0/odata/Result_Wide",
+      "CC BY 4.0"
+    ],
+    [
+      "Zhai et al. (2024)",
+      "https://doi.org/10.5281/zenodo.12730086",
+      "CC BY 4.0"
+    ]
+  ],
+  "station_centres": 11013
+}

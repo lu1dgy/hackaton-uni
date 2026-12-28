@@ -1,0 +1,25 @@
+{
+ "first_local_date": "2018-06-11",
+ "historical_threshold_possible": false,
+ "max_days_entire_series": 37,
+ "max_older_at_issue": 30,
+ "max_older_in_season": 8,
+ "older_scene_files": 315,
+ "older_sha256": "ccf979f4c49cc94600686ab7f5425783edd657e4a93e3bd5917dc05c72df66b7",
+ "queue_processed_scenes": 0,
+ "queue_reconciliation": {
+  "unverified_candidate": 615
+ },
+ "same_day_absolute_median_mg_m3": 3.1260200000000005,
+ "same_day_dual_s3_lakes": 14,
+ "same_day_dual_s3_rows": 15,
+ "same_platform_possible": {
+  "14": 46,
+  "30": 28
+ },
+ "same_platform_selected": {
+  "14": 40,
+  "30": 26
+ },
+ "snapshot": "release-v2"
+}

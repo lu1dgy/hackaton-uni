@@ -176,12 +176,13 @@ def verify(revision, kpi=False):
     for row in optical:
         require(row["date_UTC"] <= live["server_date"] and 0 < float(row["coverage"]) <= 1,
                 "Invalid optical coverage or observation time")
-    # Select different availability levels directly from this issue, without starting a refresh.
+    # Include sites exercised with cached Aqua and POWER data, plus both availability levels.
+    sample_ids = {int(r["hydrolakes"]) for r in lakes if r["hydrolakes"] in {"78", "1414", "16", "805"}}
     for test in (lambda r: r["p14"] and r["p30"], lambda r: not (r["p14"] or r["p30"])):
         sample = next((row for row in lakes if test(row)), None)
-        if not sample:
-            continue
-        lake = int(sample["hydrolakes"])
+        if sample:
+            sample_ids.add(int(sample["hydrolakes"]))
+    for lake in sorted(sample_ids):
         response = json.loads(fetch(f"api/outlook?lake_id={lake}"))
         require(response["lake_id"] == lake and {w["lead"] for w in response["windows"]} == {14, 30},
                 f"Invalid live response for {lake}")

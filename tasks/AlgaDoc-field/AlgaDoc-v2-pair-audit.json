@@ -1,0 +1,594 @@
+{
+  "center_valid": 37,
+  "day_counts": {
+    "1479@2023-11-24": 13,
+    "1479@2023-11-25": 12
+  },
+  "derived": {
+    "AlgaDoc-v2-cells-S3A_OL_2_WFR_20231017T013956_20231017T014256_0179_104_288_2340.json": "593e53352fdf1d368e4d2118a2f5ec8d707c591bec292dd64c3ae037c33190bc",
+    "AlgaDoc-v2-cells-S3A_OL_2_WFR_20231124T033851_20231124T034151_0179_106_061_2520.json": "fa159da434f4caa0289a5d1344e8783c351aa89af8cc07d73ce12a69ca2d3368",
+    "AlgaDoc-v2-cells-S3A_OL_2_WFR_20231125T031240_20231125T031540_0179_106_075_2520.json": "9af7686b3b23bac7ce970856ea4d2e284a0621f3b3df9439153358ca68ebd5f8",
+    "AlgaDoc-v2-cells-S3B_OL_2_WFR_20231124T030001_20231124T030301_0179_086_303_2520.json": "e58a6f65b5e2917e7f0c4b9ea5b5ed81119d4cd6964adb99913962dc015dc5cd"
+  },
+  "exclusion": {
+    "cv_above_20pct": 4,
+    "distance_gt_220m": 4,
+    "granule_overlap|wqsf_or_fill|edge|fewer_than_5": 1,
+    "no_localization_in_granule": 20,
+    "outside_3h": 1,
+    "repeat_overpass_or_cell": 3,
+    "wqsf_or_fill|cv_above_20pct": 1,
+    "wqsf_or_fill|distance_gt_220m|fewer_than_5": 2,
+    "wqsf_or_fill|fewer_than_5": 2
+  },
+  "inputs": [
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-27T23:57:21+00:00",
+      "key": "geo-cn-841823b54321.json",
+      "modified": "Fri, 05 Sep 2025 15:02:13 GMT",
+      "sha256": "95ed0d3e0680a700f48ac26c146593d5cf0c1dcf2145221293f0b25c8b7097ca",
+      "size": 17855,
+      "status": 200,
+      "url": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?geometry=%7B%22points%22%3A%5B%5B100.1286%2C25.91072%5D%2C%5B100.145%2C25.91778%5D%2C%5B100.1529%2C25.89991%5D%2C%5B100.1583%2C25.88579%5D%2C%5B100.1619%2C25.92108%5D%2C%5B100.1674%2C25.83509%5D%2C%5B100.1691%2C25.85806%5D%2C%5B100.1706%2C25.7585%5D%2C%5B100.1706%2C25.81317%5D%2C%5B100.1738%2C25.87631%5D%2C%5B100.1756%2C25.89748%5D%2C%5B100.1798%2C25.91097%5D%2C%5B100.18%2C25.77864%5D%2C%5B100.182%2C25.74469%5D%2C%5B100.1856%2C25.86467%5D%2C%5B100.1906%2C25.80732%5D%2C%5B100.1917%2C25.78484%5D%2C%5B100.1931%2C25.88934%5D%2C%5B100.196%2C25.83169%5D%2C%5B100.2%2C25.73062%5D%2C%5B100.2021%2C25.74678%5D%2C%5B100.2057%2C25.76012%5D%2C%5B100.2078%2C25.7692%5D%2C%5B100.2129%2C25.69842%5D%2C%5B100.2188%2C25.7419%5D%2C%5B100.2229%2C25.7256%5D%2C%5B100.2273%2C25.69684%5D%2C%5B100.2307%2C25.6882%5D%2C%5B100.2351%2C25.7064%5D%2C%5B100.2446%2C25.665%5D%2C%5B100.2477%2C25.69139%5D%5D%7D&geometryType=esriGeometryMultipoint&spatialRel=esriSpatialRelIntersects&inSR=4326&f=json&outSR=4326&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area&returnGeometry=true"
+    },
+    {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-27T23:57:44+00:00",
+      "key": "geo-cn-e6e5eaac682b.json",
+      "modified": "Fri, 05 Sep 2025 15:02:13 GMT",
+      "sha256": "477867cc3b401c8716953c466a8c3c9d7f13b3821828a2ff685d066c34a4bf22",
+      "size": 82082,
+      "status": 200,
+      "url": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?geometry=%7B%22points%22%3A%5B%5B119.9255%2C31.25514%5D%2C%5B119.928%2C31.2363%5D%2C%5B119.9635%2C31.23002%5D%2C%5B119.9667%2C31.24118%5D%2C%5B119.9738%2C31.2155%5D%2C%5B119.9823%2C31.32756%5D%2C%5B119.9878%2C31.24665%5D%2C%5B119.9893%2C31.2683%5D%2C%5B119.9901%2C31.30853%5D%2C%5B119.9922%2C31.32065%5D%2C%5B119.9987%2C31.2617%5D%2C%5B120.0052%2C31.32134%5D%2C%5B120.0123%2C31.24572%5D%2C%5B120.0159%2C31.35655%5D%2C%5B120.0274%2C31.3009%5D%2C%5B120.03%2C31.36473%5D%2C%5B120.0323%2C31.3412%5D%2C%5B120.0338%2C31.28923%5D%2C%5B120.0375%2C31.24859%5D%2C%5B120.0475%2C31.34967%5D%5D%7D&geometryType=esriGeometryMultipoint&spatialRel=esriSpatialRelIntersects&inSR=4326&f=json&outSR=4326&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area&returnGeometry=true"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:51+00:00",
+      "key": "v2-olci-S3A-20231017T013956-chl-nn-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "7645a5834cb0a1f086aa9ce360786679ab43c509907c5fa4f733c53d664ac043",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:37:14+00:00",
+      "key": "v2-olci-S3A-20231017T013956-chl-nn-5360385-6165223.bin",
+      "range": "5360385-6165223",
+      "sha256": "9dc47d3009ef6c63ef80ac71032d8590b75dee81d85d1a2ca89f0312d67ff35d",
+      "size": 804839,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:35:58+00:00",
+      "key": "v2-olci-S3A-20231017T013956-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "a7085c65df523432932bd41f16318837c16578bc413b6080edcdc1b7a191de42",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:19+00:00",
+      "key": "v2-olci-S3A-20231017T013956-geo-coordinates-23800827-24688689.bin",
+      "range": "23800827-24688689",
+      "sha256": "994b7f6e24bcc1d7397cbf9d213877218e76ed026e49e4fb2fb9dc9315722ef6",
+      "size": 887863,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:19+00:00",
+      "key": "v2-olci-S3A-20231017T013956-geo-coordinates-27363986-27388561.bin",
+      "range": "27363986-27388561",
+      "sha256": "addfe0171281bde3b341974deec8380cddc37b2e7e3dd325ac74408aa4a7cdca",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:48+00:00",
+      "key": "v2-olci-S3A-20231017T013956-geo-coordinates-48791327-49774275.bin",
+      "range": "48791327-49774275",
+      "sha256": "7d1ce91022eff50293beeb7820f779ee25218733b4369eb48a6828ebb490beb6",
+      "size": 982949,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:35:58+00:00",
+      "key": "v2-olci-S3A-20231017T013956-geo-coordinates-5067443-5092018.bin",
+      "range": "5067443-5092018",
+      "sha256": "689e90cbe40965cbaa660cb4f7fd9b7989f59cf171630bf0a57d866ab0caf860",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:35:26+00:00",
+      "key": "v2-olci-S3A-20231017T013956-tie-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "3d88bed6bb896f04a1bfe3fcae9c629b6ba54bdd845ca8b69a1b2bf134655d57",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:35:42+00:00",
+      "key": "v2-olci-S3A-20231017T013956-tie-geo-coordinates-15931-615538.bin",
+      "range": "15931-615538",
+      "sha256": "a11df73235be3b6411e0a08894abf05783c11246c73028c9c6e961b130f0b5bb",
+      "size": 599608,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:35:57+00:00",
+      "key": "v2-olci-S3A-20231017T013956-tie-geo-coordinates-615539-1174545.bin",
+      "range": "615539-1174545",
+      "sha256": "2463f2d50723eda3da924ede31f43d4372519cc4ac77c53f869dd71e0c4573b4",
+      "size": 559007,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:49+00:00",
+      "key": "v2-olci-S3A-20231017T013956-time-coordinates-0-15385.bin",
+      "range": "0-15385",
+      "sha256": "cc2f623e4bfbee1e01d41e5f9c3e3db3d7217eb95658d0a526eb681bdcf9e063",
+      "size": 15386,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/time_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:50+00:00",
+      "key": "v2-olci-S3A-20231017T013956-wqsf-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "0d564942a7f42619f2741ce43b563810cd223b4cb5dd8e60cb05852bd02c7616",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:36:50+00:00",
+      "key": "v2-olci-S3A-20231017T013956-wqsf-11743877-11841283.bin",
+      "range": "11743877-11841283",
+      "sha256": "b18221f3aba9ef12847acdb17befff3aab7bae8189c5861929b55b9df8ba0e2e",
+      "size": 97407,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/10/17/S3A_OL_2_WFR____20231017T013956_20231017T014256_20231018T152448_0179_104_288_2340_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:11+00:00",
+      "key": "v2-olci-S3A-20231124T033851-chl-nn-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "cffbcda629075129bcc0c355aedc23f42bcfcf419b09ba3553f0a884d22e056c",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:12+00:00",
+      "key": "v2-olci-S3A-20231124T033851-chl-nn-232084-256659.bin",
+      "range": "232084-256659",
+      "sha256": "fa01cbdbdaeadcfbaad09bc32d616cff0360b829702cf4c3a13bcfdbc50fb807",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:23+00:00",
+      "key": "v2-olci-S3A-20231124T033851-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "ce51c28c10e1c2ecbd6033ccc6724efef35b1b397fcadd6a0bf6b64576378260",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:23+00:00",
+      "key": "v2-olci-S3A-20231124T033851-geo-coordinates-17276917-17301492.bin",
+      "range": "17276917-17301492",
+      "sha256": "05cf562fb129f9339393aff2e3c8c78ea57ff9534ded5a583caf40ce8e501372",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:38+00:00",
+      "key": "v2-olci-S3A-20231124T033851-geo-coordinates-26806887-27912414.bin",
+      "range": "26806887-27912414",
+      "sha256": "0220dd47030a1991243de100c2f44c2c76046d970a74bf978be20505e2af9460",
+      "size": 1105528,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:39+00:00",
+      "key": "v2-olci-S3A-20231124T033851-geo-coordinates-41823685-41848260.bin",
+      "range": "41823685-41848260",
+      "sha256": "f7cb2569e1848e34b676e3ce859f484e43e767b55a5ccbed99827ee3e7c8a611",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:59+00:00",
+      "key": "v2-olci-S3A-20231124T033851-geo-coordinates-52554179-53746542.bin",
+      "range": "52554179-53746542",
+      "sha256": "a3119221135aff8696a544d7803227a7d3c568ebb170c930518c678e7b92088f",
+      "size": 1192364,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:37:57+00:00",
+      "key": "v2-olci-S3A-20231124T033851-tie-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "34777a9d2fb383ac24ba389688246ae10debbc2e1bb024fbf989edb2513f802f",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:11+00:00",
+      "key": "v2-olci-S3A-20231124T033851-tie-geo-coordinates-15851-597868.bin",
+      "range": "15851-597868",
+      "sha256": "46e96141c9722c48b13237835224de79fbb91abf5b33efde7fdd1888947079fd",
+      "size": 582018,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:38:22+00:00",
+      "key": "v2-olci-S3A-20231124T033851-tie-geo-coordinates-597869-1135599.bin",
+      "range": "597869-1135599",
+      "sha256": "1af65742e5dd2825bed2dbea5723b715ff26ee586e048e20bede569a67553ea0",
+      "size": 537731,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:02+00:00",
+      "key": "v2-olci-S3A-20231124T033851-time-coordinates-0-15464.bin",
+      "range": "0-15464",
+      "sha256": "c4240f10480ade2e32c5ba75592a7144106cdaa2cfddc091dddc0a27cfdffa65",
+      "size": 15465,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/time_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:05+00:00",
+      "key": "v2-olci-S3A-20231124T033851-wqsf-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "7930d17eb718177c1c4a6cbf739e9ac7364d470171de60f0d4a634fd0c7b3bfa",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:07+00:00",
+      "key": "v2-olci-S3A-20231124T033851-wqsf-1961520-2052802.bin",
+      "range": "1961520-2052802",
+      "sha256": "17e07e0046309dc5d922c626fa2bfb546a15c9c504ed638d6ec5fa0e6d905441",
+      "size": 91283,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3A_OL_2_WFR____20231124T033851_20231124T034151_20231125T102102_0179_106_061_2520_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:42:09+00:00",
+      "key": "v2-olci-S3A-20231125T031240-chl-nn-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "d2bab2c74f30e1b1cc0fd805b4471e0a59bdc71babfb64b4165d471b5a2eef8e",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:42:11+00:00",
+      "key": "v2-olci-S3A-20231125T031240-chl-nn-52300-77020.bin",
+      "range": "52300-77020",
+      "sha256": "711f0c7c8d53c8c7d1a209e5d3cf578bf35280ceff530414f1151af1e38dfee9",
+      "size": 24721,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:41:01+00:00",
+      "key": "v2-olci-S3A-20231125T031240-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "8100cd6c15a24644622e346762e3dc0a91e1295812a6763481a7dc4f8ea2314d",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:41:02+00:00",
+      "key": "v2-olci-S3A-20231125T031240-geo-coordinates-19104248-19128823.bin",
+      "range": "19104248-19128823",
+      "sha256": "67069c18a4d7db557981950176cc725f5d2836fb1fe2805eebdc6d048f23740e",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:41:17+00:00",
+      "key": "v2-olci-S3A-20231125T031240-geo-coordinates-30528624-31637718.bin",
+      "range": "30528624-31637718",
+      "sha256": "11dd08d4a94a009dbde6338a6ece8852772c19dc02a98f7366bf3771a8cf354a",
+      "size": 1109095,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:41:22+00:00",
+      "key": "v2-olci-S3A-20231125T031240-geo-coordinates-43847493-43872068.bin",
+      "range": "43847493-43872068",
+      "sha256": "0504c93bb761c0fcfea2c9a10fc1b5cdb27e65b6cbab02af8aecd4ada936e651",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:42:02+00:00",
+      "key": "v2-olci-S3A-20231125T031240-geo-coordinates-56641840-57902384.bin",
+      "range": "56641840-57902384",
+      "sha256": "31d2cf6168faff719f30ff93ee570750ade58a3ceba548046dd3be7e66c07595",
+      "size": 1260545,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:44+00:00",
+      "key": "v2-olci-S3A-20231125T031240-tie-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "9a096edbd607b21f6c16b342ef762b82ea0b15669f5421cfc97bb30c0cc23626",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:54+00:00",
+      "key": "v2-olci-S3A-20231125T031240-tie-geo-coordinates-15851-604778.bin",
+      "range": "15851-604778",
+      "sha256": "cb2febcb3fed0090543e32ee3e860056e4284b47cbad1567f6ba2201123a7eaf",
+      "size": 588928,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:41:00+00:00",
+      "key": "v2-olci-S3A-20231125T031240-tie-geo-coordinates-604779-1142940.bin",
+      "range": "604779-1142940",
+      "sha256": "0e9dd853202ffd76f8082299a6b8d140dcf5598ccb74ee1507a21d2629fcb74b",
+      "size": 538162,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:42:04+00:00",
+      "key": "v2-olci-S3A-20231125T031240-time-coordinates-0-15445.bin",
+      "range": "0-15445",
+      "sha256": "e82441f6d78c452fb2f587546db5a04398e5f096a71d5e890e64e2ba3b2bff3a",
+      "size": 15446,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/time_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:42:05+00:00",
+      "key": "v2-olci-S3A-20231125T031240-wqsf-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "6196eb3195767c9dba39ba65b1f2b0f3173c05bfe48696cef90a0bffe824068c",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:42:07+00:00",
+      "key": "v2-olci-S3A-20231125T031240-wqsf-1439543-1540818.bin",
+      "range": "1439543-1540818",
+      "sha256": "0e4f7757c38a30ea622528f9f0e0bf9b8f04852935a38b1641a866da3cb86405",
+      "size": 101276,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/25/S3A_OL_2_WFR____20231125T031240_20231125T031540_20231126T092823_0179_106_075_2520_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:43+00:00",
+      "key": "v2-olci-S3B-20231124T030001-chl-nn-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "f20db53e47cdf574d8e443704b56e25935640c75b4fb91eeb4696d8f03bb8286",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:43+00:00",
+      "key": "v2-olci-S3B-20231124T030001-chl-nn-77780-109235.bin",
+      "range": "77780-109235",
+      "sha256": "7553724885dd261f69575ae26bb919901a60ab474ba0b31ab92cc4cd5d43b3d4",
+      "size": 31456,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/chl_nn.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:50+00:00",
+      "key": "v2-olci-S3B-20231124T030001-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "f40fc33fe0c6538c1e2f4585dd9835d0715903deda2f2e5e6477879f5ed75180",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:50+00:00",
+      "key": "v2-olci-S3B-20231124T030001-geo-coordinates-17855922-17880497.bin",
+      "range": "17855922-17880497",
+      "sha256": "60665a012a5171e1c7a5c32b714131a953651eeb13f9260a4e2fe166fd256716",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:05+00:00",
+      "key": "v2-olci-S3B-20231124T030001-geo-coordinates-28265582-29228867.bin",
+      "range": "28265582-29228867",
+      "sha256": "4c2bb474049b35a6fb6b87e1cf077a9d9ac542b9728c41c26bd8e8c3768f9610",
+      "size": 963286,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:06+00:00",
+      "key": "v2-olci-S3B-20231124T030001-geo-coordinates-42347300-42371875.bin",
+      "range": "42347300-42371875",
+      "sha256": "66e4710a34f56fc869ee399e1781837bb0a8e1a12187dc1682a67e5abd3efa84",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:24+00:00",
+      "key": "v2-olci-S3B-20231124T030001-geo-coordinates-53898073-54966027.bin",
+      "range": "53898073-54966027",
+      "sha256": "b85b3d42cd580d12abcee24b2e492dcc54ef06c69d32bb01d4b9e7681f9a0d26",
+      "size": 1067955,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:28+00:00",
+      "key": "v2-olci-S3B-20231124T030001-tie-geo-coordinates-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "a818cc3fbbca7d1f0ea9cd13a18d68e0e23ed873226360d04162b54fcf194904",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:39+00:00",
+      "key": "v2-olci-S3B-20231124T030001-tie-geo-coordinates-15851-599212.bin",
+      "range": "15851-599212",
+      "sha256": "dd6c812f2abaa064728b0dd85bbb79704b0ec37cc74350d1ecda5b661578d56b",
+      "size": 583362,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:39:49+00:00",
+      "key": "v2-olci-S3B-20231124T030001-tie-geo-coordinates-599213-1136972.bin",
+      "range": "599213-1136972",
+      "sha256": "50e7775fddc0f07d1bae67ab822204e3808f6103d6a32a4831244b9904e12441",
+      "size": 537760,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/tie_geo_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:41+00:00",
+      "key": "v2-olci-S3B-20231124T030001-time-coordinates-0-15287.bin",
+      "range": "0-15287",
+      "sha256": "ae3d897c050bcc75ab25e8300750437886837837ac6b62cb7a6beda21dffe8eb",
+      "size": 15288,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/time_coordinates.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:41+00:00",
+      "key": "v2-olci-S3B-20231124T030001-wqsf-0-24575.bin",
+      "range": "0-24575",
+      "sha256": "6819e35b20c032b5fb9aa5c8d793a07e7903d1be66b7940c6be6613aa48f192a",
+      "size": 24576,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "fetched_utc": "2026-12-28T00:40:42+00:00",
+      "key": "v2-olci-S3B-20231124T030001-wqsf-1299702-1378391.bin",
+      "range": "1299702-1378391",
+      "sha256": "20a3d01a8d5adcb03783fd66340f5bc5f5446beabbe77a9d34c0dfcb8e48f6de",
+      "size": 78690,
+      "status": 206,
+      "url": "https://sentinel3euwest.blob.core.windows.net/sentinel-3/OLCI/OL_2_WFR___/2023/11/24/S3B_OL_2_WFR____20231124T030001_20231124T030301_20231125T095646_0179_086_303_2520_MAR_O_NT_003.SEN3/wqsf.nc"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:24+00:00",
+      "key": "v2-stac-2023-07-20-China.json",
+      "modified": "",
+      "sha256": "327bc88d014ecfbb7e6c91be40faf8a53ca55dfa55cd98f1a6f8386af62951e9",
+      "size": 334,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=96.85301%2C37.2473%2C96.92995%2C37.331399999999995&datetime=2023-07-20T00%3A00%3A00Z%2F2023-07-20T23%3A59%3A59Z&limit=20"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:28+00:00",
+      "key": "v2-stac-2023-07-21-China.json",
+      "modified": "",
+      "sha256": "327bc88d014ecfbb7e6c91be40faf8a53ca55dfa55cd98f1a6f8386af62951e9",
+      "size": 334,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=96.87934999999999%2C37.15021%2C96.92601%2C37.18779&datetime=2023-07-21T00%3A00%3A00Z%2F2023-07-21T23%3A59%3A59Z&limit=20"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:25+00:00",
+      "key": "v2-stac-2023-10-14-China.json",
+      "modified": "",
+      "sha256": "327bc88d014ecfbb7e6c91be40faf8a53ca55dfa55cd98f1a6f8386af62951e9",
+      "size": 334,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=119.2722%2C32.83249%2C119.3678%2C32.94066&datetime=2023-10-14T00%3A00%3A00Z%2F2023-10-14T23%3A59%3A59Z&limit=20"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:24+00:00",
+      "key": "v2-stac-2023-10-17-China.json",
+      "modified": "",
+      "sha256": "5afb1b22181f0db5ac056a84cab8d421e5ba4e93db54c2987aadfa0364a96ca9",
+      "size": 28169,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=119.9155%2C31.205499999999997%2C120.0475%2C31.374730000000003&datetime=2023-10-17T00%3A00%3A00Z%2F2023-10-17T23%3A59%3A59Z&limit=20"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:23+00:00",
+      "key": "v2-stac-2023-11-01-China.json",
+      "modified": "",
+      "sha256": "327bc88d014ecfbb7e6c91be40faf8a53ca55dfa55cd98f1a6f8386af62951e9",
+      "size": 334,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=117.5484%2C31.501669999999997%2C117.7604%2C31.64195&datetime=2023-11-01T00%3A00%3A00Z%2F2023-11-01T23%3A59%3A59Z&limit=20"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:26+00:00",
+      "key": "v2-stac-2023-11-24-China.json",
+      "modified": "",
+      "sha256": "c2233cf958781f1875d52711f3e717221cb67241172614117df3ac28e566603b",
+      "size": 55946,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=100.16059999999999%2C25.654999999999998%2C100.2577%2C25.79484&datetime=2023-11-24T00%3A00%3A00Z%2F2023-11-24T23%3A59%3A59Z&limit=20"
+    },
+    {
+      "ctype": "application/geo+json; charset=utf-8",
+      "fetched_utc": "2026-12-28T00:34:27+00:00",
+      "key": "v2-stac-2023-11-25-China.json",
+      "modified": "",
+      "sha256": "86792510d97758f51c8da6e24b83fb31d6f036c81a87291ea907825d36e88e2f",
+      "size": 28143,
+      "status": 200,
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-3-olci-wfr-l2-netcdf&bbox=100.1186%2C25.79732%2C100.206%2C25.93108&datetime=2023-11-25T00%3A00%3A00Z%2F2023-11-25T23%3A59%3A59Z&limit=20"
+    }
+  ],
+  "lake_days": 2,
+  "localized": 43,
+  "n": 63,
+  "passed": 28,
+  "selected": 25,
+  "sha256": {
+    "pairs": "e2b460227f70895b7a1f72583c06f06f50f43fa52b8260500c60f21b7f9093ac",
+    "pixel-checks": "120e9d9b0c57ced24838b43ea67dc2d335a07e8f1a29ea7c639cbd2e2a67c560"
+  },
+  "unique_fields": 48
+}

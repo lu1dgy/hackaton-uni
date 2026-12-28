@@ -1,0 +1,46 @@
+{
+ "checks": {
+  "checked_recovery": 53,
+  "checked_requests": 289,
+  "geo_train_id_overlap": 0,
+  "geo_train_tile_overlap": 0,
+  "leakage_checks": 157,
+  "queue": {
+   "overlap_completed": 0,
+   "overlap_old53": 0,
+   "overlap_reserved": 0,
+   "scene_count": 80,
+   "unique_future_opportunities": 615
+  },
+  "same_grid": true,
+  "v1_hashes": 25,
+  "verified_pairs": 157
+ },
+ "prior": "warmup-v2",
+ "scripts": {
+  "AlgaDoc-audit-v2.py": "d0c5e16f3c36dd575a6505d7d0103ecbc811d72e16ffa7c33fb7b21faccda0c8",
+  "AlgaDoc-capture-v2.py": "6ee1f0785db681dfcc226e0a159ad3323dd16ce56d03e1990b91934f8fde31ac",
+  "AlgaDoc-check-v2.py": "1701addc66d09edfd0f0f48d40c9f2e3534d209179fe79a5227dbcbd2c814b00",
+  "AlgaDoc-import-v2.py": "252e295f4b077bb32cf81213ca3030f73bf41be7aebe974506b1bed80ee599ab",
+  "AlgaDoc-plan-v2.py": "9a935d049803a26f951145dec2ccff09fe544e61f47418e5fea9000f2b5e09c7",
+  "AlgaDoc-refresh-v2.py": "ed34e170ab8a738cf0b6731e9607ad9beb4179ca148a4629ecd5091c6eb5c200",
+  "AlgaDoc-windows-v2.py": "086f9731cc69654765e14fa13172dd81ba6415032a3a516e9e1000e05d270940"
+ },
+ "sha256": {
+  "AlgaDoc-OLCI-audit-v2.json": "eee338cd3ba248bcacdd8763d8f4b2351fc96d0318f7e8da9d87663dedba6f6c",
+  "AlgaDoc-OLCI-coverage-v2.csv": "f060f263697bd97d9b59e5e78ee23178c2cbf1178b1ed14ce32d2c0bc3cb8c67",
+  "AlgaDoc-OLCI-deficits-v2.csv": "0ccf2fac1a16f8d134de2d8b298b600b75df21ea786aeda9af226e1fea21e58c",
+  "AlgaDoc-OLCI-delta-v2.csv": "5af3cb24b621e87973d9b1d73d084b91eff6d42ea1d710a9bc629546e3be9a56",
+  "AlgaDoc-OLCI-efficiency-v2.csv": "247f3fa801b1bba11121379a0c97fae577ab07a592acdaffd78229271c425e88",
+  "AlgaDoc-OLCI-excluded-v2.csv": "5094c2fb3bc2aee4831422817cbecef40d628986f88f73269f470fd64823a30d",
+  "AlgaDoc-OLCI-geometry-v2.csv": "c3bcbeebde7385da083abb912f4c242ba1d50efbeb5184af26af2a26ea61c8d2",
+  "AlgaDoc-OLCI-import-v2.json": "5af019375a7183567598459a70856c41f7289ec648668b66f73b2f9c393803b9",
+  "AlgaDoc-OLCI-pairs-v2.csv": "73bbc25bdf76a6dca48c87c55c82f00da3b60e132047aecb7c34a040968acb97",
+  "AlgaDoc-OLCI-priority-v2.csv": "6accdd1ade0aef490344e81c04a04d42fa059fced682e97afda85ff5317d1435",
+  "AlgaDoc-OLCI-recovery-v2.csv": "5ee2c2c187c2c81025c427451265557eb3056853da954017d6717edb2d93bfc7",
+  "AlgaDoc-OLCI-requests-v2.csv": "11d23cd307797c39fa709ca3c8d23b421d1b212b8b045893a91902400645a56c",
+  "AlgaDoc-OLCI-scenes-v2.csv": "44abc79980db64164cc071e41eec477f562fe97d18423cee5d35fb8b49cac28c"
+ },
+ "snapshot": "release-v2",
+ "snapshot_sha256": "d42b03bcdfac13c67b2903a2a1c4e7888c0692c44cc052964971b69001b6a328"
+}

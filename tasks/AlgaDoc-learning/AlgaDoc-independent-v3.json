@@ -1,0 +1,202 @@
+{
+ "asof": "2026-12-28T00:52:07.356674+00:00",
+ "change": {
+  "at_cutoff": {
+   "any_older_same_platform": 66,
+   "three_older_same_platform": 1,
+   "timely_quality": 511
+  },
+  "by_lead": {
+   "14": {
+    "lakes": 42,
+    "n": 46,
+    "post2022": 46
+   },
+   "30": {
+    "lakes": 38,
+    "n": 46,
+    "post2022": 39
+   }
+  },
+  "earlier": 7,
+  "fit_eligible": false,
+  "lakes": 58,
+  "matched": 0,
+  "max_days_prior": 10,
+  "max_seasonal": 5,
+  "missing_by_stage": {
+   "14": {
+    "available_inputs": 8233,
+    "different_satellite": 53,
+    "no_target": 7207,
+    "one_overpass_pair": 46,
+    "target_quality": 32,
+    "unfinished": 895
+   },
+   "30": {
+    "available_inputs": 8233,
+    "different_satellite": 69,
+    "no_target": 7214,
+    "one_overpass_pair": 39,
+    "target_quality": 16,
+    "unfinished": 895
+   }
+  },
+  "one_overpass": 92,
+  "raw_quality": {
+   "accepted": 4083,
+   "delay": 50,
+   "quality": 2165,
+   "raw": 10820,
+   "unknown_processing": 4522
+  }
+ },
+ "enabled": false,
+ "extra_sha256": "ccf4330d7d3c722b35920c82ff55be0dd6e2d2152f6689f8cd522044c99835e9",
+ "field": {
+  "counts": {
+   "actual_site": 8444,
+   "centre_only": 4171,
+   "dated_publication": 103,
+   "late_by_30_days": 8070,
+   "no_timestamp": 374,
+   "total": 12615
+  },
+  "sources": {
+   "ARPAV EQB": 136,
+   "Australian Capital Territory · Office of Water": 54,
+   "EPFL LéXPLORE · Thetis TRIP2": 6,
+   "Matschullat et al. (2026) · PANGAEA": 163,
+   "Ministère chargé de la santé · ARS": 374,
+   "Syke ja ELY-keskukset · VESLA": 11779,
+   "Zhai et al. (2024)": 103
+  },
+  "timely_lakes": 0,
+  "windows": {
+   "14": {
+    "as_of_upper": 0,
+    "date_only_upper": 2908
+   },
+   "30": {
+    "as_of_upper": 0,
+    "date_only_upper": 2602
+   }
+  }
+ },
+ "production": {
+  "gates": {
+   "14": {
+    "counts": {
+     "after_lag": 609,
+     "any_olci": 1432,
+     "cci": 838,
+     "cci_delayed": 476,
+     "cci_eligible": 407,
+     "cci_recent": 486,
+     "cci_relative_support": 109,
+     "ids": 7843,
+     "ok": 882,
+     "quality": 511,
+     "recent": 629,
+     "water_used": 0
+    },
+    "exclusive_reasons": {
+     "insufficient_reference": 26,
+     "no_history": 1,
+     "no_olci": 6411,
+     "older_than_30": 803,
+     "other_target": 13,
+     "processing_lag": 20,
+     "quality": 98,
+     "sparse_season": 64,
+     "validation_failed": 407
+    },
+    "geographic_brier": {
+     "brier": 0.135867329200951,
+     "control_brier": 0.13506903381378432,
+     "season_brier": 0.13392365182986338
+    },
+    "relative_coefficient": 0.11906150438014187,
+    "relative_enabled": false,
+    "transfer_enabled": false,
+    "transfer_failed": [
+     "development",
+     "geographic"
+    ]
+   },
+   "30": {
+    "counts": {
+     "after_lag": 609,
+     "any_olci": 1432,
+     "cci": 840,
+     "cci_delayed": 480,
+     "cci_eligible": 411,
+     "cci_recent": 489,
+     "cci_relative_support": 110,
+     "ids": 7843,
+     "ok": 891,
+     "quality": 511,
+     "recent": 629,
+     "water_used": 0
+    },
+    "exclusive_reasons": {
+     "insufficient_reference": 26,
+     "no_history": 1,
+     "no_olci": 6411,
+     "older_than_30": 803,
+     "other_target": 14,
+     "processing_lag": 20,
+     "quality": 98,
+     "sparse_season": 59,
+     "validation_failed": 411
+    },
+    "geographic_brier": {
+     "brier": 0.12692488400713836,
+     "control_brier": 0.1252822276910438,
+     "season_brier": 0.12601080786096844
+    },
+    "relative_coefficient": -0.10647073162175952,
+    "relative_enabled": false,
+    "transfer_enabled": false,
+    "transfer_failed": [
+     "test",
+     "geographic"
+    ]
+   }
+  },
+  "issued": "2026-12-28",
+  "published": {
+   "14_GLCD250-MOD": 44,
+   "14_Lakes_cci": 838,
+   "14_atmosphere": 36,
+   "14_insufficient_reference": 3450,
+   "14_no_history": 2262,
+   "14_ok": 882,
+   "14_season": 846,
+   "14_sparse_season": 1249,
+   "30_GLCD250-MOD": 51,
+   "30_Lakes_cci": 840,
+   "30_insufficient_reference": 3450,
+   "30_no_history": 2262,
+   "30_ok": 891,
+   "30_season": 891,
+   "30_sparse_season": 1240,
+   "aqua_temperature_14": 126,
+   "aqua_temperature_30": 125,
+   "aqua_temperature_any": 126,
+   "both": 834,
+   "fresh_any": 36,
+   "observed_since_2023": 4418,
+   "property_forecasts": 826,
+   "season_only": 903,
+   "station_centre_only": 857,
+   "temperature_14": 777,
+   "temperature_30": 784,
+   "unavailable": 6904,
+   "water_le30": 1458,
+   "water_used": 0
+  }
+ },
+ "snapshot": "active-v3",
+ "source_sha256": "7c537238a7309fa0313147c5ddfdb5972015e82933485e200e203ae1606b8d9c"
+}
