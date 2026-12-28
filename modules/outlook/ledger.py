@@ -4,8 +4,10 @@ from collections import defaultdict,Counter
 from .forecast import DATA,CACHE,load,read,archive
 from .archive import day,iso
 from .spatial import utc
+from .layers import Temperature,LABELS as DEPTHS
+from .field import save
 
-LABELS=['Surface temperature','Daily NDCI change','Seasonal NDCI anomaly','Spatial NDCI standard deviation',
+LABELS=['Water temperature by layer','Daily NDCI change','Seasonal NDCI anomaly','Spatial NDCI standard deviation',
         'Share of paired area with an optical increase','Weather history','Turbidity','Transparency / Secchi depth',
         'Water level','Currents and mixing indicators','Chlorophyll-a and local calibration','Toxin tests','Filter telemetry']
 CT={'US':'United States','CN':'China','CH':'Switzerland','NL':'Netherlands','JP':'Japan','ES':'Spain','PL':'Poland',
@@ -43,15 +45,38 @@ def run():
         if i in read('field-index') and i not in catalog and i not in extras:return read('field-index')[i]['country']
         if i in read('optical-sites'):return read('optical-sites')[i][1]
         return (name[1] if name and name[1]else None) or (catalog.get(i)or extras.get(i)or [0,0,None])[2]
-    out=defaultdict(lambda:dict(records=0,hydro=set(),sites=set(),first='9999',last=''))
-    def add(k,src,kind,n,start,end,i=None,c=None,site=None):
+    out=defaultdict(lambda:dict(records=0,hydro=set(),sites=set(),first='9999',last='',linked_first=None,linked_last=None,linked_n=0))
+    anchored=defaultdict(lambda:dict(countries=set(),first='9999',last='',sources=set()))
+    layers=defaultdict(lambda:dict(lakes=set(),countries=set(),first='9999',last=''))
+    def add(k,src,kind,n,start,end,i=None,c=None,site=None,layer=None):
         if not n:return
         label=normalize(c or country(i))
+        if i:
+            dates=anchored[k]
+            dates['first']=min(dates['first'],start[:10])
+            dates['last']=max(dates['last'],end[:10])
+            dates['sources'].add(src)
+            if label!='Unassigned':dates['countries'].add(label)
+        if k==1:
+            if layer is None:
+                assert src in ('Lakes_cci','Landsat ST','MYD11A2')
+                layer='satellite'
+            part=layers[layer]
+            if i:part['lakes'].add(str(i))
+            if label!='Unassigned':part['countries'].add(label)
+            part['first']=min(part['first'],start[:10])
+            part['last']=max(part['last'],end[:10])
+            kind=DEPTHS[layer]+' · '+kind
         a=out[k,src,kind,label]
         a['records']+=int(n)
-        if i:a['hydro'].add(str(i))
+        if i:
+            a['hydro'].add(str(i))
+            a['linked_first']=min(a['linked_first'] or '9999',start[:10])
+            a['linked_last']=max(a['linked_last'] or '',end[:10])
+            a['linked_n']+=int(n)
         if site:a['sites'].add(str(site))
         a['first']=min(a['first'],start[:10]);a['last']=max(a['last'],end[:10])
+    temp=Temperature(add)
     for i in archive().namelist():
         d=load(archive(),i)
         for k in (1,7,11):add(k,'Lakes_cci','satellite lake-days',len(d),iso(d[0,0]),iso(d[-1,0]),i)
@@ -87,15 +112,19 @@ def run():
         for i in z.namelist():
             for r in json.loads(z.read(i)):
                 k={'temperature':1,'turbidity':7,'secchi':8,'chlorophyll':11}[r['metric']]
-                add(k,r['source'],'station samples · '+r['unit'],1,r['date'],r['date'],i,r['country'],r['station'])
+                if k==1:
+                    temp.record(r['source'],'station samples',r['date'],i,r['country'],r['station'],float(r['value']),r['depth_top_m'],'m',r['depth_bottom_m'],r['sampling'],r['unit'])
+                    continue
+                kind='station centre only · ' if r.get('station_kind')=='station_center_only' else 'station samples · '
+                add(k,r['source'],kind+r['unit'],1,r['date'],r['date'],i,r['country'],r['station'])
     for d,i,site,lake,v,x,y in read('Ontario'):
         add(8,'Ontario Lake Partner','Secchi measurements',1,d,d,i,'Canada',site)
     for d,depth,v,n in read('Atitlan')['profiles']:
-        add(1,'Atitlán Weiss G','temperature depth medians',1,d,d,'870','Guatemala','Weiss G')
+        temp.record('Atitlán Weiss G','temperature depth medians',d,'870','Guatemala','Weiss G',v,depth)
     for d,delta in read('Atitlan')['delta_1m_20m']:
         add(10,'Atitlán Weiss G','temperature contrasts at 1 and 20 m',1,d,d,'870','Guatemala','Weiss G')
     for d,n,median in read('Victoria')['daily']:
-        add(1,'LAVIGAS Lake Victoria','continuous temperature measurements GMT',n,d,d,'16','Uganda','LAVIGAS transect')
+        temp.record('LAVIGAS Lake Victoria','continuous readings, daily median shown',d,'16','Uganda','LAVIGAS transect',median,None,n=n)
     for r in read('GLORIA'):
         for k,j in [(11,9),(7,10),(8,11)]:
             if r[j] is not None:add(k,'GLORIA','field samples',1,r[0],r[0],r[1],CT[r[2]],r[3])
@@ -106,6 +135,9 @@ def run():
             next(f)
             for r in f:
                 i,c=sites[r[0]][:2]
+                if k==1:
+                    temp.record('UNEP GEMS/Water','field samples',r[1],i,c,r[0],float(r[5]),r[3])
+                    continue
                 add(k,'UNEP GEMS/Water','field samples',1,r[1],r[1],i,c,r[0])
     for i,src,site,item in read('GEMS-audit')['passed']:
         add(11,'GEMS × '+src.upper(),'local correction, evaluation pairs',item['test'],item['test_start'],item['end'],i,site=site)
@@ -114,13 +146,21 @@ def run():
             if '/' not in name:continue
             metric,i=name.split('/')
             k={'temperature':1,'turbidity':7,'secchi':8,'chlorophyll':11}[metric]
-            for r in json.loads(z.read(name)):add(k,'WQP','field samples',1,r[0],r[0],i,'United States',r[1])
+            for r in json.loads(z.read(name)):
+                if k==1:
+                    temp.record('WQP','reported activity depth',r[0],i,'United States',r[1],r[2],r[4],r[5],tu=r[3])
+                    continue
+                add(k,'WQP','field samples',1,r[0],r[0],i,'United States',r[1])
     for d,row in read('GEISHA').items():
         for k,key in [(8,'secchi'),(11,'chla')]:
             if any(f.startswith(key) for f in row):add(k,'GEISHA','field days',1,d,d,'1414','Israel','A')
     for name,di,site,fields in [('Stone',3,5,[(1,10),(8,9),(11,14),(12,12),(12,13)]),('GLERL',0,1,[(1,12),(8,11),(11,23),(7,19),(12,20),(12,21)])]:
         for r in read(name)[1:]:
             for k,j in fields:
+                if k==1 and r[j].strip():
+                    depth,tag=(1,'') if name=='Stone' else (r[3],r[4])
+                    temp.record('NOAA '+name,'reported fields incl. qualifiers',r[di],'9','United States',r[site],r[j],depth,method=tag)
+                    continue
                 if r[j].strip():add(k,'NOAA '+name,'reported fields incl. qualifiers',1,r[di],r[di],'9','United States',r[site])
     link={uid:i for i,row in read('insitu').items() for uid in row.get('nla',[])}
     for uid,r in read('NLA').items():
@@ -133,6 +173,14 @@ def run():
             src='ARS bathing water' if c=='France' else 'Ontario MECP'
             kind='reported water tests with qualifier' if flag else 'reported water tests'
             add(12,src,kind,1,d,d,i,c,site)
+    for i,profiles in read('contrasts').items():
+        for r in profiles:
+            add(10,r['source'],'paired-depth temperature contrast, °C',1,r['date'],r['date'],i,r['country'],r['station'])
+    for i,level in read('levels')['lakes'].items():
+        for s in level['series']:
+            for d,t,cycle,height,rel,error,flag in s['rows']:
+                kind='track elevations EGM2008 · '+('preliminary' if flag else 'standard')
+                add(9,'NASA & USDA/FAS GWM',kind,1,d,d,i,level['country'],s['target']+'/'+str(s['pass_no']))
     gauges=read('gauge')
     add(9,'Israel Water Authority','gauge days',len(gauges),min(gauges),max(gauges),'1414',site='gauge')
     sites=level_countries()
@@ -143,7 +191,12 @@ def run():
     for key,src,n in [('velocity_range','Lake Geneva ADCP','adcp_profiles'),('thermal_range','Lake Geneva thermistor chain','matched_temperature_contrasts')]:
         g=r['Geneva']
         add(10,src,'velocity profiles' if key=='velocity_range'else 'temperature contrasts at 1 and 21 m',g[n],*g[key],'1261','Switzerland',src)
-        if key=='thermal_range':add(1,src,'temperature profiles',g['thermistor_profiles'],*g[key],'1261','Switzerland',src)
+    chain=read('Geneva')
+    for d,n,delta,*values in chain['thermal']:
+        assert len(values)==len(chain['thermistor_depth'])
+        for depth,v in zip(chain['thermistor_depth'],values):
+            if v is not None:temp.record('Lake Geneva thermistor chain','daily depth medians',d,'1261','Switzerland','Thermistor chain',v,depth)
+    save('temperature-layers',temp.index())
     v=read('ADCP')['time_direction_deg_speed_ms']
     add(10,'NDBC','measured velocity vectors',len(v),v[-1][0],v[0][0],'6','United States','45026')
     model=read('LEOFS')
@@ -156,10 +209,10 @@ def run():
     rows=[];summary=[]
     with (DATA/'AlgaDoc-coverage.csv').open('w',encoding='utf-8-sig',newline='')as f:
         w=csv.writer(f)
-        w.writerow(['metric_id','metric','source','type_or_count_unit','country_or_territory','observations','distinct_HydroLAKES','source_site_ids','first_date','last_date','HydroLAKES_ids'])
+        w.writerow(['metric_id','metric','source','type_or_count_unit','country_or_territory','observations','distinct_HydroLAKES','source_site_ids','first_date','last_date','linked_count','linked_first','linked_last','HydroLAKES_ids'])
         for (k,source,kind,c),a in sorted(out.items()):
             record=[k,LABELS[k-1],source,kind,c,a['records'],len(a['hydro']),len(a['sites']),a['first'],a['last']]
-            w.writerow(record+['|'.join(map(str,sorted(map(int,a['hydro']))))])
+            w.writerow(record+[a['linked_n'],a['linked_first'],a['linked_last'],'|'.join(map(str,sorted(map(int,a['hydro']))))])
             rows.append(record)
     for k,name in enumerate(LABELS,1):
         data=[(src,typ,c,a)for (j,src,typ,c),a in out.items() if k==j]
@@ -167,6 +220,12 @@ def run():
         countries={c for _,_,c,_ in data if c!='Unassigned'}
         s=dict(metric=k,label=name,lakes=len(ids),countries=len(countries),country_list=sorted(countries),
                start=min(r['first']for _,_,_,r in data),end=max(r['last']for _,_,_,r in data),sources=sorted({n for n,_,_,_ in data}))
+        links=anchored[k]
+        s['linked']=dict(lakes=len(ids),countries=len(links['countries']),start=links['first'] if ids else None,
+                         end=links['last'] or None,sources=sorted(links['sources']))
+        if k==1:
+            s['layers']=[dict(key=key,label=label,lakes=len(layers[key]['lakes']),countries=len(layers[key]['countries']),
+                               start=layers[key]['first'],end=layers[key]['last'])for key,label in DEPTHS.items() if key in layers]
         print(k,s['lakes'],s['countries'],s['start'],s['end'])
         summary.append(s)
     (DATA/'AlgaDoc-coverage.json').write_text(json.dumps(dict(issued=str(utc()),metrics=summary),indent=1,ensure_ascii=False))

@@ -1,0 +1,758 @@
+{
+ "reference": "2026-12-27",
+ "issued": "2026-12-28",
+ "reference_sha256": "0402eec3267b45a1ed021a670b5fcb617db824d815ae368c8fb941869feb593f",
+ "scope": "Distinct HydroLAKES ID and date among indexed satellite water series, station archive, WQP, GEMS, NASA USDA GWM, surveys and retained spatial observations. Excludes weather, toxin test counts, model outputs and point-only optical observations.",
+ "comparison": "Issue dates differ by one or more days. Catalogue and forecast counts are descriptive, not a skill comparison.",
+ "catalogue": {
+  "previous": 5914,
+  "current": 7851,
+  "added": 1937,
+  "removed": 0
+ },
+ "dates": {
+  "current": {
+   "lakes": 4515,
+   "lake_days": 108148,
+   "calendar_dates": 1456,
+   "first": "2023-01-01",
+   "last": "2026-12-27"
+  },
+  "previous": {
+   "lakes": 1760,
+   "lake_days": 59463,
+   "calendar_dates": 1180,
+   "first": "2023-01-01",
+   "last": "2026-12-27"
+  },
+  "added": {
+   "lakes": 4095,
+   "lake_days": 48685,
+   "calendar_dates": 1456,
+   "first": "2023-01-01",
+   "last": "2026-12-27"
+  },
+  "removed": {
+   "lakes": 0,
+   "lake_days": 0,
+   "calendar_dates": 0,
+   "first": null,
+   "last": null
+  },
+  "newly_observed_lakes": 2755
+ },
+ "sources": {
+  "GEMS-recent": {
+   "current": {
+    "lakes": 23,
+    "lake_days": 191,
+    "calendar_dates": 111,
+    "first": "2023-01-16",
+    "last": "2024-07-02"
+   },
+   "previous": {
+    "lakes": 23,
+    "lake_days": 191,
+    "calendar_dates": 111,
+    "first": "2023-01-16",
+    "last": "2024-07-02"
+   },
+   "added": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 0
+  },
+  "Landsat": {
+   "current": {
+    "lakes": 4,
+    "lake_days": 4,
+    "calendar_dates": 4,
+    "first": "2026-11-13",
+    "last": "2026-12-18"
+   },
+   "previous": {
+    "lakes": 4,
+    "lake_days": 4,
+    "calendar_dates": 4,
+    "first": "2026-11-13",
+    "last": "2026-12-18"
+   },
+   "added": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 0
+  },
+  "NASA USDA GWM": {
+   "current": {
+    "lakes": 126,
+    "lake_days": 11072,
+    "calendar_dates": 1450,
+    "first": "2023-01-01",
+    "last": "2026-12-25"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 126,
+    "lake_days": 11072,
+    "calendar_dates": 1450,
+    "first": "2023-01-01",
+    "last": "2026-12-25"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 126
+  },
+  "Sentinel-2": {
+   "current": {
+    "lakes": 27,
+    "lake_days": 211,
+    "calendar_dates": 128,
+    "first": "2023-05-22",
+    "last": "2026-12-27"
+   },
+   "previous": {
+    "lakes": 8,
+    "lake_days": 54,
+    "calendar_dates": 39,
+    "first": "2023-12-26",
+    "last": "2026-12-27"
+   },
+   "added": {
+    "lakes": 19,
+    "lake_days": 157,
+    "calendar_dates": 112,
+    "first": "2023-05-22",
+    "last": "2026-12-27"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 19
+  },
+  "Station Australia": {
+   "current": {
+    "lakes": 4,
+    "lake_days": 43,
+    "calendar_dates": 15,
+    "first": "2023-05-19",
+    "last": "2025-12-30"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 4,
+    "lake_days": 43,
+    "calendar_dates": 15,
+    "first": "2023-05-19",
+    "last": "2025-12-30"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 4
+  },
+  "Station Brazil": {
+   "current": {
+    "lakes": 1,
+    "lake_days": 3,
+    "calendar_dates": 3,
+    "first": "2023-03-01",
+    "last": "2023-08-19"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 1,
+    "lake_days": 3,
+    "calendar_dates": 3,
+    "first": "2023-03-01",
+    "last": "2023-08-19"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 1
+  },
+  "Station China": {
+   "current": {
+    "lakes": 6,
+    "lake_days": 7,
+    "calendar_dates": 7,
+    "first": "2023-07-20",
+    "last": "2023-11-25"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 6,
+    "lake_days": 7,
+    "calendar_dates": 7,
+    "first": "2023-07-20",
+    "last": "2023-11-25"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 6
+  },
+  "Station Finland": {
+   "current": {
+    "lakes": 978,
+    "lake_days": 8113,
+    "calendar_dates": 738,
+    "first": "2023-01-03",
+    "last": "2026-12-07"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 978,
+    "lake_days": 8113,
+    "calendar_dates": 738,
+    "first": "2023-01-03",
+    "last": "2026-12-07"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 978
+  },
+  "Station France": {
+   "current": {
+    "lakes": 53,
+    "lake_days": 1006,
+    "calendar_dates": 195,
+    "first": "2023-04-27",
+    "last": "2025-09-15"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 53,
+    "lake_days": 1006,
+    "calendar_dates": 195,
+    "first": "2023-04-27",
+    "last": "2025-09-15"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 53
+  },
+  "Station Italy": {
+   "current": {
+    "lakes": 9,
+    "lake_days": 118,
+    "calendar_dates": 92,
+    "first": "2024-01-23",
+    "last": "2025-12-15"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 9,
+    "lake_days": 118,
+    "calendar_dates": 92,
+    "first": "2024-01-23",
+    "last": "2025-12-15"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 9
+  },
+  "Station Switzerland": {
+   "current": {
+    "lakes": 1,
+    "lake_days": 403,
+    "calendar_dates": 403,
+    "first": "2023-01-01",
+    "last": "2026-12-16"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 1,
+    "lake_days": 403,
+    "calendar_dates": 403,
+    "first": "2023-01-01",
+    "last": "2026-12-16"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 1
+  },
+  "Station centre Finland": {
+   "current": {
+    "lakes": 991,
+    "lake_days": 5701,
+    "calendar_dates": 701,
+    "first": "2023-01-16",
+    "last": "2026-12-15"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 991,
+    "lake_days": 5701,
+    "calendar_dates": 701,
+    "first": "2023-01-16",
+    "last": "2026-12-15"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 991
+  },
+  "Station centre Slovenia": {
+   "current": {
+    "lakes": 6,
+    "lake_days": 32,
+    "calendar_dates": 28,
+    "first": "2023-03-29",
+    "last": "2024-12-10"
+   },
+   "previous": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "added": {
+    "lakes": 6,
+    "lake_days": 32,
+    "calendar_dates": 28,
+    "first": "2023-03-29",
+    "last": "2024-12-10"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 6
+  },
+  "WQP": {
+   "current": {
+    "lakes": 92,
+    "lake_days": 2354,
+    "calendar_dates": 850,
+    "first": "2023-01-04",
+    "last": "2026-10-30"
+   },
+   "previous": {
+    "lakes": 91,
+    "lake_days": 2326,
+    "calendar_dates": 848,
+    "first": "2023-01-04",
+    "last": "2026-10-30"
+   },
+   "added": {
+    "lakes": 1,
+    "lake_days": 28,
+    "calendar_dates": 28,
+    "first": "2023-04-17",
+    "last": "2026-08-13"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 1
+  },
+  "aqua": {
+   "current": {
+    "lakes": 2590,
+    "lake_days": 20039,
+    "calendar_dates": 157,
+    "first": "2023-01-08",
+    "last": "2026-12-18"
+   },
+   "previous": {
+    "lakes": 1244,
+    "lake_days": 7849,
+    "calendar_dates": 136,
+    "first": "2023-01-08",
+    "last": "2026-12-18"
+   },
+   "added": {
+    "lakes": 1946,
+    "lake_days": 12190,
+    "calendar_dates": 116,
+    "first": "2023-01-08",
+    "last": "2026-12-18"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 1346
+  },
+  "glcd": {
+   "current": {
+    "lakes": 586,
+    "lake_days": 56535,
+    "calendar_dates": 728,
+    "first": "2023-01-01",
+    "last": "2024-12-31"
+   },
+   "previous": {
+    "lakes": 486,
+    "lake_days": 47133,
+    "calendar_dates": 728,
+    "first": "2023-01-01",
+    "last": "2024-12-31"
+   },
+   "added": {
+    "lakes": 100,
+    "lake_days": 9402,
+    "calendar_dates": 403,
+    "first": "2023-04-30",
+    "last": "2024-11-29"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 100
+  },
+  "olci": {
+   "current": {
+    "lakes": 1568,
+    "lake_days": 4149,
+    "calendar_dates": 159,
+    "first": "2023-01-08",
+    "last": "2026-12-26"
+   },
+   "previous": {
+    "lakes": 686,
+    "lake_days": 1672,
+    "calendar_dates": 53,
+    "first": "2023-01-22",
+    "last": "2026-12-26"
+   },
+   "added": {
+    "lakes": 1323,
+    "lake_days": 2477,
+    "calendar_dates": 128,
+    "first": "2023-01-08",
+    "last": "2026-12-26"
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 882
+  },
+  "surveys": {
+   "current": {
+    "lakes": 14,
+    "lake_days": 419,
+    "calendar_dates": 302,
+    "first": "2023-01-17",
+    "last": "2025-11-14"
+   },
+   "previous": {
+    "lakes": 14,
+    "lake_days": 419,
+    "calendar_dates": 302,
+    "first": "2023-01-17",
+    "last": "2025-11-14"
+   },
+   "added": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "removed": {
+    "lakes": 0,
+    "lake_days": 0,
+    "calendar_dates": 0,
+    "first": null,
+    "last": null
+   },
+   "newly_observed_lakes": 0
+  }
+ },
+ "annual": {
+  "2023": {
+   "lakes": 3067,
+   "lake_days": 41987,
+   "calendar_dates": 365,
+   "first": "2023-01-01",
+   "last": "2023-12-31"
+  },
+  "2024": {
+   "lakes": 3029,
+   "lake_days": 40889,
+   "calendar_dates": 366,
+   "first": "2024-01-01",
+   "last": "2024-12-31"
+  },
+  "2025": {
+   "lakes": 2368,
+   "lake_days": 10122,
+   "calendar_dates": 364,
+   "first": "2025-01-01",
+   "last": "2025-12-31"
+  },
+  "2026": {
+   "lakes": 3273,
+   "lake_days": 15150,
+   "calendar_dates": 361,
+   "first": "2026-01-01",
+   "last": "2026-12-27"
+  }
+ },
+ "excluding_levels": {
+  "lakes": 4509,
+  "lake_days": 97446,
+  "calendar_dates": 1321,
+  "first": "2023-01-01",
+  "last": "2026-12-27"
+ },
+ "excluding_station_centres": {
+  "lakes": 3652,
+  "lake_days": 103632,
+  "calendar_dates": 1456,
+  "first": "2023-01-01",
+  "last": "2026-12-27"
+ },
+ "new_ids_with_water": 1937,
+ "last30_with_forecast": 842,
+ "forecasts": {
+  "14": {
+   "previous": 885,
+   "current": 882,
+   "added": 4,
+   "removed": 7,
+   "new_catalogue_ids": 0,
+   "recent_weather": 0,
+   "recent_water": 0,
+   "temperature_new_ids": 0
+  },
+  "30": {
+   "previous": 894,
+   "current": 891,
+   "added": 7,
+   "removed": 10,
+   "new_catalogue_ids": 0,
+   "recent_weather": 0,
+   "recent_water": 0,
+   "temperature_new_ids": 0
+  }
+ },
+ "fits": {
+  "GLCD_season14": {
+   "lakes": 498,
+   "rows": 38057,
+   "net_lakes": 100,
+   "net_rows": 8177
+  },
+  "GLCD_recent14": {
+   "lakes": 497,
+   "rows": 31434,
+   "net_lakes": 100,
+   "net_rows": 6647
+  },
+  "GLCD_control14": {
+   "lakes": 471,
+   "rows": 36439,
+   "net_lakes": 302,
+   "net_rows": 22117
+  },
+  "GLCD_power14": {
+   "lakes": 471,
+   "rows": 36439,
+   "net_lakes": 302,
+   "net_rows": 22117
+  },
+  "GLCD_season30": {
+   "lakes": 498,
+   "rows": 37932,
+   "net_lakes": 100,
+   "net_rows": 8228
+  },
+  "GLCD_recent30": {
+   "lakes": 496,
+   "rows": 27463,
+   "net_lakes": 100,
+   "net_rows": 5629
+  },
+  "GLCD_control30": {
+   "lakes": 471,
+   "rows": 36326,
+   "net_lakes": 302,
+   "net_rows": 22094
+  },
+  "GLCD_power30": {
+   "lakes": 471,
+   "rows": 36326,
+   "net_lakes": 302,
+   "net_rows": 22094
+  },
+  "Weather_temperature14": {
+   "lakes": 1643,
+   "rows": 190713,
+   "net_lakes": 1073,
+   "net_rows": 107078
+  },
+  "Weather_chlorophyll14": {
+   "lakes": 1643,
+   "rows": 190713,
+   "net_lakes": 1073,
+   "net_rows": 107078
+  },
+  "Weather_turbidity14": {
+   "lakes": 1643,
+   "rows": 190713,
+   "net_lakes": 1073,
+   "net_rows": 107078
+  },
+  "Weather_temperature30": {
+   "lakes": 1643,
+   "rows": 188880,
+   "net_lakes": 1073,
+   "net_rows": 106584
+  },
+  "Weather_chlorophyll30": {
+   "lakes": 1643,
+   "rows": 188880,
+   "net_lakes": 1073,
+   "net_rows": 106584
+  },
+  "Weather_turbidity30": {
+   "lakes": 1643,
+   "rows": 188880,
+   "net_lakes": 1073,
+   "net_rows": 106584
+  }
+ }
+}

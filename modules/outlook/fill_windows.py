@@ -6,16 +6,18 @@ import concurrent.futures as cf
 import gzip,json,csv,time,datetime as dt
 
 def run():
-    path=DATA.parents[2]/'tasks/AlgaDoc-learning/AlgaDoc-OLCI-scenes.csv'
+    path=DATA.parents[2]/'tasks/AlgaDoc-learning/AlgaDoc-OLCI-scenes-v3.csv'
     with path.open()as f:ranked=list(csv.DictReader(f))
     desired={v['scene']:v for v in ranked}
+    assert len(desired)==len(ranked)
+    existing={json.loads(f.read_bytes())['scene'] for folder in ('observations','supplement') for f in (ROOT/folder).glob('*/*.json')}
     items={}
     for f in (ROOT/'catalogue').glob('*.json.gz'):
         try:group=json.loads(gzip.decompress(f.read_bytes()))
         except (OSError,ValueError):continue
         for s in group:
             k=s['id']
-            if k not in desired:continue
+            if k not in desired or k in existing:continue
             if s['properties']['datetime'][:10]!=desired[k]['date']or desired[k]['date']>str(utc()):continue
             if not scene_file(s).exists():items[k]=s
     points=read('interior')

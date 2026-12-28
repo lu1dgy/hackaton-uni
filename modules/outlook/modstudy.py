@@ -1,5 +1,5 @@
 """Independent GLCD250-MOD target. Temporal validation through December 2024."""
-import json,zipfile,sys,gzip
+import io,json,zipfile,sys,gzip
 from collections import defaultdict
 import numpy as np
 from .fresh import glcd
@@ -25,7 +25,7 @@ def prepare():
     dest=CACHE/'glcd-matrix-ref16'
     dest.mkdir(exist_ok=True)
     blocks=[]
-    with zipfile.ZipFile(DATA/'AlgaDoc-GLCD.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=4)as z:
+    with zipfile.ZipFile(DATA/'AlgaDoc-POWER.zip')as weather, zipfile.ZipFile(DATA/'AlgaDoc-GLCD.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=4)as z:
         for i,b in obs.items():
             if i not in all_coord:continue
             meta=all_coord[i]
@@ -51,9 +51,9 @@ def prepare():
                 np.save(local,data,allow_pickle=False)
             else:data=np.load(local,allow_pickle=False)
             if not len(data):continue
-            f=CACHE/f'power/{i}.npz'
-            if f.exists():
-                attrs,values=station(f)
+            f=f'{i}.npz'
+            if f in weather.NameToInfo:
+                attrs,values=station(io.BytesIO(weather.read(f)))
                 data[:,-len(POWER):]=meteorology(day(attrs['start']),values,data[:,1])
             blocks.append(data)
             if len(blocks)%150==0:print('prepared',len(blocks))

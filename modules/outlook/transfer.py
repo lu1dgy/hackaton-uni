@@ -151,7 +151,7 @@ def learn(rows,h):
     report.update(development=check(dev),test=check(test),geographic=check(geographic),stricter=check(test&(nobs>=2)),kinneret=check(test&(ids==1414)))
     def passes(section):
         return section and section['lakes']>=15 and section['lake_dates']>=60 and section['brier']<min(section['control_brier'],section['season_brier'])
-    if passes(report['development']) and passes(report['test']):
+    if all(passes(report[k]) for k in ('development','test','geographic')):
         report['priority']=report['development']['skill']
         report['enabled']=True
     return report

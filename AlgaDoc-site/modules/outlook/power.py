@@ -1,10 +1,11 @@
 """NASA POWER daily gridded meteorology at catalogue coordinates. UTC, no substitution for ERA5."""
+from pathlib import Path
 from .archive import DATA,CACHE,iso,day
 from .forecast import read
 from .spatial import utc
 from .field import save
 import numpy as np
-import requests,json,gzip,datetime as dt,time,os,math,zipfile
+import io,tempfile,requests,json,gzip,datetime as dt,time,os,math,zipfile
 from collections import defaultdict,Counter
 KEYS=('T2M','PRECTOTCORR','RH2M','WS10M','WD10M','PS','ALLSKY_SFC_SW_DWN')
 UNITS=('C','mm/day','%','m/s','Degrees','kPa','MJ/m^2/day')
@@ -47,18 +48,49 @@ def fetch(session,i,start,end,timeout=(10,75)):
     if not np.isfinite(array).any():raise ValueError('No observations')
     if days[0]!=params['start'] or days[-1]!=params['end']:raise ValueError('Unexpected bounds')
     return dict(source=msg['header']['sources'],point=msg['geometry']['coordinates'],start=start,end=end),array
-def acquire(extra=False,stations=False):
+def refresh_tail(client,i,path,today):
+    """Revisit the latest 21 dates to fill delayed fields without erasing known values."""
+    meta,a=station(path)
+    if meta['end']>=today:return False
+    if a.shape!=(day(meta['end'])-day(meta['start'])+1,len(KEYS)):raise ValueError('Invalid archived POWER shape')
+    start=iso(max(day(meta['start']),day(meta['end'])-20))
+    more,b=fetch(client,i,start,today)
+    if not np.allclose(meta['point'][:2],more['point'][:2],rtol=0,atol=.002):
+        raise ValueError('POWER coordinates changed')
+    if b.shape!=(day(today)-day(start)+1,len(KEYS)):raise ValueError('POWER refresh length')
+    offset=day(start)-day(meta['start'])
+    added=b.copy()
+    prev=a[offset:]
+    updated=added[:len(prev)]
+    known=np.isfinite(prev)
+    updated[~np.isfinite(updated)&known]=prev[~np.isfinite(updated)&known]
+    output=np.vstack([a[:offset],added])
+    meta.update(end=today,last_refresh_start=start,source=sorted(set(meta['source'])|set(more['source'])))
+    with tempfile.NamedTemporaryFile(dir=path.parent,suffix='.tmp',delete=False)as f:
+        np.savez_compressed(f,data=output.astype('f4'),meta=json.dumps(meta))
+    Path(f.name).replace(path)
+    return True
+
+def acquire(extra=False,stations=False,refresh=False,priority=False):
     ROOT.mkdir(parents=True,exist_ok=True)
     today=str(utc())
     with requests.Session()as client:
         indices=sorted(read('more-lakes'),key=int) if extra else targets()
         if stations:
             indices=sorted((set(read('field-index'))|set(read('optical-sites')))-set(read('lakes'))-set(read('more-lakes')),key=int)
+        if priority:
+            indices=['1414','1401']+sorted((set(read('GLCD-archive'))&set(read('power-summary')))-{'1401','1414'},key=int)
         for j,i in enumerate(indices):
             if (ROOT/'pause').exists():break
             path=ROOT/(i+'.npz')
-            if path.exists():continue
+            if path.exists() and not refresh:continue
+            if priority and not path.exists():continue
             try:
+                if path.exists():
+                    if refresh_tail(client,i,path,today):
+                        print('refreshed',i,today,flush=True)
+                        time.sleep(4)
+                    continue
                 start='2016-01-01' if extra or (not stations and read('lakes')[i][5]>=60) else '2023-01-01'
                 meta,a=fetch(client,i,start,today)
                 tmp=ROOT/(i+'.part')
@@ -110,19 +142,28 @@ def online(key,issued):
     summary,window=report(meta,data)
     x=contrasts(data,day(start),[d])[0]
     if not np.isfinite(x).all():return None
-    return dict(issued=issued,summary=summary,window=window,anomaly=x.round(5).tolist())
+    from .aqua_model import prepare_weather,inputs
+    aqua=prepare_weather(data,day(start),d)
+    for h,v in aqua.items():
+        first=next(iter(v['air']))
+        features,_=inputs(data,day(start),d,day(v['start']),[first,0,0,0],meta['point'][1])
+        if features:v['controls']=features[:-3]
+    return dict(issued=issued,summary=summary,window=window,anomaly=x.round(5).tolist(),aqua=aqua)
 
 def package():
     out={};windows={};count=Counter()
-    with zipfile.ZipFile(DATA/'AlgaDoc-POWER.zip','w',compression=zipfile.ZIP_STORED)as z:
+    tmp=CACHE/'AlgaDoc-POWER.part'
+    with zipfile.ZipFile(tmp,'w',compression=zipfile.ZIP_STORED)as z:
         for p in sorted(ROOT.glob('*.npz')):
-            meta,a=station(p)
-            z.write(p,p.name)
+            raw=p.read_bytes()
+            meta,a=station(io.BytesIO(raw))
+            z.writestr(zipfile.ZipInfo(p.name),raw)
             out[p.stem],windows[p.stem]=report(meta,a,count)
+    tmp.replace(DATA/'AlgaDoc-POWER.zip')
     save('power-summary',out)
     save('power-window',windows)
     print('stations',len(out),count)
 
 if __name__=='__main__':
     import sys
-    package() if '--package' in sys.argv else acquire('--supplement' in sys.argv,'--stations' in sys.argv)
+    package() if '--package' in sys.argv else acquire('--supplement' in sys.argv,'--stations' in sys.argv,'--refresh' in sys.argv,'--priority' in sys.argv)

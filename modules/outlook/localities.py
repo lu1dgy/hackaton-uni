@@ -54,7 +54,7 @@ def package():
         for z,vals in sorted(m.items()):
             v=statistics.median(vals)
             profiles.append([d,z,v,len(vals)])
-            if z<=2:field(i,'temperature',d,'Weiss G',v,'°C',str(z),'profile')
+            field(i,'temperature',d,'Weiss G',v,'°C',str(z),'profile')
         if 1 in m and 20 in m:contrasts.append([d,round(statistics.median(m[1])-statistics.median(m[20]),3)])
     save('Atitlan',dict(profiles=profiles,delta_1m_20m=contrasts))
     audits['Atitlan']=dict(n=len(profiles),days=len(groups),first=profiles[0][0],last=profiles[-1][0],contrasts=len(contrasts),source='10.5281/zenodo.18673028')

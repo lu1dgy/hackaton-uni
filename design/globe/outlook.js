@@ -35,6 +35,32 @@ const lakeOutlook=(()=>{
    return esc(hasValue(top)?top:'?')+(hasValue(bottom)?'–'+esc(bottom):'')+' '+esc(unit||'(unit unknown)');
  }
  const period=r=>'<span class="ol-period">'+esc(r.start)+'<small>to '+esc(r.end)+'</small></span>';
+ function hydrology(v){
+   let body='';
+   const site=v.station_location;
+   if(site)body+='<p>Station '+esc(site.station)+' · '+esc(site.datum)+' · '+fmt(site.lat,4)+', '+fmt(site.lon,4)+'</p>';
+   const levels=v.level_tracks;
+   if(levels){
+     const views=levels.series.map(s=>{
+       const row=s.rows.at(-1),change=s.latest_change;
+       const difference=change?(change[3]>0?'+':'')+fmt(change[3],2)+' m over '+change[2]+' days'+(s.latest_change_provisional?' · preliminary':''):'No consecutive cycles';
+       return '<h3>'+esc(s.mission)+' · track '+esc(s.pass_no)+' · '+esc(s.version)+'</h3><p>'+row[0]+' · '+fmt(row[3],2)+' m EGM2008'+(row[6]?' · preliminary':'')+'</p><p>'+difference+'</p>'+
+         recordRows(s.rows)+(s.advisories?.length?'<small>'+esc(s.advisories.join(' · '))+'</small>':'');
+     });
+     body+=info('Satellite water level',views.join('')+'<p>Each track has its own reference profile. Error refers to the relative level. Provisional observations can be revised.</p><small>'+esc(levels.credit)+'</small>');
+   }
+   if(v.paired_depths?.length){
+     const rows=v.paired_depths.slice().reverse();
+     const rowsHTML=table(['Date and station','Upper','Lower','Δ °C'],rows.slice(0,12).map(r=>[
+       esc(r.date)+'<br>'+esc(r.station)+' · '+esc(r.source),fmt(r.upper_c,2)+' °C<br>'+fmt(r.upper_m,2)+' m',
+       fmt(r.lower_c,2)+' °C<br>'+fmt(r.lower_m,2)+' m',fmt(r.delta_c,2)]));
+     body+=info('Temperature difference by depth','<p>'+count(rows.length)+' matched profiles. Upper minus lower temperature can indicate stratification. It gives no current speed or direction.</p>'+rowsHTML+'<small>Up to 12 latest profiles. Download JSON for all pairs and source identifiers. VESLA © Syke and ELY Centres, ACT Office of Water and US Water Quality Portal.</small>');
+   }
+   return body;
+ }
+ function recordRows(rows){
+   return table(['Date','Relative level','Error','Status'],rows.slice(-5).reverse().map(r=>[esc(r[0]),fmt(r[4],2)+' m',fmt(r[5],3)+' m',r[6]?'Preliminary':'Standard']));
+ }
  function temperatureLayers(layers){
    if(!layers?.length)return '';
    const rows=layers.map(r=>[
@@ -160,7 +186,7 @@ const lakeOutlook=(()=>{
    const c=book.counts,days=book.growth?.dates?.current?.lake_days;
    let text='<p>'+count(total-c.unavailable)+' of '+count(total)+' lakes have a forecast for at least one week. '+count(c.both)+' have both. At '+count(c.unavailable)+' lakes there are too few records for a forecast.</p>'+
      (c.observed_since_2023!=null?'<p>Observations since 2023 cover '+count(c.observed_since_2023)+' lakes'+(days!=null?' and '+count(days)+' lake-days':'')+'.</p>':'')+
-     '<p>'+count(c.water_le30)+' lakes have water measurements in the 30 days before issue. Forecasts use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Water conditions are forecast separately for '+count(c.property_forecasts)+' lakes.</p>'+
+     '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Separate weekly lake temperature forecasts cover '+count(c.property_forecasts)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
      '<p>Each metric counts lakes with a HydroLAKES ID. Countries may include additional stations.</p>';
    for(const m of book.coverage.metrics){
      const layers=m.metric===1&&m.layers?.length;
@@ -169,7 +195,8 @@ const lakeOutlook=(()=>{
        '<p>Forecasts use satellite surface temperatures. A lake can have readings in several depth groups.</p>'+
        table(['Layer','Lakes','Countries','Period'],m.layers.map(a=>[esc(a.label),count(a.lakes),count(a.countries),period(a)])):
        '<p>'+esc(m.start)+' – '+esc(m.end)+' · '+m.countries+' countries or territories</p><p>'+use[m.metric-1]+'</p>';
-     text+=info(summary,coverage+'<p>'+esc(m.sources.join(' · '))+'</p><small>'+esc(m.country_list.join(', '))+'</small>');
+     const linked=m.linked?(m.linked.lakes?'<p>Matched lakes · '+count(m.linked.lakes)+' in '+m.linked.countries+' countries · '+esc(m.linked.start)+' – '+esc(m.linked.end)+'</p>':'<p>No source station is linked to a lake yet.</p>'):'';
+     text+=info(summary,coverage+linked+'<p>'+esc(m.sources.join(' · '))+'</p><small>'+esc(m.country_list.join(', '))+'</small>');
    }
    if(book.regional_archives){
      const a=book.regional_archives;
@@ -396,7 +423,7 @@ const lakeOutlook=(()=>{
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
     (forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
     (r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
-    temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
+    hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+
     opticalHistory(r.optical_history)+info('Measurements and sources',scope+measurements(r)+sources)+
     (forecasts.length?info('Forecast method and accuracy',definition+forecasts.map(method).join('')+checks(r)):'')+taxonReference.panel()+

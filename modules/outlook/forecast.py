@@ -158,6 +158,28 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
         from .align import align
         from .anomalies import probability
         result['gems']=read('GEMS-index').get(str(i),{})
+        result['aqua_outlook']=[a for a in read('aqua-next').get(str(i),[])if a['issued']==date]
+        if live_power.get('aqua'):
+            from .aqua_model import predict as estimate_aqua
+            reports=read('aqua-trial')
+            wx={}
+            for h,v in live_power['aqua'].items():
+                history=reports[h].get('eligible_history',{}).get(str(i),0)
+                if history>=3:wx[h]=dict(v,history=history)
+            newer=estimate_aqua(reports,wx,result['water_since_2023'],date,None)
+            if newer:result['aqua_outlook']=newer
+        profiles=read('contrasts').get(str(i))
+        if profiles:
+            result['paired_depths']=profiles
+            station=read('flow-sites').get(str(i))
+            if station:
+                result['additional_site']=station[:4]
+                result['station_location']=dict(station=station[4],datum=station[5],lat=station[0],lon=station[1])
+        levels=read('levels')
+        track=levels['lakes'].get(str(i))
+        if track:
+            result['level_tracks']=dict(**track,credit=levels['credit'],columns=levels['columns'],availability=levels['availability'])
+        result['temperature_layers']=read('temperature-layers').get(str(i),[])
         checks=read('test-index').get(str(i))
         if checks:result['toxin_monitoring']=checks
         stations=read('field-index').get(str(i))

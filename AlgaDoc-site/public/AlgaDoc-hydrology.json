@@ -1,0 +1,25 @@
+{
+ "profiles": {
+  "sha256": "67d6179565a95ec5d45559179ac02287b67ae4967a3af61963d60c90d070ce9f",
+  "rows": 1263,
+  "lakes": 18,
+  "countries": 3,
+  "first": "2023-01-17",
+  "last": "2026-11-04",
+  "lake_days": 553,
+  "last30_lakes": 0
+ },
+ "levels": {
+  "sha256": "26773da1232929977d9652e1ea706a32db7d958f11c8c4aebed5023a2cbdf7cc",
+  "rows": 11093,
+  "lakes": 126,
+  "countries": 43,
+  "first": "2023-01-01",
+  "last": "2026-12-25",
+  "lake_days": 11072,
+  "last30_lakes": 66,
+  "tracks": 132,
+  "preliminary_rows": 146,
+  "credit": "Lake/Reservoir surface elevation products are courtesy of NASA and the USDA/FAS and provided via the Water Measurements web portal https://earth.gsfc.nasa.gov/gwm/lake/Index"
+ }
+}

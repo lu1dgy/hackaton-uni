@@ -13,9 +13,46 @@ def pack(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
 def digest(data):return hashlib.sha256(data).hexdigest()
 
+def station_checks(src,checks,out):
+    from .field_import import SOURCE
+    path=src.parent/'AlgaDoc-optical-stations.csv.gz'
+    assert digest(path.read_bytes())==checks[path.name]
+    with gzip.open(SOURCE/'AlgaDoc-field.csv.gz','rt',encoding='utf-8-sig')as f:
+        field={r['id']:r for r in csv.DictReader(f)}
+    seen=set()
+    counts=Counter()
+    with gzip.open(path,'rt',encoding='utf-8-sig')as f:
+        for r in csv.DictReader(f):
+            i=r['hydrolakes']
+            key=(r['field_id'],i,r['satellite_date_utc'])
+            assert key not in seen and r['station_kind']!='station_center_only'
+            seen.add(key)
+            assert out[i]['grid_sha256']==r['grid_sha256']
+            date=r['satellite_date_utc']
+            dayrow=next(a for a in out[i]['days'] if a['date']==date)
+            assert abs(dayrow['ndci_median']-float(r['lake_ndci_median']))<1e-5
+            assert abs(day(r['satellite_date_local'])-day(r['field_date_local']))<=1
+            if r['dataset']=='AlgaDoc-field':
+                record=field[r['field_id']]
+                assert record['hylak_id']==i and record['date']==r['field_date_local'] and record['metric']=='chlorophyll'
+                assert record['station_kind']!='station_center_only'
+            elif r['dataset']=='WQP':
+                assert not r['field_chl_ug_L']
+            else:raise ValueError('Unverified station source')
+            counts['same_local_day']+=int(r['satellite_date_local']==r['field_date_local'])
+            counts['valid_center']+=int(r['center_status']=='valid_center')
+            counts['all_scenes_within_24h']+=int(r['all_scenes_within_24h']=='1')
+            if r['strict_pre_sample']=='1':
+                assert r['sample_time_utc'] and dt.datetime.fromisoformat(r['comparisons_created'] or r['catalog_created'])<=dt.datetime.fromisoformat(r['sample_time_utc'])
+                counts['strict_pre_sample']+=1
+    return dict(sha256=checks[path.name],rows=len(seen),lakes=len({i for k,i,d in seen}),
+             training_used=0,reason='Sparse local matchups. Dates and spatial scales differ.',**counts)
+
 def import_series():
-    src=DATA.parents[2]/'tasks/AlgaDoc-optical/AlgaDoc-optical-history.json.gz'
+    src=DATA.parents[2]/'tasks/AlgaDoc-optical/AlgaDoc-stage3/AlgaDoc-optical-history.json.gz'
+    checks=json.loads((src.parent/'AlgaDoc-checksums.json').read_bytes())
     raw=src.read_bytes()
+    assert digest(raw)==checks[src.name]
     data=json.loads(gzip.decompress(raw))
     assert data['schema']=='AlgaDoc-optical-history/1'
     assert data['polygon_source']==HYDRO and data['stac']==S2
@@ -94,10 +131,11 @@ def import_series():
                 test.update(thermal=previous.get('thermal',[]),retrieved=data['as_of'],purpose='verified optical archive')
                 maps[dest]=test
     assert len(used)==data['stats']['lake_days']
+    links=station_checks(src,checks,out)
     for dest,obj in maps.items():dest.write_bytes(pack(obj))
     save('optical-history',out)
     save('optical-sites',other)
-    summary=dict(as_of=data['as_of'],source=data['sensor'],sha256=digest(raw),days=len(lines),dates=len({t for i,t in used}),
+    summary=dict(station_matches=links,as_of=data['as_of'],source=data['sensor'],sha256=digest(raw),days=len(lines),dates=len({t for i,t in used}),
         first=min(t for i,t in used),last=max(t for i,t in used),lakes=len(out),additional=len(other),metrics=stats,gaps=gaps)
     (DATA/'AlgaDoc-optical-audit.json').write_text(json.dumps(summary,indent=1))
     with (DATA/'AlgaDoc-optical.csv').open('w',encoding='utf-8-sig',newline='')as f:

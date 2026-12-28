@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 import math,io,csv,json,datetime as dt,gzip,hashlib,zipfile,shapely
 
-SOURCE=DATA.parents[2]/'tasks'/'AlgaDoc-field'
+SOURCE=DATA.parents[2]/'tasks'/'AlgaDoc-field'/'AlgaDoc-v3'
 RAW=CACHE.parent/'parallel'/'AlgaDoc-field'
 METRICS={'temperature':('°C',),'chlorophyll':('µg/L','mg/m³'),'secchi':('m',),'turbidity':('FNU','NTU','FTU')}
 def run():
@@ -92,6 +92,10 @@ def run():
             entry['license_notice']=notice
             next(r for r in a if r['license']=='MIT')['license_notice']=notice
         entry['sources']=sorted({(r['source'],r['source_url'],r['license'])for r in a})
+        restricted=sum(r.get('station_kind')=='station_center_only' for r in a)
+        if restricted:
+            entry.update(station_centres=restricted,only_station_centres=restricted==len(a),
+                         location_note='Station centre only for these samples. The exact sampling location is unknown. Not used for pixel calibration.')
         index[i]=entry
     assert len(ids)==manifest['linked']['rows'] + read('monitoring')['field']['rows']
     with zipfile.ZipFile(DATA/'AlgaDoc-field-samples.zip','w',compression=zipfile.ZIP_DEFLATED)as z:
@@ -102,6 +106,8 @@ def run():
          input_sha256=hashlib.sha256(raw).hexdigest(),additional_samples=len(fields)-primary,
          accepted=len(fields),lakes=len(items),lake_days=len(days),new_ids=len(other),skipped=skips,
          first=min(d for i,d in days),last=max(d for i,d in days),sources=sorted({(r['source'],r['source_url'],r['license'])for a in items.values()for r in a}))
+    audit['station_centres']=sum(v.get('station_centres',0) for v in index.values())
+    audit['lakes_only_station_centres']=sum(v.get('only_station_centres',False) for v in index.values())
     print(audit)
     (DATA/'AlgaDoc-station-import.json').write_text(json.dumps(audit,ensure_ascii=False,indent=1))
 if __name__=='__main__':run()

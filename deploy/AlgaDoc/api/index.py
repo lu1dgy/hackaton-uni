@@ -43,8 +43,8 @@ def route(path,auth=None):
     if op in ('health','index','status'):
         flags=observations.status()
         if not water:flags.update(water=False,risk=False)
-        return 200,dict(**flags,service='AlgaDoc',version='outlook-9',revision=os.getenv('VERCEL_GIT_COMMIT_SHA','')[:12],
-                      optical=read('optical-audit'),field_samples=read('station-import'),
+        return 200,dict(**flags,service='AlgaDoc',version='outlook-10',revision=os.getenv('VERCEL_GIT_COMMIT_SHA','')[:12],
+                      hydrology=read('hydrology'),optical=read('optical-audit'),field_samples=read('station-import'),
                       reference_taxa=len(json.loads((BASE/'modules/risk/species.json').read_text())),
                       server_date=str(utc()),outlook=outlook.enabled,scenes=bool(water),
                       satellite_history=False,workspace='browser',archive=read('support'),measurements=read('observation-audit'))

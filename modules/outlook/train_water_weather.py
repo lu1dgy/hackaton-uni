@@ -9,6 +9,7 @@ from .features import NAMES,bounds
 from .anomalies import contrasts,TERMS
 from .power import station
 from sklearn.linear_model import Ridge
+import io
 import numpy as np,zipfile,json
 
 def samples():
@@ -20,7 +21,7 @@ def samples():
             i=path.split('.')[0]
             if i not in groups:continue
             a=groups[i]
-            meta,v=station(CACHE/'power'/path)
+            meta,v=station(io.BytesIO(z.read(path)))
             wx=contrasts(v,day(meta['start']),a[:,1])
             u=load(archive(),i)
             # Weekly leads vary by row. bounds accepts per-row integer offsets.

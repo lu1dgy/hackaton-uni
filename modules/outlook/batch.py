@@ -61,8 +61,13 @@ def publish(live=False):
         if k not in index:
             index[k]=[a['y'],a['x'],a['country'],0,None,0,None,None]
             names[k]=[a['name'],a['country']]
+    for k,(lat,lon,country,name,*_) in read('flow-sites').items():
+        if k not in index:
+            index[k]=[lat,lon,country,0,None,0,None,None]
+            names[k]=[name,country]
     global_rows={}
     scores=Counter()
+    temperatures={14:set(),30:set()}
     with (DATA/'AlgaDoc-outlook.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
         writer.writerow(['hydrolakes','name','country','lat','lon','raw_days','quality_days','issue_UTC','baseline_p80_mg_m3','week14_start','week14_end','p14','status14','week30_start','week30_end','p30','status30','last_joint_CCI_day','mode14','input14','mode30','input30','last_OLCI','last_Aqua','last_GLCD','last_in_situ_turbidity','product14','product30','reference_p80_day30','history_source'])
@@ -84,21 +89,18 @@ def publish(live=False):
             source='Lakes_cci' if i in read('lakes') else 'GLCD250-MOD' if i in read('GLCD-archive') else 'Sentinel-2' if i in read('optical-sites') else 'Field'
             extra.extend([*products,b.get('p80'),source])
             global_rows[i]=details+extra[:4]+extra[-4:]
+            forecasts=item.get('aqua_outlook',[])
+            scores['aqua_temperature_any']+=int(bool(forecasts))
+            for forecast in forecasts:scores['aqua_temperature_'+str(forecast['lead'])]+=1
             scores['fresh_any']+=int(any(w.get('input_date')for w in (a,b)))
             scores['season_only']+=int(any(w.get('mode')=='season'for w in (a,b)) and not any(w.get('input_date')for w in (a,b)))
             scores['unavailable']+=int(all(w['status']!='ok' for w in (a,b)))
-            gases=item.get('gems',{})
-            gemdates=[v['end'] for k,v in gases.items() if k in ('TURB','Chl-a','TEMP','TRANS')]
-            fielddates=[v['through']for v in sites.values()]+gemdates+[s['end']for s in item.get('surveys',{}).values() if 'end' in s]
-            fielddates.extend(r['date']for r in item.get('optical_history',{}).get('days',[]))
-            fielddates.extend(m['end'] for m in item.get('station_archive',{}).get('metrics',{}).values())
             for w in (a,b):
                 for prop in w.get('water_forecasts',{}):
+                    if prop=='temperature':temperatures[w['lead']].add(i)
                     scores[prop+'_'+str(w['lead'])]+=1
-            scores['observed_since_2023']+=int(any(extra[4:8]) or any(d>='2023-01-01' for d in fielddates))
             scores['water_used']+=int(any(w.get('mode') in ('olci','aqua','glcd','recent') for w in (a,b)))
             scores['property_forecasts']+=int(any(w.get('water_forecasts') for w in (a,b)))
-            scores['water_le30']+=int(any(t and 0<=day(date)-day(t)<=30 for t in extra[4:8]+fielddates))
             writer.writerow([i,*details[:6],date,p80,a['start'],a['end'],details[7],details[9],b['start'],b['end'],details[8],details[10],last,*extra])
             for w in [a,b]:
                 if w['status']=='ok':scores[str(w['lead'])+'_'+w.get('product','Lakes_cci')]+=1
@@ -107,10 +109,12 @@ def publish(live=False):
             for w in [a,b]:
                 if 'mode' in w:scores[str(w['lead'])+'_'+w['mode']]+=1
             if len(global_rows)%1000==0:print(len(global_rows))
+    from .timeline import update
+    growth=update(scores,date,temperatures)
     print(scores)
     (DATA/'AlgaDoc-support.json').write_text(json.dumps(dict(issued=date,counts=scores),indent=2))
     payload=dict(issued=date,counts=scores,catalogue=global_rows,examples=snapshots(date,live),monitoring=read("observation-audit"),coverage=read("coverage"),regional=read("regions"),field_audit=read("in-situ-audit")["bristol"])
-    payload.update(regional_archives=read('surveys'),victoria=read('Victoria-audit'))
+    payload.update(growth=growth,regional_archives=read('surveys'),victoria=read('Victoria-audit'))
     (ASSETS/'AlgaDoc-outlook.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False))
 
 if __name__=='__main__':

@@ -1,15 +1,15 @@
 {
- "core_samples": 24341,
- "core_lakes": 986,
- "core_lake_days": 8332,
- "input_sha256": "95e5427c891d9e3ca393cf7b5d91aca317677f70f85397d40e068dd47a64984e",
+ "core_samples": 36424,
+ "core_lakes": 1862,
+ "core_lake_days": 13215,
+ "input_sha256": "89f79ed874c2d51ccb6cb176c39392440070d2ad70760a223f862e9cb858766f",
  "additional_samples": 1928,
- "accepted": 26269,
- "lakes": 1039,
- "lake_days": 9338,
- "new_ids": 1000,
+ "accepted": 38352,
+ "lakes": 1915,
+ "lake_days": 14221,
+ "new_ids": 1872,
  "skipped": {},
- "first": "2023-01-03",
+ "first": "2023-01-01",
  "last": "2026-12-16",
  "sources": [
   [
@@ -38,9 +38,44 @@
    "MIT"
   ],
   [
+   "Matschullat et al. (2026) · PANGAEA",
+   "https://doi.org/10.1594/PANGAEA.974320",
+   "CC BY 4.0"
+  ],
+  [
    "Ministère chargé de la santé · ARS",
    "https://www.data.gouv.fr/datasets/resultats-du-controle-sanitaire-des-eaux-de-baignade-naturelle-vis-a-vis-des-parametres-relatifs-aux-cyanobacteries-et-aux-cyanotoxines",
    "Licence Ouverte 2.0"
+  ],
+  [
+   "Slovenian Environment Agency (ARSO) · Datalakes",
+   "https://api.datalakes-eawag.ch/datasets/1457",
+   "CC BY 4.0"
+  ],
+  [
+   "Slovenian Environment Agency (ARSO) · Datalakes",
+   "https://api.datalakes-eawag.ch/datasets/1461",
+   "CC BY 4.0"
+  ],
+  [
+   "Slovenian Environment Agency (ARSO) · Datalakes",
+   "https://api.datalakes-eawag.ch/datasets/1463",
+   "CC BY 4.0"
+  ],
+  [
+   "Slovenian Environment Agency (ARSO) · Datalakes",
+   "https://api.datalakes-eawag.ch/datasets/1465",
+   "CC BY 4.0"
+  ],
+  [
+   "Slovenian Environment Agency (ARSO) · Datalakes",
+   "https://api.datalakes-eawag.ch/datasets/1467",
+   "CC BY 4.0"
+  ],
+  [
+   "Slovenian Environment Agency (ARSO) · Datalakes",
+   "https://api.datalakes-eawag.ch/datasets/1469",
+   "CC BY 4.0"
   ],
   [
    "Syke ja ELY-keskukset · VESLA",
@@ -52,5 +87,7 @@
    "https://doi.org/10.5281/zenodo.12730086",
    "CC BY 4.0"
   ]
- ]
+ ],
+ "station_centres": 11082,
+ "lakes_only_station_centres": 863
 }

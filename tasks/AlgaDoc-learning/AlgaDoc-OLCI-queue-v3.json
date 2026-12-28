@@ -1,0 +1,88 @@
+{
+ "asof": "2026-12-28T00:52:07.356674+00:00",
+ "by_section": {
+  "14_dev": 27,
+  "14_fit": 27,
+  "14_time": 3,
+  "30_dev": 98,
+  "30_fit": 69,
+  "30_geo": 27,
+  "30_time": 84
+ },
+ "catalogue_queries": 100,
+ "completed_v2": 1,
+ "earlier_v2_same_version_pairs": 157,
+ "first_ten": 149,
+ "importer": {
+  "accepted": 60,
+  "rejected": [],
+  "rows": 60,
+  "sha256": "3849e59dc9aefff24d6bd60f3c9486663e88f653a9a33a33228d9cf8d3fe8025",
+  "used_network": false
+ },
+ "now_same_version_pairs": 207,
+ "old_v1_count": 53,
+ "old_v2_count": 80,
+ "platforms": {
+  "S3A": 29,
+  "S3B": 31
+ },
+ "queue_sha256": "d12b6ebf9658d874e3b467e1a67465e78f523ecfb93e0248e9dd3e715362bca0",
+ "resolved_by_lead": {
+  "14": 99,
+  "30": 108
+ },
+ "search_by_section": {
+  "14_dev": 57,
+  "14_fit": 105,
+  "14_geo": 98,
+  "14_time": 192,
+  "30_dev": 41,
+  "30_fit": 83,
+  "30_geo": 58,
+  "30_time": 125
+ },
+ "search_lakes": 399,
+ "search_windows": 759,
+ "sites_in_queue": 169,
+ "snapshot": "active-v3",
+ "stats": {
+  "eligible_pool": 355,
+  "geo_fraction": 1.0,
+  "optimum": 335,
+  "same_platform_candidates": 221,
+  "selected_lakes": 169,
+  "selected_scenes": 60,
+  "selected_windows": 335,
+  "time_fraction": 0.9
+ },
+ "v1": {
+  "contributing_exact": 19,
+  "contributing_scenes": 32,
+  "new_by_lead": {
+   "14": 90,
+   "30": 76
+  },
+  "new_by_role": {
+   "input": 12,
+   "target": 50
+  },
+  "new_lakes_vs_no_53": 72,
+  "new_vs_no_fill_job": 166,
+  "new_windows_vs_no_53": 166,
+  "requests": {
+   "checked_no_valid_value": 155,
+   "exact_scene": 62,
+   "not_in_swath_or_grid": 48,
+   "not_observed": 1,
+   "other_scene": 4,
+   "quality_or_metadata": 19
+  },
+  "states": {
+   "already_observed": 8,
+   "fill_windows": 44,
+   "pending_or_unavailable": 1
+  },
+  "windows_without_53": 41
+ }
+}

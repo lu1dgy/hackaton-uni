@@ -1,0 +1,101 @@
+{
+  "accepted": 38352,
+  "additional_samples": 1928,
+  "core_lake_days": 13215,
+  "core_lakes": 1862,
+  "core_samples": 36424,
+  "first": "2023-01-01",
+  "importer_sha256": "a872863c9ac91e1af7ee45ffefa786f15d28677b8c7365aef35e171bb1fbc547",
+  "input_sha256": "89f79ed874c2d51ccb6cb176c39392440070d2ad70760a223f862e9cb858766f",
+  "lake_days": 14221,
+  "lakes": 1915,
+  "lakes_only_station_centres": 863,
+  "last": "2026-12-16",
+  "new_ids": 1872,
+  "shared": {
+    "GLCD-archive.json.gz": "efe6c546317668dd0dd51bb488fe47a0b446dd20e76fc0f5159aa1a420551569",
+    "lakes.json": "f33d1e479fb39bd45b53bfb94fd233c28a922048f326b9caa6aaacb387bbbbf3",
+    "monitoring.json": "8e9abe65df63df5833be269b78f10804af4a1e4ae71a6be86d74e2065834ae48",
+    "monitoring.zip": "1468ff97fda09a56e9933cc829e9974b2b099c7cefb16990645dfa74c5faac59",
+    "optical-sites.json.gz": "85ebd3b9724b09964e4919ef016548e591e41ab6849beddb55948ff5011af7ea"
+  },
+  "skipped": {},
+  "sources": [
+    [
+      "ARPAV Base",
+      "https://opendata.arpa.veneto.it/dataset/laghi-concentrazione-dei-parametri-di-base",
+      "CC BY 4.0"
+    ],
+    [
+      "ARPAV EQB",
+      "https://opendata.arpa.veneto.it/dataset/laghi-eqb-clorofilla",
+      "CC BY 4.0"
+    ],
+    [
+      "Australian Capital Territory · Office of Water",
+      "https://www.data.act.gov.au/d/kcii-s5em",
+      "CC BY 3.0 AU (portal); CC BY 4.0 (description)"
+    ],
+    [
+      "EPFL LéXPLORE · Secchi",
+      "https://api.datalakes-eawag.ch/datasets/851",
+      "MIT"
+    ],
+    [
+      "EPFL LéXPLORE · Thetis TRIP2",
+      "https://api.datalakes-eawag.ch/datasets/809",
+      "MIT"
+    ],
+    [
+      "Matschullat et al. (2026) · PANGAEA",
+      "https://doi.org/10.1594/PANGAEA.974320",
+      "CC BY 4.0"
+    ],
+    [
+      "Ministère chargé de la santé · ARS",
+      "https://www.data.gouv.fr/datasets/resultats-du-controle-sanitaire-des-eaux-de-baignade-naturelle-vis-a-vis-des-parametres-relatifs-aux-cyanobacteries-et-aux-cyanotoxines",
+      "Licence Ouverte 2.0"
+    ],
+    [
+      "Slovenian Environment Agency (ARSO) · Datalakes",
+      "https://api.datalakes-eawag.ch/datasets/1457",
+      "CC BY 4.0"
+    ],
+    [
+      "Slovenian Environment Agency (ARSO) · Datalakes",
+      "https://api.datalakes-eawag.ch/datasets/1461",
+      "CC BY 4.0"
+    ],
+    [
+      "Slovenian Environment Agency (ARSO) · Datalakes",
+      "https://api.datalakes-eawag.ch/datasets/1463",
+      "CC BY 4.0"
+    ],
+    [
+      "Slovenian Environment Agency (ARSO) · Datalakes",
+      "https://api.datalakes-eawag.ch/datasets/1465",
+      "CC BY 4.0"
+    ],
+    [
+      "Slovenian Environment Agency (ARSO) · Datalakes",
+      "https://api.datalakes-eawag.ch/datasets/1467",
+      "CC BY 4.0"
+    ],
+    [
+      "Slovenian Environment Agency (ARSO) · Datalakes",
+      "https://api.datalakes-eawag.ch/datasets/1469",
+      "CC BY 4.0"
+    ],
+    [
+      "Syke ja ELY-keskukset · VESLA",
+      "https://rajapinnat.ymparisto.fi/api/vesla/2.0/odata/Result_Wide",
+      "CC BY 4.0"
+    ],
+    [
+      "Zhai et al. (2024)",
+      "https://doi.org/10.5281/zenodo.12730086",
+      "CC BY 4.0"
+    ]
+  ],
+  "station_centres": 11082
+}

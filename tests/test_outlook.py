@@ -197,6 +197,131 @@ class TestAlgaDoc(unittest.TestCase):
         self.assertGreater(read('test-index')['66']['censored'],0)
         self.assertNotIn('toxin_monitoring',evaluate(66,'2022-06-05'))
 
+    def test_weather_midnight(self):
+        from unittest.mock import patch
+        from modules.outlook import live,power
+        now=dt.datetime(2026,12,31,0,5,tzinfo=dt.timezone.utc)
+        old=dict(checked_at=now.timestamp()-600,power=dict(issued='2026-12-30'),status={'power':'up_to_date'})
+        with tempfile.TemporaryDirectory()as tmp, patch.object(live,'utc',return_value=now.date()), patch.object(live.time,'time',return_value=now.timestamp()), patch.object(live,'cached',return_value=old), patch.object(live,'persist'), patch.object(live,'optical',return_value=([],'no_scene')), patch.object(live,'temperature',return_value=([],'no_scene')), patch.object(power,'online',return_value={'issued':'2026-12-31'})as api:
+            for key in [1414,1401]:
+                with patch.object(live,'read',side_effect=lambda k:{}if k=='power-anomalies'else read(k)):
+                    r=live.refresh(key,Path(tmp),True)
+                    self.assertEqual(r['power']['issued'],'2026-12-31')
+                    self.assertEqual(r['status']['power'],'updated')
+            self.assertEqual(api.call_count,2)
+            old['checked_at']=now.timestamp()-10
+            live.refresh(1414,Path(tmp),True)
+            self.assertEqual(api.call_count,2)
+
+    def test_weather_tail(self):
+        from unittest.mock import patch
+        from modules.outlook import power
+        with tempfile.TemporaryDirectory()as tmp:
+            p=Path(tmp)/'1414.npz'
+            m=dict(start='2026-11-01',end='2026-11-30',point=[35.5,32.8],source=['one'])
+            a=np.full((30,7),5.)
+            a[-1,0]=np.nan
+            np.savez_compressed(p,meta=json.dumps(m),data=a)
+            b=np.full((22,7),6.)
+            b[-2,1]=np.nan
+            with patch.object(power,'fetch',return_value=(dict(point=[35.5,32.8],source=['two']),b))as api:
+                self.assertTrue(power.refresh_tail(None,'1414',p,'2026-12-01'))
+                self.assertFalse(power.refresh_tail(None,'1414',p,'2026-12-01'))
+                self.assertEqual(api.call_count,1)
+            meta,data=power.station(p)
+            self.assertEqual(meta['end'],'2026-12-01')
+            self.assertEqual(data.shape,(31,7))
+            self.assertEqual(data[-2,1],5.)
+            self.assertEqual(data[-2,0],6.)
+            self.assertEqual(data[0,1],5.)
+            original=p.read_bytes()
+            with patch.object(power,'fetch',return_value=(dict(point=[0,0],source=['two']),b)):
+                with self.assertRaises(ValueError):power.refresh_tail(None,'1414',p,'2026-12-02')
+            self.assertEqual(original,p.read_bytes())
+
+    def test_profiles_and_levels(self):
+        d=read('hydrology')
+        profiles=read('contrasts')
+        self.assertEqual(d['profiles']['rows'],sum(len(a)for a in profiles.values()))
+        r=evaluate(805,str(utc()))
+        self.assertEqual(len(r['paired_depths']),80)
+        self.assertIn('station_location',r)
+        self.assertFalse(any(w['status']=='ok' for w in r['windows']))
+        self.assertNotIn('paired_depths',evaluate(805,'2022-06-05'))
+        for a in profiles.values():
+            for r in a:self.assertAlmostEqual(r['upper_c']-r['lower_c'],r['delta_c'],places=4)
+        levels=read('levels')['lakes']
+        self.assertEqual(d['levels']['lakes'],len(levels))
+        self.assertEqual(d['levels']['rows'],sum(len(t['rows'])for a in levels.values()for t in a['series']))
+        self.assertNotIn('level_tracks',evaluate(int(next(iter(levels))),'2022-06-05'))
+        for a in levels.values():
+            for t in a['series']:
+                if t['latest_change']:
+                    x,y=t['rows'][-2:]
+                    self.assertEqual(x[2]+1,y[2])
+                    self.assertAlmostEqual(t['latest_change'][3],y[4]-x[4],delta=.011)
+                    self.assertEqual(t['latest_change_provisional'],bool(x[6] or y[6]))
+
+    def test_aqua_targets(self):
+        from modules.outlook.aqua_model import target
+        spec=read('aqua-trial')
+        for i,rows in read('aqua-next').items():
+            for row in rows:
+                h=row['lead']
+                r=spec[str(h)]
+                self.assertTrue(r['enabled'])
+                self.assertGreater(r['geographic']['gain_ci95'][0],0)
+                self.assertGreaterEqual(r['geographic']['blocks'],8)
+                self.assertGreaterEqual(row['history'],3)
+                t=day(row['issued'])
+                self.assertEqual(target(t,h),day(row['start']))
+                self.assertEqual(day(row['end'])-day(row['start']),7)
+                self.assertTrue(t+h<=day(row['start'])+3<=t+h+6)
+                self.assertTrue(9<=t-day(row['input_date'])<=30)
+                self.assertEqual(row['season_checked'],iso(day(row['start'])+3)[5:7] in r['checked_months'])
+        self.assertNotIn('aqua_outlook',evaluate(1414,'2022-06-05'))
+
+    def test_sampling_depth(self):
+        from modules.outlook.layers import layer
+        for args,want in [((0,'m'),'shallow'),(('0','ft'),'shallow'),((3,'ft'),'shallow'),
+                         ((4,'feet'),'deep'),((200,'m'),'deep'),(('','m'),'unknown'),
+                         ((0,'m',5),'mixed'),((1,'m',0),'unknown'),((2,''),'unknown'),
+                         (('','m',None,'bottom'),'deep'),(('','m',None,'surface'),'shallow')]:
+            self.assertEqual(layer(*args),want)
+        d=read('temperature-layers')
+        garda={a['layer']:a for a in d['1282'] if a['source']=='ARPAV Base'}
+        self.assertIn('shallow',garda)
+        self.assertIn('deep',garda)
+        self.assertNotEqual(garda['shallow']['depth'],garda['deep']['depth'])
+        self.assertTrue(any(r['layer']=='deep' for r in d['870']))
+        self.assertTrue(any(r['layer']=='shallow' for r in d['870']))
+        self.assertNotIn('temperature_layers',evaluate(1282,'2021-10-01'))
+        with zipfile.ZipFile(DATA/'AlgaDoc-field-samples.zip')as z:
+            for key in z.namelist():
+                for r in json.loads(z.read(key)):
+                    if r['metric']!='temperature':continue
+                    if r['depth_top_m'] and float(r['depth_top_m'])>1:
+                        self.assertNotEqual(layer(r['depth_top_m'],'m',r['depth_bottom_m'],r['sampling']),'shallow')
+        layers=read('coverage')['metrics'][0]['layers']
+        self.assertEqual(set(a['key']for a in layers),{'satellite','shallow','mixed','deep','unknown'})
+
+    def test_monthly_water_coverage(self):
+        with (DATA/'AlgaDoc-periods.csv').open(encoding='utf-8-sig')as f:
+            a=list(csv.DictReader(f))
+        c=read('support')['counts']
+        g=read('growth')
+        self.assertEqual(g['catalogue']['current'],len(a))
+        self.assertEqual(len(a),len({r['HydroLAKES']for r in a}))
+        self.assertEqual(sum(int(r['since_2023_days'])for r in a),g['dates']['current']['lake_days'])
+        self.assertEqual(sum(int(r['new_lake_days'])for r in a),g['dates']['added']['lake_days'])
+        self.assertEqual(sum(bool(r['last'])for r in a),c['observed_since_2023'])
+        self.assertEqual(sum(bool(r['last'])and day(g['issued'])-day(r['last'])<=30 for r in a),c['water_le30'])
+        self.assertEqual(sum(int(r['temperature_14'])for r in a),c.get('temperature_14',0))
+        for r in a:
+            months=[int(v)for k,v in r.items() if k.startswith('20')]
+            self.assertEqual(sum(months),int(r['since_2023_days']))
+            self.assertEqual(months.count(0),int(r['missing_months']))
+
     def test_snapshot(self):
         with (DATA/'AlgaDoc-outlook.csv').open(encoding='utf-8-sig') as f:
             rows=list(csv.DictReader(f))

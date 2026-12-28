@@ -130,7 +130,10 @@ def refresh(i,root,fetch=False,seconds=48):
     if not any(key in read(table)for table in ('lakes','more-lakes','field-index','optical-sites')):return {}
     with LOCKS[i%len(LOCKS)]:
         state=cached(i,root)
-        if not fetch or time.time()-state.get('checked_at',0)<state.get('retry',21600):return state
+        stamp=state.get('checked_at',0)
+        checked=dt.datetime.fromtimestamp(stamp,dt.timezone.utc).date()
+        same_day=checked==utc() and state.get('issue_utc',str(checked))==str(utc())
+        if not fetch or (same_day and 0<=time.time()-stamp<state.get('retry',21600)):return state
         pts=read('interior').get(key) or read('station-interior').get(key)
         issued=str(utc())
         base=merge(read('observation-index').get(key,{}),state)
@@ -149,7 +152,8 @@ def refresh(i,root,fetch=False,seconds=48):
             weather_status='up_to_date'
             with ThreadPoolExecutor(3) as pool:
                 api=None
-                if forecastable and not power and issued not in read('power-anomalies').get(key,{}):
+                needs_aqua=any(key in model.get('eligible_history',{}) and model.get('enabled') for model in read('aqua-trial').values())
+                if (forecastable or needs_aqua) and not power and (needs_aqua or issued not in read('power-anomalies').get(key,{})):
                     from .power import online
                     api=pool.submit(online,key,issued)
                 result=dict(zip(jobs,pool.map(check,jobs.items())))
@@ -161,14 +165,14 @@ def refresh(i,root,fetch=False,seconds=48):
                         weather_status='source_unavailable'
             statuses={k:v[1] for k,v in result.items()}
             if not pts:statuses['all']='insufficient_interior'
-            if forecastable:statuses['power']=weather_status
+            if forecastable or needs_aqua:statuses['power']=weather_status
             values={}
             for source,(rows,status) in result.items():
                 previous=state.get('observations',{}).get(source,[])
                 values[source]=[r for r in previous+rows if r[0]>=str(utc()-dt.timedelta(days=CACHE_DAYS))]
-            retry=1800 if set(statuses.values())&{'source_unavailable','time_limit'} else 21600
+            retry=1800 if set(statuses.values())&{'source_unavailable','time_limit','weather_incomplete'} else 21600
             now=int(time.time())
-            new=dict(checked_at=now,checked_utc=dt.datetime.fromtimestamp(now,dt.timezone.utc).isoformat(timespec='seconds'),
+            new=dict(issue_utc=issued,checked_at=now,checked_utc=dt.datetime.fromtimestamp(now,dt.timezone.utc).isoformat(timespec='seconds'),
                      observations=values,status=statuses,retry=retry,power=power)
             persist(i,root,new)
             return new
@@ -210,6 +214,8 @@ def series(i,update):
                 depth=r['depth_top_m']
                 if r['depth_bottom_m']:depth=(depth or '?')+'–'+r['depth_bottom_m']
                 method=' · '.join(q for q in [r['sampling'],r['method']]if q and q!='unknown')
+                if r.get('station_kind')=='station_center_only':
+                    method+=' · Station centre only, sampling location unknown'
                 values.setdefault(r['metric'],[]).append([r['date'],r['source']+' '+r['station'],float(r['value']),r['unit'],depth,'m',method,1,None,None,r['id']])
             for k in values:
                 if k not in ('olci','aqua','glcd'):values[k].sort(key=lambda r:r[0])

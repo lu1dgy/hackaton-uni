@@ -1,4 +1,5 @@
 """Test an additive update of historical log odds, preserving the strong seasonal benchmark."""
+import io
 import numpy as np,math,datetime as dt,json
 from scipy.optimize import minimize
 from scipy.special import expit
@@ -33,7 +34,7 @@ def prepare():
         for key in z.namelist():
             i=key.split('.')[0]
             if not any(i in g for g in groups.values()):continue
-            s,v=station(CACHE/'power'/key)
+            s,v=station(io.BytesIO(z.read(key)))
             start=day(s['start'])
             when=day(str(utc()))
             dates=np.arange(when,when+5)

@@ -3,8 +3,8 @@
  "metrics": [
   {
    "metric": 1,
-   "label": "Surface temperature",
-   "lakes": 3200,
+   "label": "Water temperature by layer",
+   "lakes": 3368,
    "countries": 127,
    "country_list": [
     "Afghanistan",
@@ -146,6 +146,7 @@
     "Lakes_cci",
     "Landsat ST",
     "MYD11A2",
+    "Matschullat et al. (2026) · PANGAEA",
     "Ministère chargé de la santé · ARS",
     "NOAA GLERL",
     "NOAA Stone",
@@ -153,20 +154,90 @@
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
+   ],
+   "linked": {
+    "lakes": 3368,
+    "countries": 123,
+    "start": "1978-05-23",
+    "end": "2026-12-18",
+    "sources": [
+     "ARPAV Base",
+     "Atitlán Weiss G",
+     "Australian Capital Territory · Office of Water",
+     "LAVIGAS Lake Victoria",
+     "Lake Geneva thermistor chain",
+     "Lakes_cci",
+     "Landsat ST",
+     "MYD11A2",
+     "Matschullat et al. (2026) · PANGAEA",
+     "Ministère chargé de la santé · ARS",
+     "NOAA GLERL",
+     "NOAA Stone",
+     "Syke ja ELY-keskukset · VESLA",
+     "UNEP GEMS/Water",
+     "WQP",
+     "Zhai et al. (2024)"
+    ]
+   },
+   "layers": [
+    {
+     "key": "satellite",
+     "label": "Satellite surface",
+     "lakes": 3268,
+     "countries": 122,
+     "start": "2002-04-29",
+     "end": "2026-12-18"
+    },
+    {
+     "key": "shallow",
+     "label": "Field 0–1 m or labelled surface",
+     "lakes": 201,
+     "countries": 33,
+     "start": "1978-05-23",
+     "end": "2026-11-25"
+    },
+    {
+     "key": "deep",
+     "label": "Deeper profile or bottom",
+     "lakes": 113,
+     "countries": 13,
+     "start": "1980-07-07",
+     "end": "2026-10-07"
+    },
+    {
+     "key": "mixed",
+     "label": "Depth interval crosses 1 m",
+     "lakes": 4,
+     "countries": 1,
+     "start": "2023-05-08",
+     "end": "2026-10-15"
+    },
+    {
+     "key": "unknown",
+     "label": "Depth unspecified or unresolved",
+     "lakes": 102,
+     "countries": 3,
+     "start": "2018-03-29",
+     "end": "2026-10-20"
+    }
    ]
   },
   {
    "metric": 2,
    "label": "Daily NDCI change",
-   "lakes": 15,
-   "countries": 14,
+   "lakes": 23,
+   "countries": 19,
    "country_list": [
     "Australia",
     "Bolivia",
+    "Canada",
     "Chile",
     "China",
+    "Finland",
     "Ghana",
+    "Guatemala",
     "Honduras",
+    "Hungary",
     "India",
     "Israel",
     "Italy",
@@ -174,49 +245,81 @@
     "Kenya",
     "Mexico",
     "New Zealand",
+    "Thailand",
     "United States"
    ],
-   "start": "2023-12-31",
+   "start": "2023-06-11",
    "end": "2026-12-27",
    "sources": [
     "Sentinel-2"
-   ]
+   ],
+   "linked": {
+    "lakes": 23,
+    "countries": 19,
+    "start": "2023-06-11",
+    "end": "2026-12-27",
+    "sources": [
+     "Sentinel-2"
+    ]
+   }
   },
   {
    "metric": 3,
    "label": "Seasonal NDCI anomaly",
-   "lakes": 10,
-   "countries": 10,
+   "lakes": 19,
+   "countries": 18,
    "country_list": [
+    "Argentina",
     "Australia",
+    "Canada",
     "Chile",
     "China",
+    "Finland",
     "Ghana",
+    "Guatemala",
+    "Honduras",
+    "Hungary",
     "India",
     "Israel",
     "Japan",
     "Kenya",
     "Mexico",
-    "New Zealand"
+    "New Zealand",
+    "Rwanda",
+    "Thailand"
    ],
-   "start": "2025-12-27",
+   "start": "2025-09-17",
    "end": "2026-12-27",
    "sources": [
     "Sentinel-2"
-   ]
+   ],
+   "linked": {
+    "lakes": 19,
+    "countries": 18,
+    "start": "2025-09-17",
+    "end": "2026-12-27",
+    "sources": [
+     "Sentinel-2"
+    ]
+   }
   },
   {
    "metric": 4,
    "label": "Spatial NDCI standard deviation",
-   "lakes": 16,
-   "countries": 15,
+   "lakes": 27,
+   "countries": 22,
    "country_list": [
+    "Argentina",
     "Australia",
     "Bolivia",
+    "Canada",
     "Chile",
     "China",
+    "Finland",
     "Ghana",
+    "Guatemala",
     "Honduras",
+    "Hungary",
     "India",
     "Israel",
     "Italy",
@@ -224,26 +327,43 @@
     "Kenya",
     "Mexico",
     "New Zealand",
+    "Rwanda",
     "Switzerland",
+    "Thailand",
     "United States"
    ],
-   "start": "2023-12-26",
+   "start": "2021-06-16",
    "end": "2026-12-27",
    "sources": [
     "Sentinel-2"
-   ]
+   ],
+   "linked": {
+    "lakes": 27,
+    "countries": 22,
+    "start": "2021-06-16",
+    "end": "2026-12-27",
+    "sources": [
+     "Sentinel-2"
+    ]
+   }
   },
   {
    "metric": 5,
    "label": "Share of paired area with an optical increase",
-   "lakes": 13,
-   "countries": 13,
+   "lakes": 24,
+   "countries": 21,
    "country_list": [
+    "Argentina",
     "Australia",
     "Bolivia",
+    "Canada",
     "Chile",
     "China",
+    "Finland",
     "Ghana",
+    "Guatemala",
+    "Honduras",
+    "Hungary",
     "India",
     "Israel",
     "Italy",
@@ -251,18 +371,29 @@
     "Kenya",
     "Mexico",
     "New Zealand",
+    "Rwanda",
+    "Thailand",
     "United States"
    ],
-   "start": "2026-11-20",
+   "start": "2023-06-14",
    "end": "2026-12-27",
    "sources": [
     "Sentinel-2"
-   ]
+   ],
+   "linked": {
+    "lakes": 24,
+    "countries": 21,
+    "start": "2023-06-14",
+    "end": "2026-12-27",
+    "sources": [
+     "Sentinel-2"
+    ]
+   }
   },
   {
    "metric": 6,
    "label": "Weather history",
-   "lakes": 1742,
+   "lakes": 2837,
    "countries": 121,
    "country_list": [
     "Afghanistan",
@@ -392,12 +523,22 @@
    "sources": [
     "ERA5",
     "NASA POWER"
-   ]
+   ],
+   "linked": {
+    "lakes": 2837,
+    "countries": 121,
+    "start": "2016-01-01",
+    "end": "2026-12-25",
+    "sources": [
+     "ERA5",
+     "NASA POWER"
+    ]
+   }
   },
   {
    "metric": 7,
    "label": "Turbidity",
-   "lakes": 2682,
+   "lakes": 2714,
    "countries": 123,
    "country_list": [
     "Afghanistan",
@@ -534,12 +675,27 @@
     "Syke ja ELY-keskukset · VESLA",
     "UNEP GEMS/Water",
     "WQP"
-   ]
+   ],
+   "linked": {
+    "lakes": 2714,
+    "countries": 121,
+    "start": "2002-04-29",
+    "end": "2026-11-25",
+    "sources": [
+     "Australian Capital Territory · Office of Water",
+     "GLORIA",
+     "Lakes_cci",
+     "NOAA GLERL",
+     "Syke ja ELY-keskukset · VESLA",
+     "UNEP GEMS/Water",
+     "WQP"
+    ]
+   }
   },
   {
    "metric": 8,
    "label": "Transparency / Secchi depth",
-   "lakes": 1227,
+   "lakes": 2083,
    "countries": 34,
    "country_list": [
     "Australia",
@@ -588,17 +744,39 @@
     "NOAA GLERL",
     "NOAA Stone",
     "Ontario Lake Partner",
+    "Slovenian Environment Agency (ARSO) · Datalakes",
     "Syke ja ELY-keskukset · VESLA",
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
-   ]
+   ],
+   "linked": {
+    "lakes": 2083,
+    "countries": 27,
+    "start": "1933-10-05",
+    "end": "2026-12-16",
+    "sources": [
+     "ARPAV Base",
+     "EPFL LéXPLORE · Secchi",
+     "GEISHA",
+     "GLORIA",
+     "Ministère chargé de la santé · ARS",
+     "NOAA GLERL",
+     "NOAA Stone",
+     "Ontario Lake Partner",
+     "Slovenian Environment Agency (ARSO) · Datalakes",
+     "Syke ja ELY-keskukset · VESLA",
+     "UNEP GEMS/Water",
+     "WQP",
+     "Zhai et al. (2024)"
+    ]
+   }
   },
   {
    "metric": 9,
    "label": "Water level",
-   "lakes": 360,
-   "countries": 154,
+   "lakes": 461,
+   "countries": 155,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -625,6 +803,7 @@
     "Cameroon",
     "Canada",
     "Central African Republic",
+    "Chad",
     "Chile",
     "China",
     "Colombia",
@@ -759,15 +938,29 @@
    "end": "2026-12-27",
    "sources": [
     "ICESat-2",
-    "Israel Water Authority"
-   ]
+    "Israel Water Authority",
+    "NASA & USDA/FAS GWM"
+   ],
+   "linked": {
+    "lakes": 461,
+    "countries": 80,
+    "start": "1966-09-01",
+    "end": "2026-12-27",
+    "sources": [
+     "ICESat-2",
+     "Israel Water Authority",
+     "NASA & USDA/FAS GWM"
+    ]
+   }
   },
   {
    "metric": 10,
    "label": "Currents and mixing indicators",
-   "lakes": 4,
-   "countries": 3,
+   "lakes": 22,
+   "countries": 5,
    "country_list": [
+    "Australia",
+    "Finland",
     "Guatemala",
     "Switzerland",
     "United States"
@@ -775,18 +968,37 @@
    "start": "2010-04-14",
    "end": "2026-12-10",
    "sources": [
+    "ACT",
     "Atitlán Weiss G",
     "LEOFS",
     "Lake Geneva ADCP",
     "Lake Geneva thermistor chain",
-    "NDBC"
-   ]
+    "NDBC",
+    "VESLA",
+    "WQP"
+   ],
+   "linked": {
+    "lakes": 22,
+    "countries": 5,
+    "start": "2010-04-14",
+    "end": "2026-12-10",
+    "sources": [
+     "ACT",
+     "Atitlán Weiss G",
+     "LEOFS",
+     "Lake Geneva ADCP",
+     "Lake Geneva thermistor chain",
+     "NDBC",
+     "VESLA",
+     "WQP"
+    ]
+   }
   },
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 4097,
-   "countries": 126,
+   "lakes": 4925,
+   "countries": 127,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -887,6 +1099,7 @@
     "Rwanda",
     "Senegal",
     "Serbia",
+    "Slovenia",
     "Solomon Islands",
     "South Africa",
     "South Sudan",
@@ -926,15 +1139,43 @@
     "GLCD250-MOD",
     "GLORIA",
     "Lakes_cci",
+    "Matschullat et al. (2026) · PANGAEA",
     "Ministère chargé de la santé · ARS",
     "NOAA GLERL",
     "NOAA Stone",
     "Sentinel-3 OLCI",
+    "Slovenian Environment Agency (ARSO) · Datalakes",
     "Syke ja ELY-keskukset · VESLA",
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
-   ]
+   ],
+   "linked": {
+    "lakes": 4925,
+    "countries": 123,
+    "start": "1986-05-20",
+    "end": "2026-12-26",
+    "sources": [
+     "ARPAV EQB",
+     "Australian Capital Territory · Office of Water",
+     "EPFL LéXPLORE · Thetis TRIP2",
+     "GEISHA",
+     "GEMS × CCI",
+     "GLCD250-MOD",
+     "GLORIA",
+     "Lakes_cci",
+     "Matschullat et al. (2026) · PANGAEA",
+     "Ministère chargé de la santé · ARS",
+     "NOAA GLERL",
+     "NOAA Stone",
+     "Sentinel-3 OLCI",
+     "Slovenian Environment Agency (ARSO) · Datalakes",
+     "Syke ja ELY-keskukset · VESLA",
+     "UNEP GEMS/Water",
+     "WQP",
+     "Zhai et al. (2024)"
+    ]
+   }
   },
   {
    "metric": 12,
@@ -960,7 +1201,20 @@
     "SISAGUA · intake_unspecified",
     "SISAGUA · treatment",
     "US EPA NLA"
-   ]
+   ],
+   "linked": {
+    "lakes": 29,
+    "countries": 3,
+    "start": "2012-05-15",
+    "end": "2025-09-01",
+    "sources": [
+     "ARS bathing water",
+     "NOAA GLERL",
+     "NOAA Stone",
+     "Ontario MECP",
+     "US EPA NLA"
+    ]
+   }
   },
   {
    "metric": 13,
@@ -977,7 +1231,14 @@
     "Kirkuk",
     "Mendeley sand filter",
     "UWE Bristol"
-   ]
+   ],
+   "linked": {
+    "lakes": 0,
+    "countries": 0,
+    "start": null,
+    "end": null,
+    "sources": []
+   }
   }
  ]
 }
