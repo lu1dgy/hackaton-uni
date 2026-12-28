@@ -1,0 +1,91 @@
+{
+ "sources": {
+  "France": [
+   "Ministère chargé de la santé · ARS",
+   "https://www.data.gouv.fr/datasets/resultats-du-controle-sanitaire-des-eaux-de-baignade-naturelle-vis-a-vis-des-parametres-relatifs-aux-cyanobacteries-et-aux-cyanotoxines",
+   "Licence Ouverte 2.0"
+  ],
+  "Canada": [
+   "Ontario Ministry of the Environment, Conservation and Parks",
+   "https://data.ontario.ca/dataset/7c801867-1d50-4e9a-b658-363aa241426c",
+   "Open Government Licence – Ontario"
+  ]
+ },
+ "downloaded": {
+  "ca66.json": "229159c61d065999798a52bbd65c47717b76280ad1cbe9e69530ce0b96b9655d",
+  "communes.json": "04cac6136c0350ffa69591e3b02d8da6f457dec7fc3d53f328842df3b8937281",
+  "extraction-cyanobacteries-2023.csv": "7b3675872f903e3f917f1a82ce469ae396c2e9b34abf8b54bfdd2cd25a08a72a",
+  "extraction-cyanobacteries-2024.csv": "e08b9d69e10390e10afd6d5b45da65f2cd3b0653116441d95801d71d5e9739a4",
+  "extraction-cyanobacteries-2025.csv": "f0f757e5b2ce06e4f1dd9b6bba7f0aed6f945ca9566d9e149b5ef94591135b3a",
+  "france.json": "71fb30f975efd14a2b7b2929f4227fe11de8215b56d984b3f588c49f7b3015e1",
+  "geo-ars-0f89983eedd1.json": "ee23730774f0c532dc310b854d7a3b1d95d323330f52deaaf83f3afb049cacb4",
+  "geo-ars-16211a0a807d.json": "a6eeaac17b68b1c394e16d29b4fae46297d0496e47ae002071c127a3545d6f8e",
+  "geo-ars-1a98f8a7bd99.json": "f177ec8494633afcd250c29c5f5b4777db828f3d65f0b01f5ec62e7ec6387e80",
+  "geo-ars-1c57e01f9483.json": "83d4792549375f951fe940fed76fd82f8ae3ae5569447cc874fe55972c02abc7",
+  "geo-ars-1d58c66d1a50.json": "e301542c51ce1d7a6ac6bd017551bf4e02b927da3390a0dc70346fd1c29076d3",
+  "geo-ars-25f658608a33.json": "e4c6ce5ded31f4835a25bb8d0a417058cccc615fe5ef26997ae942efd4ce1b99",
+  "geo-ars-2d74f956c645.json": "01d06cfc4580765d577b554e66c9cafd1bb94114ebd6286afada246fdadf3679",
+  "geo-ars-31ee156ba014.json": "9a68413d4acd2c1d8e9d0aa6912aba4e00950b8856b0048fd0f5a8117494be78",
+  "geo-ars-3557a91cda88.json": "59be0e393d549c9794988adf52fddb448fd6fd0a804f299f6f6f6b1cd804ede9",
+  "geo-ars-40a820e05a24.json": "b1e2155acce20d33562344031e6ad997eaa31a16fe59307940647266aecabf6c",
+  "geo-ars-578aef23bf53.json": "9a68413d4acd2c1d8e9d0aa6912aba4e00950b8856b0048fd0f5a8117494be78",
+  "geo-ars-5cb6a38425e8.json": "342e7bff2ede84e9d2de0c7fdf1afe04ae3e944a69094d77ab1e60f9f70a3af3",
+  "geo-ars-5f52cc798cdf.json": "3525d618ed5b1c6cf32f9f11a2894551ff3de95e94c1765e01d0175248753350",
+  "geo-ars-63d213310118.json": "c65c72f85c72a64dfef451271ed4a7f41c5380800a4cf9a0819be3ded93258da",
+  "geo-ars-71b994821fb5.json": "dcf98b306787aa00a43ad6867aeb9d72bf7005cc3fa48e37b9e35fed5b03f3de",
+  "geo-ars-7dae7b82f290.json": "10c856fe117a6a49da3befeca1e2e41caeb4edabc2ffaba55e84e102c3ab2371",
+  "geo-ars-7ebf02b9e7f9.json": "bcbec6955a6cbe2e1a6626e767d9e599177ef879bd395e2a76ff26f08e4c6d7a",
+  "geo-ars-8c5358ecd70c.json": "2130835566b24694d9f07df7557104efebf09e138e9f71f6def100aaf0e24320",
+  "geo-ars-904e970e2775.json": "4bf61b1c62449468da0cee0a7a290659c95028fd931eb91e14ceccfe716c7d63",
+  "geo-ars-a113bb739555.json": "925f6c0802155d28036619b507b55a21b026ac77d8b31de7cd0e280e2c76afe0",
+  "geo-ars-a360fba95d44.json": "0ae1eea254e90c8602b783a267f9c5ff83e0cb7d4a8ee461cb17598481e9a852",
+  "geo-ars-aa5f8db2d3cb.json": "631ac323d65f4b266fe496fe764767156e01600ea1c8df8228fb2bd7eb486bd9",
+  "geo-ars-ba95bc7dd472.json": "01d57a3c428e191e36a9cc8971fa4644f994a500388305f706d02360924be99a",
+  "geo-ars-bd9f486ac1d2.json": "8014bb8377c05dad384598663eb583e22428b341b1036f6918cc920fb16a97f3",
+  "geo-ars-be6f927bbd73.json": "9217912cc8d52d7e1bce8479bcf693e821ba7d9e540c014db3153100dca0759a",
+  "geo-ars-c04ac38cc680.json": "36f90b59dfd782bef0f9a6a3561072690d41c379d9f4715a961eedc1ae2b8ec9",
+  "geo-ars-c5f7bae431ef.json": "fa31cbae89e206e8aa138b9ea8417ee63885e034d211060c4c45b8acbc7b82d1",
+  "geo-ars-ca1a436db37b.json": "ea1b6949cb65670405e641b8c7b2090223a15befeef704d60172cca07e508840",
+  "geo-ars-d98be4b5628a.json": "53e09cdbe6a6290bde5f13e84a73f8ee04f635d54d0165007ee37c315c982433",
+  "geo-ars-dffece1895ed.json": "c34e891eb7634a49e5db97df616f640df7cf1a869f8535ebb3548b05f86c2413",
+  "geo-ars-f1ec5d89cf7a.json": "e6fb2e8aae7ce804eafaa31a14c9fc8c44c250904a64fe45933929b5cc11ba07",
+  "stclair.csv": "ca2c167fbaf77e8ec371bf864e136509df716fbde55ec958ba72807170cc8edd"
+ },
+ "france_projection": "Lambert-93 inferred in mainland domain despite Lambert II header. Commune centre within 8 km. Strict lake containment with 30 m minimum shoreline distance.",
+ "field": {
+  "rows": 1928,
+  "lakes": 53,
+  "start": "2023-04-27",
+  "end": "2025-09-15",
+  "lake_days": 1006
+ },
+ "tests": {
+  "rows": 1174,
+  "lakes": 21,
+  "start": "2017-05-30",
+  "end": "2025-09-01",
+  "lake_days": 167
+ },
+ "excluded_after_source_screen": {
+  "no_polygon": 35603,
+  "shore_uncertain": 4917,
+  "crs_or_commune": 2573,
+  "duplicate_or_conflict": 110
+ },
+ "countries": {
+  "France": {
+   "by_metric": {
+    "temperature": 1058,
+    "secchi": 496,
+    "chlorophyll": 374
+   },
+   "tests": 247,
+   "qualified": 162
+  },
+  "Canada": {
+   "by_metric": {},
+   "tests": 927,
+   "qualified": 618
+  }
+ }
+}

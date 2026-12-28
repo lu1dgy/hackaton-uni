@@ -171,6 +171,32 @@ class TestAlgaDoc(unittest.TestCase):
             for name,values in response['series'].items():
                 self.assertEqual([r[0] for r in values],sorted(r[0] for r in values))
                 self.assertTrue(all('2023-01-01'<=r[0]<=str(utc()) for r in values))
+    def test_campaign_provenance(self):
+        from modules.outlook.rebuild import STEPS
+        for key in ('monitoring','field_import','sample_sites'):
+            self.assertLess(STEPS.index(key),STEPS.index('fresh'))
+        self.assertLess(STEPS.index('field_import'),STEPS.index('ledger'))
+        self.assertLess(STEPS.index('ledger'),STEPS.index('batch --live'))
+        self.assertLess(STEPS.index('optical_series'),STEPS.index('sample_sites'))
+        report=read('station-import')
+        self.assertEqual(report['accepted'],report['core_samples']+report['additional_samples'])
+        index=read('field-index')
+        with zipfile.ZipFile(DATA/'AlgaDoc-field-samples.zip') as z:
+            self.assertEqual(set(z.namelist()),set(index))
+            seen=set()
+            for key in z.namelist():
+                self.assertTrue(index[key]['name'].strip())
+                for r in json.loads(z.read(key)):
+                    self.assertNotIn(r['id'],seen)
+                    self.assertEqual(r['hylak_id'],key)
+                    self.assertGreaterEqual(r['date'],'2023-01-01')
+                    seen.add(r['id'])
+            self.assertEqual(len(seen),report['accepted'])
+        self.assertIn('Permission is hereby granted',index['1261']['license_notice'])
+        self.assertEqual(read('monitoring')['tests']['rows'],sum(a['n'] for a in read('test-index').values()))
+        self.assertGreater(read('test-index')['66']['censored'],0)
+        self.assertNotIn('toxin_monitoring',evaluate(66,'2022-06-05'))
+
     def test_snapshot(self):
         with (DATA/'AlgaDoc-outlook.csv').open(encoding='utf-8-sig') as f:
             rows=list(csv.DictReader(f))

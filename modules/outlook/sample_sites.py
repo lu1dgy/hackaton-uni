@@ -18,7 +18,10 @@ def run():
         for key in z.namelist():
             if key in original:continue
             record=json.loads(z.read(key))[0]
-            mapping[RAW/('AlgaDoc-'+record['geometry_file'])].add(key)
+            file=record['geometry_file']
+            assert file and '/' not in file and '..' not in file
+            path=CACHE/'environment'/file if file.startswith('geo-ars-') else RAW/('AlgaDoc-'+file)
+            mapping[path].add(key)
     for key in read('optical-sites'):
         if key in original:continue
         geom=read('optical-history')[key]

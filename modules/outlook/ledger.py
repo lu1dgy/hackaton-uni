@@ -128,6 +128,11 @@ def run():
         if cnt:add(12,'US EPA NLA','unflagged numeric toxin results',cnt,r['date'],r['date'],link.get(uid),'United States',r['site'])
     for d,_,stage,_,_,_ in read('SISAGUA'):
         add(12,'SISAGUA · '+stage,'reported analyte rows',1,d,d,c='Brazil')
+    for i,tests in read('test-coverage').items():
+        for c,site,d,uid,k,flag in tests:
+            src='ARS bathing water' if c=='France' else 'Ontario MECP'
+            kind='reported water tests with qualifier' if flag else 'reported water tests'
+            add(12,src,kind,1,d,d,i,c,site)
     gauges=read('gauge')
     add(9,'Israel Water Authority','gauge days',len(gauges),min(gauges),max(gauges),'1414',site='gauge')
     sites=level_countries()

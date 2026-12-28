@@ -19,6 +19,9 @@ assert run('/api/outlook?lake_id=16')['field_campaigns']['temperature']>0
 assert run('/api/outlook?lake_id=870')['surveys']['temperature']
 assert run('/api/outlook?lake_id=1354173')['station_archive']['country']=='Italy'
 assert run('/api/outlook?lake_id=1354173&series=1')['series']
+assert run('/api/outlook?lake_id=66')['toxin_monitoring']['country']=='Canada'
+assert run('/api/outlook?lake_id=1355737')['station_archive']['country']=='France'
+assert 'MIT License' in run('/api/outlook?lake_id=1261&series=1')['license_notice']
 assert run('/api/outlook?lake_id=1414&date=2022-06-05')['replay']
 assert (stage/'public/assets/AlgaDoc-taxa.json').exists()
 assert not (stage/'public/modules').exists()

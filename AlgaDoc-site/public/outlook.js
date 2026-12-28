@@ -56,6 +56,12 @@ const lakeOutlook=(()=>{
      body+='<h3>Regional sampling · '+esc(a.country)+'</h3>'+table(['Metric','Samples','Last date','Reading'],Object.entries(a.metrics).map(([k,r])=>[esc(k),r.n,esc(r.end),esc(r.last.value)+' '+esc(r.last.unit)]))+
        Object.values(a.metrics).map(r=>'<small>'+esc(r.last.source)+' · '+esc(r.last.station)+' · '+(r.last.depth_top_m?esc(r.last.depth_top_m)+' m':'depth unknown')+' · '+esc(r.last.license)+'</small>').join('');
    }
+   if(v.station_archive?.license_notice)body+=info('LéXPLORE · MIT licence','<small>'+esc(v.station_archive.license_notice)+'</small>');
+   if(v.station_archive?.sources)body+='<p>'+v.station_archive.sources.map(([name,url,lic])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a> · '+esc(lic)).join('<br>')+'</p>';
+   if(v.toxin_monitoring){
+     const a=v.toxin_monitoring;
+     body+='<h3>Laboratory testing history</h3><p>'+a.n+' toxin test results at '+a.stations+' station(s) · '+esc(a.start)+' to '+esc(a.end)+'. '+a.censored+' results had reporting bounds. These counts show sampling effort only. They cannot establish current toxin levels or safe water.</p><small><a href="'+esc(a.source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(a.source[0])+'</a> · '+esc(a.source[2])+'</small>';
+   }
    const surveyed=v.station_archive||[...Object.values(v.gems||{}),...Object.values(v.surveys||{})].some(v=>v.end>='2023-01-01');
    if(server&&(list.length||Object.keys(fd).length||surveyed))body+='<div id="ol-plot">'+button('series','Explore dated observations')+'</div>';
    return body;

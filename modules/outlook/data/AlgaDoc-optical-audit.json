@@ -1,22 +1,22 @@
 {
  "as_of": "2026-12-27",
  "source": "Sentinel-2 L2A",
- "sha256": "77761360f511f4f6ba9b170d643b373cd6d7bb2f88351f26f46d711eeb0a28b3",
- "days": 89,
- "dates": 61,
+ "sha256": "0731caccff712b57017af8fcbbd2a080079085c057c77e81cf7971a683b511d9",
+ "days": 113,
+ "dates": 73,
  "first": "2023-12-26",
  "last": "2026-12-27",
- "lakes": 13,
- "additional": 0,
+ "lakes": 16,
+ "additional": 1,
  "metrics": {
-  "sd": 89,
-  "change_per_day": 48,
-  "recent_fraction": 27,
-  "season_delta_median": 28
+  "sd": 113,
+  "change_per_day": 59,
+  "recent_fraction": 32,
+  "season_delta_median": 42
  },
  "gaps": {
-  "change_per_day": 41,
-  "season_delta_median": 61,
-  "recent_fraction": 62
+  "change_per_day": 54,
+  "season_delta_median": 71,
+  "recent_fraction": 81
  }
 }

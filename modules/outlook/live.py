@@ -218,7 +218,8 @@ def series(i,update):
         for r in added:
             if r[0] not in rows or rows[r[0]][1]<r[1]:rows[r[0]]=r
         if rows:values[k]=sorted(rows.values())
-    return dict(lake_id=i,from_date='2023-01-01',units={'glcd':'mg/m³','olci':'mg/m³ and g/m³','aqua':'°C'},
+    meta=read('field-index').get(str(i),{})
+    return dict(lake_id=i,field_sources=meta.get('sources',[]),license_notice=meta.get('license_notice'),from_date='2023-01-01',units={'glcd':'mg/m³','olci':'mg/m³ and g/m³','aqua':'°C'},
        satellite_columns=['date_or_composite_end','n','reference_cells','mean','sd'],
        olci_extra=['median','tsm_mean','tsm_sd','tsm_median','scene'],
        field_columns=['date','site','value_or_station_daily_median','unit','depth','depth_unit','method','n','GEMS_quality_if_applicable','GEMS_integrated_if_applicable','sample_id_if_applicable'],series=values)

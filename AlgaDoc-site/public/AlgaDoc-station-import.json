@@ -1,11 +1,16 @@
 {
- "accepted": 7329,
- "lakes": 935,
- "lake_days": 4587,
- "new_ids": 904,
+ "core_samples": 24341,
+ "core_lakes": 986,
+ "core_lake_days": 8332,
+ "input_sha256": "95e5427c891d9e3ca393cf7b5d91aca317677f70f85397d40e068dd47a64984e",
+ "additional_samples": 1928,
+ "accepted": 26269,
+ "lakes": 1039,
+ "lake_days": 9338,
+ "new_ids": 1000,
  "skipped": {},
- "first": "2023-02-07",
- "last": "2026-11-05",
+ "first": "2023-01-03",
+ "last": "2026-12-16",
  "sources": [
   [
    "ARPAV Base",
@@ -21,6 +26,21 @@
    "Australian Capital Territory · Office of Water",
    "https://www.data.act.gov.au/d/kcii-s5em",
    "CC BY 3.0 AU (portal); CC BY 4.0 (description)"
+  ],
+  [
+   "EPFL LéXPLORE · Secchi",
+   "https://api.datalakes-eawag.ch/datasets/851",
+   "MIT"
+  ],
+  [
+   "EPFL LéXPLORE · Thetis TRIP2",
+   "https://api.datalakes-eawag.ch/datasets/809",
+   "MIT"
+  ],
+  [
+   "Ministère chargé de la santé · ARS",
+   "https://www.data.gouv.fr/datasets/resultats-du-controle-sanitaire-des-eaux-de-baignade-naturelle-vis-a-vis-des-parametres-relatifs-aux-cyanobacteries-et-aux-cyanotoxines",
+   "Licence Ouverte 2.0"
   ],
   [
    "Syke ja ELY-keskukset · VESLA",

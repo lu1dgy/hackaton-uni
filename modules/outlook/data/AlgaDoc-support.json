@@ -3,11 +3,11 @@
   "counts": {
     "fresh_any": 36,
     "season_only": 903,
-    "unavailable": 5939,
-    "observed_since_2023": 3106,
+    "unavailable": 6036,
+    "observed_since_2023": 3549,
     "water_used": 0,
     "property_forecasts": 826,
-    "water_le30": 1318,
+    "water_le30": 1457,
     "both": 834,
     "14_insufficient_reference": 3450,
     "30_insufficient_reference": 3450,
@@ -24,7 +24,7 @@
     "14_GLCD250-MOD": 44,
     "30_GLCD250-MOD": 51,
     "14_atmosphere": 36,
-    "14_no_history": 1297,
-    "30_no_history": 1297
+    "14_no_history": 1394,
+    "30_no_history": 1394
   }
 }

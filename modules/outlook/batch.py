@@ -71,7 +71,7 @@ def publish(live=False):
             a,b=item['windows']
             name,country,*_=names.get(i,[None,meta[2]])
             if i=='1414': name='Kinneret / Tiberias'
-            if not name:name='Lake '+i
+            name=(name or '').strip() or 'Lake '+i
             if name.lstrip().startswith(('=','-','+','@')):name="'"+name
             p80=a.get('p80')
             last=item.get('latest_water',{}).get('date')

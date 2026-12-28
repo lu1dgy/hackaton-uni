@@ -44,7 +44,7 @@ for f in (root/'modules/outlook/data').iterdir():
     if f.name.startswith('AlgaDoc-') and f.name.endswith(('.json','.json.gz','.zip')) and f.name not in ('AlgaDoc-ERA5.zip','AlgaDoc-regional.zip','AlgaDoc-POWER.zip','AlgaDoc-GFQA.zip','AlgaDoc-Ontario.json.gz','AlgaDoc-Atitlan.json.gz','AlgaDoc-Africa.json.gz','AlgaDoc-Yangtze.json.gz'):
         add(f,out/'modules/outlook/data'/f.name)
 add(root/'modules/outlook/data/AlgaDoc-outlook.csv',out/'public/AlgaDoc-outlook.csv')
-for suffix in ['coverage.csv','optical.csv','2024-test.json','relative.json','optical-audit.json','station-import.json','surveys.json','water-weather.json','Victoria-audit.json','coverage.json','support.json','observation-audit.json','GEMS-audit.json','regions.json','water-trends.json','anomalies.json','benchmarks.json','water-scores.json','GLCD-validation.json','alignment.json','transfer.json']:
+for suffix in ['coverage.csv','monitoring.json','optical.csv','2024-test.json','relative.json','optical-audit.json','station-import.json','surveys.json','water-weather.json','Victoria-audit.json','coverage.json','support.json','observation-audit.json','GEMS-audit.json','regions.json','water-trends.json','anomalies.json','benchmarks.json','water-scores.json','GLCD-validation.json','alignment.json','transfer.json']:
     name='AlgaDoc-'+suffix
     add(root/'modules/outlook/data'/name,out/'public'/name)
 print('AlgaDoc',sum(f.stat().st_size for f in out.rglob('*') if f.is_file())//1024,'KiB')

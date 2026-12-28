@@ -4,8 +4,8 @@
   {
    "metric": 1,
    "label": "Surface temperature",
-   "lakes": 2755,
-   "countries": 126,
+   "lakes": 3200,
+   "countries": 127,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -74,6 +74,7 @@
     "Kyrgyzstan",
     "Laos",
     "Latvia",
+    "Libya",
     "Lithuania",
     "Macedonia",
     "Madagascar",
@@ -145,8 +146,10 @@
     "Lakes_cci",
     "Landsat ST",
     "MYD11A2",
+    "Ministère chargé de la santé · ARS",
     "NOAA GLERL",
     "NOAA Stone",
+    "Syke ja ELY-keskukset · VESLA",
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
@@ -155,12 +158,16 @@
   {
    "metric": 2,
    "label": "Daily NDCI change",
-   "lakes": 11,
-   "countries": 10,
+   "lakes": 15,
+   "countries": 14,
    "country_list": [
+    "Australia",
     "Bolivia",
     "Chile",
     "China",
+    "Ghana",
+    "Honduras",
+    "India",
     "Israel",
     "Italy",
     "Japan",
@@ -178,15 +185,19 @@
   {
    "metric": 3,
    "label": "Seasonal NDCI anomaly",
-   "lakes": 6,
-   "countries": 6,
+   "lakes": 10,
+   "countries": 10,
    "country_list": [
+    "Australia",
     "Chile",
     "China",
+    "Ghana",
+    "India",
     "Israel",
     "Japan",
     "Kenya",
-    "Mexico"
+    "Mexico",
+    "New Zealand"
    ],
    "start": "2025-12-27",
    "end": "2026-12-27",
@@ -197,12 +208,15 @@
   {
    "metric": 4,
    "label": "Spatial NDCI standard deviation",
-   "lakes": 13,
-   "countries": 12,
+   "lakes": 16,
+   "countries": 15,
    "country_list": [
+    "Australia",
     "Bolivia",
     "Chile",
     "China",
+    "Ghana",
+    "Honduras",
     "India",
     "Israel",
     "Italy",
@@ -222,12 +236,15 @@
   {
    "metric": 5,
    "label": "Share of paired area with an optical increase",
-   "lakes": 10,
-   "countries": 10,
+   "lakes": 13,
+   "countries": 13,
    "country_list": [
+    "Australia",
     "Bolivia",
     "Chile",
     "China",
+    "Ghana",
+    "India",
     "Israel",
     "Italy",
     "Japan",
@@ -508,12 +525,13 @@
     "Zimbabwe"
    ],
    "start": "1979-11-01",
-   "end": "2026-10-14",
+   "end": "2026-11-25",
    "sources": [
     "Australian Capital Territory · Office of Water",
     "GLORIA",
     "Lakes_cci",
     "NOAA GLERL",
+    "Syke ja ELY-keskukset · VESLA",
     "UNEP GEMS/Water",
     "WQP"
    ]
@@ -521,7 +539,7 @@
   {
    "metric": 8,
    "label": "Transparency / Secchi depth",
-   "lakes": 234,
+   "lakes": 1227,
    "countries": 34,
    "country_list": [
     "Australia",
@@ -560,14 +578,17 @@
     "Vietnam"
    ],
    "start": "1933-10-05",
-   "end": "2026-10-30",
+   "end": "2026-12-16",
    "sources": [
     "ARPAV Base",
+    "EPFL LéXPLORE · Secchi",
     "GEISHA",
     "GLORIA",
+    "Ministère chargé de la santé · ARS",
     "NOAA GLERL",
     "NOAA Stone",
     "Ontario Lake Partner",
+    "Syke ja ELY-keskukset · VESLA",
     "UNEP GEMS/Water",
     "WQP",
     "Zhai et al. (2024)"
@@ -764,7 +785,7 @@
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 4038,
+   "lakes": 4097,
    "countries": 126,
    "country_list": [
     "Afghanistan",
@@ -899,11 +920,13 @@
    "sources": [
     "ARPAV EQB",
     "Australian Capital Territory · Office of Water",
+    "EPFL LéXPLORE · Thetis TRIP2",
     "GEISHA",
     "GEMS × CCI",
     "GLCD250-MOD",
     "GLORIA",
     "Lakes_cci",
+    "Ministère chargé de la santé · ARS",
     "NOAA GLERL",
     "NOAA Stone",
     "Sentinel-3 OLCI",
@@ -916,17 +939,21 @@
   {
    "metric": 12,
    "label": "Toxin tests",
-   "lakes": 8,
-   "countries": 2,
+   "lakes": 29,
+   "countries": 4,
    "country_list": [
     "Brazil",
+    "Canada",
+    "France",
     "United States"
    ],
    "start": "2012-05-15",
    "end": "2026-11-24",
    "sources": [
+    "ARS bathing water",
     "NOAA GLERL",
     "NOAA Stone",
+    "Ontario MECP",
     "SISAGUA · alternative",
     "SISAGUA · distribution",
     "SISAGUA · indoor",

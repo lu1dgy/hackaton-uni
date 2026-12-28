@@ -158,6 +158,8 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
         from .align import align
         from .anomalies import probability
         result['gems']=read('GEMS-index').get(str(i),{})
+        checks=read('test-index').get(str(i))
+        if checks:result['toxin_monitoring']=checks
         stations=read('field-index').get(str(i))
         if stations:
             result['station_archive']=stations

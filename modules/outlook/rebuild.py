@@ -4,9 +4,9 @@ import subprocess,sys,datetime as dt,time,os
 from .archive import CACHE
 from .spatial import utc
 
-STEPS=['modstudy','power --package','fresh','transfer','train_relative','meteorology','train_water_weather',
+STEPS=['optical_series','monitoring','field_import','sample_sites','modstudy','power --package','fresh','transfer','train_relative','meteorology','train_water_weather',
        'train_trends','train_align','train --weather','validation','stations','insitu','regional',
-       'gems','localities','victoria','taxa','point','optical_series','ledger','batch --live','tests/test_outlook.py']
+       'gems','localities','victoria','taxa','point','ledger','batch --live','tests/test_outlook.py']
 
 def run():
     started=utc()
