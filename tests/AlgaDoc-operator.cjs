@@ -251,6 +251,8 @@ async function test(browser,width){
    await val('model').selectOption('season');
    assert.match(await val('trialData').innerText(),/3,801 onsets/);
    await checkWidth();
+   assert.equal(await val('enso').evaluate(e=>e.open),false);
+   await val('enso').locator(':scope > summary').click();
    await val('phaseLead').waitFor();
    assert.match(await val('phaseResults').innerText(),/8,940 pairs of days on 925 lakes/);
    assert.match(await val('phaseResults').innerText(),/928/);
@@ -301,7 +303,7 @@ async function test(browser,width){
    assert.deepEqual(requests,[]);
    await checkWidth();
    if(width===1360){
-     for(const id of ['weeklyComparison','pilot']){
+     for(const id of ['weeklyComparison','pilot','enso']){
        await p.goto(url+'?site=afek&view='+id+'#'+id,{waitUntil:'domcontentloaded'});
        await p.waitForFunction(id=>document.getElementById(id)?.open&&document.getElementById(id).getBoundingClientRect().top<innerHeight,id);
      }

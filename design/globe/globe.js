@@ -614,7 +614,7 @@ function release(e){
  }
  if(tapStart&&!chosen&&e.type==='pointerup'){
    const point=pointAt(e.clientX,e.clientY);
-   if(point)tapTimer=setTimeout(()=>selectPoint(point),220);
+   if(point)tapTimer=setTimeout(()=>AlgaDocCoastal.picking()?AlgaDocCoastal.point(...point):selectPoint(point),220);
    else cancelPick();
  }
  touch.delete(e.pointerId);tapStart=null;wake();
@@ -642,6 +642,7 @@ document.addEventListener('invalid',event=>{
 },true);
 window.addEventListener('keydown',e=>{
  if(document.querySelector('dialog[open]')||e.target.type==='range'&&e.key!=='Escape'||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Escape'&&AlgaDocCoastal.picking()){AlgaDocCoastal.cancel();return}
  if(e.target===$('query')){
    if(e.key==='Escape'){clearSearch();cancelPick();$('query').blur()}
    return;

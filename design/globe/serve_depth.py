@@ -417,6 +417,13 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(status, **result)
         if self.command != "GET":
             return self.reply(405, error="Only GET is supported here.")
+        if self.path.partition("?")[0] == "/observations/coastal":
+            try:
+                from modules.outlook import coastal
+                status, result = coastal.lookup(self.path.partition("?")[2], DATA_DIR)
+            except (ImportError, OSError):
+                return self.reply(503, status="unavailable", reason="service")
+            return self.reply(status, **result)
         if self.path == "/monitoring":
             if MONITOR:
                 return self.reply(200, **MONITOR.snapshot())

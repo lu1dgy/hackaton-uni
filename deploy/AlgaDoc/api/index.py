@@ -63,6 +63,9 @@ def route(path,auth=None):
     if op=='outlook':
         if any(k=='map' for k,v in params):return 400,dict(error='Satellite processing is scheduled separately.')
         return outlook.lookup(qs,ROOT)
+    if op=='coastal':
+        from modules.outlook import coastal
+        return coastal.lookup(qs,ROOT)
     if op in ('weather','water','history','risk'):
         if op in ('water','risk') and not water:
             return 503,dict(error='Raster service unavailable')

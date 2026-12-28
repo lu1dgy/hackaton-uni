@@ -229,6 +229,8 @@ const streams=(()=>{
    }catch{}finally{r.busy.history=false;monitor.changed(s,'history')}
  }
  function assess(s,force=false){
+   // An unmapped coordinate may be sea or land. Lake thresholds do not apply.
+   if(!s.lakeId&&!s.rings?.length)return;
    const r=get(s);
    if(riskEnabled&&!r.busy.weather&&!r.busy.water&&!r.failed.water&&r.water?.mode==='live'&&
       (r.weather?.checked||r.failed.weather)&&(force||!currentRisk(s)))return request(s,'risk',force);

@@ -10,6 +10,10 @@
   },
   "rewrites": [
     {
+      "source": "/observations/coastal",
+      "destination": "/api/index?route=coastal"
+    },
+    {
       "source": "/observations/outlook",
       "destination": "/api/index?route=outlook"
     },

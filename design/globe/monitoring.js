@@ -250,7 +250,9 @@ const monitor=(()=>{
    $('status').innerHTML=glyph(a.status)+label(s,a);$('status').dataset.state=a.status;
    $('statusMode').textContent=sim?'Simulation':a.live?'Model':'';
    $('reason').textContent=a.reason;
-   $('advice').textContent=!s.rings.length&&a.status==='unknown'?'Choose a point on a mapped lake.':a.action;
+   $('advice').textContent=!s.rings.length?'No mapped lake here. Lake alerts are off.':a.action;
+   $('openOutlook').hidden=!s.rings.length;
+   $('coastHere').hidden=location.protocol==='file:'||!!s.rings.length||Math.abs(s.y)>85;
    $('reason').hidden=!a.reason;
    $('advice').hidden=!$('advice').textContent;
    const details=$('evidence'),q=a.quality;

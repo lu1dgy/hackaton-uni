@@ -28,6 +28,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <link rel="stylesheet" href="weather-history.css">
 <link rel="stylesheet" href="satellite-history.css">
 <link rel="stylesheet" href="outlook.css">
+<link rel="stylesheet" href="AlgaDoc-coastal.css">
 <script>window.AlgaDocHosted=true;</script><script>window.AlgaDocProgressive=true;</script><link rel="preload" href="assets/earth.start.webp" as="image"></head>
 <body data-theme="dusk">
 <main id="atlas">
@@ -58,11 +59,11 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
   <div class="row"><h3>Notifications</h3><button id="dismissAll">Mark all read</button></div>
   <div id="messages"></div>
 </section>
-<aside id="index" aria-label="Lakes">
+<aside id="index" aria-label="Water atlas">
 <h1 class="sr-only">AlgaDoc water atlas</h1>
 <form id="search">
 <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-<input id="query" type="search" placeholder="Search lakes or coordinates" enterkeyhint="search" aria-label="Search lakes or enter latitude, longitude" autocomplete="off" spellcheck="false" maxlength="90">
+<input id="query" type="search" placeholder="Lake, coast or coordinates" enterkeyhint="search" aria-label="Search lakes, coasts or enter latitude, longitude" autocomplete="off" spellcheck="false" maxlength="90">
 <button type="button" id="clear" aria-label="Clear search" hidden>×</button>
 </form>
 <nav id="browse" class="tabs" aria-label="Lake lists">
@@ -78,6 +79,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
 <span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
 </button>
+<button id="openCoast" type="button" aria-haspopup="dialog" aria-label="Coastal waters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></svg>Coasts</button>
 <a id="openIrrigation" href="AlgaDoc-operator.html">Before irrigation <span aria-hidden="true">↗</span></a>
 </div>
 </aside>
@@ -109,6 +111,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <details hidden id="evidence"></details>
 <div id="times" class="mono timebar" role="group" aria-label="Demo on December 27, 2026 UTC"><span>27 Dec UTC</span><button>08:00</button><button>09:00</button><button>10:00</button></div>
 <div id="quicklook"></div>
+<button id="coastHere" type="button" aria-haspopup="dialog" hidden>Check coastal waters here <span>→</span></button>
 <button id="openOutlook" type="button" aria-haspopup="dialog">
 <svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 14l5-6 4 4 6-7"/></svg>
 <span>Lake outlook</span><small>14 &amp; 30 days</small><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
@@ -197,6 +200,8 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <script src="monitoring.js"></script>
 <script src="taxa.js"></script>
 <script src="outlook.js"></script>
+<script src="AlgaDoc-coastal-map.js"></script>
+<script src="AlgaDoc-coastal.js"></script>
 <script src="station.js"></script>
 <script src="navigation.js"></script>
 <script src="timeline.js"></script>

@@ -15,6 +15,11 @@ def run(query,expected=200):
 s=run('/api/health')
 assert s['reference_taxa']>=89 and s['outlook']
 run('/api/refresh',401)
+run('/api/index?route=coastal&lat=91&lon=30',400)
+coast=run('/api/index?route=coastal&lat=1&lon=180')
+assert coast['status']=='no_data' and coast['reason']=='dateline' and coast['rows']==[]
+assert any(r['source']=='/observations/coastal' and r['destination']=='/api/index?route=coastal'
+           for r in json.loads((stage/'vercel.json').read_text())['rewrites'])
 assert run('/api/outlook?lake_id=1414')['optical_history']['days']
 assert run('/api/outlook?lake_id=16')['field_campaigns']['temperature']>0
 assert run('/api/outlook?lake_id=870')['surveys']['temperature']

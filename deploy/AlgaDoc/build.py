@@ -37,7 +37,7 @@ for module in ['scenes','observations','outlook']:
     add(app/(module+'.py'),out/f'design/globe/{module}.py')
 for f in (root/'modules').rglob('*.py'):
     if any(s in f.parts for s in ('tests','history','examples','reference')):continue
-    if f.parent.name=='outlook' and f.stem not in {'__init__','forecast','features','sources','prepare','archive','score','field','spatial','evidence','fresh','thermal','updated','olci','live','modelfeatures','secondary','align','anomalies','watertrend','water_weather','power','relative','aqua_model','alpine_live'}:continue
+    if f.parent.name=='outlook' and f.stem not in {'__init__','forecast','features','sources','prepare','archive','score','field','spatial','evidence','fresh','thermal','updated','olci','coastal','live','modelfeatures','secondary','align','anomalies','watertrend','water_weather','power','relative','aqua_model','alpine_live'}:continue
     add(f,out/f.relative_to(root))
 add(root/'modules/risk/config.json',out/'modules/risk/config.json')
 add(root/'modules/risk/species.json',out/'modules/risk/species.json')

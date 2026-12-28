@@ -1,0 +1,131 @@
+/* AlgaDoc • coastal observations */
+#forecastRoutes #openCoast,#coastHere{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--tint);border-radius:8px;background:var(--hover);font:500 clamp(12px,1.05vw,15px) var(--sans)}
+#forecastRoutes #openCoast{padding:0 11px}
+#forecastRoutes #openCoast svg{width:17px;height:17px}
+#forecastRoutes #openCoast:hover,#coastHere:hover{color:var(--text);box-shadow:inset 0 0 0 1px var(--tint)}
+#coastHere{padding:12px;width:100%;font-size:14px;justify-content:space-between}
+#forecastRoutes #openIrrigation{flex:1.16}
+#forecastRoutes #openForecasts{width:auto}
+@media(max-width:1220px),(max-height:760px){
+ #forecastRoutes #openCoast,#forecastRoutes #openForecasts,#forecastRoutes #openIrrigation{font-size:12px}
+ #forecastRoutes #openCoast{padding:0 9px}
+}
+@media(max-width:370px){
+ #forecastRoutes{gap:4px}
+ #forecastRoutes #openCoast svg{display:none}
+ #forecastRoutes #openCoast{padding:0 7px}
+}
+#co-picker{position:absolute;top:12%;left:50%;translate:-50%;padding:12px 15px;font:500 14px var(--sans);background:var(--page);color:var(--text);border:1px solid var(--edge);border-radius:10px;z-index:8;display:flex;align-items:center;gap:20px;width:max-content;max-width:94%}
+#co-picker button{color:var(--mint);font-weight:600}
+#atlas.co-picking #earth{cursor:crosshair}
+#atlas.co-picking :is(#index,#pins,#utilities,#home,#inbox,#mapTools,#credits){visibility:hidden}
+#coastal{
+ --surface:#0c1920;--leaf:#a4dbc4;--dim:#b6c4c5;--line:#d2f3fc2b;--inset:clamp(18px,3.5vw,36px);
+ background:var(--surface);color:var(--text);color-scheme:dark;
+ margin:auto;width:min(945px,94vw);max-width:none;max-height:92dvh;padding:0;
+ font:15px/1.45 var(--sans);letter-spacing:-.012em;
+ border-radius:13px;border:1px solid var(--line);overflow:auto;scrollbar-width:thin;
+ overscroll-behavior:contain;scroll-padding-top:60px
+}
+body[data-theme=paper] #coastal{--surface:var(--page);--leaf:#186247;--dim:var(--sub);--line:#10392933;color-scheme:light}
+#coastal:focus{outline:none}
+#coastal :focus-visible{outline:2px solid var(--hint);outline-offset:2px}
+#coastal :is(button,select,input){font:500 14px var(--sans);color:inherit}
+#coastal button:disabled{opacity:.58;cursor:wait}
+#coastal :is(input,select){width:100%;min-width:0;background:var(--hover);border-radius:7px;border:1px solid var(--line);height:40px;padding:0 10px}
+#coastal select{cursor:pointer;text-overflow:ellipsis}
+#coastal option{background:var(--surface)}
+#coastal :is(.co-top,.co-top>div,.co-heading,.co-tools,.co-source,.co-date,.co-grid-note,.co-subhead){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#coastal .co-top{position:sticky;top:0;z-index:6;padding:9px var(--inset);border-bottom:1px solid var(--line);background:var(--surface);font-weight:500}
+#coastal .co-top svg{color:var(--tint)}
+#coastal #co-close{font:300 26px var(--sans);color:var(--dim);width:36px;height:36px;margin-right:-9px;border-radius:50%}
+#coastal #co-close:hover,#coastal #co-pick:hover{background:var(--hover)}
+#coastal .co-content{padding:21px var(--inset) 16px}
+#coastal .co-tools{justify-content:start}
+#coastal #co-sites{max-width:250px}
+#coastal #co-pick{color:var(--leaf);padding:10px;border-radius:6px;white-space:nowrap}
+#coastal .co-heading{margin:24px 0 15px;align-items:end}
+#coastal .mono{font-size:11px;letter-spacing:.08em;color:var(--dim);display:block}
+#coastal h2{font:400 clamp(38px,4.2vw,56px)/.98 var(--ser);letter-spacing:-.048em;margin:8px 0 0}
+#coastal #co-mode{color:var(--tint);margin-bottom:6px;text-align:right}
+#coastal .co-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3.5vw,40px)}
+#co-map{aspect-ratio:2/1;width:100%;border-radius:9px;overflow:hidden;background:var(--page)}
+#co-map svg:not(.profile){stroke:none}
+#coastal .co-grid-note{font-size:12px;color:var(--dim);margin:7px 0 16px;flex-wrap:wrap;gap:4px}
+#coastal #co-position{font:11px var(--mono);letter-spacing:-.01em}
+#co-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+#coastal #co-form label{font-size:12px;color:var(--sub);min-width:0}
+#coastal #co-form input{color:var(--text);font:13px var(--mono);margin-top:4px;appearance:textfield;padding:0 8px}
+#coastal #co-form input::-webkit-inner-spin-button{appearance:none}
+#coastal #co-check{height:40px;padding:0 16px;border-radius:7px;color:var(--surface);background:var(--leaf);font-weight:600}
+#coastal #co-check:hover{filter:brightness(1.08)}
+#coastal p{font-size:13px;color:var(--dim);line-height:1.48}
+#coastal #co-form-note{font-size:12px}
+#co-form[aria-busy=true]+#co-form-note{color:var(--leaf)}
+#coastal :is(.co-subhead,.co-date){font-size:13px;color:var(--dim);flex-wrap:wrap;gap:4px}
+#coastal .co-date b{color:var(--text);font-size:16px;font-weight:500}
+#coastal #co-valid{font:12px var(--mono)}
+#co-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0 20px}
+#coastal #co-values button{background:var(--hover);padding:14px 15px 12px;text-align:left;border-radius:8px;border:1px solid transparent;white-space:nowrap;color:var(--dim);font-size:12px;font-weight:400}
+#coastal #co-values button:hover{border-color:var(--line)}
+#coastal #co-values button[aria-pressed=true]{border-color:var(--leaf);color:var(--leaf)}
+#coastal #co-values button span{display:block;margin-bottom:6px;font-size:14px}
+#coastal #co-values strong{font:400 clamp(27px,3vw,39px)/1.14 var(--ser);letter-spacing:-.036em;margin-right:2px;color:var(--text);font-variant-numeric:lining-nums}
+#coastal #co-series{padding-top:12px;border-top:1px solid var(--line)}
+#coastal #co-legend{color:var(--text)}
+#coastal #co-days{font:12px var(--mono)}
+#co-plot{height:93px;display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin:13px 0 7px;border-bottom:1px solid var(--line);background:linear-gradient(var(--line) 1px,transparent 1px) top/100% 50%}
+#co-plot>*{display:flex;align-items:end;justify-content:center;min-width:0}
+#co-plot>button:before{content:'';display:block;height:var(--value);width:70%;border-radius:3px 3px 0 0;background:var(--leaf);opacity:.65}
+#co-plot>button[aria-pressed=true]:before{opacity:1;background:var(--hint)}
+#co-plot>button:hover:before{opacity:1}
+#co-plot>span:after{content:'';width:4px;height:4px;background:var(--dim);margin-bottom:3px;border-radius:100%}
+#coastal #co-empty{color:var(--text);font-size:15px;margin-top:15px}
+#coastal #co-change{margin-top:10px;color:var(--text)}
+#coastal #co-coverage{margin-top:3px}
+#coastal #co-notice{color:var(--hint);margin-top:14px}
+#coastal #co-notice:empty,#coastal p:empty{display:none}
+#coastal .co-source{margin-top:22px;border-top:1px solid var(--line);padding:16px 0 0;flex-wrap:wrap;font-size:14px;font-weight:500}
+#coastal #co-csv,#coastal a{color:var(--leaf);text-underline-offset:3px;overflow-wrap:anywhere}
+#coastal #co-csv:hover{text-decoration:underline}
+#coastal #co-bottom>p{margin:4px 0 17px}
+#coastal details{border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+#coastal details[open]{padding-bottom:16px}
+#coastal summary{list-style:none;cursor:pointer;font-weight:500;font-size:14px;padding:12px 0}
+#coastal summary::-webkit-details-marker{display:none}
+#coastal summary:after{float:right;content:'+'}
+#coastal details[open] summary:after{content:'−'}
+#coastal details[open] summary,#coastal summary:hover{color:var(--text)}
+#coastal #co-taxa select{max-width:460px;margin-top:12px;font-style:italic}
+#coastal #co-scene{font:12px var(--mono);display:inline-block;margin-top:10px}
+@media(max-width:800px){
+ #coastal{width:min(96vw,540px);max-height:96dvh}
+ #coastal .co-columns{grid-template-columns:minmax(0,1fr);gap:18px}
+ #coastal .co-left,#coastal .co-right{display:contents}
+ #coastal .co-heading{margin:19px 0 10px;align-items:end}
+ #coastal .co-content{padding-top:14px}
+ #coastal .co-columns{gap:0}
+ #coastal .co-grid-note{margin:6px 0 14px}
+ #coastal .co-date{border-top:1px solid var(--line);padding-top:12px}
+ #coastal #co-values{margin:9px 0 12px}
+ #coastal #co-values button{padding:10px}
+ #coastal #co-values button span{font-size:13px}
+ #coastal #co-form{order:5;margin-top:15px;gap:6px}
+ #coastal #co-form-note{order:6}
+ #coastal #co-form input,#coastal select{font-size:16px}
+ #coastal #co-form input{font-family:var(--sans)}
+ #coastal #co-check{padding:0 11px;font-size:13px}
+ #coastal #co-pick{font-size:13px;padding-inline:2px}
+ #coastal #co-plot{height:66px}
+ #coastal .co-source{margin-top:16px}
+ #coastal #co-notice{margin-top:8px}
+ #coastal .co-top{padding-block:4px}
+ #coastal .co-grid-note,#coastal #co-position{font-size:11px}
+}
+@media(max-width:370px){
+ #coastal{--inset:13px}
+ #coastal #co-values button{padding:9px 7px}
+ #coastal #co-values button span,#coastal .co-subhead{font-size:12px}
+ #coastal #co-form input{font-size:13px}
+ #coastal #co-mode{font-size:10px}
+}

@@ -106,7 +106,12 @@ function searchWorld(){
  if(coord&&abs(+coord[1])<=90&&abs(+coord[2])<=180){
     const point=[+coord[2],+coord[1]];
     entry('Open coordinates',point,()=>selectPoint(point,null,true));
+    if(location.protocol!=='file:'&&abs(point[1])<=85)entry('Check coastal waters',point,()=>AlgaDocCoastal.point(...point));
     return;
+ }
+ for(const s of AlgaDocCoastal.sites()){
+   if(text.length>=3&&normalizeName(s.name+' '+s.sea).includes(text))
+     entry(s.name+' · Coastal waters',[s.lon,s.lat],()=>AlgaDocCoastal.open(s.id));
  }
  const parts=text.split(' ').filter(w=>!['lake','озеро','אגם','lago'].includes(w));
  const matches=catalog.filter(s=>s.name&&(parts.length?parts:[text]).every(w=>s.search.includes(w)));

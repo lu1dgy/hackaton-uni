@@ -44,7 +44,13 @@ class RangeFile(io.RawIOBase):
             base=max(0,min(lo,self.size-24576))
             end=min(self.size,max(base+24576,hi))
             if self.deadline and (time.monotonic()>self.deadline or self.calls>=65):raise TimeoutError('Observation budget')
-            r=self.session.get(self.href+'?'+sas(HOST),headers={'Range':f'bytes={base}-{end-1}'},timeout=(8,12 if self.deadline else 40),allow_redirects=False)
+            token=sas(HOST)
+            timeout=(8,40)
+            if self.deadline:
+                left=self.deadline-time.monotonic()
+                if left<=0:raise TimeoutError('Observation budget')
+                timeout=(min(8,left/2),min(12,left/2))
+            r=self.session.get(self.href+'?'+token,headers={'Range':f'bytes={base}-{end-1}'},timeout=timeout,allow_redirects=False)
             if r.status_code!=206 or len(r.content)!=end-base:raise IOError(f'Range unavailable ({r.status_code})')
             data=r.content
             self.calls+=1;self.bytes+=len(data)
@@ -98,7 +104,7 @@ def samples(ds,y,x):
         a[mask]=small[y[mask]%h,x[mask]%w]
     return a
 
-def inspect_scene(item,points,local=None,deadline=None):
+def inspect_scene(item,points,local=None,deadline=None,*,marine_only=False):
     west,south,east,north=item['bbox']
     if east-west>85:raise ValueError('Dateline scene')
     xx=[];yy=[];ids=[];counts={}
@@ -130,7 +136,13 @@ def inspect_scene(item,points,local=None,deadline=None):
             if not {'INVALID','CLOUD','WATER','INLAND_WATER','OCNN_FAIL'}<=flags.keys():raise ValueError('Unrecognized QA')
             bad=sum(v for k,v in flags.items() if k in BAD)
             w=samples(ds,y,x)
-            good=((w&bad)==0)&(((w&flags['INLAND_WATER'])!=0)|(((w&flags['WATER'])!=0)&((w&flags['LAND'])==0)))
+            if marine_only:
+                # A coastal search must never count a nearby lake, shore or tidal flat.
+                bad |= flags['LAND'] | flags['INLAND_WATER'] | flags['COASTLINE'] | flags['ADJAC']
+                bad |= flags.get('TIDAL',0) | flags.get('UNCORR_GLINT',0)
+                good=((w&bad)==0)&((w&flags['WATER'])!=0)
+            else:
+                good=((w&bad)==0)&(((w&flags['INLAND_WATER'])!=0)|(((w&flags['WATER'])!=0)&((w&flags['LAND'])==0)))
         if good.sum()<3:return result
         y,x,ids=y[good],x[good],ids[good]
         cols=[]
@@ -139,6 +151,10 @@ def inspect_scene(item,points,local=None,deadline=None):
                 var=f[name]
                 raw=samples(var,y,x)
                 if not str(var.attrs['units']).lower().startswith(("b'lg","'lg",'lg')):raise ValueError('Unknown log scale')
+                if marine_only and var.attrs['units'] not in {
+                    'CHL_NN': (b'lg(re mg.m-3)', 'lg(re mg.m-3)'),
+                    'TSM_NN': (b'lg(re g.m-3)', 'lg(re g.m-3)'),
+                }[name]:raise ValueError('Unexpected marine product units')
                 v=10.**(raw*float(var.attrs['scale_factor'][0])+float(var.attrs['add_offset'][0]))
                 v[raw==var.attrs['_FillValue'][0]]=np.nan
                 cols.append(v)
@@ -150,13 +166,18 @@ def inspect_scene(item,points,local=None,deadline=None):
             result['values'][str(i)]=[len(uniq),counts[i],*[round(float(v),5) for a in vals for v in (a.mean(),a.std(),np.median(a))]]
     return result
 
-def catalogue(lon,lat,start,end,limit=100):
+def catalogue(lon,lat,start,end,limit=100,*,deadline=None):
     q=dict(collections=PRODUCT,bbox=f'{lon-.0001},{lat-.0001},{lon+.0001},{lat+.0001}',
            datetime=f'{start}T00:00:00Z/{end}T23:59:59Z',limit=limit,
            fields='id,bbox,properties.datetime,properties.eo:cloud_cover,'+','.join(f'assets.{k}.{s}' for k in KEYS for s in ('href','file:size')))
     for attempt in range(3):
-        res=requests.get(LAND,params=q,timeout=(8,35))
-        if res.status_code!=429 or limit<=6:break
+        timeout=(8,35)
+        if deadline is not None:
+            left=deadline-time.monotonic()
+            if left<=0:raise TimeoutError('Catalogue budget')
+            timeout=(min(8,left/2), min(35,left/2))
+        res=requests.get(LAND,params=q,timeout=timeout)
+        if res.status_code!=429 or limit<=6 or deadline is not None:break
         time.sleep(85+attempt*30)
     res.raise_for_status()
     return [r for r in res.json()['features'] if set(KEYS)<=set(r.get('assets',{}))]
