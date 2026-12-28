@@ -93,7 +93,7 @@
  "use": "Monitoring only. No substitution into Lakes_cci or GLCD. Satellite Secchi estimates and field depths stay separate.",
  "comparisons": {
   "lakes": 15,
-  "days": 101,
+  "days": 103,
   "same_sensor": true,
   "transfer": false
  }

@@ -343,7 +343,30 @@ class TestAlgaDoc(unittest.TestCase):
         r=evaluate(805,str(utc()))
         self.assertEqual(len(r['paired_depths']),80)
         self.assertIn('station_location',r)
-        self.assertFalse(any(w['status']=='ok' for w in r['windows']))
+        # John H. Kerr Reservoir now has a GLCD history. Distinguish that
+        # independent series from the 80 temperature profiles at WQP sites.
+        from unittest.mock import patch
+        from modules.outlook import secondary
+        self.assertNotIn('805',read('lakes'))
+        self.assertEqual(read('more-lakes')['805'][3],'John H. Kerr Reservoir')
+        self.assertIn('805',read('GLCD-archive'))
+        with zipfile.ZipFile(DATA/'AlgaDoc-GLCD.zip') as z:
+            x=np.frombuffer(z.read('805'),'<f4').reshape(3,-1).T
+        self.assertTrue(np.all(np.diff(x[:,0])>0))
+        self.assertEqual(len(x),r['glcd_outlook']['days'])
+        self.assertEqual(iso(x[-1,0]),r['glcd_outlook']['end'])
+        self.assertGreaterEqual(x[-1,0],day('2023-01-01'))
+        ref=x[(x[:,0]>=day('2002-01-01'))&(x[:,0]<day('2017-01-01')),1]
+        self.assertEqual(len(r['windows']),2)
+        for w in r['windows']:
+            self.assertEqual(w['status'],'ok')
+            self.assertEqual(w['product'],'GLCD250-MOD')
+            self.assertAlmostEqual(w['p80'],float(np.percentile(ref.astype(float),80)),places=4)
+        # Remove only the satellite archive. Depths alone must never issue a forecast.
+        with patch.object(secondary,'read',side_effect=lambda k:{} if k=='GLCD-archive' else read(k)):
+            profile_only=evaluate(805,str(utc()))
+        self.assertEqual(profile_only['paired_depths'],r['paired_depths'])
+        self.assertFalse(any(w['status']=='ok' for w in profile_only['windows']))
         self.assertNotIn('paired_depths',evaluate(805,'2022-06-05'))
         for a in profiles.values():
             for r in a:self.assertAlmostEqual(r['upper_c']-r['lower_c'],r['delta_c'],places=4)

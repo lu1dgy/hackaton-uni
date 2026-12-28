@@ -4,7 +4,7 @@
   {
    "metric": 1,
    "label": "Water temperature by layer",
-   "lakes": 3557,
+   "lakes": 3558,
    "countries": 128,
    "country_list": [
     "Afghanistan",
@@ -158,7 +158,7 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 3557,
+    "lakes": 3558,
     "countries": 124,
     "start": "1978-05-23",
     "end": "2026-12-23",
@@ -186,7 +186,7 @@
     {
      "key": "satellite",
      "label": "Satellite surface",
-     "lakes": 3447,
+     "lakes": 3448,
      "countries": 123,
      "start": "2002-04-29",
      "end": "2026-12-23"
@@ -1039,8 +1039,8 @@
   {
    "metric": 11,
    "label": "Chlorophyll-a and local calibration",
-   "lakes": 5372,
-   "countries": 129,
+   "lakes": 5551,
+   "countries": 133,
    "country_list": [
     "Afghanistan",
     "Albania",
@@ -1055,6 +1055,7 @@
     "Belarus",
     "Belgium",
     "Belize",
+    "Benin",
     "Bolivia",
     "Bosnia and Herzegovina",
     "Botswana",
@@ -1109,6 +1110,7 @@
     "Kyrgyzstan",
     "Laos",
     "Latvia",
+    "Liberia",
     "Libya",
     "Lithuania",
     "Macedonia",
@@ -1116,6 +1118,7 @@
     "Malawi",
     "Malaysia",
     "Mali",
+    "Mauritania",
     "Mexico",
     "Mongolia",
     "Montenegro",
@@ -1157,6 +1160,7 @@
     "Tajikistan",
     "Tanzania",
     "Thailand",
+    "The Bahamas",
     "Togo",
     "Tunisia",
     "Turkey",
@@ -1198,8 +1202,8 @@
     "Zhai et al. (2024)"
    ],
    "linked": {
-    "lakes": 5372,
-    "countries": 126,
+    "lakes": 5551,
+    "countries": 130,
     "start": "1986-05-20",
     "end": "2026-12-26",
     "sources": [

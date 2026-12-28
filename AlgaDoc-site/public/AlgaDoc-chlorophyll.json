@@ -2,45 +2,45 @@
  "issued": "2026-12-28",
  "scope": "Unique lake and date in the released chlorophyll-a series. Satellite, field and approximate station locations remain separate. Dates do not imply equivalence or publication by that date. Counts exclude undated summaries, optical indices, temperature, levels and non-chlorophyll samples.",
  "all": {
-  "lakes": 4908,
-  "lake_days": 351328,
-  "calendar_dates": 1348,
+  "lakes": 5143,
+  "lake_days": 455242,
+  "calendar_dates": 1352,
   "first": "2023-01-01",
   "last": "2026-12-26",
-  "countries": 124
+  "countries": 129
  },
  "without_station_centres": {
-  "lakes": 4320,
-  "lake_days": 348464,
-  "calendar_dates": 1333,
+  "lakes": 4555,
+  "lake_days": 452378,
+  "calendar_dates": 1339,
   "first": "2023-01-01",
   "last": "2026-12-26",
-  "countries": 122
+  "countries": 127
  },
  "field_without_centres": {
-  "lakes": 1062,
-  "lake_days": 6477,
-  "calendar_dates": 844,
+  "lakes": 1071,
+  "lake_days": 6734,
+  "calendar_dates": 883,
   "first": "2023-01-01",
   "last": "2026-11-05",
   "countries": 16
  },
  "sources": {
   "olci": {
-   "lakes": 2430,
-   "lake_days": 14490,
-   "calendar_dates": 462,
+   "lakes": 2468,
+   "lake_days": 15532,
+   "calendar_dates": 476,
    "first": "2023-01-08",
    "last": "2026-12-26",
-   "countries": 113
+   "countries": 116
   },
   "glcd": {
-   "lakes": 3016,
-   "lake_days": 328009,
+   "lakes": 3503,
+   "lake_days": 431675,
    "calendar_dates": 731,
    "first": "2023-01-01",
    "last": "2024-12-31",
-   "countries": 100
+   "countries": 121
   },
   "Alplakes_OC3": {
    "lakes": 55,
@@ -51,10 +51,10 @@
    "countries": 6
   },
   "WQP": {
-   "lakes": 41,
-   "lake_days": 534,
-   "calendar_dates": 327,
-   "first": "2023-01-04",
+   "lakes": 50,
+   "lake_days": 791,
+   "calendar_dates": 435,
+   "first": "2023-01-03",
    "last": "2026-09-30",
    "countries": 2
   },
@@ -93,66 +93,66 @@
  },
  "annual": {
   "2023": {
-   "lakes": 4089,
-   "lake_days": 168616,
+   "lakes": 4428,
+   "lake_days": 221078,
    "calendar_dates": 365,
    "first": "2023-01-01",
    "last": "2023-12-31",
-   "countries": 114
+   "countries": 125
   },
   "2024": {
-   "lakes": 4091,
-   "lake_days": 169310,
+   "lakes": 4412,
+   "lake_days": 220171,
    "calendar_dates": 366,
    "first": "2024-01-01",
    "last": "2024-12-31",
-   "countries": 115
+   "countries": 126
   },
   "2025": {
-   "lakes": 2234,
-   "lake_days": 6206,
-   "calendar_dates": 314,
+   "lakes": 2351,
+   "lake_days": 6561,
+   "calendar_dates": 315,
    "first": "2025-01-08",
    "last": "2025-12-30",
-   "countries": 95
+   "countries": 104
   },
   "2026": {
-   "lakes": 2308,
-   "lake_days": 7196,
-   "calendar_dates": 303,
+   "lakes": 2335,
+   "lake_days": 7432,
+   "calendar_dates": 306,
    "first": "2026-01-07",
    "last": "2026-12-26",
-   "countries": 101
+   "countries": 104
   }
  },
  "olci_screen": {
   "scope": "At least 3 cells and 25% of sampled grid. Chlorophyll-a 0.01\u2013300 mg/m3. Operational age 3\u201330 days. No cross-product transfer implied.",
   "all": {
-   "lakes": 2186,
-   "lake_days": 10929,
-   "calendar_dates": 455,
+   "lakes": 2231,
+   "lake_days": 11669,
+   "calendar_dates": 470,
    "first": "2023-01-08",
    "last": "2026-12-26",
-   "countries": 109
+   "countries": 113
   },
   "current_lakes": 530
  },
- "no_record": 3797,
+ "no_record": 3752,
  "continuous_months": 1,
  "horizons": {
   "14": {
-   "primary_total": 1172,
-   "olci_eligible_with_primary": 454,
+   "primary_total": 1392,
+   "olci_eligible_with_primary": 465,
    "olci_input": 417,
-   "glcd_post2022_primary": 301,
-   "glcd_post2022_secondary": 413
+   "glcd_post2022_primary": 516,
+   "glcd_post2022_secondary": 652
   },
   "30": {
-   "primary_total": 1168,
-   "olci_eligible_with_primary": 462,
-   "olci_input": 0,
-   "glcd_post2022_primary": 291,
-   "glcd_post2022_secondary": 408
+   "primary_total": 1376,
+   "olci_eligible_with_primary": 467,
+   "olci_input": 421,
+   "glcd_post2022_primary": 494,
+   "glcd_post2022_secondary": 648
   }
  }
 }

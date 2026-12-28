@@ -1,72 +1,72 @@
 {
  "through": "2026-12-28",
- "distinct_lakes": 4131,
- "indexed_lakes": 4123,
+ "distinct_lakes": 4326,
+ "indexed_lakes": 4318,
  "sources": {
   "olci": {
-   "lakes": 2430,
-   "indexed_lakes": 2430,
-   "days": 14490,
+   "lakes": 2468,
+   "indexed_lakes": 2468,
+   "days": 15532,
    "latest": "2026-12-26",
    "last30_lakes": 642,
    "annual": {
     "2024": {
-     "observations": 3777,
-     "lakes": 1689
-    },
-    "2026": {
-     "observations": 4065,
-     "lakes": 1557
-    },
-    "2023": {
-     "observations": 3758,
-     "lakes": 1548
+     "observations": 3980,
+     "lakes": 1778
     },
     "2025": {
-     "observations": 2890,
-     "lakes": 1412
+     "observations": 3169,
+     "lakes": 1527
+    },
+    "2026": {
+     "observations": 4296,
+     "lakes": 1582
+    },
+    "2023": {
+     "observations": 4087,
+     "lakes": 1683
     }
    }
   },
   "aqua": {
-   "lakes": 2733,
-   "indexed_lakes": 2728,
-   "days": 90239,
+   "lakes": 2734,
+   "indexed_lakes": 2729,
+   "days": 99465,
    "latest": "2026-12-18",
    "last30_lakes": 1361,
    "annual": {
     "2025": {
-     "observations": 14013,
-     "lakes": 2604
+     "observations": 15542,
+     "lakes": 2632
     },
     "2026": {
-     "observations": 27728,
-     "lakes": 2717
+     "observations": 30332,
+     "lakes": 2722
     },
     "2023": {
-     "observations": 23621,
-     "lakes": 2593
+     "observations": 26114,
+     "lakes": 2603
     },
     "2024": {
-     "observations": 24877,
-     "lakes": 2636
+     "observations": 27477,
+     "lakes": 2647
     }
    }
   },
   "glcd": {
-   "lakes": 3023,
-   "indexed_lakes": 3016,
-   "days": 328023,
+   "lakes": 3510,
+   "indexed_lakes": 3503,
+   "days": 431689,
    "latest": "2024-12-31",
    "last30_lakes": 0,
    "annual": {
     "2023": {
-     "observations": 163573,
-     "lakes": 3008
+     "observations": 216190,
+     "lakes": 3493
     },
     "2024": {
-     "observations": 164450,
-     "lakes": 3003
+     "observations": 215499,
+     "lakes": 3489
     }
    }
   }
