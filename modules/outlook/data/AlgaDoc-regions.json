@@ -1,0 +1,60 @@
+{
+ "SISAGUA": {
+  "start": "2014-10-06",
+  "end": "2026-11-24",
+  "states": 12,
+  "records": 11131,
+  "after2022": 4107,
+  "stages": {
+   "intake_unspecified": 1270,
+   "distribution": 4899,
+   "alternative": 859,
+   "treatment": 3840,
+   "indoor": 263
+  },
+  "analytes": {
+   "Miscrocistinas (µg/L)": 2234,
+   "Saxitoxinas (µg equivalente STX/L)": 2018,
+   "Anatoxina-a(s) (µg/L)": 431,
+   "Cilindrospermopsinas (µg/L)": 1764,
+   "Outra(s)": 577,
+   "Cilindrospermopsina - VMP: 1,0 µg/L": 1345,
+   "Microcistina - VMP: 1,0 µg/L (equivalente de MCYST-LR)": 1400,
+   "Saxitoxina - VMP 3,0 µg/L (equivalente STX)": 1362
+  },
+  "inside": 0
+ },
+ "Geneva": {
+  "thermistor_profiles": 39416,
+  "levels": 48,
+  "adcp_profiles": 18667,
+  "bins": 15,
+  "thermal_days": 275,
+  "velocity_days": 195,
+  "thermal_range": [
+   "2021-03-01",
+   "2021-11-30"
+  ],
+  "velocity_range": [
+   "2021-04-01",
+   "2021-10-12"
+  ],
+  "matched_temperature_contrasts": 33889
+ },
+ "treatment": {
+  "sand_filter": {
+   "start": "2021-01-01",
+   "end": "2025-08-31",
+   "records": 1704,
+   "distinct_days": 1704,
+   "effluent_numeric": 1704
+  },
+  "kirkuk": {
+   "start": "2011-04-01",
+   "end": "2011-05-31",
+   "records": 175,
+   "distinct_days": 59,
+   "effluent_numeric": 175
+  }
+ }
+}

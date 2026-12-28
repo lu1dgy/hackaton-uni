@@ -1,0 +1,11 @@
+{
+  "title": "GLOBathy Bathymetry Rasters",
+  "source": "https://doi.org/10.6084/m9.figshare.13404635.v1",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit": "Khazaei, Read, Casali, Sampson & Yates (2022).",
+  "paper": "https://doi.org/10.1038/s41597-022-01132-9",
+  "encoding": "Modeled depth in metres, bilinear resampling to 1024 x 1024. Single-channel PNG; 0 = no data, 1..255 = round(255 * metres / maxDepth) clipped to [1,255]. minDepth and maxDepth are positive resampled values before quantization. EPSG:4326, pixel outer bounds west, south, east, north. Row 0 is north.",
+  "member": "{Hylak_id}_bathymetry.tif",
+  "rasterURL": "https://ndownloader.figshare.com/files/28919850"
+}

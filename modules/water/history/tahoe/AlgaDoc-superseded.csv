@@ -1,0 +1,5 @@
+reservoir_id,site_id,lat,lon,observed_at,available_at,scene_id,ndci,valid_pixels,total_pixels,area_m2,source,algorithm,status,reason,scl_classes
+tahoe,tahoe,39.095,-120.04,2026-07-04T18:53:32.400000Z,,S2B_T11SKD_20260704T184227_L2A,,0,,,https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T11SKD_20260704T184227_L2A,ndci-v1,filtered,insufficient_pixels,
+tahoe,tahoe,39.095,-120.04,2026-07-04T18:53:32.662000Z,,S2B_T10SGJ_20260704T184227_L2A,,0,,,https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T10SGJ_20260704T184227_L2A,ndci-v1,filtered,insufficient_pixels,
+tahoe,tahoe,39.095,-120.04,2026-11-26T18:53:33.592000Z,,S2C_T11SKD_20261126T184720_L2A,,,,,https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T11SKD_20261126T184720_L2A,ndci-v1,filtered,scl_non_water,8 9
+tahoe,tahoe,39.095,-120.04,2026-11-26T18:53:33.825000Z,,S2C_T10SGJ_20261126T184720_L2A,,,,,https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T10SGJ_20261126T184720_L2A,ndci-v1,filtered,scl_non_water,8 9

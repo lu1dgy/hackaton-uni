@@ -1,0 +1,475 @@
+{
+ "14_geographic": {
+  "all_GLCD_packaged": {
+   "brier": {
+    "S": 0.14925137474597636,
+    "incumbent": 0.14794637353015566,
+    "joint": 0.14585082451047457,
+    "optical": 0.14704761770046393,
+    "packaged": 0.14794637353015566,
+    "rolling": 0.14794637353015566,
+    "tree": 0.14369832669772298,
+    "weather": 0.14972890957827945
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 182,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-12",
+    "issues": 45,
+    "lake_input_days": 935,
+    "lakes": 75,
+    "last": "2024-12-08",
+    "n": 1028,
+    "positives": 246,
+    "target_days": 297,
+    "target_end": "2024-12-28",
+    "target_lake_days": 3143,
+    "target_start": "2024-02-18",
+    "tiles": 16
+   }
+  },
+  "primary_GLCD": {
+   "brier": {
+    "S": 0.13824102176420938,
+    "incumbent": 0.13879005864664484,
+    "joint": 0.14010511021594005,
+    "optical": 0.14120809699418427,
+    "packaged": 0.13879005864664484,
+    "rolling": 0.13879005864664484,
+    "tree": 0.13702272474044136,
+    "weather": 0.1392690807167247
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 131,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-12",
+    "issues": 43,
+    "lake_input_days": 534,
+    "lakes": 66,
+    "last": "2024-12-08",
+    "n": 611,
+    "positives": 112,
+    "target_days": 200,
+    "target_end": "2024-12-28",
+    "target_lake_days": 1394,
+    "target_start": "2024-02-18",
+    "tiles": 15
+   }
+  },
+  "primary_plus_POWER_in_zip": {
+   "brier": {
+    "S": 0.14055708773130254,
+    "incumbent": 0.14002206728943248,
+    "joint": 0.14391967737272862,
+    "optical": 0.14499172458966797,
+    "packaged": 0.14002206728943248,
+    "rolling": 0.14002206728943248,
+    "tree": 0.1399057679276098,
+    "weather": 0.14208020128464788
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 125,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-12",
+    "issues": 43,
+    "lake_input_days": 450,
+    "lakes": 52,
+    "last": "2024-12-08",
+    "n": 511,
+    "positives": 97,
+    "target_days": 198,
+    "target_end": "2024-12-28",
+    "target_lake_days": 1201,
+    "target_start": "2024-02-18",
+    "tiles": 15
+   }
+  },
+  "secondary_GLCD": {
+   "brier": {
+    "S": 0.1653840502180618,
+    "incumbent": 0.16136246080551558,
+    "joint": 0.15426960492764627,
+    "optical": 0.15560384588160753,
+    "packaged": 0.16136246080551558,
+    "rolling": 0.16136246080551558,
+    "tree": 0.15347960438573036,
+    "weather": 0.16505494179508992
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 117,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-22",
+    "issues": 45,
+    "lake_input_days": 401,
+    "lakes": 11,
+    "last": "2024-12-08",
+    "n": 417,
+    "positives": 134,
+    "target_days": 291,
+    "target_end": "2024-12-28",
+    "target_lake_days": 1749,
+    "target_start": "2024-02-20",
+    "tiles": 3
+   }
+  }
+ },
+ "14_time": {
+  "all_GLCD_packaged": {
+   "brier": {
+    "S": 0.1432962614743298,
+    "incumbent": 0.14381923446204556,
+    "joint": 0.13560302487763962,
+    "optical": 0.13519983494975812,
+    "packaged": 0.14381923446204556,
+    "rolling": 0.14381923446204556,
+    "tree": 0.13431834227715275,
+    "weather": 0.14373246364826872
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 275,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-14",
+    "issues": 45,
+    "lake_input_days": 3747,
+    "lakes": 329,
+    "last": "2024-12-08",
+    "n": 4126,
+    "positives": 891,
+    "target_days": 311,
+    "target_end": "2024-12-28",
+    "target_lake_days": 11517,
+    "target_start": "2024-02-18",
+    "tiles": 69
+   }
+  },
+  "primary_GLCD": {
+   "brier": {
+    "S": 0.14226828937448335,
+    "incumbent": 0.14283939819283242,
+    "joint": 0.14007592780362665,
+    "optical": 0.13899992830270247,
+    "packaged": 0.14283939819283242,
+    "rolling": 0.14283939819283242,
+    "tree": 0.13732217794891746,
+    "weather": 0.14466201173068244
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 249,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-14",
+    "issues": 45,
+    "lake_input_days": 2572,
+    "lakes": 295,
+    "last": "2024-12-08",
+    "n": 2888,
+    "positives": 603,
+    "target_days": 311,
+    "target_end": "2024-12-28",
+    "target_lake_days": 6870,
+    "target_start": "2024-02-18",
+    "tiles": 58
+   }
+  },
+  "primary_plus_POWER_in_zip": {
+   "brier": {
+    "S": 0.14225757743153447,
+    "incumbent": 0.14281001465745594,
+    "joint": 0.13775653563917128,
+    "optical": 0.13706079376737798,
+    "packaged": 0.14281001465745594,
+    "rolling": 0.14281001465745594,
+    "tree": 0.13551446432629857,
+    "weather": 0.14450989918332216
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 247,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-14",
+    "issues": 45,
+    "lake_input_days": 1887,
+    "lakes": 178,
+    "last": "2024-12-08",
+    "n": 2099,
+    "positives": 458,
+    "target_days": 311,
+    "target_end": "2024-12-28",
+    "target_lake_days": 5512,
+    "target_start": "2024-02-18",
+    "tiles": 53
+   }
+  },
+  "secondary_GLCD": {
+   "brier": {
+    "S": 0.1456943094746178,
+    "incumbent": 0.14610499144547656,
+    "joint": 0.12516866005514324,
+    "optical": 0.12633499682108018,
+    "packaged": 0.14610499144547656,
+    "rolling": 0.14610499144547656,
+    "tree": 0.12731100995077427,
+    "weather": 0.14156401868703225
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 210,
+    "input_end": "2024-12-05",
+    "input_start": "2024-01-25",
+    "issues": 45,
+    "lake_input_days": 1175,
+    "lakes": 37,
+    "last": "2024-12-08",
+    "n": 1238,
+    "positives": 288,
+    "target_days": 309,
+    "target_end": "2024-12-28",
+    "target_lake_days": 4647,
+    "target_start": "2024-02-18",
+    "tiles": 20
+   }
+  }
+ },
+ "30_geographic": {
+  "all_GLCD_packaged": {
+   "brier": {
+    "S": 0.15543782359509106,
+    "incumbent": 0.1520212658384,
+    "joint": 0.1548045616531821,
+    "optical": 0.153091938177986,
+    "packaged": 0.15216745207908572,
+    "rolling": 0.1529646374034286,
+    "tree": 0.15822399386205468,
+    "weather": 0.15843466090095
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 171,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-22",
+    "issues": 43,
+    "lake_input_days": 798,
+    "lakes": 74,
+    "last": "2024-11-24",
+    "n": 875,
+    "positives": 227,
+    "target_days": 284,
+    "target_end": "2024-12-30",
+    "target_lake_days": 2715,
+    "target_start": "2024-03-05",
+    "tiles": 16
+   }
+  },
+  "primary_GLCD": {
+   "brier": {
+    "S": 0.14682344544631593,
+    "incumbent": 0.14505496254377592,
+    "joint": 0.14998575287435362,
+    "optical": 0.14750977696423181,
+    "packaged": 0.14452884482510375,
+    "rolling": 0.14597601735373442,
+    "tree": 0.1440003497346189,
+    "weather": 0.1494219522103639
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 121,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-26",
+    "issues": 42,
+    "lake_input_days": 419,
+    "lakes": 64,
+    "last": "2024-11-24",
+    "n": 482,
+    "positives": 95,
+    "target_days": 193,
+    "target_end": "2024-12-30",
+    "target_lake_days": 1019,
+    "target_start": "2024-03-08",
+    "tiles": 15
+   }
+  },
+  "primary_plus_POWER_in_zip": {
+   "brier": {
+    "S": 0.14935204374425834,
+    "incumbent": 0.14559449038357844,
+    "joint": 0.1535259316408416,
+    "optical": 0.15050928410469164,
+    "packaged": 0.14559449038357844,
+    "rolling": 0.14730414028259806,
+    "tree": 0.14709534019355827,
+    "weather": 0.15254147336013682
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 117,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-26",
+    "issues": 42,
+    "lake_input_days": 357,
+    "lakes": 51,
+    "last": "2024-11-24",
+    "n": 408,
+    "positives": 83,
+    "target_days": 193,
+    "target_end": "2024-12-30",
+    "target_lake_days": 897,
+    "target_start": "2024-03-08",
+    "tiles": 15
+   }
+  },
+  "secondary_GLCD": {
+   "brier": {
+    "S": 0.1660030405612732,
+    "incumbent": 0.160565179802799,
+    "joint": 0.160714652827216,
+    "optical": 0.15993825294905342,
+    "packaged": 0.16153592204452927,
+    "rolling": 0.16153592204452927,
+    "tree": 0.1756687685934135,
+    "weather": 0.1694884155799894
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 113,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-22",
+    "issues": 43,
+    "lake_input_days": 379,
+    "lakes": 11,
+    "last": "2024-11-24",
+    "n": 393,
+    "positives": 132,
+    "target_days": 281,
+    "target_end": "2024-12-30",
+    "target_lake_days": 1696,
+    "target_start": "2024-03-05",
+    "tiles": 3
+   }
+  }
+ },
+ "30_time": {
+  "all_GLCD_packaged": {
+   "brier": {
+    "S": 0.14802349306635598,
+    "incumbent": 0.14832240028007496,
+    "joint": 0.14410353172034276,
+    "optical": 0.1434362560016251,
+    "packaged": 0.14788070892773933,
+    "rolling": 0.14790264780908302,
+    "tree": 0.14633934465078333,
+    "weather": 0.1495854577113835
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 262,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-07",
+    "issues": 43,
+    "lake_input_days": 3174,
+    "lakes": 323,
+    "last": "2024-11-24",
+    "n": 3468,
+    "positives": 791,
+    "target_days": 297,
+    "target_end": "2024-12-30",
+    "target_lake_days": 9688,
+    "target_start": "2024-03-05",
+    "tiles": 68
+   }
+  },
+  "primary_GLCD": {
+   "brier": {
+    "S": 0.1467199270675285,
+    "incumbent": 0.14708132372946775,
+    "joint": 0.14627143480930124,
+    "optical": 0.14473740998556153,
+    "packaged": 0.14666062036689742,
+    "rolling": 0.14669354292877543,
+    "tree": 0.145862628610871,
+    "weather": 0.1489442064497157
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 231,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-07",
+    "issues": 43,
+    "lake_input_days": 2084,
+    "lakes": 291,
+    "last": "2024-11-24",
+    "n": 2311,
+    "positives": 508,
+    "target_days": 297,
+    "target_end": "2024-12-30",
+    "target_lake_days": 5268,
+    "target_start": "2024-03-05",
+    "tiles": 58
+   }
+  },
+  "primary_plus_POWER_in_zip": {
+   "brier": {
+    "S": 0.14495080071842292,
+    "incumbent": 0.14511164696516018,
+    "joint": 0.14227073779191984,
+    "optical": 0.14162461356146838,
+    "packaged": 0.14511164696516018,
+    "rolling": 0.14515517330411898,
+    "tree": 0.1439170637886074,
+    "weather": 0.1465295685600559
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 227,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-14",
+    "issues": 43,
+    "lake_input_days": 1589,
+    "lakes": 172,
+    "last": "2024-11-24",
+    "n": 1748,
+    "positives": 397,
+    "target_days": 297,
+    "target_end": "2024-12-30",
+    "target_lake_days": 4406,
+    "target_start": "2024-03-05",
+    "tiles": 52
+   }
+  },
+  "secondary_GLCD": {
+   "brier": {
+    "S": 0.1506272450311704,
+    "incumbent": 0.15080133537813312,
+    "joint": 0.139773346725889,
+    "optical": 0.1408373218124487,
+    "packaged": 0.15031772246629213,
+    "rolling": 0.15031772246629213,
+    "tree": 0.14729154064753125,
+    "weather": 0.15086629752617553
+   },
+   "size": {
+    "first": "2024-02-04",
+    "input_days": 207,
+    "input_end": "2024-11-21",
+    "input_start": "2024-01-25",
+    "issues": 43,
+    "lake_input_days": 1091,
+    "lakes": 37,
+    "last": "2024-11-24",
+    "n": 1157,
+    "positives": 283,
+    "target_days": 295,
+    "target_end": "2024-12-30",
+    "target_lake_days": 4420,
+    "target_start": "2024-03-05",
+    "tiles": 20
+   }
+  }
+ },
+ "cci_archive_sha256": "48a5d7852424006450991d74d12db8fd990ac313a42b4d5ce9d5be6bf054e032"
+}

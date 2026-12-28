@@ -1,0 +1,60 @@
+/* Keep annotation positions in the globe's CSS-pixel projection. */
+#mapNames{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#mapNames span{position:absolute;top:0;left:0;color:#fffaf0;white-space:nowrap;
+  text-shadow:0 1px 3px #011815,0 0 5px #061817c9;
+  -webkit-text-stroke:2.5px #0a161c85;paint-order:stroke fill;
+  animation:place-in .32s ease-out}
+@keyframes place-in{from{opacity:0}}
+#mapNames .nation{letter-spacing:1.65px;color:#fef2d9}
+#mapNames .lake{color:#c4f3ff}
+#mapNames .city:before{content:'';display:block;position:absolute;top:50%;left:-8px;transform:translate(-50%,-50%);width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 0 1px #132026ac,0 1px 4px #031314b3}
+#mapTools{position:absolute;right:var(--pad);bottom:calc(12% + 139px);display:grid;gap:10px;z-index:2}
+#mapTools button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:rgba(var(--base),.78);transition:background-color .18s,color .18s}
+#mapTools button:hover{background:var(--page);color:var(--hint)}
+#mapTools button:disabled{cursor:default;opacity:.68}
+#compass{touch-action:none}
+#compass:active{cursor:grabbing}
+#compass svg{width:30px;height:30px}
+#expandMap[aria-pressed=false] path:last-child,#expandMap[aria-pressed=true] path:first-child{display:none}
+#mapScale{position:absolute;bottom:calc(clamp(20px,4.6vh,65px) + 25px);right:var(--pad);text-align:right;white-space:nowrap;
+  font:11px/1.25 var(--mono);color:var(--text);text-shadow:0 1px 3px var(--page),0 0 4px var(--page);pointer-events:none}
+#mapScale i{display:block;height:6px;margin:2px 0 0 auto;border:1px solid currentColor;border-top:none;position:relative;filter:drop-shadow(0 0 1px var(--page))}
+#mapScale i:after{content:'';position:absolute;bottom:0;left:50%;height:3px;border-left:1px solid currentColor}
+@media(min-width:801px) and (max-height:835px){
+ #mapScale{bottom:42px}
+}
+@media(min-width:801px) and (max-height:530px){
+ #mapTools{bottom:calc(16% + 111px);gap:6px}
+ #mapTools button{width:36px;height:36px}
+ #mapScale{bottom:30px}
+}
+@media(max-width:800px){
+ #mapTools{bottom:calc(51% + 105px);right:13px;gap:6px}
+ #mapTools button{width:34px;height:34px}
+ #compass svg{width:26px;height:26px}
+ #expandMap svg{width:18px;height:18px}
+ #mapScale{left:var(--pad);right:auto;bottom:calc(51% + 8px);font-size:10px;text-align:left}
+ #mapScale i{margin-left:0}
+ #atlas.readout #mapTools{left:13px;right:auto;bottom:max(70%,calc(63% + 47px))}
+ #atlas.readout #controls{bottom:max(70%,calc(63% + 47px))}
+ #atlas.readout #mapScale{display:none}
+}
+@media(max-width:365px){#mapTools{right:6px}}
+@media(max-width:800px) and (max-height:540px){
+ #mapTools{right:auto;left:13px;bottom:51%}
+ #mapScale{display:none}
+}
+@media(max-width:800px) and (max-height:545px){
+ #atlas.readout #mapTools{display:none}
+}
+#atlas.map-only > :not(#mapNames,#pins,#earth,#controls,#mapTools,#mapScale,#layers,#target,#notice,#sounding,dialog){display:none}
+#atlas.map-only #mapTools{display:grid;right:var(--pad);left:auto;bottom:calc(12% + 139px)}
+#atlas.map-only #controls{right:var(--pad);bottom:12%}
+#atlas.map-only #mapScale{display:block;bottom:4%;right:var(--pad);left:auto}
+#atlas.map-only #layers{bottom:4%;left:50%}
+@media(max-width:800px){
+ #atlas.map-only #mapTools{right:13px;bottom:calc(12% + 106px)}
+ #atlas.map-only #controls{right:13px}
+ #atlas.map-only #controls button{width:32px;height:32px}
+ #atlas.map-only #mapScale{bottom:12%;left:13px;right:auto}
+}

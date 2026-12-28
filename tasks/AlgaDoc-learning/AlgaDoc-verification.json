@@ -1,0 +1,63 @@
+{
+ "model": {
+  "core_inference_comparisons": 38644,
+  "recomputed_brier": 28,
+  "test_predictions": 9661
+ },
+ "olci": {
+  "catalogue_scenes": 53,
+  "olci_pairs": 0,
+  "verified_requests": 2139
+ },
+ "rows": {
+  "asof_rows": 0,
+  "hindcast_rows": 101765,
+  "lakes": 584,
+  "post_input_and_target": 31332,
+  "post_input_lake_days": 16767,
+  "post_issue": 31485,
+  "post_issues": 102,
+  "post_lakes": 583,
+  "post_last_dates": 678,
+  "post_multiday": 22282,
+  "post_pair_complete_weather": 20330,
+  "post_target_dates": 712,
+  "post_target_lake_days": 47588,
+  "truncation_checks": 1553
+ },
+ "sha256": {
+  "AlgaDoc-GLCD-coverage.csv": "28e83fcc87c0801ec12d2c951d87ab75e4e1772e44b04bed0e2e21a23d598ca4",
+  "AlgaDoc-OLCI-audit.json": "78f97c1999ce58653fb25bad67b7c154231f670f989673750841b21eca076fb3",
+  "AlgaDoc-OLCI-coverage.csv": "9332fe7b0e46c76acf3e87eece12c54aed5b41a01dc0dbd97fc4bad98f8934c8",
+  "AlgaDoc-OLCI-priority.csv": "d98d0030e1994e539aa95e92e69a8b0db926ba30d9c606011db7bd824c33ce94",
+  "AlgaDoc-OLCI-scenes.csv": "ed62e0f85526fac8da738ae9aa7f60b105e6da1aeb7bb5b89f9f5e339a233484",
+  "AlgaDoc-control.py": "4f55c0b1d7dc2820d90d38d4a9fdbcec7427e0e49a2f142cb3f228b810bdf6dc",
+  "AlgaDoc-evaluate.py": "0db8ea892711f1d00d31afb88bb7cb6a400b27c00c49cda396de981655a8cd2a",
+  "AlgaDoc-evaluation.json": "8cfbf353202af452abb312b82b43411405f342b6329f37b6eb5ca3fbe7fdfa3e",
+  "AlgaDoc-fit-state.json": "202bcd48c246dd7885aea89b8e9fd5df7246d781887a8dbb6de158dd5d55b9f0",
+  "AlgaDoc-inputs.json": "488e0b22d4ac1a95db6c20f9ed37deca9f5971734116f0c5439ae8e11ffcf734",
+  "AlgaDoc-manifest.json": "db0db3a249deb5ce31abbd9ff5d19d020dd8fab86a59c722e3e9b23f9ed0109f",
+  "AlgaDoc-model.py": "caab245ffb029326193446e006a468a6b635097a444435f3abc261166f110793",
+  "AlgaDoc-olci.py": "ad0376a30d1e0cf920ff05cee1f42277a77bd9bfd48ece371bdf2dc0629bcee2",
+  "AlgaDoc-pairs-2023-2024.csv.gz": "5bfcd62f920057225d98db768e5a9aa13d3a2ef3865ad0c7c935d5ec6037f8a5",
+  "AlgaDoc-pairs.npy": "893debbe7b0f56dadcf05b2d7f3918d39a9254cf1ff3d4c7d153e058c9e5c699",
+  "AlgaDoc-routing.json": "30601e480a85fa2ccf80f2a4ea6772e949b914c2ca2f2975245419d68a889336",
+  "AlgaDoc-run.sh": "1377455c23510c7077f04f8c849e6e2fa1d31dec6e264d50a56e5f5c668c8310",
+  "AlgaDoc-sample.csv": "cbe49b4ad9981d96de0fabd0edd5a6b94d1d498343d39ffb84baf6081a7ee5bf",
+  "AlgaDoc-sample.py": "ed577827005c79deddc32544cf7cbca292ad56ec7829909d179362ebb6c0f7f6",
+  "AlgaDoc-source.py": "4f71b1145be05bc25397e6d0c1412d1d03c164cadace64bd57c8438d8097eaf8",
+  "AlgaDoc-table.py": "48d5d10ea74c67b9c29d99940a5115baab13bb2c9fde029aac102bdc8571703e",
+  "AlgaDoc-test-lakes.csv": "3faf3ab04ac5624081d233a2a6081aeab1dee5248a4fed9c10f0ed772e7bfe4a",
+  "AlgaDoc-test-predictions.csv": "59f2db0337e42ab902256fa6c42509aff310d2b1db667948340371b4d01292dc",
+  "AlgaDoc-training.json": "b815249df904b4e4eed9ed6074515a547048ebcf7710b52dfc2e388332f31206",
+  "AlgaDoc-verify.py": "747577966d9ab815c09a8fd4f802b94a8ad091034fe36bbb8f88fb906fe670ac"
+ },
+ "splits": {
+  "geo_lake_overlap": 0,
+  "geo_tile_overlap": 0,
+  "history_buffers_days": [
+   41,
+   36
+  ]
+ }
+}

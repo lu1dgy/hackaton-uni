@@ -1,0 +1,34 @@
+{
+  "S2A_T36SYB_20261222T082250_L2A": {
+    "scene_id": "S2A_T36SYB_20261222T082250_L2A",
+    "observed_at": "2026-12-22T08:30:58.212000Z",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T36SYB_20261222T082250_L2A",
+    "bounds": {
+      "west": 35.3,
+      "south": 32.5762905365,
+      "east": 35.88,
+      "north": 33.0637094635
+    },
+    "partial": false,
+    "coverage": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "file": "S2A_T36SYB_20261222T082250_L2A.png"
+  },
+  "S2B_T36SYB_20261225T082713_L2A": {
+    "scene_id": "S2B_T36SYB_20261225T082713_L2A",
+    "observed_at": "2026-12-25T08:31:01.405000Z",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T36SYB_20261225T082713_L2A",
+    "bounds": {
+      "west": 35.3,
+      "south": 32.5762905365,
+      "east": 35.88,
+      "north": 33.0637094635
+    },
+    "partial": false,
+    "coverage": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "file": "S2B_T36SYB_20261225T082713_L2A.png"
+  }
+}

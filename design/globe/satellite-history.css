@@ -1,0 +1,113 @@
+/* Field Atlas · retrospective point observations */
+#satellite-history {
+  --sh-paper:#f6f3e8; --sh-ink:#113c31; --sh-sub:#48655b; --sh-copper:#964115; --sh-rule:#113c3135;
+  background:var(--sh-paper); color:var(--sh-ink); width:min(94vw,710px); max-width:100%;
+  max-height:94vh; max-height:94dvh; padding:13px clamp(18px,4vw,36px) 17px; overscroll-behavior:contain;
+  font:14px/1.4 var(--sans); overflow-wrap:anywhere;
+}
+#satellite-history :is(button,select,input) {
+  font:500 14px var(--sans); color:inherit; background:transparent; min-width:0;
+  min-height:36px; border:0; border-radius:0; padding:0; cursor:pointer;
+}
+#satellite-history button:enabled:hover,#satellite-history select:hover {background:#113c310d}
+#satellite-history :disabled {opacity:.4; cursor:default}
+#satellite-history :focus-visible {outline:2px solid var(--sh-copper); outline-offset:1px}
+#satellite-history :where(.sh-top,.sh-row,.sh-site,.sh-reading,.sh-step,#sh-form,#sh-axis,#sh-ticks) {
+  display:flex; align-items:center; justify-content:space-between; gap:9px;
+}
+#satellite-history .sh-top {
+  color:var(--sh-sub); font:11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.045em;
+  margin-right:-7px;
+}
+#satellite-history :is(#sh-close,.sh-step button) {display:grid; place-items:center; min-width:36px}
+#satellite-history h3 {font:400 clamp(36px,4vw,46px)/1.03 var(--ser); letter-spacing:-.05em}
+#satellite-history .sh-site {flex-wrap:wrap; gap:0 12px; border-bottom:1px solid var(--sh-rule); padding-bottom:7px}
+#satellite-history #sh-site {font-size:16px; font-weight:600; max-width:100%}
+#sh-coords,#satellite-history .sh-meta {color:var(--sh-sub); font:12px/1.6 var(--mono)}
+#sh-message {margin:9px 0; font-size:13px; color:var(--sh-sub)}
+#satellite-history :is(#sh-retry,#sh-era) {min-height:20px; text-decoration:underline; text-underline-offset:2px; font-size:inherit}
+#satellite-history .sh-row {margin:6px 0 0; flex-wrap:wrap; gap:0 16px}
+#sh-span {margin-right:auto; font-weight:550}
+#satellite-history #sh-download {font:500 13px var(--mono)}
+#satellite-history p {margin:5px 0 8px; font-size:13px; color:var(--sh-sub)}
+#satellite-history #sh-count {margin:0; color:var(--sh-ink); font-size:14px}
+#satellite-history #sh-missing {margin:2px 0 9px}
+#satellite-history .sh-reading {justify-content:flex-start; flex-wrap:wrap; margin-top:12px; gap:2px 7px}
+#sh-value {font:500 clamp(23px,4vw,29px)/1.1 var(--mono); letter-spacing:-.05em}
+#satellite-history .sh-reading > span {font:12px var(--mono); color:var(--sh-sub)}
+#satellite-history .sh-step {margin:0 -7px 0 auto; gap:0}
+#satellite-history .sh-step svg {width:18px}
+#satellite-history .sh-graph {
+  display:grid; grid-template-columns:44px 1fr; gap:10px 13px; margin:9px 6px 10px 0;
+  grid-template-rows:clamp(95px,17vh,162px) auto;
+}
+#satellite-history #sh-axis,#satellite-history #sh-ticks {font:11px/1 var(--mono); color:var(--sh-sub)}
+#satellite-history #sh-axis {flex-direction:column; align-items:flex-end; margin:-4px 0}
+#satellite-history #sh-plot {width:100%; height:100%; cursor:crosshair; overflow:visible; touch-action:pan-y}
+#sh-plot circle {fill:var(--sh-ink); stroke:none; opacity:.77}
+#sh-plot line {stroke:var(--sh-rule); stroke-width:.8}
+#sh-plot #sh-guide {stroke:var(--sh-copper); stroke-width:1}
+#sh-plot #sh-dot {fill:var(--sh-copper); opacity:1; stroke:var(--sh-paper); stroke-width:1.5}
+#sh-ticks {grid-column:2}
+#sh-ticks span:only-child {margin-inline:auto}
+#satellite-history .sh-meta {margin:8px 0 12px}
+#sh-scene {white-space:nowrap}
+#sh-first {display:block}
+#satellite-history p:empty {display:none}
+#satellite-history a {color:var(--sh-ink); text-underline-offset:2px}
+#satellite-history details {border-top:1px solid var(--sh-rule)}
+#satellite-history summary {font-weight:550; cursor:pointer; padding:10px 0}
+#satellite-history details[open] {padding-bottom:9px}
+#sh-week {border-block:1px solid var(--sh-rule); margin-bottom:12px; padding:0 0 5px}
+#sh-week label,#sh-week > div > div {display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px}
+#sh-week > div > div {border-top:1px solid var(--sh-rule); padding:6px 0}
+#sh-week b,#satellite-history #sh-pick {font:500 12px/1.4 var(--mono); text-align:right; min-height:0}
+#satellite-history #sh-pick:enabled {text-decoration:underline; text-underline-offset:2px}
+#satellite-history #sh-pick:disabled {opacity:1}
+#sh-paired b {white-space:nowrap}
+#satellite-history .sh-table {max-height:220px; overflow:auto}
+#satellite-history table {width:100%; border-collapse:collapse; text-align:right; font:12px/1.3 var(--mono)}
+#satellite-history tr {border-bottom:1px solid var(--sh-rule)}
+#satellite-history td,#satellite-history th {padding:6px 3px; white-space:nowrap}
+#satellite-history tr > :first-child {text-align:left; padding-left:0}
+#satellite-history th {font:500 12px/1.2 var(--sans); position:sticky; top:0; background:var(--sh-paper)}
+#satellite-history #sh-form {align-items:flex-end; justify-content:flex-start; flex-wrap:wrap; gap:10px}
+#sh-form label {min-width:0; font-size:12px; color:var(--sh-sub)}
+#satellite-history #sh-form input {display:block; font-family:var(--mono); border:1px solid var(--sh-rule); padding:0 6px; width:100%}
+#satellite-history #sh-submit {background:var(--sh-ink); color:var(--sh-paper); padding:0 15px}
+#satellite-history #sh-submit:hover {background:#205d4d}
+#satellite-history .sh-note {border-top:1px solid var(--sh-rule); padding:11px 0; margin:0}
+@media(max-width:570px) {
+  #satellite-history {padding:8px 15px 11px; width:96vw; max-height:96dvh}
+  #satellite-history .sh-top {font-size:10px; letter-spacing:0}
+  #satellite-history .sh-site {display:block}
+  #sh-coords {display:block; font-size:11px}
+  #satellite-history .sh-row {gap:0 10px}
+  #satellite-history #sh-count {font-size:13px}
+  #satellite-history .sh-graph {grid-template-columns:36px 1fr; gap:9px 11px}
+  #satellite-history #sh-axis,#satellite-history #sh-ticks {font-size:10px}
+  #satellite-history .sh-meta {font-size:11px}
+  #satellite-history :is(td,th) {font-size:11px}
+  #sh-form label {flex:1}
+  #satellite-history #sh-form input {font-size:13px}
+  #satellite-history #sh-submit {width:100%}
+}
+@media(max-width:465px) {
+  #satellite-history .sh-top {font-size:9px}
+  #satellite-history #sh-site {font-size:14px}
+  #sh-span {width:100%; margin-top:5px}
+  #satellite-history .sh-row {justify-content:flex-start; gap:0 15px}
+  #satellite-history .sh-step {gap:0}
+  #satellite-history .sh-step button {min-width:29px}
+  #satellite-history .sh-step select {font-size:13px}
+  #satellite-history #sh-ticks span:nth-child(2):not(:last-child) {display:none}
+}
+@media(max-width:360px) {
+  #satellite-history .sh-step {width:100%; margin:0}
+}
+#satellite-history #sh-check {margin-top:0; font-size:13px}
+#satellite-history #sh-inspect {font:13px var(--mono); padding:0 5px; border:1px solid var(--sh-rule)}
+#satellite-history #sh-log {font:12px var(--mono)}
+#satellite-history #sh-results {margin:6px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--sh-rule); color:var(--sh-sub); font-size:13px}
+#satellite-history #sh-results p {margin:3px 0}
+#satellite-history #sh-conditions {color:var(--sh-ink)}

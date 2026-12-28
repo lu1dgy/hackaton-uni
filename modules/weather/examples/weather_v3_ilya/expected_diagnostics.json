@@ -1,0 +1,254 @@
+{
+  "full": {
+    "risk": {
+      "mode": "archive",
+      "status": "routine",
+      "valid_until": "2026-12-28T18:41:26.604064Z",
+      "reasons": [
+        "NDCI -0.04163 на 2026-12-25 (58.17 ч назад). Порог уровня 0.1.",
+        "На 2026-12-22 NDCI был -0.04319. Изменение +0.00156, порог роста +0.05.",
+        "Ни один порог не достигнут."
+      ],
+      "limitation": "Пробные пороги NDCI для одного участка. Погода показана отдельно. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "monitor"
+    },
+    "diagnostics": {
+      "data_quality": {
+        "level": "high",
+        "weather_coverage": 100.0,
+        "weather_field_coverage": {
+          "air_temp_c": 100.0,
+          "wind_m_s": 100.0,
+          "precip_mm": 100.0,
+          "shortwave_w_m2": 100.0
+        },
+        "missing_fields": [],
+        "missing_hours": {},
+        "water_observations": 2,
+        "latest_usable_age_hours": 58.17,
+        "limitations": []
+      },
+      "weather": {
+        "summary": {
+          "air_temp_c": 18.954,
+          "wind_m_s": 3.297,
+          "precip_mm": 2.7,
+          "shortwave_w_m2": 43.625
+        },
+        "hours": 24,
+        "complete_hours": 24,
+        "expected_hours": 24,
+        "present_by_field": {
+          "air_temp_c": 24,
+          "wind_m_s": 24,
+          "precip_mm": 24,
+          "shortwave_w_m2": 24
+        },
+        "issues": []
+      },
+      "water": [
+        {
+          "observed_at": "2026-12-25T08:31:01.405000Z",
+          "metric": "ndci",
+          "value": -0.04163,
+          "age_hours": 58.17,
+          "scene_id": "S2B_T36SYB_20261225T082713_L2A",
+          "valid_pixels": 25
+        },
+        {
+          "observed_at": "2026-12-22T08:30:58.212000Z",
+          "metric": "ndci",
+          "value": -0.04319,
+          "age_hours": 130.17,
+          "scene_id": "S2A_T36SYB_20261222T082250_L2A",
+          "valid_pixels": 25
+        }
+      ],
+      "review_needed": false,
+      "evidence": {
+        "level_hit": false,
+        "rise_hit": false,
+        "delta_ndci": 0.00156
+      },
+      "model": "ndci-screen-v1"
+    }
+  },
+  "missing": {
+    "risk": {
+      "mode": "archive",
+      "status": "routine",
+      "valid_until": "2026-12-28T18:41:26.604064Z",
+      "reasons": [
+        "NDCI -0.04163 на 2026-12-25 (58.17 ч назад). Порог уровня 0.1.",
+        "На 2026-12-22 NDCI был -0.04319. Изменение +0.00156, порог роста +0.05.",
+        "Ни один порог не достигнут."
+      ],
+      "limitation": "Полные погодные данные за 22 из 24 ч. Пробные пороги NDCI для одного участка. Погода показана отдельно. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "monitor"
+    },
+    "diagnostics": {
+      "data_quality": {
+        "level": "medium",
+        "weather_coverage": 91.67,
+        "weather_field_coverage": {
+          "air_temp_c": 95.83,
+          "wind_m_s": 91.67,
+          "precip_mm": 95.83,
+          "shortwave_w_m2": 95.83
+        },
+        "missing_fields": [
+          "air_temp_c",
+          "wind_m_s",
+          "precip_mm",
+          "shortwave_w_m2"
+        ],
+        "missing_hours": {
+          "air_temp_c": 1,
+          "wind_m_s": 2,
+          "precip_mm": 1,
+          "shortwave_w_m2": 1
+        },
+        "water_observations": 2,
+        "latest_usable_age_hours": 58.17,
+        "limitations": [
+          "Полные погодные данные за 22 из 24 ч.",
+          "Пропуски по часам — температура (1), ветер (2), осадки (1), солнечная радиация (1)."
+        ]
+      },
+      "weather": {
+        "summary": {
+          "air_temp_c": 18.926,
+          "wind_m_s": 3.502,
+          "precip_mm": 2.7,
+          "shortwave_w_m2": 45.522
+        },
+        "hours": 23,
+        "complete_hours": 22,
+        "expected_hours": 24,
+        "present_by_field": {
+          "air_temp_c": 23,
+          "wind_m_s": 22,
+          "precip_mm": 23,
+          "shortwave_w_m2": 23
+        },
+        "issues": [
+          "Полные погодные данные за 22 из 24 ч."
+        ]
+      },
+      "water": [
+        {
+          "observed_at": "2026-12-25T08:31:01.405000Z",
+          "metric": "ndci",
+          "value": -0.04163,
+          "age_hours": 58.17,
+          "scene_id": "S2B_T36SYB_20261225T082713_L2A",
+          "valid_pixels": 25
+        },
+        {
+          "observed_at": "2026-12-22T08:30:58.212000Z",
+          "metric": "ndci",
+          "value": -0.04319,
+          "age_hours": 130.17,
+          "scene_id": "S2A_T36SYB_20261222T082250_L2A",
+          "valid_pixels": 25
+        }
+      ],
+      "review_needed": false,
+      "evidence": {
+        "level_hit": false,
+        "rise_hit": false,
+        "delta_ndci": 0.00156
+      },
+      "model": "ndci-screen-v1"
+    }
+  },
+  "outage": {
+    "risk": {
+      "mode": "archive",
+      "status": "routine",
+      "valid_until": "2026-12-28T18:41:26.604064Z",
+      "reasons": [
+        "NDCI -0.04163 на 2026-12-25 (58.17 ч назад). Порог уровня 0.1.",
+        "На 2026-12-22 NDCI был -0.04319. Изменение +0.00156, порог роста +0.05.",
+        "Ни один порог не достигнут."
+      ],
+      "limitation": "Полные погодные данные за 0 из 24 ч. Пробные пороги NDCI для одного участка. Погода показана отдельно. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "monitor"
+    },
+    "diagnostics": {
+      "data_quality": {
+        "level": "low",
+        "weather_coverage": 0.0,
+        "weather_field_coverage": {
+          "air_temp_c": 0.0,
+          "wind_m_s": 0.0,
+          "precip_mm": 0.0,
+          "shortwave_w_m2": 0.0
+        },
+        "missing_fields": [
+          "air_temp_c",
+          "wind_m_s",
+          "precip_mm",
+          "shortwave_w_m2"
+        ],
+        "missing_hours": {
+          "air_temp_c": 24,
+          "wind_m_s": 24,
+          "precip_mm": 24,
+          "shortwave_w_m2": 24
+        },
+        "water_observations": 2,
+        "latest_usable_age_hours": 58.17,
+        "limitations": [
+          "Полные погодные данные за 0 из 24 ч.",
+          "Пропуски по часам — температура (24), ветер (24), осадки (24), солнечная радиация (24)."
+        ]
+      },
+      "weather": {
+        "summary": {
+          "air_temp_c": null,
+          "wind_m_s": null,
+          "precip_mm": null,
+          "shortwave_w_m2": null
+        },
+        "hours": 0,
+        "complete_hours": 0,
+        "expected_hours": 24,
+        "present_by_field": {
+          "air_temp_c": 0,
+          "wind_m_s": 0,
+          "precip_mm": 0,
+          "shortwave_w_m2": 0
+        },
+        "issues": [
+          "Полные погодные данные за 0 из 24 ч."
+        ]
+      },
+      "water": [
+        {
+          "observed_at": "2026-12-25T08:31:01.405000Z",
+          "metric": "ndci",
+          "value": -0.04163,
+          "age_hours": 58.17,
+          "scene_id": "S2B_T36SYB_20261225T082713_L2A",
+          "valid_pixels": 25
+        },
+        {
+          "observed_at": "2026-12-22T08:30:58.212000Z",
+          "metric": "ndci",
+          "value": -0.04319,
+          "age_hours": 130.17,
+          "scene_id": "S2A_T36SYB_20261222T082250_L2A",
+          "valid_pixels": 25
+        }
+      ],
+      "review_needed": false,
+      "evidence": {
+        "level_hit": false,
+        "rise_hit": false,
+        "delta_ndci": 0.00156
+      },
+      "model": "ndci-screen-v1"
+    }
+  }
+}

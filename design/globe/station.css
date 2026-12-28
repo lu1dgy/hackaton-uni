@@ -1,0 +1,37 @@
+#stationLink{display:grid;text-align:left;gap:4px;border-top:1px solid var(--edge);width:100%;padding:11px 0 12px;overflow-wrap:anywhere}
+#stationLink span{color:var(--hint);font-size:14px;font-weight:550}
+#stationLink small{font:11px/1.45 var(--mono);color:var(--sub)}
+#stationLink:hover span{text-decoration:underline;text-underline-offset:3px}
+#pointDialog{width:min(92%,530px);max-height:90dvh;padding:clamp(18px,4vw,30px);overscroll-behavior:contain;scrollbar-width:thin}
+#pointDialog h3{margin:12px 0 18px;line-height:1.05;overflow-wrap:anywhere}
+#pointDialog h4{margin:18px 0 12px;font:400 26px var(--ser);letter-spacing:-.04em}
+#pointDialog :is(.pointTop,.pointState,.pointFoot,#checkRows li){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#pointDialog :is(small,time,#actionCount){color:#49665c;font:11px/1.45 var(--mono)}
+#pointDialog .pointTop small{letter-spacing:.025em}
+#pointDialog .pointState{background:#e2ebdf;padding:11px 12px;font-size:13px}
+#pointDialog details{border-bottom:1px solid #14362830}
+#pointDialog summary{cursor:pointer;padding:15px 0;font-size:14px;font-weight:600}
+#pointDialog form{display:grid;gap:12px;padding-bottom:15px}
+#pointDialog .pointPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pointDialog label{min-width:0;display:grid;gap:5px;font-size:13px;font-weight:550}
+#pointDialog :is(input,textarea,select){font:400 15px var(--sans);width:100%;min-width:0;background:#fffdf5;color:#143628;padding:9px 8px;border:1px solid #14362860;border-radius:2px;resize:vertical}
+#pointDialog button{font-size:14px}
+#pointDialog #pointClose{font-size:26px;line-height:1;width:32px;height:32px}
+#pointDialog .pointPrimary{background:#113c31;color:#f2eee0;font-weight:550;padding:11px 14px}
+#pointDialog .pointPrimary:hover{background:#215d4b}
+#pointDialog :is(#intakeFields,li){display:grid;gap:10px}
+#pointDialog :is(p,ol){margin:0;color:#45655c;font-size:13px;overflow-wrap:anywhere}
+#pointDialog ol{padding:0;list-style:none}
+#pointDialog li{padding:11px 0;gap:4px;border-top:1px solid #14362830}
+#pointDialog li b{color:#143628;font-weight:600}
+#pointDialog li p{white-space:pre-wrap}
+#pointDialog #pointSchedule{padding-top:14px}
+#pointDialog .pointFoot:not(:empty){padding-top:16px}
+#pointDelete{color:#9c3e20}
+@media(max-width:500px){
+ #stationLink{padding:8px 0;gap:2px}
+ #stationLink small{font-size:10px}
+ #pointDialog .pointPair{grid-template-columns:1fr}
+ #pointDialog :is(input,textarea,select){font-size:16px}
+ #pointDialog .pointTop small{font-size:10px;letter-spacing:0}
+}

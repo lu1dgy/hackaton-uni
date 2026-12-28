@@ -1,0 +1,47 @@
+{
+  "kinneret": {
+    "bounds": [
+      35.3,
+      32.576290536469,
+      35.88,
+      33.063709463531
+    ],
+    "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=35.3,32.576290536469,35.88,33.063709463531&width=1500&height=1500&format=image/jpeg"
+  },
+  "geneva": {
+    "bounds": [
+      5.905,
+      45.991823430829,
+      7.235,
+      46.908176569171
+    ],
+    "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=5.905,45.991823430829,7.235,46.908176569171&width=1500&height=1500&format=image/jpeg"
+  },
+  "garda": {
+    "bounds": [
+      10.13,
+      45.268607732733,
+      11.25,
+      46.051392267267
+    ],
+    "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=10.13,45.268607732733,11.25,46.051392267267&width=1500&height=1500&format=image/jpeg"
+  },
+  "tahoe": {
+    "bounds": [
+      -120.46,
+      38.769037394798,
+      -119.62,
+      39.420962605202
+    ],
+    "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetMap&version=1.1.1&layers=s2cloudless&styles=&srs=EPSG:4326&bbox=-120.46,38.769037394798,-119.62,39.420962605202&width=1500&height=1500&format=image/jpeg"
+  },
+  "baikal": {
+    "bounds": [
+      102.1,
+      49.990545558167,
+      113.9,
+      57.009454441833
+    ],
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_NextGeneration&STYLES=&SRS=EPSG:4326&BBOX=102.1,49.990545558167,113.9,57.009454441833&WIDTH=1500&HEIGHT=1500&FORMAT=image/jpeg"
+  }
+}

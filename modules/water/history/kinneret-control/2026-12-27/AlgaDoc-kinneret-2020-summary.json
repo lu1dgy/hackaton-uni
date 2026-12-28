@@ -1,0 +1,38 @@
+{
+  "site": "kinneret",
+  "latitude": 32.82,
+  "longitude": 35.59,
+  "interval_utc": [
+    "2020-01-01",
+    "2020-12-31"
+  ],
+  "collection": "sentinel-2-c1-l2a",
+  "metric": "NDCI",
+  "sampling": "Median over the central 5 x 5 Sentinel-2 pixels at 20 m, with a 7 x 7 SCL water mask and at least 20 valid NDCI pixels. Latest usable scene per UTC day.",
+  "started_at_utc": "2026-12-27T20:18:48.574Z",
+  "first_result_after_seconds": 6.69,
+  "scenes_processed": 74,
+  "usable_scenes": 50,
+  "filtered_scenes": 24,
+  "scene_read_errors": [],
+  "catalog_url": "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-c1-l2a&bbox=35.589%2C32.819%2C35.591%2C32.821&datetime=2020-01-01T00%3A00%3A00Z%2F2021-01-01T00%3A00%3A00Z&limit=100",
+  "catalog_scenes": 74,
+  "first_result_ready_at_utc": "2026-12-27T20:18:55.267Z",
+  "first_result": {
+    "observed_at": "2020-01-11T08:30:54.033000Z",
+    "metric": "ndci",
+    "value": -0.08879,
+    "unit": "1",
+    "valid_pixels": 25,
+    "total_pixels": 25,
+    "scene_id": "S2B_T36SYB_20200111T082218_L2A",
+    "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T36SYB_20200111T082218_L2A",
+    "available_at": "2026-12-27T20:18:55.264Z"
+  },
+  "status": "complete",
+  "observations": 50,
+  "first_observation_date": "2020-01-06",
+  "last_observation_date": "2020-12-31",
+  "finished_at_utc": "2026-12-27T20:19:24.217Z",
+  "duration_seconds": 35.64
+}

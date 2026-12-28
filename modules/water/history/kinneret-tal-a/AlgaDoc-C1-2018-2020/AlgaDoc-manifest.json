@@ -1,0 +1,53 @@
+{
+  "site": {
+    "reservoir_id": "kinneret",
+    "site_id": "kinneret-tal-a",
+    "lat": 32.82058,
+    "lon": 35.58735
+  },
+  "start": "2018-01-01",
+  "end": "2020-12-31",
+  "checked_at": "2026-12-27T20:48:34.025813Z",
+  "algorithm": "ndci-v1",
+  "mode": "retrospective",
+  "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+  "providers": [
+    "c1"
+  ],
+  "collections": {
+    "c1": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a"
+  },
+  "provider_coverage": {
+    "c1": [
+      {
+        "start": "2018-01-01",
+        "end": "2020-12-31"
+      }
+    ]
+  },
+  "catalogue_items": {
+    "c1": 147
+  },
+  "coverage": [
+    {
+      "start": "2018-01-01",
+      "end": "2020-12-31"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "calendar_days": 1096,
+    "checked_days": 1096,
+    "usable_days": 110,
+    "candidates": 147,
+    "usable": 110,
+    "filtered": 37,
+    "read_error": 0,
+    "cloud": 35,
+    "land": 1,
+    "other": 0,
+    "insufficient_pixels": 1
+  },
+  "first_observed_at": "2018-03-12T08:30:50.850000Z",
+  "last_observed_at": "2020-12-31T08:30:59.568000Z"
+}

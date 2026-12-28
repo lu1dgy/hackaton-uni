@@ -1,0 +1,14 @@
+{
+  "iolr_dates": 157,
+  "biomass_dates": 77,
+  "windows": 471,
+  "incomplete_windows": 0,
+  "undefined_wind_windows": 0,
+  "missing_hours_by_field": {
+    "air_temp_c": 0,
+    "wind_m_s": 0,
+    "wind_from_deg": 0,
+    "precip_mm": 0,
+    "shortwave_w_m2": 0
+  }
+}

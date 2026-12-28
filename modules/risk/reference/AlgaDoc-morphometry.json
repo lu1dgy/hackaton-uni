@@ -1,0 +1,1458 @@
+{
+  "reviewed_on": "2026-12-27",
+  "sources": {
+    "MORPH-01": {
+      "title": "Oliveira et al. (2021). Science of the Total Environment 773, 145110. DOI статьи",
+      "url": "https://doi.org/10.1016/j.scitotenv.2021.145110"
+    },
+    "MORPH-02": {
+      "title": "Oliveira et al. (2021). Hazardous cyanobacteria integrity response to velocity gradient and powdered activated carbon in water treatment plants. Science of the Total Environment 773, 145110",
+      "url": "https://repositorio.ufc.br/bitstream/riufc/73409/1/2021_art_asoalmeida1.pdf#page=2"
+    },
+    "MORPH-03": {
+      "title": "Oliveira и др. (2021), доступная копия статьи",
+      "url": "https://www.academia.edu/96132983/Hazardous_cyanobacteria_integrity_response_to_velocity_gradient_and_powdered_activated_carbon_in_water_treatment_plants"
+    },
+    "MORPH-04": {
+      "title": "Komárek & Zapomělová (2007). Planktic morphospecies of the cyanobacterial genus Anabaena = subg. Dolichospermum – 1. part, coiled types. Fottea 7(1)",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2007/01/01.pdf#page=7"
+    },
+    "MORPH-05": {
+      "title": "Wacklin, Hoffmann & Komárek (2009). Nomenclatural validation of the genetically revised cyanobacterial genus Dolichospermum. Fottea 9(1)",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2009/01/05.pdf#page=2"
+    },
+    "MORPH-06": {
+      "title": "Капков, Васильева и Лобакова (2019). Развитие потенциально токсичной цианобактерии Dolichospermum flos-aquae (Anabaena flos-aquae) в водоемах бореальной зоны. Вестник Московского университета, серия 16, 74(1)",
+      "url": "https://cyberleninka.ru/article/n/razvitie-potentsialno-toksichnoy-tsianobakterii-dolichospermum-flos-aquae-anabaena-flos-aquae-v-vodemah-borealnoy-zony"
+    },
+    "MORPH-07": {
+      "title": "Komárek & Zapomělová (2007). Planktic morphospecies of the cyanobacterial genus Anabaena = subg. Dolichospermum – 1. part, coiled types. Fottea 7(1)",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2007/01/01.pdf#page=26"
+    },
+    "MORPH-08": {
+      "title": "Wacklin, Hoffmann & Komárek (2009). Nomenclatural validation of the genetically revised cyanobacterial genus Dolichospermum. Fottea 9(1)",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2009/01/05.pdf#page=4"
+    },
+    "MORPH-09": {
+      "title": "Urrutia-Cordero, Ekvall & Hansson (2016). Controlling Harmful Cyanobacteria. PLOS ONE 11, e0153032",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0153032#pone-0153032-t001"
+    },
+    "MORPH-10": {
+      "title": "Komárek & Komárková (2006). Diversity of Aphanizomenon-like cyanobacteria. Czech Phycology 6",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2006/01/01.pdf#page=9"
+    },
+    "MORPH-11": {
+      "title": "Yamamoto (2009). Environmental factors that determine the occurrence and seasonal dynamics of Aphanizomenon flos-aquae. Journal of Limnology 68(1)",
+      "url": "https://www.jlimnol.it/jlimnol/article/download/jlimnol.2009.122/163/325#page=4"
+    },
+    "MORPH-12": {
+      "title": "Wejnerowski, Cerbin & Dziuba (2015). Thicker filaments of Aphanizomenon gracile are more harmful to Daphnia than thinner Cylindrospermopsis raciborskii. Zoological Studies 54, 2",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6661295/"
+    },
+    "MORPH-13": {
+      "title": "Wejnerowski, Cerbin & Dziuba (2015). Zoological Studies 54, 2. Страница издателя",
+      "url": "https://link.springer.com/article/10.1186/s40555-014-0084-5"
+    },
+    "MORPH-14": {
+      "title": "Horecká & Komárek (1979). Taxonomic position of three planktonic blue-green algae from the genera Aphanizomenon and Cylindrospermopsis. Preslia 51",
+      "url": "https://www.preslia.cz/article/pdf?id=11098#page=18"
+    },
+    "MORPH-15": {
+      "title": "LPSN, DSMZ. Cylindrospermopsis raciborskii",
+      "url": "https://lpsn.dsmz.de/species/cylindrospermopsis-raciborskii"
+    },
+    "MORPH-16": {
+      "title": "Horecká & Komárek (1979). Taxonomic position of three planktonic blue-green algae from the genera Aphanizomenon and Cylindrospermopsis. Preslia 51",
+      "url": "https://www.preslia.cz/article/pdf?id=11098#page=5"
+    },
+    "MORPH-17": {
+      "title": "LPSN, DSMZ. Sphaerospermopsis aphanizomenoides",
+      "url": "https://lpsn.dsmz.de/species/sphaerospermopsis-aphanizomenoides"
+    },
+    "MORPH-18": {
+      "title": "Park, Algal Flora of Korea 5(2), Freshwater Cyanoprokaryota II, 2012",
+      "url": "https://www.nibr.go.kr/aiibook/catImage/205/Algal%20flora%20of%20Korea%205_2E.pdf#page=58"
+    },
+    "MORPH-19": {
+      "title": "Morski Instytut Rybacki – PIB, Cyanobacteria",
+      "url": "https://mir.gdynia.pl/fitoplankton/cyanobacteria/#:~:text=filament%20(trichome)%206-15"
+    },
+    "MORPH-20": {
+      "title": "Bharati и др., Blue-Green Algal Diversity from Central Bihar, India, 2020",
+      "url": "https://www.cbaj.in/index.php/journal/article/download/203/58/#page=5"
+    },
+    "MORPH-21": {
+      "title": "Rai и Misra, Freshwater Cyanophyceae from East Nepal, 2010",
+      "url": "https://www.banglajol.info/index.php/BJPT/article/view/6694/5156#page=15"
+    },
+    "MORPH-22": {
+      "title": "Teneva и др., Polyphasic characterisation of Microcoleus autumnalis, 2023",
+      "url": "https://doi.org/10.3897/BDJ.11.e100525"
+    },
+    "MORPH-23": {
+      "title": "Suda и др., Taxonomic revision of water-bloom-forming species of oscillatorioid cyanobacteria, 2002",
+      "url": "https://doi.org/10.1099/00207713-52-5-1577"
+    },
+    "MORPH-24": {
+      "title": "Salmaso и др., Planktic Tychonema (Cyanobacteria) in the large lakes south of the Alps, 2016",
+      "url": "https://academic.oup.com/femsec/article/92/10/fiw155/2197861"
+    },
+    "MORPH-25": {
+      "title": "Cronberg, Carpenter и Carmichael, Manual on harmful marine microalgae, ЮНЕСКО, 2003",
+      "url": "https://www.intesal.cl/assets/uploads/2021/04/Manual-on-harmful-microalgae-2004.pdf#page=522"
+    },
+    "MORPH-26": {
+      "title": "Kuganathan и др., First record of Trichodesmium Erythraeum … in the Coastal Waters of Kankesanthurai, 2023",
+      "url": "https://link.springer.com/article/10.1007/s41208-023-00548-3#Tab1"
+    },
+    "MORPH-27": {
+      "title": "Kuganathan и др. (2023), копия таблицы в тексте статьи",
+      "url": "https://id.scribd.com/document/673803939/makalah-plankton"
+    },
+    "MORPH-28": {
+      "title": "Peraza-Escarrá и др., Diversity and distribution of phytoplankton in coastal and oceanic waters off Havana City, 2018",
+      "url": "https://biblat.unam.mx/hevila/Revistadeinvestigacionesmarinas/2018/vol38/no2/4.pdf#page=12"
+    },
+    "MORPH-29": {
+      "title": "Poulíčková, Morphological variability of natural populations of Aulacoseira granulata (2003)",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2003/01/12.pdf#page=10"
+    },
+    "MORPH-30": {
+      "title": "Poulíčková, Morphological variability of natural populations of Aulacoseira granulata (2003)",
+      "url": "https://fottea.czechphycology.cz/pdfs/fot/2003/01/12.pdf#page=2"
+    },
+    "MORPH-31": {
+      "title": "Pearson & Duggan, Dividing the algal soup (2020)",
+      "url": "https://doi.org/10.1080/00288330.2019.1643382"
+    },
+    "SIZE-31": {
+      "title": "Spaulding, Asterionella formosa, Diatoms of North America (2012)",
+      "url": "https://diatoms.org/species/49167/asterionella_formosa"
+    },
+    "MORPH-33": {
+      "title": "E.-M. Bursche, Changes in the chlorophyll content and in the cell volume in plankton algae (1961), перевод № 2718 (1973)",
+      "url": "https://waves-vagues.dfo-mpo.gc.ca/Library/123630.pdf#page=39"
+    },
+    "SIZE-33": {
+      "title": "Burge & Edlund, Stephanodiscus hantzschii, Diatoms of North America (2016)",
+      "url": "https://diatoms.org/species/51740/stephanodiscus_hantzschii"
+    },
+    "MORPH-35": {
+      "title": "Pusztai & Škaloud, Elucidating the evolution and diversity of Uroglena-like colonial flagellates (2019)",
+      "url": "https://botany.natur.cuni.cz/skaloud/soubory/publikace/2019_Pusztai_Skaloud.pdf#page=9"
+    },
+    "MORPH-36": {
+      "title": "Findlay & Kling, A Species List and Pictorial Reference to the Phytoplankton of Central and Northern Canada, Part II (1979)",
+      "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/fs97-4/Fs97-4-1503-2-eng.pdf#page=95"
+    },
+    "MORPH-37": {
+      "title": "Каталог правительства Канады, отчёт Fs97-4/1503E-PDF",
+      "url": "https://publications.gc.ca/site/eng/9.949392/publication.html"
+    },
+    "MORPH-38": {
+      "title": "Barupal & Narayan, Chlorophycean flora of Kaylana Lake, Jodhpur (Rajasthan), India (2016)",
+      "url": "https://storage.unitedwebnetwork.com/files/521/8beed642acb057257808af41d3a418a5.pdf#page=4"
+    },
+    "SIZE-46": {
+      "title": "Tardivo Kubis et al. (2023). Phycology 3, 79–105. Морфология микроводорослей побережья Буэнос-Айреса",
+      "url": "https://www.mdpi.com/2673-9410/3/1/6"
+    },
+    "MORPH-40": {
+      "title": "Lugliè et al. (2017). Microorganisms 5, 72. Морфология Alexandrium на Сардинии и Сицилии",
+      "url": "https://www.mdpi.com/2076-2607/5/4/72"
+    },
+    "MORPH-41": {
+      "title": "Barua et al. (2020). Microorganisms 8, 905. Alexandrium pacificum в Новом Южном Уэльсе",
+      "url": "https://opus.lib.uts.edu.au/bitstream/10453/141755/2/Barua%20et%20al.%202020.pdf#page=10"
+    },
+    "SIZE-50": {
+      "title": "Naturalis. Harmful Marine Dinoflagellates, Alexandrium monilatum",
+      "url": "https://dinoflagellates.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=115834"
+    },
+    "MORPH-43": {
+      "title": "Harris et al. (2020). Harmful Algae 92, 101707",
+      "url": "https://repository.library.noaa.gov/view/noaa/28825/noaa_28825_DS1.pdf#page=6"
+    },
+    "SIZE-52": {
+      "title": "Naturalis. Harmful Marine Dinoflagellates, Gymnodinium catenatum",
+      "url": "https://dinoflagellates.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=115873"
+    },
+    "MORPH-45": {
+      "title": "Smayda (1997). Harmful algal blooms and phytoplankton blooms in the sea. Limnology and Oceanography 42, 1137–1153",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/222658.pdf#page=12"
+    },
+    "MORPH-46": {
+      "title": "Meave del Castillo et al. (2020). Acta Botanica Mexicana 127, e1559. Динофлагелляты залива Акапулько",
+      "url": "https://www.scielo.org.mx/pdf/abm/n127/2448-7589-abm-127-e1559.pdf#page=17"
+    },
+    "SIZE-65": {
+      "title": "Naturalis. Harmful Marine Dinoflagellates, Cochlodinium polykrikoides",
+      "url": "https://dinoflagellates.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=115848"
+    },
+    "MORPH-48": {
+      "title": "Jiang (2010). Ecological and evolutionary interactions between the copepod Acartia tonsa and the dinoflagellate Cochlodinium polykrikoides. Stony Brook University",
+      "url": "https://dspace.sunyconnect.suny.edu/server/api/core/bitstreams/cfb0b78a-1ebc-442b-93c0-4792bbb3242a/content#page=62"
+    },
+    "SIZE-66": {
+      "title": "Hu et al. (2018). Acta Oceanologica Sinica 37(10), 11–17. Margalefidinium fulvescens из залива Цзяочжоу",
+      "url": "https://castjournals.cast.org.cn/joweb/aos/EN/1250742456497680696"
+    },
+    "MORPH-50": {
+      "title": "Skov et al. (1999). The diatom genus Pseudo-nitzschia. ICES Identification Leaflets for Plankton 185",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/213532.pdf#page=11"
+    },
+    "MORPH-52": {
+      "title": "Lunven и др., In situ video and fluorescence analysis (VFA) of marine particles, 2012",
+      "url": "https://doi.org/10.4319/lom.2012.10.807"
+    },
+    "MORPH-53": {
+      "title": "Sourisseau et al. (2024). Sinking rates, orientation, and behavior of pennate diatoms. Journal of Phycology",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jpy.13463"
+    },
+    "MORPH-54": {
+      "title": "Quijano-Scheggia et al. (2008). Identification and characterisation of the dominant Pseudo-nitzschia species along the NE Spanish coast. Scientia Marina 72, 343–359",
+      "url": "https://www.vliz.be/imisdocs/publications/136065.pdf#page=4"
+    },
+    "SIZE-74": {
+      "title": "Wang et al. (2026). Ocean and Polar Research, 10.4217/OPR.2026007. Сравнение видов Pseudo-nitzschia",
+      "url": "https://e-opr.org/articles/xml/m8MD/"
+    },
+    "MORPH-56": {
+      "title": "Cupp (1943). Marine Plankton Diatoms of the West Coast of North America. University of California Press",
+      "url": "https://escholarship.org/content/qt922945w8/qt922945w8.pdf#page=115"
+    },
+    "MORPH-57": {
+      "title": "Cupp (1943), копия определителя",
+      "url": "https://www.scribd.com/document/25783550/Marine-Plankton-Diatoms-of-the-Coast-of-North-America"
+    },
+    "SIZE-76": {
+      "title": "University of British Columbia. Phytoplankton Encyclopedia Project, Chaetoceros convolutus",
+      "url": "https://phytoplankton.eoas.ubc.ca/research/phytoplankton/diatoms/centric/chaetoceros/c_convolutus.html"
+    },
+    "MORPH-59": {
+      "title": "Mukherjee & De (2025). Light Microscopic Morphometry of Species under two Cosmopolitan Centric Diatom Coscinodiscus and Chaetoceros. DOI 10.54026/CIJOAR/1004",
+      "url": "https://www.corpuspublishers.com/assets/articles/cijoar-ra-25-1004.pdf#page=6"
+    },
+    "MORPH-60": {
+      "title": "Gopinathan (1975). On new distributional records of plankton diatoms from the Indian Seas. Journal of the Marine Biological Association of India 17, 223–240",
+      "url": "https://eprints.cmfri.org.in/1448/1/Gopinathan_223-240.pdf#page=9"
+    },
+    "MORPH-61": {
+      "title": "Cupp (1943). Marine Plankton Diatoms of the West Coast of North America. University of California Press",
+      "url": "https://escholarship.org/content/qt922945w8/qt922945w8.pdf#page=114"
+    },
+    "MORPH-62": {
+      "title": "MacKenzie et al., Mortalities of sea-cage salmon (Oncorhynchus tshawytscha) due to a bloom of Pseudochattonella verruculosa (Dictyochophyceae) in Queen Charlotte Sound, New Zealand (2011), DOI 10.1016/j.hal.2011.07.003",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1568988311000837"
+    },
+    "MORPH-63": {
+      "title": "Manton & Parke, Chrysochromulina polylepis (1962), первоописание в Nannotax3",
+      "url": "https://www.mikrotax.org/Nannotax3/index.php?module=ntax_Farinacci&taxon=Chrysochromulina+polylepis"
+    },
+    "MORPH-64": {
+      "title": "Medlin & Zingone, A taxonomic review of the genus Phaeocystis (2007), DOI 10.1007/s10533-007-9087-1",
+      "url": "https://repository.geologyscience.ru/server/api/core/bitstreams/5e4e8153-9d03-40a6-a3cf-101e777675d1/content#page=8"
+    },
+    "MORPH-65": {
+      "title": "Zingone et al., Morphological characterization of Phaeocystis antarctica (2011), DOI 10.2216/11-36.1",
+      "url": "https://www.researchgate.net/publication/257609034_Morphological_characterization_ofPhaeocystis_antarcticaPrymnesiophyceae"
+    },
+    "SIZE-89": {
+      "title": "Zingone et al., Morphological characterization of Phaeocystis antarctica (2011)",
+      "url": "https://www.tandfonline.com/doi/abs/10.2216/11-36.1"
+    },
+    "MORPH-67": {
+      "title": "Bigelow Laboratory, NCMA, карточка CCMP1871",
+      "url": "https://ncma.bigelow.org/CCMP1871"
+    }
+  },
+  "entries": [
+    {
+      "taxon_id": "C05",
+      "scientific_name": "Dolichospermum circinale",
+      "dimension": "filament_length",
+      "min_um": 15,
+      "max_um": 15,
+      "status": "reported_mean",
+      "source_name": "Dolichospermum circinale",
+      "note_ru": "Средняя длина прямых нитей без слизистого чехла в лабораторном материале из водохранилищ северо-востока Бразилии. Разброс не указан. Для спиральных трихомов из исходной карточки это значение не подтверждено.",
+      "sources": [
+        {
+          "id": "MORPH-01",
+          "locator": "С. 2, конец § 2.1, D. circinale."
+        },
+        {
+          "id": "MORPH-02",
+          "locator": "С. 2, § 2.1, конец абзаца с описанием D. circinale. DOI 10.1016/j.scitotenv.2021.145110."
+        },
+        {
+          "id": "MORPH-03",
+          "locator": "§ 2.1, последний абзац, описание D. circinale."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C06",
+      "scientific_name": "Dolichospermum flos-aquae",
+      "dimension": "filament_width",
+      "min_um": 2.5,
+      "max_um": 8.3,
+      "status": "reported_range",
+      "source_name": "Anabaena flos-aquae",
+      "note_ru": "Для морфовида со спиральными трихомами обычная ширина 4–7 мкм. В определителе крайние значения 2,5 и 8,3 мкм даны в скобках.",
+      "sources": [
+        {
+          "id": "MORPH-04",
+          "locator": "С. 7, № 5, Anabaena flos-aquae, строка Width of trichomes."
+        },
+        {
+          "id": "MORPH-05",
+          "locator": "С. 60, Dolichospermum flos-aquae, базионим Anabaena flos-aquae."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C06",
+      "scientific_name": "Dolichospermum flos-aquae",
+      "dimension": "filament_length",
+      "min_um": 500,
+      "max_um": 700,
+      "status": "reported_range",
+      "source_name": "Dolichospermum flos-aquae",
+      "note_ru": "Спиральные трихомы в начале массового развития. Позднее преобладали короткие трихомы длиной 50–120 мкм. Авторы изучали Можайское водохранилище и Canyon Ferry Lake в 2010–2014 гг. В тексте единица обозначена «мк».",
+      "sources": [
+        {
+          "id": "MORPH-06",
+          "locator": "С. 21, «Результаты и обсуждение», правая колонка, абзац «В начале массового развития». Места и даты в разделе «Объекты исследования»."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C07",
+      "scientific_name": "Dolichospermum lemmermannii",
+      "dimension": "filament_width",
+      "min_um": 2.5,
+      "max_um": 6.9,
+      "status": "reported_range",
+      "source_name": "Anabaena lemmermannii",
+      "note_ru": "Обычная ширина трихома 4–6,9 мкм. Нижнее крайнее значение 2,5 мкм отмечено скобками. Авторы указывают на неоднородность морфовида.",
+      "sources": [
+        {
+          "id": "MORPH-07",
+          "locator": "С. 26, № 23, Anabaena lemmermannii, строка Width of trichomes."
+        },
+        {
+          "id": "MORPH-08",
+          "locator": "С. 62, Dolichospermum lemmermannii, базионим Anabaena lemmermannii."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C07",
+      "scientific_name": "Dolichospermum lemmermannii",
+      "dimension": "filament_length",
+      "min_um": 37,
+      "max_um": 52,
+      "status": "sample_means_range",
+      "source_name": "Dolichospermum lemmermanii",
+      "note_ru": "Озеро Ringsjön, Швеция, исходные пробы 2012 г. Авторы указывают максимальный линейный размер спиральной нити. Длина вдоль изгибов не уточнена. Средние ± стандартное отклонение за июнь, июль и август соответственно 52 ± 21, 41 ± 13 и 37 ± 13 мкм (n = 30). Границы относятся к средним. В таблице эпитет напечатан с одним n.",
+      "sources": [
+        {
+          "id": "MORPH-09",
+          "locator": "Табл. 1, с. 6 PDF, Dolichospermum lemmermanii, столбцы Mean size за июнь, июль и август. Определение длины в подписи таблицы."
+        },
+        {
+          "id": "MORPH-08",
+          "locator": "С. 62, номенклатурное написание Dolichospermum lemmermannii со ссылкой на базионим."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C08",
+      "scientific_name": "Aphanizomenon flos-aquae",
+      "dimension": "filament_width",
+      "min_um": 4.5,
+      "max_um": 8,
+      "status": "reported_range",
+      "source_name": "Aphanizomenon flos-aquae",
+      "note_ru": "Ширина отдельного трихома обычно 4,5–6,5 мкм. Крайнее значение 8 мкм дано в скобках. Размеры пучков в определителе указаны отдельно.",
+      "sources": [
+        {
+          "id": "MORPH-10",
+          "locator": "С. 9, определительная таблица Key, строка Aphanizomenon flos-aquae, столбец w [µm] of trichomes."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C08",
+      "scientific_name": "Aphanizomenon flos-aquae",
+      "dimension": "filament_length",
+      "min_um": 147,
+      "max_um": 301,
+      "status": "sample_means_range",
+      "source_name": "Aphanizomenon flos-aquae var. flos-aquae",
+      "note_ru": "Озеро Його, Япония, исследование с февраля 2006 по январь 2007 г. Диапазон средних длин отдельных трихомов номинативной разновидности в разных пробах. Длина пучков и сведения о var. klebahnii исключены.",
+      "sources": [
+        {
+          "id": "MORPH-11",
+          "locator": "С. 125, § 3.1, второй абзац, Lake Yogo, рис. 2B."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C09",
+      "scientific_name": "Aphanizomenon gracile",
+      "dimension": "filament_width",
+      "min_um": 2.12,
+      "max_um": 2.24,
+      "status": "sample_means_range",
+      "source_name": "Aphanizomenon gracile",
+      "note_ru": "В лабораторном образце SAG 31.79 наблюдали две формы нитей. В двух группах средняя толщина нити составила 2,12 ± 0,44 и 2,24 ± 0,53 мкм (стандартное отклонение, по 210 измерений). Границы относятся к средним по группам.",
+      "sources": [
+        {
+          "id": "MORPH-12",
+          "locator": "Табл. 1, строки Low-Aph и High-Aph, столбец Thickness of filaments. Образец указан в начале Methods."
+        },
+        {
+          "id": "MORPH-13",
+          "locator": "Табл. 1, строки Low-Aph и High-Aph."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C09",
+      "scientific_name": "Aphanizomenon gracile",
+      "dimension": "filament_length",
+      "min_um": 63,
+      "max_um": 148,
+      "status": "sample_means_range",
+      "source_name": "Aphanizomenon gracile",
+      "note_ru": "Озеро Ringsjön, Швеция, исходные пробы 2012 г. Длина прямых нитей в июне, июле и августе в среднем составила 63 ± 40, 116 ± 72 и 148 ± 55 мкм соответственно (стандартное отклонение, n = 30). Границы относятся к средним.",
+      "sources": [
+        {
+          "id": "MORPH-09",
+          "locator": "Табл. 1, с. 6 PDF, Aphanizomenon gracile, столбцы Mean size за июнь, июль и август. Определение длины в подписи таблицы."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C11",
+      "scientific_name": "Raphidiopsis raciborskii",
+      "dimension": "filament_width",
+      "min_um": 1.8,
+      "max_um": 4,
+      "status": "reported_range",
+      "source_name": "Cylindrospermopsis raciborskii",
+      "note_ru": "В сводной таблице обычная ширина трихома 2–4 мкм, нижнее крайнее значение 1,8 мкм дано в скобках. Длина первичных нитей в исходной карточке относится к другой выборке.",
+      "sources": [
+        {
+          "id": "MORPH-14",
+          "locator": "Табл. 2, заголовок строки Width of trichomes на с. 304, продолжение на с. 306, столбец Resulting data, между признаками перегородок и длиной клеток."
+        },
+        {
+          "id": "MORPH-15",
+          "locator": "Поля Correct name и Synonyms, Raphidiopsis raciborskii."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C12",
+      "scientific_name": "Sphaerospermopsis aphanizomenoides",
+      "dimension": "filament_width",
+      "min_um": 2,
+      "max_um": 15,
+      "status": "reported_range",
+      "source_name": "Aphanizomenon aphanizomenoides",
+      "note_ru": "Ширина трихомов по сводке 2–8 мкм, крайнее значение 15 мкм авторы указывают в скобках. В таблице использовано прежнее имя Anabaena aphanizomenoides, в тексте — Aphanizomenon aphanizomenoides. Длина из исходной карточки относится к другой выборке.",
+      "sources": [
+        {
+          "id": "MORPH-16",
+          "locator": "Табл. 1, строка Width of trichomes на с. 292, столбец Resulting data на с. 293, между длиной клеток и размером верхушечных клеток. Название в тексте на с. 295."
+        },
+        {
+          "id": "MORPH-17",
+          "locator": "Поля Basonym и Synonyms, Anabaena aphanizomenoides и Aphanizomenon aphanizomenoides."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C13",
+      "scientific_name": "Planktothrix agardhii",
+      "dimension": "filament_length",
+      "note_ru": "Озеро Ringsjön, Швеция, 2012 г. Для прямых нитей средние ± стандартное отклонение за июнь, июль и август составили 212 ± 93, 326 ± 162 и 297 ± 145 мкм (n = 30). Границы охватывают средние. В корейской флоре указано до 300 мкм. Этот предел относится только к тому описанию.",
+      "min_um": 212,
+      "max_um": 326,
+      "status": "sample_means_range",
+      "source_name": "Planktothrix agardhii",
+      "sources": [
+        {
+          "id": "MORPH-09",
+          "locator": "Табл. 1, с. 6 PDF, Planktothrix agardhii, строка Straight filaments, три столбца Mean size."
+        },
+        {
+          "id": "MORPH-18",
+          "locator": "№ 22, P. agardhii, с. 49–50, описание трихомов к рис. 25A, перед № 23."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C15",
+      "scientific_name": "Nodularia spumigena",
+      "dimension": "filament_width",
+      "note_ru": "Польский атлас балтийского фитопланктона прямо указывает ширину трихома. В соседней записи о клетках приведена другая величина.",
+      "min_um": 6,
+      "max_um": 15,
+      "status": "reported_range",
+      "source_name": "Nodularia spumigena",
+      "sources": [
+        {
+          "id": "MORPH-19",
+          "locator": "Nodularia spumigena, Mertens ex Bornet & Flahault, 1888, строка SIZE (filament / trichome)"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C16",
+      "scientific_name": "Gloeotrichia echinulata",
+      "dimension": "filament_width",
+      "note_ru": "Одно значение у основания сужающегося трихома. Бихар, Индия, образец Samastipur-6 от 22.10.2017. Ширина меняется вдоль нити.",
+      "min_um": 6.1,
+      "max_um": 6.1,
+      "status": "reported_point",
+      "source_name": "Gloeotrichia echinulata",
+      "sources": [
+        {
+          "id": "MORPH-20",
+          "locator": "№ 19, Gloeotrichia echinulata, описание к рис. 3S, образец Samastipur-6"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C16",
+      "scientific_name": "Gloeotrichia echinulata",
+      "dimension": "filament_length",
+      "note_ru": "В Бихаре авторы указали ширину основания и форму верхушки. В Непале длину измерили у var. berhampurense. Для видовой карточки эти данные не использованы. По радиусу колонии длину нити не определяли.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-20",
+          "locator": "№ 19, Gloeotrichia echinulata, описание к рис. 3S, образец Samastipur-6"
+        },
+        {
+          "id": "MORPH-21",
+          "locator": "С. 135, № 44, G. echinulata var. berhampurense"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C17",
+      "scientific_name": "Microcoleus autumnalis",
+      "dimension": "filament_length",
+      "note_ru": "В описании нити названы длинными. Числа относятся к ширине трихома и пропорциям клеток. Измерения целой нити в мкм подтвердить не удалось.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-22",
+          "locator": "С. 9, описание нитей и трихомов к рис. 1A–D"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C18",
+      "scientific_name": "Tychonema bourrellyi",
+      "dimension": "cell_length",
+      "note_ru": "Длина клетки в уточнённом описании по образцу CCAP 1459/11B (группа V). Авторы приводят длину отдельно от ширины. Исходная ширина в карточке получена из другого источника.",
+      "min_um": 3.2,
+      "max_um": 8,
+      "status": "reported_range",
+      "source_name": "Tychonema bourrellyi",
+      "sources": [
+        {
+          "id": "MORPH-23",
+          "locator": "С. 1594, Emended description of Tychonema bourrellyi, абзац к рис. 6g"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C18",
+      "scientific_name": "Tychonema bourrellyi",
+      "dimension": "filament_width",
+      "note_ru": "В диагностическом сравнении трёх видов авторы указывают ширину нити для планктонного T. bourrellyi. Диапазон частично перекрывается с T. tenue.",
+      "min_um": 4,
+      "max_um": 6,
+      "status": "reported_range",
+      "source_name": "Tychonema bourrellyi",
+      "sources": [
+        {
+          "id": "MORPH-24",
+          "locator": "С. 7, Discussion, абзац о различиях T. bourrellyi, T. bornetii и T. tenue"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C19",
+      "scientific_name": "Trichodesmium erythraeum",
+      "dimension": "cell_width",
+      "note_ru": "Редкое значение 21 мкм авторы приводят отдельно. Здесь указан обычный диапазон ширины клетки.",
+      "min_um": 7,
+      "max_um": 11,
+      "status": "typical_range",
+      "source_name": "Trichodesmium erythraeum",
+      "sources": [
+        {
+          "id": "MORPH-25",
+          "locator": "С. 538, гл. 19, Trichodesmium, абзац T. erythraeum с отсылкой к рис. 19.7A, B, перед § 19.4.1.3"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C19",
+      "scientific_name": "Trichodesmium erythraeum",
+      "dimension": "colony_diameter",
+      "note_ru": "Канкесантурай, Шри-Ланка, 28.03.2021, 30 повторов. Для плоских колоний авторы отдельно указали поперечный диаметр и продольную длину.",
+      "min_um": 45,
+      "max_um": 160,
+      "status": "reported_range",
+      "source_name": "Trichodesmium erythraeum",
+      "sources": [
+        {
+          "id": "MORPH-26",
+          "locator": "Табл. 1, строка T. erythraeum, столбец Colony diameter (µm). Полный текст у издателя по подписке"
+        },
+        {
+          "id": "MORPH-27",
+          "locator": "Табл. 1, Colony diameter, T. erythraeum (n = 30)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "C20",
+      "scientific_name": "Trichodesmium thiebautii",
+      "dimension": "cell_width",
+      "note_ru": "Полевой материал у побережья Гаваны, Куба. Ширина отдельных клеток из описания колоний с параллельными или скрученными трихомами. Размеры нитей в исходной карточке относятся к другой популяции.",
+      "min_um": 11,
+      "max_um": 14,
+      "status": "reported_range",
+      "source_name": "Trichodesmium thiebautii",
+      "sources": [
+        {
+          "id": "MORPH-28",
+          "locator": "С. 62, абзац Trichodesmium thiebautii, фраза о ширине и длине изодиаметрических клеток"
+        }
+      ]
+    },
+    {
+      "taxon_id": "C20",
+      "scientific_name": "Trichodesmium thiebautii",
+      "dimension": "colony_diameter",
+      "note_ru": "Канкесантурай, Шри-Ланка, 28.03.2021, 10 повторов. Поперечный диаметр колоний. В таблице опечатка «T. thiebautti», в аннотации, основном тексте и подписи к рис. 4 вид назван T. thiebautii.",
+      "min_um": 90,
+      "max_um": 360,
+      "status": "reported_range",
+      "source_name": "Trichodesmium thiebautii",
+      "sources": [
+        {
+          "id": "MORPH-26",
+          "locator": "Табл. 1, строка T. thiebautti, столбец Colony diameter (µm). Полный текст у издателя по подписке"
+        },
+        {
+          "id": "MORPH-27",
+          "locator": "Табл. 1, Colony diameter, T. thiebautti (n = 10)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F07",
+      "scientific_name": "Aulacoseira granulata",
+      "dimension": "filament_width",
+      "min_um": 2.5,
+      "max_um": 10,
+      "status": "reported_range",
+      "source_name": "Aulacoseira granulata",
+      "note_ru": "Пруд Opatovický, Чехия, сентябрь 1986–1988, всего 7500 клеток. Автор прямо определяет ширину нити как диаметр створки. Пределы трёх годовых выборок составляют 3,75–10, 2,5–7,5 и 2,5–7,5 мкм. Пропорции клеток близки к var. angustissima. С измерениями из Кинерета эти данные не объединяли.",
+      "sources": [
+        {
+          "id": "MORPH-29",
+          "locator": "С. 134, табл. 1, Valve diameter, MIN и MAX за 1986–1988 гг. С. 128, обсуждение var. angustissima."
+        },
+        {
+          "id": "MORPH-30",
+          "locator": "С. 126, Materials and methods, последний абзац, определение filament width. См. также рис. 6 на с. 140, где указана ширина нити."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F09",
+      "scientific_name": "Asterionella formosa",
+      "dimension": "filament_length",
+      "note_ru": "В таблице приведён наибольший линейный размер всей звёздчатой колонии (среднее 140,0 мкм, стандартное отклонение 17,3 мкм). Авторы обозначили объект как колонию. Длина нити или цепочки отдельно не приведена.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-31",
+          "locator": "С. 53, табл. 2, Asterionella formosa, столбцы Unit size и Structure (Colonial)."
+        },
+        {
+          "id": "SIZE-31",
+          "locator": "Identification, Description, абзац о соединении клеток у ножного полюса."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F10",
+      "scientific_name": "Stephanodiscus hantzschii",
+      "dimension": "cell_length",
+      "min_um": 9.7,
+      "max_um": 10.64,
+      "status": "sample_means_range",
+      "source_name": "Stephanodiscus Hantzschii",
+      "note_ru": "Высота клетки вдоль первальварной оси (между створками). В трёх лабораторных сериях для материала из озёр Плён средние составили 10,64 ± 1,5, 10,49 ± 1,48 и 9,7 ± 1,34 мкм. Границы охватывают только средние. Идентификация по работе 1961 года.",
+      "sources": [
+        {
+          "id": "MORPH-33",
+          "locator": "Раздел b) Stephanodiscus Hantzschii, с. 37 перевода (PDF 39), абзац об average height между отметками P. 626 и P. 627, серии II–IV."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F10",
+      "scientific_name": "Stephanodiscus hantzschii",
+      "dimension": "filament_width",
+      "note_ru": "У номинативной формы приведён диаметр створки. Авторы описывают цепочки из клеток, соединённых длинными шипами, без измерений поперечника цепочки.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-33",
+          "locator": "Разделы Diameter, Identification и Autecology, первое описание цепочек, соединённых шипами."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F10",
+      "scientific_name": "Stephanodiscus hantzschii",
+      "dimension": "filament_length",
+      "note_ru": "Атлас отмечает, что клетки иногда образуют цепочки. Длина всей цепочки в мкм не приведена. По высоте одной клетки расстояния между клетками определить нельзя.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-33",
+          "locator": "Разделы Diameter, Identification и Autecology, первое описание цепочек, соединённых шипами."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F11",
+      "scientific_name": "Uroglena americana",
+      "dimension": "cell_width",
+      "min_um": 5,
+      "max_um": 7.5,
+      "status": "reported_range",
+      "source_name": "Uroglenopsis americana",
+      "note_ru": "Типовое местонахождение Buckmaster Pond, Норвуд, США. Ревизия связывает исходное название Uroglena americana с Uroglenopsis americana и сопоставляет новую выборку с описанием Calkins (5–7 мкм). Длина в исходной карточке относится к отдельному японскому материалу.",
+      "sources": [
+        {
+          "id": "MORPH-35",
+          "locator": "С. 412, Uroglena and Uroglenopsis, сопоставление ширины клеток с Calkins (1892), предпоследний абзац. Место сбора в табл. 1."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F12",
+      "scientific_name": "Synura uvella",
+      "dimension": "cell_length",
+      "min_um": 20,
+      "max_um": 40,
+      "status": "reported_range",
+      "source_name": "Synura uvella",
+      "note_ru": "В канадском атласе обе оси клетки измерены отдельно от колонии и цисты. В числе мест находок указаны озёра Виннипег и Саутерн-Индиан. Размер из карточки NIES без обозначения оси не использован.",
+      "sources": [
+        {
+          "id": "MORPH-36",
+          "locator": "С. 415, Synura uvella, Size, строка Cell – length."
+        },
+        {
+          "id": "MORPH-37",
+          "locator": "Часть II, с. 415, Synura uvella. При переходе через архив выберите Continue to publication."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F12",
+      "scientific_name": "Synura uvella",
+      "dimension": "cell_width",
+      "min_um": 8,
+      "max_um": 17,
+      "status": "reported_range",
+      "source_name": "Synura uvella",
+      "note_ru": "В канадском атласе обе оси клетки измерены отдельно от колонии и цисты. В числе мест находок указаны озёра Виннипег и Саутерн-Индиан. Размер из карточки NIES без обозначения оси не использован.",
+      "sources": [
+        {
+          "id": "MORPH-36",
+          "locator": "С. 415, Synura uvella, Size, строка Cell – width."
+        },
+        {
+          "id": "MORPH-37",
+          "locator": "Часть II, с. 415, Synura uvella. При переходе через архив выберите Continue to publication."
+        }
+      ]
+    },
+    {
+      "taxon_id": "F14",
+      "scientific_name": "Botryococcus braunii",
+      "dimension": "colony_diameter",
+      "min_um": null,
+      "max_um": 100,
+      "status": "upper_bound",
+      "source_name": "Botryococcus braunii",
+      "note_ru": "В описании материала озера Кайлана, Индия, дана только верхняя граница диаметра колонии неправильной формы. Морфологическая идентификация в пределах комплекса B. braunii. Размеры по двум осям из бразильского атласа сохранены отдельно.",
+      "sources": [
+        {
+          "id": "MORPH-38",
+          "locator": "С. 4, Genus Botryococcus, пункт 1, B. braunii (рис. 1D), последнее предложение перед указанием местообитания."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M04",
+      "scientific_name": "Alexandrium catenella",
+      "dimension": "filament_width",
+      "note_ru": "В аргентинских образцах измерили ширину отдельных клеток. Поперечник пары целиком не указан.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-46",
+          "locator": "§ 3.1.1, A. catenella, рис. 2A–C. В § 4 см. обсуждение одиночных клеток и пар."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M04",
+      "scientific_name": "Alexandrium catenella",
+      "dimension": "filament_length",
+      "note_ru": "Встречались одиночные клетки и пары. Длина цепочки в мкм не приведена. Старые описания A. catenella без разграничения групп I и IV для этой записи ненадёжны.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-46",
+          "locator": "§ 3.1.1, A. catenella, рис. 2A–C. В § 4 см. обсуждение одиночных клеток и пар."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M05",
+      "scientific_name": "Alexandrium pacificum",
+      "dimension": "cell_length",
+      "min_um": 27.7,
+      "max_um": 36.6,
+      "status": "reported_range",
+      "source_name": "Alexandrium pacificum",
+      "note_ru": "Длина отдельных клеток сицилийского изолята CNR–ACATSRA4. Диаметр в исходной карточке получен на другой выборке.",
+      "sources": [
+        {
+          "id": "MORPH-40",
+          "locator": "§ 3.1.1, Morphology of Alexandrium Strains, последний абзац об A. pacificum, CNR–ACATSRA4."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M05",
+      "scientific_name": "Alexandrium pacificum",
+      "dimension": "cell_width",
+      "min_um": 28.5,
+      "max_um": 37.4,
+      "status": "reported_range",
+      "source_name": "Alexandrium pacificum",
+      "note_ru": "Ширина отдельных клеток сицилийского изолята CNR–ACATSRA4. Диаметр в исходной карточке получен на другой выборке.",
+      "sources": [
+        {
+          "id": "MORPH-40",
+          "locator": "§ 3.1.1, Morphology of Alexandrium Strains, последний абзац об A. pacificum, CNR–ACATSRA4."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M05",
+      "scientific_name": "Alexandrium pacificum",
+      "dimension": "filament_width",
+      "note_ru": "В материале из Нового Южного Уэльса измерена ширина клеток (n = 15). Ширина всей цепочки не приведена.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-41",
+          "locator": "С. 10, § 3.4, первый абзац, рис. 5–6."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M05",
+      "scientific_name": "Alexandrium pacificum",
+      "dimension": "filament_length",
+      "note_ru": "Авторы описали цепочки до 12 клеток у двух австралийских изолятов. Линейную длину цепочки не указали.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-41",
+          "locator": "С. 10, § 3.4, первый абзац, рис. 5–6."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M08",
+      "scientific_name": "Alexandrium monilatum",
+      "dimension": "filament_width",
+      "note_ru": "В определителе описана поперечная ось уплощённой клетки. Ширина цепочки отдельно не измерена.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-50",
+          "locator": "Description, абзац о цепочках из 16 и более клеток, рис. 1–2."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M08",
+      "scientific_name": "Alexandrium monilatum",
+      "dimension": "filament_length",
+      "note_ru": "В обзоре Harris et al. величина 2 мм обсуждается исходя из числа клеток и среднего диаметра. Прямой промер целой цепочки не подтверждён.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-43",
+          "locator": "С. 6, § 2.9, Producing organism, абзац об Alexandrium monilatum."
+        },
+        {
+          "id": "SIZE-50",
+          "locator": "Description, абзац о цепочках из 16 и более клеток, рис. 1–2."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M10",
+      "scientific_name": "Gymnodinium catenatum",
+      "dimension": "filament_width",
+      "note_ru": "Определитель указывает ширину одиночной клетки и клетки в цепочке. Отдельного значения ширины всей цепочки нет.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-52",
+          "locator": "Description, размеры одиночных клеток и клеток в цепочках, рис. 4–8."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M10",
+      "scientific_name": "Gymnodinium catenatum",
+      "dimension": "filament_length",
+      "min_um": null,
+      "max_um": 2000,
+      "status": "upper_bound",
+      "source_name": "Gymnodinium catenatum",
+      "note_ru": "В обзоре со ссылкой на Blackburn et al. (1989) прямо указано, что цепочка может достигать 2 мм (2000 мкм). Это верхняя граница из описания. Минимум не указан.",
+      "sources": [
+        {
+          "id": "MORPH-45",
+          "locator": "С. 1148, абзац о Gymnodinium catenatum с упоминанием 64 клеток и длины 2 мм."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M11",
+      "scientific_name": "Pyrodinium bahamense",
+      "dimension": "filament_width",
+      "note_ru": "В таблице 9 приведён поперечник отдельных клеток P. bahamense var. compressum из Акапулько. Ширина цепочки не указана.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-46",
+          "locator": "С. 17, абзац о Pbc со ссылкой на рис. 11B–D. См. также табл. 9, размеры клеток."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M11",
+      "scientific_name": "Pyrodinium bahamense",
+      "dimension": "filament_length",
+      "note_ru": "У P. bahamense var. compressum из Акапулько описано в среднем 8, максимум 16 клеток в цепочке. Длина в мкм не приведена.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-46",
+          "locator": "С. 17, абзац о Pbc со ссылкой на рис. 11B–D. См. также табл. 9, размеры клеток."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M25",
+      "scientific_name": "Margalefidinium polykrikoides",
+      "dimension": "filament_width",
+      "note_ru": "В карточке под прежним именем Cochlodinium polykrikoides дана ширина отдельных клеток. Поперечник цепочки не приведён.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-65",
+          "locator": "Description, описание цепочек и размеров клеток, рис. 1–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M25",
+      "scientific_name": "Margalefidinium polykrikoides",
+      "dimension": "filament_length",
+      "note_ru": "В результатах Jiang длина выражена числом клеток. Средние в мкм из обсуждения согласуются с пересчётом по длине одной клетки. Независимый промер цепочки не подтверждён.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-48",
+          "locator": "Гл. 4, рис. 4.1 и 4.3, средние в клетках на цепочку на с. 46. Discussion, с. 50, абзац со средними в мкм."
+        },
+        {
+          "id": "SIZE-65",
+          "locator": "Description, описание цепочек и размеров клеток, рис. 1–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M26",
+      "scientific_name": "Margalefidinium fulvescens",
+      "dimension": "filament_width",
+      "note_ru": "Авторы измерили 50 клеток. Отдельно приведены размеры окружающей оболочки. Ширина цепочки отсутствует.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-66",
+          "locator": "§ 3, Results, абзацы о вегетативных клетках и оболочке, рис. 1–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M26",
+      "scientific_name": "Margalefidinium fulvescens",
+      "dimension": "filament_length",
+      "note_ru": "Для залива Цзяочжоу указаны преимущественно цепочки из 2 или 4 клеток. Длины целых цепочек в мкм нет.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-66",
+          "locator": "§ 3, Results, абзацы о вегетативных клетках и оболочке, рис. 1–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M29",
+      "scientific_name": "Pseudo-nitzschia australis",
+      "dimension": "filament_width",
+      "note_ru": "Видовой столбец даёт ширину панциря в проекции со стороны створки. Поперечник всей ступенчатой цепочки не указан.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-50",
+          "locator": "Табл. 1, с. 11, столбец P. australis, строки Length, Width и Chains (overlap of cell length)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M29",
+      "scientific_name": "Pseudo-nitzschia australis",
+      "dimension": "filament_length",
+      "note_ru": "Величина около 800 мкм у Lunven и др. иллюстрирует большую ось проекции крупной цепочки. Оценка в 1 мм зависит от поправки на ориентацию. Обе величины в качестве длины целой цепочки не использованы.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-52",
+          "locator": "С. 813–814, VFA versus microscope, абзацы о P. australis и поправке на проекцию, рис. 5 и 7."
+        },
+        {
+          "id": "MORPH-50",
+          "locator": "Табл. 1, с. 11, столбец P. australis, строки Length, Width и Chains (overlap of cell length)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M30",
+      "scientific_name": "Pseudo-nitzschia multiseries",
+      "dimension": "filament_width",
+      "note_ru": "В материалах из Аргентины независимо указана ширина панцирей из разных выборок. Ширину всей цепочки не приводят.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-46",
+          "locator": "§ 3.1.3, Pseudo-nitzschia multiseries, первый абзац описания, рис. 4A–B."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M30",
+      "scientific_name": "Pseudo-nitzschia multiseries",
+      "dimension": "filament_length",
+      "note_ru": "Приведено перекрытие концов соседних клеток на ¼–⅓ длины. Цепочка из трёх клеток показана на микрофотографии без числового промера её длины.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-46",
+          "locator": "§ 3.1.3, Pseudo-nitzschia multiseries, первый абзац описания, рис. 4A–B."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M31",
+      "scientific_name": "Pseudo-nitzschia seriata",
+      "dimension": "filament_width",
+      "note_ru": "Определитель разделяет формы P. seriata и даёт ширину створок каждой из них. Ширина целых цепочек не указана.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-50",
+          "locator": "Табл. 1, с. 11, столбец P. seriata f. seriata, строки Length, Width и Chains (overlap of cell length)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M31",
+      "scientific_name": "Pseudo-nitzschia seriata",
+      "dimension": "filament_length",
+      "note_ru": "Для типовой формы в определителе указана доля перекрытия соседних клеток. Надёжного видового промера цепочки в мкм не подтверждено.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-50",
+          "locator": "Табл. 1, с. 11, столбец P. seriata f. seriata, строки Length, Width и Chains (overlap of cell length)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M32",
+      "scientific_name": "Pseudo-nitzschia pungens",
+      "dimension": "filament_width",
+      "note_ru": "Авторы отмечают совпадение ширины цепочки и одиночной клетки в этой выборке, но числового значения для P. pungens не дают. Соседний промер относится к P. fraudulenta.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-53",
+          "locator": "Results, Culture and the chain length, первые два абзаца, рис. 2–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M32",
+      "scientific_name": "Pseudo-nitzschia pungens",
+      "dimension": "filament_length",
+      "min_um": 150,
+      "max_um": 150,
+      "status": "reported_mean",
+      "source_name": "Pseudo-nitzschia pungens",
+      "note_ru": "Средняя длина по всем частицам P. pungens, включая одиночные клетки как цепочки из одной клетки. Максимум превышал 0,5 мм (500 мкм). Точные границы не указаны.",
+      "sources": [
+        {
+          "id": "MORPH-53",
+          "locator": "Results, Culture and the chain length, первые два абзаца, рис. 2–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M33",
+      "scientific_name": "Pseudo-nitzschia fraudulenta",
+      "dimension": "filament_width",
+      "note_ru": "В выборке из Каталонии приведена ширина створок. В работе Sourisseau et al. значение 8 мкм характеризует одиночные клетки P. fraudulenta. Ширина цепочки не указана.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-54",
+          "locator": "С. 346, табл. 1, строка P. fraudulenta, столбцы Length и Width."
+        },
+        {
+          "id": "MORPH-53",
+          "locator": "Results, Culture and the chain length, первые два абзаца, рис. 2–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M33",
+      "scientific_name": "Pseudo-nitzschia fraudulenta",
+      "dimension": "filament_length",
+      "note_ru": "В исследовании преобладали одиночные клетки P. fraudulenta. Размеры 39 × 8 мкм относятся к ним. Средняя длина цепочек 150 мкм в том же абзаце относится к P. pungens.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-53",
+          "locator": "Results, Culture and the chain length, первые два абзаца, рис. 2–3."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M34",
+      "scientific_name": "Pseudo-nitzschia cuspidata",
+      "dimension": "filament_width",
+      "note_ru": "Обе строки для P. cuspidata в сравнительной таблице описывают ширину створок. Промера цепочек по ширине нет.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-74",
+          "locator": "Табл. 1, две строки P. cuspidata, столбцы Overlap, Length и Width."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M34",
+      "scientific_name": "Pseudo-nitzschia cuspidata",
+      "dimension": "filament_length",
+      "note_ru": "Для одной из выборок указано перекрытие соседних клеток на ⅙–⅐ длины. Числовая длина всей цепочки отсутствует.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "SIZE-74",
+          "locator": "Табл. 1, две строки P. cuspidata, столбцы Overlap, Length и Width."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M35",
+      "scientific_name": "Pseudo-nitzschia calliantha",
+      "dimension": "filament_width",
+      "note_ru": "Для материала с побережья Каталонии в таблице измерений приведена ширина створок. Поперечник цепочки не приведён.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-54",
+          "locator": "С. 346, табл. 1, строка P. calliantha, столбцы Length и Width."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M35",
+      "scientific_name": "Pseudo-nitzschia calliantha",
+      "dimension": "filament_length",
+      "note_ru": "В таблице указан размер отдельных створок под электронным микроскопом. Длина целых цепочек P. calliantha в мкм не указана.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-54",
+          "locator": "С. 346, табл. 1, строка P. calliantha, столбцы Length и Width."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M36",
+      "scientific_name": "Chaetoceros convolutus",
+      "dimension": "filament_width",
+      "min_um": 15,
+      "max_um": 23,
+      "status": "reported_range",
+      "source_name": "Chaetoceros convolutus",
+      "note_ru": "Ширина прямых или слегка изогнутых цепочек по Cupp. В подписи к рисунку промеры даны в широком поясковом виде. Размах щетинок отдельно не учитывается.",
+      "sources": [
+        {
+          "id": "MORPH-56",
+          "locator": "С. 110, № 67, Chaetoceros convolutus, первое предложение. Ширины отдельных цепочек см. в подписи к рис. 67a, c, d на с. 112."
+        },
+        {
+          "id": "MORPH-57",
+          "locator": "С. 110, № 67, Chaetoceros convolutus."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M36",
+      "scientific_name": "Chaetoceros convolutus",
+      "dimension": "filament_length",
+      "note_ru": "Определитель описывает форму и ширину цепочки. В атласе UBC 25–60 мкм относится к перевальварной оси клетки. Длина щетинок приведена отдельно.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-56",
+          "locator": "С. 110, № 67, Chaetoceros convolutus, первое предложение. Ширины отдельных цепочек см. в подписи к рис. 67a, c, d на с. 112."
+        },
+        {
+          "id": "SIZE-76",
+          "locator": "Строки Length (pervalvar axis) и Spine length, описание соединения клеток в цепочки."
+        },
+        {
+          "id": "MORPH-57",
+          "locator": "С. 110, № 67, Chaetoceros convolutus."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M37",
+      "scientific_name": "Chaetoceros concavicornis",
+      "dimension": "cell_length",
+      "min_um": 25,
+      "max_um": 28,
+      "status": "typical_range",
+      "source_name": "Chaetoceros concavicornis",
+      "note_ru": "В эстуарии Хугли–Матла (Индия) длина клеток почти всегда составляла 25–28 мкм. Это обычные значения в выборке. Авторы также приводят общий интервал 20–30 мкм. В отдельном описании Gopinathan указано 30 мкм.",
+      "sources": [
+        {
+          "id": "MORPH-59",
+          "locator": "С. 6, Chaetoceros concavicornis [59], последнее предложение о длине клеток в исследованных образцах."
+        },
+        {
+          "id": "MORPH-60",
+          "locator": "С. 231, Chaetoceros concavicornis, Fig. 1f, станция Varuna 2008, ноябрь 1963."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M37",
+      "scientific_name": "Chaetoceros concavicornis",
+      "dimension": "filament_width",
+      "min_um": 12,
+      "max_um": 30,
+      "status": "reported_range",
+      "source_name": "Chaetoceros concavicornis",
+      "note_ru": "Cupp прямо указывает ширину прямых цепочек. В подписи к рисунку даны промеры двух цепочек в широком поясковом виде (18 и 28 мкм). Размах щетинок отдельно не учитывается.",
+      "sources": [
+        {
+          "id": "MORPH-61",
+          "locator": "С. 109, № 66, Chaetoceros concavicornis, первое предложение. См. также подпись к рис. 66a–c на с. 111."
+        },
+        {
+          "id": "MORPH-57",
+          "locator": "С. 109, № 66, Chaetoceros concavicornis."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M37",
+      "scientific_name": "Chaetoceros concavicornis",
+      "dimension": "filament_length",
+      "note_ru": "Описаны прямые цепочки с изогнутыми щетинками. Указанные Gopinathan 30 мкм относятся к длине отдельной клетки. Подтверждённой линейной длины цепочки нет.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-61",
+          "locator": "С. 109, № 66, Chaetoceros concavicornis, первое предложение. См. также подпись к рис. 66a–c на с. 111."
+        },
+        {
+          "id": "MORPH-60",
+          "locator": "С. 231, Chaetoceros concavicornis, Fig. 1f, станция Varuna 2008, ноябрь 1963."
+        },
+        {
+          "id": "MORPH-57",
+          "locator": "С. 109, № 66, Chaetoceros concavicornis."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M42",
+      "scientific_name": "Pseudochattonella verruculosa",
+      "dimension": "cell_length",
+      "min_um": 10,
+      "max_um": 25,
+      "status": "approx_reported_range",
+      "source_name": "Pseudochattonella verruculosa",
+      "note_ru": "Приблизительные размеры клеток в полевых пробах из залива Руакака, пролив Куин-Шарлотт, Новая Зеландия, июнь 2010 года. Форма менялась от овальной до каплевидной. Авторы подтвердили вид по LSU рРНК.",
+      "sources": [
+        {
+          "id": "MORPH-62",
+          "locator": "Phytoplankton, первый абзац, размеры клеток в пробах воды, ось long (рис. 2–3)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M42",
+      "scientific_name": "Pseudochattonella verruculosa",
+      "dimension": "cell_width",
+      "min_um": 7,
+      "max_um": 10,
+      "status": "approx_reported_range",
+      "source_name": "Pseudochattonella verruculosa",
+      "note_ru": "Приблизительные размеры клеток в полевых пробах из залива Руакака, пролив Куин-Шарлотт, Новая Зеландия, июнь 2010 года. Форма менялась от овальной до каплевидной. Авторы подтвердили вид по LSU рРНК.",
+      "sources": [
+        {
+          "id": "MORPH-62",
+          "locator": "Phytoplankton, первый абзац, размеры клеток в пробах воды, ось wide (рис. 2–3)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M44",
+      "scientific_name": "Prymnesium polylepis",
+      "dimension": "cell_width",
+      "min_um": 5,
+      "max_um": 9,
+      "status": "reported_range",
+      "source_name": "Chrysochromulina polylepis",
+      "note_ru": "Ширина подвижной клетки по первоописанию под базионимом Chrysochromulina polylepis. В том же описании длина составляет 6–12 мкм. Исходные классы длины HELCOM и расчётные ширины относятся к другой сводке.",
+      "sources": [
+        {
+          "id": "MORPH-63",
+          "locator": "Original Description, первое предложение, breadth. См. также Size и Current identification для переноса в Prymnesium."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M47",
+      "scientific_name": "Phaeocystis pouchetii",
+      "dimension": "cell_width",
+      "note_ru": "В обзоре для округлой жгутиковой стадии указан средний диаметр 5 мкм. Отдельной ширины клетки нет. Парные размеры в этом абзаце относятся к чешуйкам.",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-64",
+          "locator": "С. 10, Formally described species, абзац Flagellated stages of P. pouchetii (рис. 6a)."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M48",
+      "scientific_name": "Phaeocystis antarctica",
+      "dimension": "cell_diameter",
+      "min_um": 4,
+      "max_um": 6,
+      "status": "reported_range",
+      "source_name": "Phaeocystis antarctica",
+      "note_ru": "Диаметр округлых или слегка четырёхугольных клеток внутри колонии. Материал из атлантического сектора Антарктики. Для неподвижных клеток вне колонии авторы отдельно указали около 6–7 мкм.",
+      "sources": [
+        {
+          "id": "MORPH-65",
+          "locator": "Results, Morphology, с. 653, абзац о колониях (рис. 1–10), предложение о диаметре colonial cells."
+        },
+        {
+          "id": "SIZE-89",
+          "locator": "Аннотация и DOI. Обозначения осей приведены в полном тексте статьи."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M48",
+      "scientific_name": "Phaeocystis antarctica",
+      "dimension": "cell_length",
+      "min_um": 6,
+      "max_um": 6,
+      "status": "approx_reported_point",
+      "source_name": "Phaeocystis antarctica",
+      "note_ru": "Длина овальных или грушевидных жгутиковых клеток из атлантического сектора Антарктики. Размер около 4 мкм у округлых форм и общий интервал 3,5–6,5 мкм из аннотации даны без выделения продольной оси.",
+      "sources": [
+        {
+          "id": "MORPH-65",
+          "locator": "Results, Morphology, с. 654, абзац о жгутиковых стадиях (рис. 5, 18–25), фраза об oval or pear-shaped cells."
+        },
+        {
+          "id": "SIZE-89",
+          "locator": "Аннотация и DOI. Обозначения осей приведены в полном тексте статьи."
+        }
+      ]
+    },
+    {
+      "taxon_id": "M48",
+      "scientific_name": "Phaeocystis antarctica",
+      "dimension": "cell_width",
+      "note_ru": "Для вытянутой жгутиковой клетки приведена длина. У колониальных клеток измерен диаметр. Отдельное измерение ширины тела не приведено, а поперечники чешуек и других структур для этого поля непригодны. В NCMA у CCMP1871 определение вида предварительное (cf.).",
+      "status": "no_data",
+      "sources": [
+        {
+          "id": "MORPH-65",
+          "locator": "Results, Morphology, с. 653–656, описание клеток в колониях и жгутиковых стадий, рис. 1, 18–27."
+        },
+        {
+          "id": "SIZE-89",
+          "locator": "Аннотация и DOI. Обозначения осей приведены в полном тексте статьи."
+        },
+        {
+          "id": "MORPH-67",
+          "locator": "Название в каталоге Phaeocystis antarctica_cf. Поля Cell Width (Min/Max) относятся к материалу с неопределённой видовой принадлежностью."
+        }
+      ]
+    }
+  ]
+}

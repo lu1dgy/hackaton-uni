@@ -1,0 +1,41 @@
+{
+  "request": {
+    "reservoir_id": "kinneret",
+    "lat": 32.82,
+    "lon": 35.59,
+    "as_of": "2026-12-27T18:00:00Z",
+    "horizon_hours": 24
+  },
+  "water": {
+    "mode": "archive",
+    "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+    "available_at": "2026-12-27T17:23:43.629356Z",
+    "observations": [
+      {
+        "observed_at": "2026-12-25T08:31:01.405000Z",
+        "metric": "ndci",
+        "value": -0.04163,
+        "unit": "1",
+        "valid_pixels": 25,
+        "total_pixels": 25,
+        "area_m2": 10000,
+        "scene_id": "S2B_T36SYB_20261225T082713_L2A",
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T36SYB_20261225T082713_L2A",
+        "available_at": "2026-12-27T17:23:40.462752Z"
+      },
+      {
+        "observed_at": "2026-12-22T08:30:58.212000Z",
+        "metric": "ndci",
+        "value": -0.04319,
+        "unit": "1",
+        "valid_pixels": 25,
+        "total_pixels": 25,
+        "area_m2": 10000,
+        "scene_id": "S2A_T36SYB_20261222T082250_L2A",
+        "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2A_T36SYB_20261222T082250_L2A",
+        "available_at": "2026-12-27T17:23:43.629356Z"
+      }
+    ],
+    "limitation": "NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов."
+  }
+}

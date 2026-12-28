@@ -1,0 +1,71 @@
+{
+  "site": {
+    "reservoir_id": "kinneret",
+    "site_id": "kinneret-tal-a",
+    "lat": 32.82058,
+    "lon": 35.58735
+  },
+  "start": "2015-01-01",
+  "end": "2026-12-27",
+  "checked_at": "2026-12-27T20:48:00.549789Z",
+  "algorithm": "ndci-v1",
+  "mode": "retrospective",
+  "source": "Copernicus Sentinel-2 L2A · Earth Search C1 · Microsoft Planetary Computer · Earth Search L2A",
+  "providers": [
+    "c1",
+    "planetary",
+    "earth"
+  ],
+  "collections": {
+    "c1": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+    "planetary": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a",
+    "earth": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a"
+  },
+  "provider_coverage": {
+    "c1": [
+      {
+        "start": "2015-01-01",
+        "end": "2026-12-27"
+      }
+    ],
+    "planetary": [
+      {
+        "start": "2015-01-01",
+        "end": "2026-12-27"
+      }
+    ],
+    "earth": [
+      {
+        "start": "2015-01-01",
+        "end": "2026-12-27"
+      }
+    ]
+  },
+  "catalogue_items": {
+    "planetary": 910,
+    "earth": 957,
+    "c1": 581
+  },
+  "coverage": [
+    {
+      "start": "2015-01-01",
+      "end": "2026-12-27"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "calendar_days": 4379,
+    "checked_days": 4379,
+    "usable_days": 599,
+    "candidates": 826,
+    "usable": 605,
+    "filtered": 221,
+    "read_error": 0,
+    "cloud": 199,
+    "land": 1,
+    "other": 20,
+    "insufficient_pixels": 1
+  },
+  "first_observed_at": "2015-08-20T08:20:06.027000Z",
+  "last_observed_at": "2026-12-25T08:31:01.405000Z"
+}

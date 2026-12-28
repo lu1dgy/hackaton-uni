@@ -1,0 +1,53 @@
+{
+  "site": {
+    "reservoir_id": "kinneret",
+    "site_id": "kinneret-control",
+    "lat": 32.82,
+    "lon": 35.59
+  },
+  "start": "2018-01-01",
+  "end": "2020-12-31",
+  "checked_at": "2026-12-27T20:48:37.015074Z",
+  "algorithm": "ndci-v1",
+  "mode": "retrospective",
+  "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+  "providers": [
+    "c1"
+  ],
+  "collections": {
+    "c1": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a"
+  },
+  "provider_coverage": {
+    "c1": [
+      {
+        "start": "2018-01-01",
+        "end": "2020-12-31"
+      }
+    ]
+  },
+  "catalogue_items": {
+    "c1": 147
+  },
+  "coverage": [
+    {
+      "start": "2018-01-01",
+      "end": "2020-12-31"
+    }
+  ],
+  "errors": [],
+  "totals": {
+    "calendar_days": 1096,
+    "checked_days": 1096,
+    "usable_days": 108,
+    "candidates": 147,
+    "usable": 108,
+    "filtered": 39,
+    "read_error": 0,
+    "cloud": 39,
+    "land": 0,
+    "other": 0,
+    "insufficient_pixels": 0
+  },
+  "first_observed_at": "2018-03-12T08:30:50.850000Z",
+  "last_observed_at": "2020-12-31T08:30:59.568000Z"
+}

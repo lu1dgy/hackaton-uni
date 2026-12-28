@@ -1,0 +1,1 @@
+"""Satellite observations for AlgaDoc."""

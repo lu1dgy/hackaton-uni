@@ -1,0 +1,14 @@
+{
+  "file": "levant.jpg",
+  "layer": "BlueMarble_ShadedRelief_Bathymetry",
+  "width": 4800,
+  "height": 3840,
+  "projection": "EPSG:4326",
+  "west": 26,
+  "east": 46,
+  "north": 41,
+  "south": 25,
+  "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=BlueMarble_ShadedRelief_Bathymetry&STYLES=&CRS=EPSG:4326&BBOX=25,26,41,46&WIDTH=4800&HEIGHT=3840&FORMAT=image/jpeg",
+  "credit": "NASA Earth Observatory / Blue Marble Next Generation, Reto Stöckli (NASA/GSFC), via NASA EOSDIS GIBS",
+  "source": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/"
+}

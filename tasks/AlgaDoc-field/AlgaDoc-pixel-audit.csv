@@ -1,0 +1,54 @@
+id,hylak_id,date,sensor,station,field_ug_L,product_lake_mg_m3,pixel_mg_m3,pixel_row,pixel_col,center_distance_m,usable_3x3,overpass_utc,offset_minutes,pixel_flags,pixel_screen,time_screen,eligible_for_calibration,reason
+a9d35513550dd41d206ed6a3,1430,2023-11-01,glcd,Zhai:OID_173,6.89,8.74446,,93,222,49.38,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+d1f79da743f975d85ad13584,1430,2023-11-01,glcd,Zhai:OID_174,3.36,8.74446,,98,205,57.44,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+145fa8cbeb4d45e9305ce251,1430,2023-11-01,glcd,Zhai:OID_175,6.27,8.74446,6.6478577,94,198,65.51,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+2fe356da2658ff62add9d9ea,1430,2023-11-01,glcd,Zhai:OID_176,3.83,8.74446,,86,191,75.95,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+69fca47efcea2f14b404f87d,1430,2023-11-01,glcd,Zhai:OID_177,4.0,8.74446,,90,181,122.74,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+c98e7db2bf05fcca307907a8,1430,2023-11-01,glcd,Zhai:OID_178,2.84,8.74446,,82,185,60.55,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+656d1cf2d5ab7269a2eb28bd,1430,2023-11-01,glcd,Zhai:OID_179,3.2,8.74446,6.6135435,67,199,107.57,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+2bdc710f4a1d9897faa2b415,1430,2023-11-01,glcd,Zhai:OID_180,3.64,8.74446,,61,189,77.58,5,,,fill,no_value,unknown,0,cell unavailable; no substitution
+234a9dc67c99f46e54c7efbf,1430,2023-11-01,glcd,Zhai:OID_181,3.27,8.74446,4.2440333,58,183,41.93,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+78c7d048c59255798c5271f9,1430,2023-11-01,glcd,Zhai:OID_182,3.28,8.74446,1.2234689,44,196,103.72,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+7865e275f3d8bcdfad319fd3,1430,2023-11-01,glcd,Zhai:OID_183,3.64,8.74446,5.5924644,40,207,112.92,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+d3a5a2265dfb15216ad1fb34,1430,2023-11-01,glcd,Zhai:OID_184,4.29,8.74446,,47,205,112.27,3,,,fill,no_value,unknown,0,cell unavailable; no substitution
+b20087a3b045e24483df448f,1430,2023-11-01,glcd,Zhai:OID_185,2.77,8.74446,1.5824705,50,210,58.9,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+67e4e369f49136ce6702fa3f,1430,2023-11-01,glcd,Zhai:OID_186,3.2,8.74446,,49,219,84.1,3,,,fill,no_value,unknown,0,cell unavailable; no substitution
+8bf013a48556152f4b50201e,1430,2023-11-01,glcd,Zhai:OID_187,5.64,8.74446,9.6782227,55,221,82.49,4,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+f6ba8506c3044047526d20a6,1430,2023-11-01,glcd,Zhai:OID_188,4.54,8.74446,3.5020411,64,213,108.09,7,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+ecb5437cf7e544f0e2e03648,1430,2023-11-01,glcd,Zhai:OID_189,3.85,8.74446,3.863004,71,206,105.42,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+3dfc130671bd87424bd8ebac,1430,2023-11-01,glcd,Zhai:OID_190,5.86,8.74446,1.996801,81,213,119.7,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+c2218ca3cc28ba06f9ff779e,1430,2023-11-01,glcd,Zhai:OID_191,6.03,8.74446,8.0434456,82,226,84.84,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+9ed1a9bb75339e1a32d1657b,1479,2023-11-24,glcd,Zhai:OID_235,1.43,5.91756,,29,163,96.34,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+da2f1130dfa180144eb6ed6e,1479,2023-11-24,glcd,Zhai:OID_236,1.42,5.91756,,40,149,80.84,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+9b03ff4ac046335bc4a518db,1479,2023-11-24,glcd,Zhai:OID_237,1.3,5.91756,3.6173871,44,144,35.71,6,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+5fef8edf8a17f07dc6ff3980,1479,2023-11-24,glcd,Zhai:OID_238,1.21,5.91756,,45,137,107.17,3,,,fill,no_value,unknown,0,cell unavailable; no substitution
+cdce669395a6c3e7d5ebe829,1479,2023-11-24,glcd,Zhai:OID_239,1.36,5.91756,2.5787418,60,120,29.32,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+e5677f6e64ac58edf2fbf2cc,1479,2023-11-24,glcd,Zhai:OID_240,0.69,5.91756,0.7572659,67,107,38.73,6,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+4b3fa9589cb229b6d8e7aee7,1479,2023-11-24,glcd,Zhai:OID_241,0.78,5.91756,0.4080967,74,97,120.18,6,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+cf88b804d72ebf0d3299e1af,1479,2023-11-24,glcd,Zhai:OID_243,1.04,5.91756,,86,97,85.72,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+005b50bb3630b44daab87e46,1479,2023-11-24,glcd,Zhai:OID_244,0.76,5.91756,,79,109,112.96,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+dd229847e55db805014dd2ba,1479,2023-11-24,glcd,Zhai:OID_245,0.52,5.91756,,74,112,90.55,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+06615dbaef90a6fc594e05e0,1479,2023-11-24,glcd,Zhai:OID_246,0.74,5.91756,,68,115,29.29,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+b7c3c394fc9b6870b4b596db,1479,2023-11-24,glcd,Zhai:OID_247,0.85,5.91756,,66,124,107.44,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+60463c97e7c674b394bd8e99,1479,2023-11-24,glcd,Zhai:OID_248,0.65,5.91756,0.4512716,58,132,87.84,7,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+4c1cdb82041a7e530bf90a09,1479,2023-11-24,glcd,Zhai:OID_249,0.49,5.91756,,49,144,115.61,5,,,fill,no_value,unknown,0,cell unavailable; no substitution
+22351e9f8aa3cc63dc810249,1479,2023-11-24,glcd,Zhai:OID_250,1.47,5.91756,,41,155,70.71,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+9e68ef0269a69fb933c07629,1479,2023-11-25,glcd,Zhai:OID_251,1.45,11.97347,0.6508335,100,77,75.54,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+d96f44dab1428843b53f5b5d,1479,2023-11-25,glcd,Zhai:OID_252,1.61,11.97347,2.234144,110,68,75.7,7,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+91e563faf8701f7922bb8bc6,1479,2023-11-25,glcd,Zhai:OID_253,1.8,11.97347,1.2304528,121,60,72.74,6,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+ec51040e098c21eac6b737f5,1479,2023-11-25,glcd,Zhai:OID_254,2.45,11.97347,9.3300066,130,55,113.25,3,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+631efaa709ca5e14cc4295e6,1479,2023-11-25,glcd,Zhai:OID_255,1.62,11.97347,,136,59,69.09,1,,,fill,no_value,unknown,0,cell unavailable; no substitution
+94778788e6238e1d50451200,1479,2023-11-25,glcd,Zhai:OID_256,1.15,11.97347,1.0907425,140,49,123.06,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+cd3ca4e956936aeef7ee1700,1479,2023-11-25,glcd,Zhai:OID_257,1.06,11.97347,,147,45,115.35,2,,,fill,no_value,unknown,0,cell unavailable; no substitution
+cbc74bd851228cae7b4136ba,1479,2023-11-25,glcd,Zhai:OID_258,1.22,11.97347,,152,34,110.54,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+82287ea7bca23332e3d339cc,1479,2023-11-25,glcd,Zhai:OID_259,1.15,11.97347,1.0370288,150,28,35.3,4,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+170ff8509bc52cdf37a83570,1479,2023-11-25,glcd,Zhai:OID_260,1.3,11.97347,0.3376979,147,23,133.46,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+5f7ddce4cc9a691a3b1cdaca,1479,2023-11-25,glcd,Zhai:OID_261,1.3,11.97347,7.8316507,141,38,94.86,9,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+92301d8d9ae04c535105acae,1479,2023-11-25,glcd,Zhai:OID_262,1.24,11.97347,,135,45,120.69,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+54a15ade2758ad736419caea,1479,2023-11-25,glcd,Zhai:OID_263,0.88,11.97347,,124,65,111.57,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+a737f9051598f958aa12fe19,1479,2023-11-25,glcd,Zhai:OID_264,1.35,11.97347,,109,81,126.4,0,,,fill,no_value,unknown,0,cell unavailable; no substitution
+ec6b6867d432aafb5f118d68,1479,2023-11-25,glcd,Zhai:OID_265,1.79,11.97347,2.2633417,97,88,16.64,7,,,model_valid,value_present,unknown,0,daily model; exact overpass unavailable
+e9f632b37d001260699ce3fb,1133,2024-07-10,olci,VESLA:57782,2.0,2.70597,0.5206375,74,2629,56.24,3,2024-07-10T08:58:04.393630+00:00,131.93,LAND|INLAND_WATER|WV_FAIL|BPAC_ON|HIGHRW,limited_support,within_3h,0,fewer than 5 of 9 usable cells; station radius 200 m
+45e4947b95b05077c7ea0d0b,1146,2024-07-10,olci,VESLA:6396,6.5,6.62437,,505,1813,46.38,4,2024-07-10T08:58:23.358443+00:00,-19.39,LAND|INLAND_WATER|WV_FAIL|OC4ME_FAIL|OCNN_FAIL|KDM_FAIL|BPAC_ON|LOWRW|IOP_LSD_FAIL|ANNOT_MIXR1|ANNOT_DROUT|RWNEG_O1|RWNEG_O2|RWNEG_O3|RWNEG_O4|RWNEG_O5|RWNEG_O7|RWNEG_O8|RWNEG_O9|RWNEG_O10|RWNEG_O11|RWNEG_O17|RWNEG_O18,qa_rejected,within_3h,0,center failed WQSF; no substitution
+144cf8e34f513bacd9262038,1261,2024-06-13,olci,EPFL:LeXPLORE,1.7468979999999998,1.24607,,,,,,,,,not_examined,outside_3h,0,outside +/-3h of entire granule; no pixel retrieved
+e969835e180d75e0995d9ecd,1261,2024-06-13,olci,EPFL:LeXPLORE,1.009133,1.24607,,,,,,,,,not_examined,outside_3h,0,outside +/-3h of entire granule; no pixel retrieved

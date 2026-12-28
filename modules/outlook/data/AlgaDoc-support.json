@@ -1,0 +1,30 @@
+{
+  "issued": "2026-12-28",
+  "counts": {
+    "fresh_any": 36,
+    "season_only": 903,
+    "unavailable": 5939,
+    "observed_since_2023": 3106,
+    "water_used": 0,
+    "property_forecasts": 826,
+    "water_le30": 1318,
+    "both": 834,
+    "14_insufficient_reference": 3450,
+    "30_insufficient_reference": 3450,
+    "14_sparse_season": 1249,
+    "30_sparse_season": 1240,
+    "temperature_14": 777,
+    "temperature_30": 784,
+    "14_Lakes_cci": 838,
+    "30_Lakes_cci": 840,
+    "14_ok": 882,
+    "30_ok": 891,
+    "14_season": 846,
+    "30_season": 891,
+    "14_GLCD250-MOD": 44,
+    "30_GLCD250-MOD": 51,
+    "14_atmosphere": 36,
+    "14_no_history": 1297,
+    "30_no_history": 1297
+  }
+}

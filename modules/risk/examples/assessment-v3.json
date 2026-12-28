@@ -1,0 +1,150 @@
+[
+  {
+    "request": {
+      "reservoir_id": "hydrolakes-1381",
+      "as_of": "2026-12-27T18:41:26.666905Z",
+      "horizon_hours": 24,
+      "lat": 35.3,
+      "lon": 136.1
+    },
+    "risk": {
+      "mode": "archive",
+      "status": "routine",
+      "valid_until": "2026-12-28T18:41:26.666905Z",
+      "reasons": [
+        "NDCI -0.14943 на 2026-12-22 (136.9 ч назад). Порог уровня 0.1.",
+        "На 2026-12-15 NDCI был -0.13711. Изменение -0.01232, порог роста +0.05.",
+        "Ни один порог не достигнут."
+      ],
+      "limitation": "Пробные пороги NDCI для одного участка. Погода показана отдельно. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "monitor"
+    },
+    "data_quality": {
+      "level": "medium",
+      "weather_coverage": 100.0,
+      "weather_field_coverage": {
+        "air_temp_c": 100.0,
+        "wind_m_s": 100.0,
+        "precip_mm": 100.0,
+        "shortwave_w_m2": 100.0
+      },
+      "missing_fields": [],
+      "missing_hours": {},
+      "water_observations": 2,
+      "latest_usable_age_hours": 136.9,
+      "limitations": [
+        "Последнее наблюдение старше 72 ч."
+      ]
+    }
+  },
+  {
+    "request": {
+      "reservoir_id": "kinneret",
+      "as_of": "2026-12-27T18:41:26.604064Z",
+      "horizon_hours": 24,
+      "lat": 32.82,
+      "lon": 35.59
+    },
+    "risk": {
+      "mode": "archive",
+      "status": "routine",
+      "valid_until": "2026-12-28T18:41:26.604064Z",
+      "reasons": [
+        "NDCI -0.04163 на 2026-12-25 (58.17 ч назад). Порог уровня 0.1.",
+        "На 2026-12-22 NDCI был -0.04319. Изменение +0.00156, порог роста +0.05.",
+        "Ни один порог не достигнут."
+      ],
+      "limitation": "Пробные пороги NDCI для одного участка. Погода показана отдельно. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "monitor"
+    },
+    "data_quality": {
+      "level": "high",
+      "weather_coverage": 100.0,
+      "weather_field_coverage": {
+        "air_temp_c": 100.0,
+        "wind_m_s": 100.0,
+        "precip_mm": 100.0,
+        "shortwave_w_m2": 100.0
+      },
+      "missing_fields": [],
+      "missing_hours": {},
+      "water_observations": 2,
+      "latest_usable_age_hours": 58.17,
+      "limitations": []
+    }
+  },
+  {
+    "request": {
+      "lat": 45.66,
+      "lon": 10.69,
+      "reservoir_id": "garda",
+      "as_of": "2026-12-27T18:23:57.363931Z",
+      "horizon_hours": 24
+    },
+    "risk": {
+      "mode": "archive",
+      "status": "unknown",
+      "valid_until": "2026-12-27T18:23:57.363931Z",
+      "reasons": [
+        "Последний пригодный снимок устарел. Ему 271.93 ч, нужен снимок моложе 240 ч."
+      ],
+      "limitation": "Последний пригодный снимок устарел. Ему 271.93 ч, нужен снимок моложе 240 ч. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "refresh_data"
+    },
+    "data_quality": {
+      "level": "low",
+      "weather_coverage": 100.0,
+      "weather_field_coverage": {
+        "air_temp_c": 100.0,
+        "wind_m_s": 100.0,
+        "precip_mm": 100.0,
+        "shortwave_w_m2": 100.0
+      },
+      "missing_fields": [],
+      "missing_hours": {},
+      "water_observations": 0,
+      "latest_usable_age_hours": null,
+      "limitations": [
+        "Последний пригодный снимок устарел. Ему 271.93 ч, нужен снимок моложе 240 ч."
+      ]
+    }
+  },
+  {
+    "request": {
+      "reservoir_id": "land-check",
+      "as_of": "2026-12-27T18:41:39.437222Z",
+      "horizon_hours": 24,
+      "lat": 31.25,
+      "lon": 34.8
+    },
+    "risk": {
+      "mode": "archive",
+      "status": "unknown",
+      "valid_until": "2026-12-27T18:41:39.437222Z",
+      "reasons": [
+        "Нет пригодного наблюдения воды для выбранной точки.",
+        "NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов. Нет пригодных наблюдений за 45 дней."
+      ],
+      "limitation": "Нет пригодного наблюдения воды для выбранной точки. NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов. Нет пригодных наблюдений за 45 дней. Статус не подтверждает и не исключает цветение или токсины.",
+      "action_id": "refresh_data"
+    },
+    "data_quality": {
+      "level": "low",
+      "weather_coverage": 100.0,
+      "weather_field_coverage": {
+        "air_temp_c": 100.0,
+        "wind_m_s": 100.0,
+        "precip_mm": 100.0,
+        "shortwave_w_m2": 100.0
+      },
+      "missing_fields": [],
+      "missing_hours": {},
+      "water_observations": 0,
+      "latest_usable_age_hours": null,
+      "limitations": [
+        "Нет пригодного наблюдения воды для выбранной точки.",
+        "NDCI рассчитан для участка 100 × 100 м. Не подтверждает цветение или наличие токсинов. Нет пригодных наблюдений за 45 дней."
+      ]
+    }
+  }
+]

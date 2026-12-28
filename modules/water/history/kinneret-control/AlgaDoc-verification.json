@@ -1,0 +1,59 @@
+{
+  "site_id": "kinneret-control",
+  "lat": 32.82,
+  "lon": 35.59,
+  "dates": {
+    "2018": {
+      "catalogue": 18,
+      "status": {
+        "usable": 16,
+        "filtered": 2
+      },
+      "exclusions": {
+        "scl_non_water": 2
+      },
+      "classes": {
+        "8 9": 1,
+        "8": 1
+      }
+    },
+    "2019": {
+      "catalogue": 55,
+      "status": {
+        "filtered": 13,
+        "usable": 42
+      },
+      "exclusions": {
+        "scl_non_water": 13
+      },
+      "classes": {
+        "8 9": 3,
+        "9": 3,
+        "10": 4,
+        "8": 3
+      }
+    },
+    "2020": {
+      "catalogue": 74,
+      "status": {
+        "filtered": 24,
+        "usable": 50
+      },
+      "exclusions": {
+        "scl_non_water": 24
+      },
+      "classes": {
+        "10": 7,
+        "8": 4,
+        "8 9": 4,
+        "9": 8,
+        "8 10": 1
+      }
+    }
+  },
+  "matched_ids": 108,
+  "missing": [],
+  "new": [],
+  "mismatches": {},
+  "note": "Independent acquisition. Receipt times belong to their own run. Deltas and elapsed hours validated within each of the two submitted CSV files."
+}

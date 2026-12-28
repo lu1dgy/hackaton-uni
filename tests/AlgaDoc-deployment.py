@@ -1,0 +1,25 @@
+"""Smoke tests against the isolated Vercel build, with no remote dependencies."""
+from pathlib import Path
+import sys,importlib.util,json
+stage=Path(sys.argv[1]).resolve()
+assert (stage/'.algadoc-stage').exists()
+spec=importlib.util.spec_from_file_location('AlgaDoc',stage/'api/index.py')
+api=importlib.util.module_from_spec(spec)
+spec.loader.exec_module(api)
+def run(query,expected=200):
+    code,body=api.route(query)
+    assert code==expected,(query,code,str(body)[:200])
+    json.dumps(body,allow_nan=False)
+    return body
+s=run('/api/health')
+assert s['reference_taxa']>=89 and s['outlook']
+run('/api/refresh',401)
+assert run('/api/outlook?lake_id=1414')['optical_history']['days']
+assert run('/api/outlook?lake_id=16')['field_campaigns']['temperature']>0
+assert run('/api/outlook?lake_id=870')['surveys']['temperature']
+assert run('/api/outlook?lake_id=1354173')['station_archive']['country']=='Italy'
+assert run('/api/outlook?lake_id=1354173&series=1')['series']
+assert run('/api/outlook?lake_id=1414&date=2022-06-05')['replay']
+assert (stage/'public/assets/AlgaDoc-taxa.json').exists()
+assert not (stage/'public/modules').exists()
+print(s['version'],s['server_date'],s['reference_taxa'],s['archive']['counts'])

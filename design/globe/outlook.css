@@ -1,0 +1,96 @@
+#openOutlook{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 0;border-bottom:1px solid var(--edge);color:var(--mint);font-size:15px}
+#openOutlook b{font:500 12px var(--mono);text-transform:uppercase}
+#atlas[data-tool] #openOutlook{display:none}
+body[data-theme=paper] #openOutlook{color:#146247}
+#outlook{--leaf:#92dbb8;--dim:#b8c9cb;--line:#d9f5ff2c;--amber:#f3c382;width:min(990px,96vw);max-width:none;max-height:93dvh;padding:0;color:#f6f3e9;background:#0b1b23;border:1px solid var(--line);border-radius:12px;overscroll-behavior:contain;scrollbar-width:thin;font:15px/1.45 var(--sans)}
+#outlook::backdrop{background:#01070dcc;backdrop-filter:blur(6px)}
+#outlook *{box-sizing:border-box}
+#outlook .ol-bar{position:sticky;top:0;display:flex;align-items:center;gap:12px;background:#0b1b23;z-index:2;border-bottom:1px solid var(--line);padding:13px 26px}
+#outlook .ol-bar strong{font:500 25px var(--ser);letter-spacing:-.8px}
+#outlook .ol-bar button:last-child{font-size:24px;width:32px}
+#outlook .ol-bar input{margin-left:auto;width:min(45%,290px)}
+#outlook :is(input,select){color:inherit;background:#142b35;border:1px solid var(--line);border-radius:5px;padding:9px 11px;font:14px var(--sans);color-scheme:dark;min-width:0}
+#outlook .ol-content{padding:25px 34px 30px}
+#outlook .ol-label{font:500 11px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--leaf)}
+#outlook h2{margin:7px 0 5px;font:500 clamp(29px,4vw,47px)/1.1 var(--ser);letter-spacing:-1.1px}
+#outlook h3{margin:0;font-size:17px;font-weight:500}
+#outlook :is(p,small){display:block;margin:6px 0;color:var(--dim);font-size:14px;line-height:1.5}
+#outlook .ol-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+#outlook article{padding:19px 21px;border:1px solid var(--line);border-radius:7px;background:#112732;min-width:0}
+#outlook .ol-num{display:block;font:500 46px/1 var(--ser);letter-spacing:-1px;margin:16px 0 4px}
+#outlook .ol-track{height:5px;margin:9px 0 15px;background:#ffffff21;border-radius:4px}
+#outlook .ol-track i{display:block;background:var(--leaf);height:100%;border-radius:4px}
+#outlook .ol-warn{color:var(--amber);font-size:14px}
+#outlook .ol-note{padding:10px 14px;background:#ecbb7812;border-left:2px solid var(--amber);margin:12px 0}
+#outlook details{border-top:1px solid var(--line);padding:13px 0}
+#outlook summary{font-size:16px;font-weight:500;cursor:pointer;list-style:none}
+#outlook summary:before{content:'+';display:inline-block;width:22px;color:var(--leaf)}
+#outlook details[open]>summary:before{content:'−'}
+#outlook table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:9px 0}
+#outlook :is(th,td){padding:7px 5px;border-bottom:1px solid var(--line);text-align:right;font-weight:400;vertical-align:top}
+#outlook :is(th,td):first-child{text-align:left;color:var(--dim)}
+#outlook td small{font-size:12px;margin:1px 0}
+#outlook .ol-map{display:grid;grid-template-columns:minmax(115px,28%) 1fr;gap:20px;align-items:center;margin:16px 0}
+#outlook canvas{position:static;display:block;max-width:100%;max-height:240px;width:auto;height:auto;margin:auto;image-rendering:pixelated;cursor:auto;touch-action:auto}
+#outlook .ol-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#outlook .ol-action{padding:8px 11px;border:1px solid #9dddd56b;border-radius:5px;color:var(--leaf);font:500 14px var(--sans)}
+#outlook button:hover{background:#c2f5f413}
+#outlook button:disabled{opacity:.55;cursor:wait}
+#outlook .ol-search{max-height:48dvh;overflow:auto;position:sticky;top:64px;background:#102731;z-index:1}
+#outlook .ol-search button{display:flex;gap:12px;justify-content:space-between;width:100%;padding:11px 26px;border-bottom:1px solid var(--line);text-align:left}
+#outlook .ol-search span:last-child{color:var(--leaf);font-size:13px}
+#outlook .ol-key{color:var(--leaf)}
+@media(max-width:650px){
+ #outlook{width:100%;max-height:100dvh;border-radius:0}
+ #outlook .ol-bar{padding:11px 12px;gap:6px}
+ #outlook .ol-bar strong{font-size:20px}
+ #outlook .ol-content{padding:20px 15px}
+ #outlook .ol-pair{grid-template-columns:1fr;gap:10px}
+ #outlook article{padding:15px}
+ #outlook .ol-num{font-size:37px}
+ #outlook .ol-map{grid-template-columns:1fr}
+ #outlook table{font-size:12px}
+ #outlook .ol-search{top:60px}
+ #outlook .ol-search button{padding:9px 12px}
+}
+#openForecasts{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding:12px 0;width:100%;font-size:16px;color:var(--hint)}
+#openForecasts b{font:500 11px var(--mono);text-transform:uppercase}
+#ol-home{font:500 24px var(--ser);letter-spacing:-.8px;color:inherit;white-space:nowrap}
+#ol-plot{padding:12px 0}
+#ol-plot select{max-width:100%;width:100%}
+#ol-graph svg{display:block;width:100%;height:auto;fill:initial;stroke:none}
+#ol-graph small{margin-bottom:13px}
+#outlook .ol-action{display:inline-block;text-decoration:none}
+#outlook .ol-calendar{background:#ffffff05;border-radius:5px;padding:12px 0;margin:10px 0}
+#outlook :is(.ol-years,.ol-months){display:flex;align-items:center;gap:2px;color:var(--dim);font:11px var(--mono);padding:3px 0}
+#outlook :is(.ol-years,.ol-months)>span:first-child{width:108px;font:13px var(--sans)}
+#outlook .ol-months i{height:13px;background:#b6e7f21c;flex:1;border-radius:1px}
+#outlook .ol-months i.has{background:var(--leaf)}
+#outlook .ol-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+#outlook .ol-stats div{border-top:1px solid var(--line);padding:10px 0}
+#outlook .ol-stats b{display:block;color:var(--leaf);font:500 36px var(--ser)}
+#outlook .ol-stats span{color:var(--dim);font-size:14px}
+#ol-list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:10px}
+#ol-list button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px;padding:13px 0;font-size:18px;border-top:1px solid var(--line)}
+#ol-list button span:last-child{font-size:14px;color:var(--leaf)}
+#ol-list button small{margin:1px 0 0;font-size:12px}
+#outlook .ol-content>.ol-label:not(:first-child){margin-top:26px}
+@media(max-width:650px){
+ #ol-home{font-size:20px}
+ #outlook .ol-stats{grid-template-columns:1fr 1fr}
+ #ol-list{grid-template-columns:1fr}
+ #outlook :is(.ol-years,.ol-months){gap:1px}
+ #outlook :is(.ol-years,.ol-months)>span:first-child{width:91px;font-size:11px}
+ #outlook details{overflow-x:auto}
+ #openForecasts{padding:9px 0;font-size:14px}
+}
+#outlook .ol-taxa .ol-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;color:var(--dim)}
+#outlook .ol-taxa .ol-tools input[type=search]{flex:1;min-width:146px}
+#outlook .ol-taxa input[type=number]{width:108px}
+#outlook .ol-taxa select{width:100%;margin-bottom:14px}
+#outlook .ol-taxa .ol-links{display:flex;flex-wrap:wrap;gap:5px 15px}
+#outlook .ol-taxa .ol-links a{color:var(--leaf);font:12px var(--mono);padding:6px 0}
+#outlook .ol-taxa [lang=ru]{line-height:1.55}
+#outlook .ol-series-table{overflow:auto;max-height:360px}
+#outlook .ol-series-table table{min-width:452px;font-variant-numeric:tabular-nums}
+#outlook .ol-series-table th{position:sticky;top:0;background:#0b1b23;z-index:1}

@@ -1,0 +1,23 @@
+{
+  "request": {
+    "reservoir_id": "land-check",
+    "lat": 31.25,
+    "lon": 34.8,
+    "horizon_hours": 6,
+    "as_of": "2026-12-27T18:00:00Z"
+  },
+  "water": {
+    "mode": "simulation",
+    "source": "Copernicus Sentinel-2 L2A · Earth Search C1",
+    "source_status": "unavailable",
+    "available_at": "2026-12-27T18:00:00Z",
+    "observations": [],
+    "errors": [
+      {
+        "stage": "search",
+        "code": "ConnectionError"
+      }
+    ],
+    "limitation": "Симуляция для проверки интерфейса. Источник Earth Search недоступен: поиск снимков не выполнен или вернул некорректный ответ. Наличие пригодных наблюдений не установлено."
+  }
+}

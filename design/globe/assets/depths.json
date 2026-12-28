@@ -1,0 +1,37 @@
+{
+  "kinneret": {
+    "Hylak_id": 1414,
+    "Lake_name": "Tiberias",
+    "Vol_src": 3,
+    "Depth_avg": 23.5,
+    "Lake_area": 162.06
+  },
+  "garda": {
+    "Hylak_id": 1282,
+    "Lake_name": "Garda",
+    "Vol_src": 3,
+    "Depth_avg": 72.8,
+    "Lake_area": 354.81
+  },
+  "tahoe": {
+    "Hylak_id": 792,
+    "Lake_name": "Tahoe",
+    "Vol_src": 1,
+    "Depth_avg": 282.5,
+    "Lake_area": 495.62
+  },
+  "geneva": {
+    "Hylak_id": 1261,
+    "Lake_name": "Geneva",
+    "Vol_src": 1,
+    "Depth_avg": 155.7,
+    "Lake_area": 571.63
+  },
+  "baikal": {
+    "Hylak_id": 11,
+    "Lake_name": "Baikal",
+    "Vol_src": 1,
+    "Depth_avg": 738.7,
+    "Lake_area": 31967.85
+  }
+}

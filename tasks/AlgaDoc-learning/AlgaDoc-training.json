@@ -1,0 +1,167 @@
+{
+ "fit": {
+  "14": {
+   "first": "2018-01-07",
+   "from_2023": {
+    "first": "2023-01-01",
+    "input_days": 149,
+    "input_end": "2023-06-01",
+    "input_start": "2022-12-20",
+    "issues": 23,
+    "lake_input_days": 1071,
+    "lakes": 82,
+    "last": "2023-06-04",
+    "n": 1124,
+    "positives": 286,
+    "target_days": 161,
+    "target_end": "2023-06-24",
+    "target_lake_days": 3818,
+    "target_start": "2023-01-15",
+    "tiles": 37
+   },
+   "input_days": 1773,
+   "input_end": "2023-06-01",
+   "input_start": "2017-12-25",
+   "issues": 282,
+   "lake_input_days": 18948,
+   "lakes": 335,
+   "last": "2023-06-04",
+   "n": 21032,
+   "positives": 4115,
+   "target_days": 1968,
+   "target_end": "2023-06-24",
+   "target_lake_days": 64343,
+   "target_start": "2018-01-21",
+   "tiles": 72
+  },
+  "30": {
+   "first": "2018-01-07",
+   "from_2023": {
+    "first": "2023-01-01",
+    "input_days": 135,
+    "input_end": "2023-05-18",
+    "input_start": "2022-12-20",
+    "issues": 21,
+    "lake_input_days": 921,
+    "lakes": 77,
+    "last": "2023-05-21",
+    "n": 973,
+    "positives": 248,
+    "target_days": 147,
+    "target_end": "2023-06-26",
+    "target_lake_days": 3342,
+    "target_start": "2023-01-31",
+    "tiles": 33
+   },
+   "input_days": 1730,
+   "input_end": "2023-05-18",
+   "input_start": "2017-12-25",
+   "issues": 280,
+   "lake_input_days": 16488,
+   "lakes": 334,
+   "last": "2023-05-21",
+   "n": 18290,
+   "positives": 3592,
+   "target_days": 1954,
+   "target_end": "2023-06-26",
+   "target_lake_days": 57219,
+   "target_start": "2018-02-06",
+   "tiles": 72
+  }
+ },
+ "numpy": "2.4.6",
+ "python": "3.11.2",
+ "scipy": "1.16.3",
+ "sha256": {
+  "evaluate.py": "0db8ea892711f1d00d31afb88bb7cb6a400b27c00c49cda396de981655a8cd2a",
+  "fit-state.json": "202bcd48c246dd7885aea89b8e9fd5df7246d781887a8dbb6de158dd5d55b9f0",
+  "model.py": "caab245ffb029326193446e006a468a6b635097a444435f3abc261166f110793",
+  "pairs.npy": "893debbe7b0f56dadcf05b2d7f3918d39a9254cf1ff3d4c7d153e058c9e5c699",
+  "protocol.md": "f50f86c841410b673264b696ae08a5f48fae6fed0851dce903301e91aa21b178",
+  "table.py": "48d5d10ea74c67b9c29d99940a5115baab13bb2c9fde029aac102bdc8571703e"
+ },
+ "tuning": {
+  "14": {
+   "losses": {
+    "S": {
+     "5.0": 0.15193283721800918,
+     "50.0": 0.1520747287262824,
+     "500.0": 0.15126047329475995
+    },
+    "joint": {
+     "5.0": 0.1423100286536331,
+     "50.0": 0.14309016676053837,
+     "500.0": 0.14440712108938283
+    },
+    "optical": {
+     "5.0": 0.14422814864760247,
+     "50.0": 0.14460317074266424,
+     "500.0": 0.1452235838914517
+    },
+    "weather": {
+     "5.0": 0.14872648027411686,
+     "50.0": 0.1492997886344933,
+     "500.0": 0.1500306542061111
+    }
+   },
+   "size": {
+    "first": "2023-08-06",
+    "input_days": 133,
+    "input_end": "2023-12-07",
+    "input_start": "2023-07-15",
+    "issues": 19,
+    "lake_input_days": 1765,
+    "lakes": 316,
+    "last": "2023-12-10",
+    "n": 2030,
+    "positives": 471,
+    "target_days": 133,
+    "target_end": "2023-12-30",
+    "target_lake_days": 5479,
+    "target_start": "2023-08-20",
+    "tiles": 70
+   }
+  },
+  "30": {
+   "losses": {
+    "S": {
+     "5.0": 0.14260452930562162,
+     "50.0": 0.142535472907471,
+     "500.0": 0.14174080340734851
+    },
+    "joint": {
+     "5.0": 0.13645496413192623,
+     "50.0": 0.135895522582269,
+     "500.0": 0.13641569318638413
+    },
+    "optical": {
+     "5.0": 0.1377475566080605,
+     "50.0": 0.13710914134447807,
+     "500.0": 0.13671259322002663
+    },
+    "weather": {
+     "5.0": 0.14111929706615747,
+     "50.0": 0.1410858089699505,
+     "500.0": 0.14138413820111384
+    }
+   },
+   "size": {
+    "first": "2023-08-06",
+    "input_days": 117,
+    "input_end": "2023-11-16",
+    "input_start": "2023-07-07",
+    "issues": 16,
+    "lake_input_days": 1365,
+    "lakes": 297,
+    "last": "2023-11-19",
+    "n": 1521,
+    "positives": 326,
+    "target_days": 112,
+    "target_end": "2023-12-25",
+    "target_lake_days": 4395,
+    "target_start": "2023-09-05",
+    "tiles": 65
+   }
+  }
+ }
+}

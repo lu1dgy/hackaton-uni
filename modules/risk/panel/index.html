@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgaDoc · Панель отладки</title><link rel="stylesheet" href="/style.css">
+<body><aside><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#68e5c1" stroke-width="3"><path d="M3 12 Q10 6 17 12 T31 12 M3 19 Q10 13 17 19 T31 19 M3 26 Q10 20 17 26 T31 26"/></svg>AlgaDoc</div>
+<input id="search" type="search" placeholder="Найти точку…" aria-label="Поиск точек">
+<nav id="places"></nav><footer>● &nbsp; Локальный режим</footer></aside>
+<main><header><div><div class="cap">ПАНЕЛЬ ОТЛАДКИ &nbsp; / &nbsp; <span id="mode"></span></div>
+<h1 id="name">Загрузка…</h1><div id="meta"></div></div>
+<div class="tools"><button id="atlasOpen" aria-haspopup="dialog">Справочник</button><button id="download">Скачать JSON ↓</button><button class="accent" id="edit">Изменить вход</button></div></header>
+<div id="error" role="alert" hidden></div>
+<section id="compare" hidden></section>
+<div id="stats"></div>
+<div id="operator"></div>
+<div class="grid"><article><h2>Почему такой статус</h2><div id="why"></div></article>
+<article><h2>Полнота прогноза</h2><div id="coverage"></div></article></div>
+<div class="grid"><article><h2>Наблюдения NDCI</h2><div id="water"></div></article>
+<article><div class="head"><h2>Погода</h2><select id="metric" aria-label="Показатель погоды"></select></div><div id="chart"></div></article></div>
+<article><h2>Проверка настроек</h2><p>Изменения действуют только в этой вкладке. Для сравнения с исходным расчётом нажмите «Пересчитать».</p>
+<form id="params"><div id="fields"></div><div class="tools"><button class="accent">Пересчитать</button><button type="button" id="reset">Вернуть исходные данные</button><span id="dirty" role="status"></span></div></form></article>
+<details><summary>Ответ для интерфейса · JSON</summary><button id="downloadUi">Скачать ответ для интерфейса ↓</button><pre id="uiResponse"></pre></details>
+<details><summary>Ответ модели и диагностика · JSON</summary><pre id="response"></pre></details>
+<p>Пробная модель оценивает срочность проверки участка. Качество данных не показывает вероятность цветения. Архив не обновляется по сети.</p>
+</main>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+<div class="head"><h2 id="atlasTitle">AlgaDoc · Справочник размеров</h2><form method="dialog"><button>Закрыть</button></form></div>
+<label for="taxon" id="taxonLabel">Таксон</label>
+<select id="taxon"></select>
+<div id="atlasCard" aria-live="polite"></div>
+</dialog>
+<dialog id="editor"><form id="inputForm"><div class="head"><h2>Входные данные</h2><button type="button" id="close">Закрыть</button></div>
+<p>Один объект с request, weather и water. Можно загрузить JSON или изменить текст. Выберите сценарий для быстрого теста.</p>
+<div class="tools"><label class="file">Открыть JSON<input hidden type="file" accept=".json" id="file"></label><button type="button" id="dry">Без воды</button><button type="button" id="partial">Только ветер и температура</button></div>
+<textarea spellcheck="false" id="json" aria-label="Входной JSON"></textarea>
+<div id="problem" role="alert"></div><button class="accent">Применить и пересчитать</button></form></dialog>
+<script src="/app.js"></script></body></html>

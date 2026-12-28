@@ -1,0 +1,99 @@
+{
+  "accepted_new_vs_initial": {
+    "days": 735,
+    "first": "2023-01-03",
+    "lake_days": 7878,
+    "lakes": 956,
+    "last": "2026-12-07",
+    "metrics": {
+      "chlorophyll": 1689,
+      "secchi": 13007,
+      "temperature": 1295,
+      "turbidity": 912
+    },
+    "rows": 16903,
+    "stations": 1663,
+    "year": {
+      "2023": 4566,
+      "2024": 4553,
+      "2025": 4483,
+      "2026": 3301
+    }
+  },
+  "checked_points": 1794,
+  "code_sha256": "250bb679e4ed166dfc8be55f2f52bf44db275b4ae2592524da553774bcbd0b3e",
+  "delta": {
+    "days": 735,
+    "first": "2023-01-03",
+    "lake_days": 7878,
+    "lakes": 956,
+    "last": "2026-12-07",
+    "metrics": {
+      "chlorophyll": 1689,
+      "secchi": 13007,
+      "temperature": 1295,
+      "turbidity": 912
+    },
+    "rows": 16903,
+    "stations": 1663,
+    "year": {
+      "2023": 4566,
+      "2024": 4553,
+      "2025": 4483,
+      "2026": 3301
+    }
+  },
+  "delta_sha256": "19201dd8ebb89c4df72c7503c6f41012e3f231b91ec147d13854ad7eddb3cfce",
+  "excluded": {
+    "license_review": 109
+  },
+  "field_sha256": "95e5427c891d9e3ca393cf7b5d91aca317677f70f85397d40e068dd47a64984e",
+  "initial": 7329,
+  "initial_retained": 7329,
+  "initial_sha256": "8d9dcee645af7fb8bd2011ae8bbcc4421ff9baa68374732716848a190cc7da0d",
+  "new_vs_initial": {
+    "days": 766,
+    "first": "2023-01-03",
+    "lake_days": 7982,
+    "lakes": 957,
+    "last": "2026-12-16",
+    "metrics": {
+      "chlorophyll": 1692,
+      "secchi": 13113,
+      "temperature": 1295,
+      "turbidity": 912
+    },
+    "rows": 17012,
+    "stations": 1664,
+    "year": {
+      "2023": 4599,
+      "2024": 4574,
+      "2025": 4510,
+      "2026": 3329
+    }
+  },
+  "passed": {
+    "days": 754,
+    "first": "2023-01-03",
+    "lake_days": 8228,
+    "lakes": 985,
+    "last": "2026-12-07",
+    "metrics": {
+      "chlorophyll": 7873,
+      "secchi": 13228,
+      "temperature": 2165,
+      "turbidity": 966
+    },
+    "rows": 24232,
+    "stations": 1793,
+    "year": {
+      "2023": 6535,
+      "2024": 6671,
+      "2025": 6487,
+      "2026": 4539
+    }
+  },
+  "shared_retained": 7329,
+  "shared_rows": 7329,
+  "shared_sha256": "8d9dcee645af7fb8bd2011ae8bbcc4421ff9baa68374732716848a190cc7da0d"
+}
