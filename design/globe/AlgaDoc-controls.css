@@ -1,3 +1,19 @@
+/* The outlined wordmark stays legible before the web fonts arrive. */
+header :is(#home,#brand,.brand){
+ display:block;position:relative;flex:none;margin:0;padding:0;
+ width:4.285714em;height:1em;
+ background:url("../AlgaDoc-logo/AlgaDoc-logo-inverse.svg") left center / contain no-repeat
+}
+[data-theme=paper] #home,.operator header .brand{background-image:url("../AlgaDoc-logo/AlgaDoc-logo.svg")}
+header :is(#home,#brand,.brand)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:410px){
+ #home{font-size:clamp(22px,calc(26vw - 68px),34px)}
+ #utilities{gap:8px}
+}
+@media(max-width:360px){
+ #atlas{--pad:13px}
+}
+@media print{header #brand{background-image:url("../AlgaDoc-logo/AlgaDoc-logo.svg")}}
 /* One control treatment for atlas, forecast and reservoir pages. */
 body{--menu-bg:#102129;--menu-fg:#f7f4e9;--menu-accent:#8be1bf;--menu-rule:#344850}
 body[data-theme=paper],body.operator{--menu-bg:#fffdf4;--menu-fg:#123b32;--menu-accent:#126146;--menu-rule:#c0cec3}

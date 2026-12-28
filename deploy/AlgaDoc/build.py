@@ -30,6 +30,8 @@ for name in ['fonts','assets']:
 # Use the complete AlgaDoc mark on every hosted page, including standalone tools.
 logo=root/'design/AlgaDoc-logo'
 public=out/'public'
+for name in ('AlgaDoc-logo.svg','AlgaDoc-logo-inverse.svg'):
+    add(logo/name,public/'AlgaDoc-logo'/name)
 add(logo/'AlgaDoc-mark.svg',public/'AlgaDoc-mark.svg')
 add(logo/'AlgaDoc-mark.ico',public/'favicon.ico')
 add(logo/'AlgaDoc-mark-180.png',public/'AlgaDoc-mark-180.png')

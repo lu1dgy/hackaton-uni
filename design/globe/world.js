@@ -96,6 +96,26 @@ function initWorld(rows,shores,depths){
  window.addEventListener('offline',()=>{if(pending){cancelPick();offlineMessage()}});
 }
 let nameTimer,nameRequest,submitWhenReady=false;
+// Match the additional observation stations to their actual mapped lake. Use
+// the observation coordinates for live checks, not the atlas label position.
+function initExplore(samples){
+ const candidates=[
+   ['titicaca',78,'Lake Titicaca','Bolivia · Peru',32,49],
+   ['malawi',18,'Lake Malawi','Malawi · Mozambique · Tanzania',51,44],
+   ['taupo',1698,'Lake Taupō','New Zealand',-24,50]
+ ];
+ for(const [id,lakeId,name,country,dx,dy] of candidates){
+   const req=samples.find(row=>row.request.reservoir_id===id)?.request;
+   if(!req)continue;
+   const {lon:x,lat:y}=req,feature=catalog.find(f=>!f.demo&&includesWater(f,x,y));
+   if(!feature)continue;
+   const {west,east,north,south}=feature.bounds,ratio=cos(y*rad);
+   const project=([lng,lat])=>((lng-west)*ratio*100).toFixed(1)+','+((north-lat)*100).toFixed(1);
+   const profile={w:(east-west)*ratio*100,h:(north-south)*100,d:feature.rings.map(r=>'M'+r.map(project).join('L')+'Z').join('')};
+   exploreSites.push({id,lakeId,name,country,x,y,lon:x*rad,lat:y*rad,dx,dy,i:exploreSites.length,profile,
+     previewFeature:{...feature,lakeId,name,country}});
+ }
+}
 function stopSearch(){clearTimeout(nameTimer);nameRequest?.abort();nameRequest=null;submitWhenReady=false}
 function clearSearch(){$('query').value='';searchWorld()}
 function searchWorld(){
@@ -250,6 +270,7 @@ async function selectPoint(point,feature=null,precise=false,station=null){
    const stored=await savedTerrain(station);
    if(task.signal.aborted)return;
    if(stored)return buildLocation(point,stored.lake,stored.dem);
+   if(station.previewFeature)return buildLocation(point,station.previewFeature);
    pending=null;
  }
  if(!navigator.onLine){offlineMessage();return}
@@ -303,9 +324,23 @@ async function buildLocation(point,lake,cachedElevation=null){
  try{
    const controller=s.photoRequest=new AbortController();
    signal.addEventListener('abort',()=>controller.abort(),{once:true});
-   const photo=navigator.onLine?loadImagery(s.bounds,1280,1280,controller.signal).catch(()=>null):null;
-   const dem=cachedElevation||cleanTerrain(await loadElevation(s.bounds,signal),s.bounds);
-   s.elevation=dem;
+   const photo=navigator.onLine&&location.protocol!=='file:'?loadImagery(s.bounds,1280,1280,controller.signal).catch(()=>null):null;
+   let dem=cachedElevation;
+   if(!dem){
+     const preview=exploreSites.some(site=>site.previewFeature===lake);
+     try{
+       if(preview&&location.protocol==='file:')throw new Error('Offline shoreline');
+       const tileSignal=preview?AbortSignal.any([signal,AbortSignal.timeout(5000)]):signal;
+       dem=cleanTerrain(await loadElevation(s.bounds,tileSignal),s.bounds);
+     }catch(error){
+       if(signal.aborted||!preview)throw error;
+       // Use the mapped water mask on a plane when tiles are unavailable.
+       // Do not save, label or sample that plane as measured terrain.
+       s.outlineOnly=true;
+       dem=new Int16Array(POINTS*POINTS);
+     }
+   }
+   if(!s.outlineOnly)s.elevation=dem;
    signal.throwIfAborted();
    dropTerrain(s.id);
    s.imageSource=null;
@@ -387,10 +422,11 @@ function updateSource(s){
  const sat=document.querySelector('[data-layer="0"]');
  sat.disabled=remote&&!s.imageSource;
  sat.title=sat.disabled?(s.imageSource===null?'Loading satellite image':'Satellite imagery unavailable'):'';
- if(sat.disabled&&layer===0){layer=1;updateLayer()}
+ if(sat.disabled&&layer===0){layer=s.outlineOnly?6:1;updateLayer()}
  $('byline').textContent=remote?((s.imageSource??'Loading image…')||'Terrain only')+' · Mapzen':
    s?(s.i===4?'NASA GIBS · Mapzen':'EOX · Copernicus 2016 · Mapzen'):
    extraMap&&target>=3?extraMap.source:'NASA Earth Observatory';
+ if(s?.outlineOnly)$('byline').textContent=(s.imageSource?s.imageSource+' · ':'')+'Natural Earth · Shoreline';
  if(s&&layer===5)$('byline').textContent=s.i===0?'UFZ · Reference level −210 m':'GLOBathy · Modelled depths';
 }
 function positionTag(){
@@ -413,7 +449,7 @@ function positionTag(){
  if(left<(small.matches?64:width*.32+64)||left>width-72){el.hidden=true;return}
  el.style.left=left+'px';
  const anchorY=cy-reach;
- const targetY=Math.max(small.matches?(height<660?78:95):(height<530?84:128),anchorY-length);
+ const targetY=Math.max(small.matches?(height<=660?78:height<760?87:95):(height<530?84:128),anchorY-length);
  if(targetY>anchorY-8){el.hidden=true;return}
  el.style.top=targetY+'px';
  el.style.setProperty('--lead',(anchorY-targetY)+'px');

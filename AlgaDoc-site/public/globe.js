@@ -11,6 +11,8 @@ const data=[
  ['tahoe','Lake Tahoe','United States',-120.04,39.095,.84,6,1898,0,48],
  ["baikal","Lake Baikal","Russia",108,53.5,11.8,28,449,-19,30]
 ].map(([id,name,country,x,y,span,amp,base,dx,dy],i)=>({id,name,country,x,y,lon:x*rad,lat:y*rad,span:span*rad*cos(y*rad),amp,base,dx,dy,i}));
+// The offline terrain deck and the set of stations eligible for Explore differ.
+const exploreSites=[...data];
 const regionNames=['levant','alps','tahoe','baikal'];
 const positions=[[36,33],[8,46],[-120.04,39.095],[108,53.5]];
 const canvas=$('earth'),gl=canvas.getContext('webgl2',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false});
@@ -172,6 +174,7 @@ uniform float splitX;
 uniform highp int comparisonMode,leftStatus,fiction;
 uniform float depthSteps;
 uniform float strength,deploy,contour,low,high,baseLevel,transfer,signalIn;
+uniform int outlineOnly;
 uniform highp int mode,style,baseStatus;
 out vec4 frag;
 float rule(float x,float width){
@@ -242,6 +245,7 @@ void main(){
    float lit=.12+.88*max(0.,shade);
    vec3 rock=vec3(.026,.055,.069)+vec3(.33,.34,.337)*(.14+l)*lit;
    rock+=vec3(.058,.07,.074)*(big+.32*iso);
+   if(outlineOnly==1)rock=vec3(.024,.049,.066)+vec3(.016,.048,.056)*exp(-mask.g*5.);
    float shoreFade=exp(-mask.g*3.1);
    vec3 pool=mix(vec3(.014,.082,.149),vec3(.045,.28,.378),shoreFade);
    pool+=vec3(.046,.097,.126)*rule(mask.g*3.98,.98)*shoreFade;
@@ -415,7 +419,8 @@ async function makeTerrain(site,dem){
 }
 function pinLocations(){
  const visible=[],markers=[],full=$('atlas').classList.contains('map-only');
- for(const s of [...data,...monitor.pins]){
+ for(const s of [...exploreSites,...monitor.pins]){
+   if(!monitor.onlySaved&&s.item&&!s.item.isConnected){s.pin.hidden=true;continue}
    if(monitor.onlySaved&&!s.pin.classList.contains('saved')){s.pin.hidden=true;continue}
    const x=cos(s.lat)*sin(s.lon-lon),z=cos(s.lat)*cos(s.lon-lon),y=sin(s.lat);
    const viewZ=z*cos(lat)+y*sin(lat), px=cx+scale*zoom*x,py=cy-scale*zoom*(y*cos(lat)-z*sin(lat));
@@ -425,10 +430,10 @@ function pinLocations(){
    s.pin.style.left=px+'px';s.pin.style.top=py+'px';
    if(s.pin.classList.contains('lake-pin'))markers.push({pin:s.pin,px,py});
    s.pin.style.opacity=(1-smooth(.32,.53,phase))*smooth(.03,.12,viewZ);
-   const top=full?36:small.matches?(height<660?78:92):height<530?78:max(height*.049+86,110);
+   const top=full?36:small.matches?(height<=660?76:height<760?85:92):height<530?78:max(height*.049+86,110);
    const half=min(100,16+s.pin.querySelector('.flag').textContent.length*(small.matches?3.1:4));
    const dx=s.dx*(small.matches||height<530?.73:1);
-   let dy=s.dy*(small.matches?(height<660?.60:.72):height<530?.55:1);
+   let dy=s.dy*(small.matches?(height<=660?.60:.72):height<530?.55:1);
    if(small.matches&&s.pin.classList.contains('lake-pin')&&py>=top)dy=min(dy,py-top);
    const covered=py-dy<top-.01||px+dx+half>width-6||px+dx-half<(small.matches||full?6:width*.30);
    const place=x=>{
@@ -495,7 +500,7 @@ function render(){
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
    gl.bindVertexArray(mesh.vao);
    terrainProgram({size,center,scale:zoomLocal*scale*zoom*chosen.span,yaw:yaw*lift,pitch:pitch*lift,vertical:chosen.amp/meters,base:chosen.base,lift,
-    style,mode:layer,local:[4,'relief/'+chosen.id],strength:smooth(.60,.72,phase),deploy:min(reveal,smooth(.77,1,phase)),contour:chosen.interval,
+    style,mode:layer,outlineOnly:chosen.outlineOnly?1:0,local:[4,'relief/'+chosen.id],strength:smooth(.60,.72,phase),deploy:min(reveal,smooth(.77,1,phase)),contour:chosen.interval,
     floorZ:min(-.077,(mesh.lo-chosen.base)*chosen.amp/meters-.025),
     bathy:[7,chosen.bathy?'depth/'+chosen.id:'shore/'+chosen.id],depthSteps:chosen.bathy?.steps??-1,
     shore:[5,'shore/'+chosen.id],baseStatus:showStatus?waterState:-1,signalIn,fiction:monitor.simulated(chosen)?1:0,...timeline.uniforms(chosen),
@@ -513,6 +518,7 @@ function frame(t){
    const raised=chosen&&!fieldTools.active&&direction>=0&&$('atlas').classList.contains('readout');
    cy=height*(raised?.211:fieldTools.active?.288:chosen?.253:.288);
    spanPx=min(width*.693,height*(raised?.225:fieldTools.active?.329:.29));
+   if(chosen&&height<690&&!raised&&!fieldTools.active&&layer===6)spanPx=min(spanPx,max(76,(cy-(height<=660?87:96))*2.38));
  }
  atlasNavigation.layout();
  const dt=min(.05,max(.001,(t-now)/1000));now=t;
@@ -573,6 +579,7 @@ function focusLake(s){
    after=()=>focusLake(s);leave(true);return}
  vx=vy=0;hover=-1;
  from={lon,lat,zoom};chosen=s;phase=0;direction=1;yaw=-.38;pitch=.84;zoomLocal=localTarget=1;
+ if(s.outlineOnly)layer=6;
  if(layer===6)focusSignal(true);
  setDetail(s);wake();
 }
@@ -711,6 +718,11 @@ function setDetail(s){
  }
  $('extent').textContent=(s.span*6371).toFixed(1)+' km';
  $('exaggeration').textContent='×'+s.amp;
+ $('height').hidden=!!s.outlineOnly;
+ $('model').firstElementChild.textContent=s.outlineOnly?'Map width':'Terrain width';
+ for(const btn of document.querySelectorAll('[data-layer]')){
+   if([1,2,3,4].includes(Number(btn.dataset.layer)))btn.hidden=!!s.outlineOnly;
+ }
  $('signal').hidden=!s.rings.length;
  $('depth').hidden=!(s.depth>0);
  $('depth').firstElementChild.textContent=s.volumeSource===3?'Mean depth · est.':'Mean depth';
@@ -744,18 +756,18 @@ function chooseStyle(name){
  wake();
 }
 function setup(profiles){
- for(const s of data){
-   const shape=profiles[s.id],pin=s.pin=document.createElement('button'),item=s.item=document.createElement('button');
+ for(const s of exploreSites){
+   const shape=profiles[s.id]||s.profile,pin=s.pin=document.createElement('button'),item=s.item=document.createElement('button');
    pin.className='pin lake-pin';pin.setAttribute('aria-label','Fly to '+s.name);pin.hidden=true;
    pin.innerHTML='<i aria-hidden="true"></i><span class="stem"></span><span class="flag">'+s.name.replace(/^Lake /,'')+'</span>';
    item.className='site';item.innerHTML='<svg aria-hidden="true" class="profile" viewBox="0 0 '+shape.w+' '+shape.h+'"><path d="'+shape.d+'"/></svg>'+
    '<span class="copy"><b>'+s.name+'</b><small>'+s.country+'</small></span><svg class="go" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg>';
    for(const btn of [pin,item]){
-     btn.onclick=()=>focusLake(s);
+     btn.onclick=()=>monitor.visit(s);
      btn.onpointerenter=()=>{hover=s.i;pin.classList.add('lit');item.classList.add('lit');wake()};
      btn.onpointerleave=()=>{hover=-1;pin.classList.remove('lit');item.classList.remove('lit');wake()};
    }
-   $('pins').append(pin);$('list').append(item);
+   $('pins').append(pin);
  }
  $('plus').onclick=()=>magnify(1.42);$('minus').onclick=()=>magnify(1/1.42);
  $('reset').onclick=reset;$('back').onclick=()=>leave();$('home').onclick=()=>chosen?leave():reset();
@@ -808,6 +820,7 @@ async function init(){
  }));
  const [profiles,rows,shores,depths,contours,models,samples]=await Promise.all(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json'].map(async key=>window.atlasFiles?.[key]||await (await fetch(key)).json()).concat(textures));
  initWorld(rows,shores,depths);
+ initExplore(samples);
  initDepth(contours,models);
  setup(profiles);
  if(!window.atlasFiles)window.atlasFiles={'assets/lakes.json':profiles,'assets/depths.json':depths};

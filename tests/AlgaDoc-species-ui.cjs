@@ -75,7 +75,14 @@ async function check(b,width,height){
      const tex=await p.evaluate(()=>window.textures);
      assert(tex.some(([w,hidden,earth])=>w===8192&&!hidden&&(earth||base.startsWith('file:'))),JSON.stringify(tex));
      assert(tex.some(([w,hidden])=>w===6144&&!hidden),JSON.stringify(tex));
-     assert.equal(await q('.lake-pin .flag:visible').count(),4);
+     if(!base.startsWith('file:'))await p.waitForFunction(()=>document.querySelector('#list .site [data-state]'));
+     const flags=await q('.lake-pin .flag:visible').allTextContents();
+     if(base.startsWith('file:')){
+       assert.deepEqual(flags,['Kinneret','Baikal','Malawi']);
+       assert.equal(await q('#list .site').count(),5);
+       assert.match(await q('#exploreNote').innerText(),/Archived checks/);
+     }
+     assert.equal(await q('#list [data-state=unknown],.lake-pin[data-state=unknown]:visible').count(),0);
      const pins=await q('.lake-pin:visible').evaluateAll(nodes=>nodes.map(pin=>{
        const dot=pin.querySelector('i'),flag=pin.querySelector('.flag'),stem=pin.querySelector('.stem');
        const a=pin.getBoundingClientRect(),d=dot.getBoundingClientRect();

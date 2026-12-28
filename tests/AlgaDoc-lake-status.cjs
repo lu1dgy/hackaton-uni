@@ -23,7 +23,7 @@ async function test(browser,width,height){
  const p=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'});
  const q=sel=>p.locator(sel);
  p.setDefaultTimeout(15000);
- const initial={kinneret:'routine',geneva:'unknown',garda:'priority',tahoe:'routine',baikal:'watch'};
+ const initial={kinneret:'routine',geneva:'unknown',garda:'priority',tahoe:'routine',baikal:'watch','hydrolakes-78':'routine','hydrolakes-18':'routine','hydrolakes-1698':'unknown'};
  let status='watch',mode='valid',requests=0;
  const errors=[],other=[];
  p.on('pageerror',e=>errors.push(e.message));
@@ -44,7 +44,7 @@ async function test(browser,width,height){
  });
  const check=async(id,expected)=>{
    const value=await p.evaluate(id=>{
-     const s=data.find(s=>s.id===id),dot=s.pin.querySelector('i');
+     const s=exploreSites.find(s=>streams.reservoir(s)===id),dot=s.pin.querySelector('i');
      return {state:s.pin.dataset.state,colour:getComputedStyle(dot).backgroundColor,
        badge:s.item.querySelector('.badge')?.innerText,flag:getComputedStyle(s.pin.querySelector('.flag'),'::before').content,
        actual:monitor.assessment(s).status};
@@ -53,9 +53,18 @@ async function test(browser,width,height){
  };
  try{
    await p.goto(base,{waitUntil:'domcontentloaded'});await q('#loading').waitFor({state:'hidden'});
-   await p.waitForFunction(()=>data.every(s=>streams.currentRisk(s)));
-   assert.equal(requests,5);assert.deepEqual(other,[]);
+   await p.waitForFunction(()=>exploreSites.every(s=>streams.currentRisk(s)));
+   assert.equal(requests,8);assert.deepEqual(other,[]);
    for(const [id,expected] of Object.entries(initial))await check(id,expected);
+   const rows=()=>q('#list .site b').allTextContents();
+   assert.deepEqual(await rows(),['Lake Kinneret','Lake Garda','Lake Tahoe','Lake Baikal','Lake Titicaca']);
+   assert.equal(await q('#list [data-state=unknown],.lake-pin[data-state=unknown]:visible').count(),0);
+   await q('#compareBtn').click();
+   assert.equal(await q('#comparison tbody tr').count(),5);
+   assert.equal(await q('#comparison [data-state=unknown]').count(),0);
+   await q('#closeCompare').click();
+   await q('#query').fill('Geneva');await q('#matches button').first().waitFor();
+   await q('#clear').click();
    const refresh=async(next,scenario='valid')=>{
      status=next;mode=scenario;
      await p.evaluate(()=>streams.refresh(data.find(s=>s.id==='baikal'),null,true));
@@ -68,6 +77,7 @@ async function test(browser,width,height){
      assert.equal(await q('#status').getAttribute('data-state'),next);
    }
    await q('#back').click();await q('#detail').waitFor({state:'hidden'});
+   assert.deepEqual(await rows(),['Lake Kinneret','Lake Garda','Lake Tahoe','Lake Titicaca','Lake Malawi']);
    await refresh('priority','short');await check('baikal','priority');
    await p.waitForFunction(()=>data.find(s=>s.id==='baikal').pin.dataset.state==='unknown');
    for(const fault of ['mixed','expired','wrong-point']){
@@ -78,6 +88,9 @@ async function test(browser,width,height){
    await refresh('watch');await check('baikal','watch');
    await p.context().setOffline(true);
    await p.waitForFunction(()=>data.every(s=>s.pin.dataset.state==='unknown'));
+   assert.deepEqual(await rows(),[]);
+   assert.equal(await q('#compareBtn').isVisible(),false);
+   assert.equal(await q('#exploreNote').isVisible(),true);
    assert.deepEqual(errors,[]);
    console.log('AlgaDoc status verified',width,'watch, priority, routine, unknown, missing weather, expiry, mismatch, offline');
  }finally{await p.close()}

@@ -56,6 +56,8 @@ header{z-index:5}
 #count{font:12px var(--mono);letter-spacing:0;color:var(--sub)}
 .empty{color:var(--sub);line-height:1.5;font-size:14px;padding:17px 0}
 #following .empty{padding:27px 0}
+#exploreNote.archive-date{font:12px/1.4 var(--sans);padding:8px 0 1px}
+#list:has(.archive-date:not([hidden])) .site{height:calc(var(--item-height) - 5px)}
 .empty p{margin-bottom:13px}
 .empty button{gap:12px}
 #openForecasts,#openOutlook{display:flex;align-items:center;width:100%;gap:10px;font-size:15px;font-weight:500;color:var(--text);flex:none}

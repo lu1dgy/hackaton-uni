@@ -36,7 +36,7 @@ const streams=(()=>{
  }
  const isFollowing=s=>state.following.some(o=>key(o)===key(s));
  function origin(s){
-   return data.find(d=>key(d)===key(s))||s;
+   return exploreSites.find(d=>key(d)===key(s))||s;
  }
  function pack(s){
    const {name,country,x,y,lakeId,depth,volumeSource}=s;
@@ -63,7 +63,9 @@ const streams=(()=>{
    if(!records.has(id)){
      const record=archive.get(point(s.x,s.y)),last=state.saved[id];
      const r={busy:{},failed:{},problem:{},water:record?.water||null,weather:record?.weather||null,past:[]};
-     if(last){
+     if(location.protocol==='file:'&&record?.assessment?.mode==='archive'){
+       r.archiveRisk=record.assessment;
+     }else if(last){
        for(const type of ['water','weather'])if(last[type]?.available_at)r[type]={...last[type],mode:'archive',checked:0};
        r.past=last.past||[];r.lastStatus=last.lastStatus;
      }
@@ -288,7 +290,7 @@ const streams=(()=>{
    }
  }
  // Keep the split provider serial. Bundled stations use the risk request limit.
- let polling=false,again=false;
+ let polling=false,again=false,checkedExplore=false;
  async function poll(){
    if(!service||!navigator.onLine)return;
    // The selected station must not wait behind a long raster lookup at a
@@ -297,7 +299,7 @@ const streams=(()=>{
    if(polling){again=true;return}
    polling=true;
    try{
-     const queue=new Map([...state.following,...(!state.demo&&!document.hidden?data:[])].map(s=>[key(s),origin(s)]));
+     const queue=new Map([...state.following,...(!state.demo&&!document.hidden?exploreSites:[])].map(s=>[key(s),origin(s)]));
      const pending=queue.values();
      const worker=async()=>{
        for(const s of pending){
@@ -312,6 +314,7 @@ const streams=(()=>{
      };
      await Promise.all(Array.from({length:snapshots?capacity.risk:1},worker));
    }finally{
+     if(!checkedExplore&&!document.hidden){checkedExplore=true;monitor.index()}
      polling=false;
      if(again){again=false;setTimeout(poll,0)}
    }
@@ -355,7 +358,7 @@ const streams=(()=>{
    try{
      const response=await fetch('/observations/status',{cache:'no-store',signal:AbortSignal.timeout(window.AlgaDocHosted?18000:2500)});
      const flags=response.ok?await response.json():{};
-     service=flags.enabled===true;riskEnabled=flags.risk===true;
+     checkedExplore=false;service=flags.enabled===true;riskEnabled=flags.risk===true;
      snapshots=riskEnabled&&flags.risk_snapshot===true;
    }catch{service=snapshots=false}
    if(chosen){refresh(chosen);monitor.changed(chosen)}
@@ -387,5 +390,5 @@ const streams=(()=>{
    setInterval(async()=>{if(local&&!service&&navigator.onLine){await connect();monitor.resync()}else poll()},5*60000);
  }
  return {init,key,origin,get,samples,history,pack,reservoir,refresh,cancelOthers,isFollowing,toggleFollow,state,save,poll,
-   currentRisk,waterNote,checkServer,get checks(){return checks},get riskEnabled(){return riskEnabled},get service(){return service&&navigator.onLine}};
+   currentRisk,waterNote,checkServer,get checks(){return checks},get checkingExplore(){return service&&navigator.onLine&&riskEnabled&&!checkedExplore},get riskEnabled(){return riskEnabled},get service(){return service&&navigator.onLine}};
 })();

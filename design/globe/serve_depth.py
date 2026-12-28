@@ -458,6 +458,11 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(self.path.partition("?")[0])
         if path == "/":
             path = "/index.html"
+        if path in ("/AlgaDoc-logo/AlgaDoc-logo.svg", "/AlgaDoc-logo/AlgaDoc-logo-inverse.svg"):
+            logo = ROOT.parent / path[1:]
+            self.headers_for(200, "image/svg+xml", logo.stat().st_size)
+            self.wfile.write(logo.read_bytes())
+            return
         if not re.fullmatch(r"/(?:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", path):
             return self.reply(404, error="Not found.")
         try:

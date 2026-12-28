@@ -61,7 +61,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <button data-tool="timeline" aria-label="Timeline" title="Timeline"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v5l4 2"/></svg><span>Timeline</span></button>
 </nav>
 <header>
-<button id="home" aria-label="AlgaDoc, return to Earth">AlgaDoc</button>
+<button id="home" aria-label="AlgaDoc, return to Earth"><span>AlgaDoc</span></button>
 <div id="utilities">
 <div class="themes" role="group" aria-label="Globe style">
 <button data-mode="day" aria-label="Day" title="Day" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -90,7 +90,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <button id="compareBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>Compare</button>
 </nav>
 <nav id="matches" aria-label="Search results" hidden></nav>
-<nav id="list" aria-label="Explore lakes"></nav>
+<nav id="list" aria-label="Explore lakes"><p id="exploreNote" class="empty" role="status"></p></nav>
 <nav id="following" aria-label="Saved lakes" hidden></nav>
 <div id="forecastRoutes">
 <button id="openForecasts" type="button" aria-haspopup="dialog">
