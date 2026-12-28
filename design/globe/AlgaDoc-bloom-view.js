@@ -86,19 +86,17 @@
    if(key!==revision)return;
    if(!v?.hasForecast){unavailable('The satellite record has no usable forecast for these weeks.');return}
    const p=v.past,l=v.latest,threshold=Number.isFinite(v.threshold)?' above '+num(v.threshold)+' mg/m³':' above the local threshold';
-   const species=p?'<div class="kicker">'+esc(AlgaDocAlgae.seasonLabel(p))+'</div>'+
-     p.items.map(t=>'<div class="species"><i>'+esc(t.name)+'</i><span>'+t.n+' / '+p.n+'</span></div>').join('')+
-     '<p class="detail">Counts show how often each taxon appeared in past samples. Current species are unknown.</p>':'<p>No local species counts available.</p>';
+   const species=AlgaDocAlgae.conditional(v)||'<p>No reliable local species forecast.</p>';
    const observation=l?'<div class="lake-observation"><span>Latest satellite reading</span><b>'+AlgaDocAlgae.amount(l.value)+' mg/m³</b><span>Sentinel-3 · '+when(l.date)+'</span></div>':'';
    const provenance=(l?'<p>Sentinel-3 OLCI · '+l.valid+' of '+l.total+' pixels passed screening on '+when(l.date)+'.</p>':'')+
-     '<p>Each percentage is the chance that the weekly median chlorophyll-a exceeds the local 80th percentile. The reference period is 2002–2016. Source · ESA Lakes_cci.</p>'+
-     (p?'<p>'+esc(s.area)+' · '+link(p.url,p.source)+' · '+esc(p.month)+' observations from '+when(p.first)+' to '+when(p.last)+'. The two names shown are the most frequently recorded among the taxa tracked here.</p>':'')+sourceCredits();
+     '<p>The threshold is the 80th percentile of daily chlorophyll-a from 2002 to 2016. Source · ESA Lakes_cci.</p>'+
+     (p?'<p>'+esc(s.area)+' · '+link(p.url,p.source)+' · Local sampling history. The archive cannot establish current presence.</p>':'')+sourceCredits();
    view.innerHTML='<section id="reading" class="lake-reading"><div class="head"><h2>'+esc(s.name)+'</h2><span>Issued '+when(v.issued)+'</span></div>'+
-     '<div class="lake-grid"><div><h3>Chance of high chlorophyll</h3><div class="ab-grid">'+AlgaDocAlgae.metrics(v)+'</div></div>'+
+     '<div class="lake-grid"><div><h3>Chance of a bloom signal</h3><div class="ab-grid">'+AlgaDocAlgae.metrics(v)+'</div></div>'+
      '<div class="lake-species">'+species+'</div></div>'+observation+'</section>'+
-     '<div id="readout"><p>Weekly chlorophyll-a'+threshold+' can indicate increased algal growth. A local sample is needed to confirm a bloom.</p></div>'+
-     detail('Measurements and sources',provenance)+reference();
-   bindTaxa(p?.items[0]?.code);
+     '<div id="readout"><p>The signal is weekly chlorophyll-a'+threshold+'. A local sample is needed to confirm a bloom. Current species are unknown.</p></div>'+
+     detail('How reliable is this?',AlgaDocAlgae.confidence(v,true))+detail('Measurements and sources',provenance)+reference();
+   bindTaxa(v.candidates?.[0]?.code||p?.items[0]?.code);
    report={product:'AlgaDoc',type:'lake-chlorophyll',lake:s.name,...v};
    $('save').disabled=false;
  }
@@ -133,6 +131,13 @@
    const guide='<p>Request a sample at the intake depth. Compare the counts with filter pressure and backwash logs.</p>';
    let reading='',analysis='',methods='',coverage='',first=s.species||codes[0];
    if(a){
+     const {min:low,max:high,n,positive}=a.band;
+     const check=!archive&&AlgaDocAlgae.performance(a.probability,{low,high,n,rate:positive/n});
+     const verdict=AlgaDocAlgae.classify(a.probability);
+     const direction=archive?'':'<span class="station-direction" data-tone="'+verdict.tone+'">'+verdict.text+'</span>';
+     const reliability=archive?'<p class="detail">Season alone '+esc(pct(a.season))+'</p>':
+       '<p class="detail">'+(check?'Past accuracy <b>'+esc(pct(check.accuracy))+'</b>':n<AlgaDocAlgae.rules.minimumChecks?
+         'Too few similar weeks to rate accuracy.':'No comparable accuracy check.')+'</p>';
      const mix=a.composition,ranking=mix?list(mix.values):[];
      first=ranking.find(r=>r.k!=='other')?.k||first;
      const validation=obs?'<div class="kicker amber">Lab or sensor record</div><p>Check the first measurement in the target week.</p><button id="show">Reveal sample</button>':
@@ -143,7 +148,7 @@
      const composition=mix?'<div class="kicker">'+(s.confirmed?'If a bloom occurs':'If high')+' · '+basis+'</div>'+cards(mix.values):
        '<div class="kicker">Species coverage</div>'+(s.species?'<p class="name">'+esc(names[s.species])+'</p><p>Only this species is monitored here.</p>':'<p>No composition estimate.</p><p class="detail">Local counts or biomass by taxon are needed for enough high samples.</p>');
      reading='<section id="reading"><div class="head"><h2>'+esc(s.name)+'</h2><span>'+(grid?'HYCOM replay':obs?'Historical replay':'Research estimate')+' · '+when(a.issue)+' · +'+lead+' days</span></div><div class="grid">'+
-       '<div class="cell"><div class="kicker">'+kind+'</div><strong class="value">'+esc(pct(a.probability))+'</strong><p>'+when(a.start,false)+' – '+when(a.end)+'</p><p class="detail">Season alone '+esc(pct(a.season))+'</p></div>'+
+       '<div class="cell"><div class="kicker">'+kind+'</div><div class="station-probability"><strong class="value">'+esc(pct(a.probability))+'</strong>'+direction+'</div><p>'+when(a.start,false)+' – '+when(a.end)+'</p>'+reliability+'</div>'+
        '<div class="cell">'+composition+'</div><div class="cell observed">'+actual+'</div></div></section>';
      const reasons=a.factors.filter(f=>f.value!==null&&Math.abs(f.contribution)>.005).sort((x,y)=>Math.abs(y.contribution)-Math.abs(x.contribution));
      const signal=key=>key==='level'?num(a.signal)+' '+s.unit:key==='age'?(m.day(a.issue)-m.day(a.sample))+' days':null;
@@ -165,11 +170,11 @@
          '<p>Conditional shares average the 12 most similar earlier high samples, using only information available at each issue date. Shares indicate the expected composition if high, distinct from the probability of a high reading. Displayed values are rounded.</p><p class="detail">Earlier target samples · '+mix.dates.join(', ')+'</p>');
      }
      report={product:'AlgaDoc',asOf:cut,station:{...s,rows:undefined},ocean:grid?{...grid,rows:undefined}:undefined,lead,threshold:run.threshold,scope:describe,codes,
-       names:Object.fromEntries(codes.map(k=>[k,label(k)])),estimate:{...a,observed:revealed?a.observed:null},heldOut:z,archiveWarning:missing,units:m.features};
+       names:Object.fromEntries(codes.map(k=>[k,label(k)])),estimate:{...a,observed:revealed?a.observed:null,...(!archive?{check:check||null}:{})},heldOut:z,archiveWarning:missing,units:m.features};
      $('save').disabled=false;
    }
    const comparison=grid?'<p><b>Matched weeks only</b> · The same samples were used in all three tests.</p>'+table(['Local model','Brier score'],[['Without grid data',fine(z.localOnly)],['With temperature',fine(z.withTemperature)],['With temperature and currents',fine(z.brier)]])+'<p>Adding currents '+(z.brier<z.withTemperature?'reduced':'did not reduce')+' the error in this archive. Sparse blooms limit this comparison.</p>':'';
-   const calibration=a&&a.band.n?'<p>For all test estimates in the '+a.band.min+'–'+a.band.max+'% range, '+a.band.positive+' of '+a.band.n+' samples were high. '+(a.band.n<10?'Very few weeks fall in this range. ':'')+'This check uses the full test period.</p>':'';
+   const calibration=a&&a.band.n?'<p>For all test estimates in the '+a.band.min+'–'+a.band.max+'% range, '+a.band.positive+' of '+a.band.n+' samples were high. '+(a.band.n<10?'Very few weeks fall in this range. ':'')+'Past accuracy counts correct yes or no forecasts in this range for this station and lead. We show it for at least 30 checks on one side of 50%.</p>':'';
    const transitions=detail('New high readings and continuing highs',table(['Previous sample','High outcomes','Brier','Season'],[['At or below limit',z.afterLow],['High',z.afterHigh]].map(([k,v])=>[k,v.positives+' / '+v.n,digits(v.brier),digits(v.season)]))+
      '<p>The first row checks the chance of a new high after a lower observation. The second checks a high after an earlier high. Sampling gaps prevent exact dating of an onset or proof that the signal stayed high throughout.</p>');
    const check='<div class="block"><div><h3>How reliable was the signal?</h3><p><b>'+z.positives+' high readings in '+z.test+' test weeks.</b> '+z.missing+' weeks lacked matched evidence. Training used '+z.train+' weeks before '+when(s.test)+'.</p>'+
@@ -187,6 +192,31 @@
    for(const id of ['show','toggle'])if($(id))$(id).onclick=()=>{revealed=!revealed;render()};
    bindTaxa(first);
  }
+ function available(trial){
+   const estimate=cut<=newest()&&trial.predict(cut);
+   if(!estimate||m.day(newest())-m.day(estimate.sample)>21)return null;
+   return estimate;
+ }
+ function leadOptions(){
+   // Every lead must independently pass the same freshness and validation checks as its detail card.
+   let selected;
+   for(const b of document.querySelectorAll('[data-lead]')){
+     const h=Number(b.dataset.lead);
+     b.setAttribute('aria-pressed',h===lead);
+     b.textContent=h+' days';
+     if(archive||s.lakeId)continue;
+     const result=document.createElement('span');
+     result.textContent='—';
+     try{
+       const trial=m.run(s,names,h,cut);
+       if(h===lead)selected=trial;
+       const a=m.canEstimate(trial.stats)&&available(trial);
+       if(a)result.textContent=pct(a.probability);
+     }catch{/* Keep unsupported horizons unavailable. */}
+     b.append(result);
+   }
+   return selected;
+ }
  function reload(wanted){
    const key=++revision;
    issues.replaceChildren();$('save').disabled=true;report=null;
@@ -196,8 +226,8 @@
    $('archiveDate').hidden=!archive;$('leadControl').hidden=!archive&&!!s.lakeId;
    $('controls').dataset.mode=archive?'archive':s.lakeId?'lake':'station';
    $('ocean').hidden=!archive||!s.species;
+   const selected=leadOptions();
    if(!archive&&s.lakeId){lakeForecast(key);return}
-   for(const b of document.querySelectorAll('[data-lead]'))b.setAttribute('aria-pressed',+b.dataset.lead===lead);
    try{
      const trial=ocean[s.id];
 
@@ -214,11 +244,10 @@
          grid=null;$('oceanNote').textContent=e.message+' Showing the main model.';
        }
      }
-     if(!grid)run=m.run(s,names,lead,cut);
+     if(!grid)run=selected||m.run(s,names,lead,cut);
      const z=run.stats;
      if(!archive){
-       const latest=cut<=newest()&&run.predict(cut);
-       if(!latest||m.day(newest())-m.day(latest.sample)>21){unavailable('No sample available from the last 21 days.');return}
+       if(!available(run)){unavailable('No sample available from the last 21 days.');return}
        if(!m.canEstimate(z)){unavailable('The local model has insufficient validation for this week.');return}
        issues.append(new Option(when(cut),cut));draw();return;
      }

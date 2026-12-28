@@ -31,7 +31,7 @@ const license=fs.readdirSync('fonts').filter(n=>n.endsWith('OFL.txt')).map(n=>re
 const html=read('index.html').replace('<link rel="stylesheet" href="fonts/latin.css">',()=>'<style>'+css+'</style>\n<!--'+license+'-->')
  .replace(/<link rel="stylesheet" href="([\w-]+\.css)">/g,(_,file)=>'<style>'+read(file)+'</style>')
  .replace('</main>',()=>'</main>\n<script>window.bundle='+JSON.stringify(data)+';window.atlasFiles='+
-   JSON.stringify(Object.fromEntries(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json','assets/AlgaDoc-taxa.json','assets/AlgaDoc-bloom.json','assets/AlgaDoc-coastal.json','assets/AlgaDoc-occurrences.json','assets/AlgaDoc-solutions.json','assets/AlgaDoc-transit-observations.json','assets/AlgaDoc-outlook.json','assets/AlgaDoc-weather-history.json','assets/AlgaDoc-satellite-history.json','assets/scenes/index.json'].map(readAsset))).replaceAll('<','\\u003c')+';</script>')
+   JSON.stringify(Object.fromEntries(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json','assets/AlgaDoc-taxa.json','assets/AlgaDoc-bloom.json','assets/AlgaDoc-bloom-evidence.json','assets/AlgaDoc-coastal.json','assets/AlgaDoc-occurrences.json','assets/AlgaDoc-solutions.json','assets/AlgaDoc-transit-observations.json','assets/AlgaDoc-outlook.json','assets/AlgaDoc-weather-history.json','assets/AlgaDoc-satellite-history.json','assets/scenes/index.json'].map(readAsset))).replaceAll('<','\\u003c')+';</script>')
  .replace(/<script src="([\w-]+\.js)(?:\?[^"]*)?"><\/script>/g,(_,file)=>'<script>'+read(file)+'</script>');
 fs.writeFileSync(output,html);console.log(output,Math.round(html.length/1024)+' KiB');
 // Keep the linked shift plan available even when Wi-Fi is unavailable at the demo.
@@ -50,7 +50,7 @@ const plan=read('AlgaDoc-operator.html')
    JSON.stringify(planInputs).replaceAll('<','\\u003c')+';</script><script>'+read('AlgaDoc-operator.js')+'</script>');
 fs.writeFileSync(planPath,plan);console.log(planPath,Math.round(plan.length/1024)+' KiB');
 // Keep local observations apart from the global satellite atlas and the reservoir planning tool.
-const archive=Object.fromEntries(['assets/AlgaDoc-taxa.json','assets/AlgaDoc-bloom.json','assets/AlgaDoc-bloom-sea.json'].map(readAsset));
+const archive=Object.fromEntries(['assets/AlgaDoc-taxa.json','assets/AlgaDoc-bloom.json','assets/AlgaDoc-bloom-evidence.json','assets/AlgaDoc-bloom-sea.json'].map(readAsset));
 const lakeBook=JSON.parse(read('assets/AlgaDoc-outlook.json'));
 archive['assets/AlgaDoc-outlook.json']={issued:lakeBook.issued,examples:lakeBook.examples};
 const bloom=read('AlgaDoc-bloom.html')

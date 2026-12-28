@@ -8,7 +8,7 @@ const AlgaDocAlgae=(()=>{
  const add=(d,n)=>new Date(Date.parse(d)+n*day).toISOString().slice(0,10);
  const when=(d,year=false)=>new Date(d+'T00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:year?'numeric':undefined,timeZone:'UTC'});
  const month=d=>new Date(d+'T00:00Z').toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
- const percent=n=>!Number.isFinite(n)?'—':n>0&&n<.005?'&lt;1%':n<1&&n>.995?'&gt;99%':Math.round(n*100)+'%';
+ const percent=n=>!Number.isFinite(n)?'—':n<.01?'&lt;1%':n>.99?'&gt;99%':Math.round(n*100)+'%';
  const amount=v=>Number.isFinite(v)?Number(v.toPrecision(3)).toLocaleString('en-GB',{maximumFractionDigits:4}):'—';
  function load(key){
    const path='assets/AlgaDoc-'+key+'.json';
@@ -17,6 +17,95 @@ const AlgaDocAlgae=(()=>{
      if(!r.ok)throw Error('No local observations');return r.json()
    }).catch(e=>{cache.delete(key);throw e}));
    return cache.get(key);
+ }
+ // Match the forecast week, satellite product and sampling station before comparing taxa.
+ // These are conditional, seasonal estimates of participation, not biomass percentages.
+ const rules={radius:45,share:.10,weeks:10,seasons:5,positiveSeasons:2,minimumChecks:30};
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const utc=d=>Date.parse(d+'T00:00Z')/day;
+ const iso=t=>new Date(t*day).toISOString().slice(0,10);
+ function classify(p){
+   if(!Number.isFinite(p)||p<0||p>1)return {text:'No estimate',tone:'missing'};
+   if(Math.round(p*100)===50)return {text:'Even odds',tone:'close'};
+   if(p<.4)return {text:'Unlikely',tone:'low'};
+   if(p<.5)return {text:'Leans no',tone:'close'};
+   if(p<.6)return {text:'Leans yes',tone:'close'};
+   return {text:'Likely',tone:'high'};
+ }
+ function performance(p,bin){
+   if(!Number.isFinite(p)||!bin||!Number.isFinite(bin.low)||!Number.isFinite(bin.high)||bin.n<rules.minimumChecks||!Number.isInteger(bin.n)||
+      !Number.isFinite(bin.rate)||bin.rate<0||bin.rate>1||bin.low<0||bin.high>100||
+      !(bin.low<=100*p&&(100*p<bin.high||p===1&&bin.high===100))||
+      (bin.low<50&&bin.high>50)||Math.round(100*p)===50)return null;
+   const above=p>=.5;
+   return {...bin,above,accuracy:above?bin.rate:1-bin.rate};
+ }
+ function calibration(w,evidence){
+   if(!Number.isFinite(w.probability)||w.adjusted)return null;
+   const test=evidence?.checks?.[w.source]?.[w.mode]?.[w.lead];
+   const band=test?.bins?.find(([lower])=>w.probability>=lower/100&&
+     (w.probability<(lower+10)/100||lower===90&&w.probability===1));
+   if(!band)return null;
+   const [low,n,,rate]=band;
+   return performance(w.probability,{low,high:low+10,n,rate,period:test.period,lakes:test.lakes,gap:test.gap});
+ }
+ function referenceSeason(center,monthDay){
+   const year=new Date(center*day).getUTCFullYear();
+   for(const y of [year-1,year,year+1]){
+     if(Math.abs(utc(y+'-'+monthDay)-center)<=rules.radius)return y;
+   }
+   return null;
+ }
+ function participation(w,issued,station,names,evidence,id){
+   const pair=evidence?.lakes?.[id];
+   if(!pair||!Array.isArray(pair.daily)||!station||!names||station.id!==pair.station||Number(station.lakeId)!==Number(id)||
+     station.medium!=='lake'||station.confirmed||station.unit!=='µg/L'||w.source!==evidence.product||
+     !Number.isFinite(w.probability)||!Number.isFinite(w.threshold)||w.threshold<=0||
+     w.start!==add(issued,w.lead)||w.end!==add(w.start,6))return null;
+   const index=station.columns.indexOf('signal'),other=station.columns.indexOf('other');
+   const taxa=station.columns.flatMap((code,i)=>Object.hasOwn(names,code)?[{i,code,name:names[code]}]:[]);
+   if(!taxa.length||index<0||other<0)return null;
+   const daily=new Map(pair.daily.filter(([d,x])=>d<issued&&Number.isFinite(x)&&x>=0).map(([d,x])=>[utc(d),x]));
+   const anchor=utc(w.start),target=add(w.start,3).slice(5),seen=new Set(),years=new Map();
+   const records=[];
+   for(const row of station.rows){
+     // Use non-overlapping weeks starting on the target weekday, first complete field sample per week.
+     const t=utc(row[0]),start=t-((t-anchor)%7+7)%7;
+     if(!Number.isFinite(start)||start+6>=utc(issued)||seen.has(start))continue;
+     const year=referenceSeason(start+3,target);
+     if(year==null)continue;
+     const total=row[index],parts=taxa.map(k=>row[k.i]).concat(row[other]);
+     if(!Number.isFinite(total)||total<=0||parts.some(x=>!Number.isFinite(x)||x<0)||
+       Math.abs(parts.reduce((a,b)=>a+b,0)-total)>Math.max(.001,total*.00001))continue;
+     seen.add(start);
+     const obs=Array.from({length:7},(_,j)=>daily.get(start+j)).filter(Number.isFinite).sort((x,y)=>x-y);
+     if(!obs.length)continue;
+     const median=(obs[(obs.length-1)>>1]+obs[obs.length>>1])/2;
+     if(median<=w.threshold)continue;
+     const members=taxa.filter(k=>row[k.i]/total>=rules.share).map(k=>k.code);
+     if(!years.has(year))years.set(year,[]);
+     years.get(year).push(members);
+     records.push({date:row[0],start:iso(start),season:year,median,members});
+   }
+   if(records.length<rules.weeks||years.size<rules.seasons)return null;
+   // A year with intensive sampling should not dominate the estimate. Check sensitivity
+   // by omitting one whole season at a time, never calling this a confidence interval.
+   const estimates=taxa.map(({code,name})=>{
+     const rates=[...years.values()].map(a=>a.filter(row=>row.includes(code)).length/a.length);
+     const hits=records.filter(row=>row.members.includes(code)).length;
+     if(rates.filter(x=>x>0).length<rules.positiveSeasons)return null;
+     const leaveOut=rates.map((_,i)=>mean(rates.filter((__,j)=>i!==j)));
+     return {code,name,hits,chance:mean(rates),low:Math.min(...leaveOut),high:Math.max(...leaveOut)};
+   }).filter(Boolean).sort((a,b)=>b.chance-a.chance||a.name.localeCompare(b.name));
+   return {lead:w.lead,station:station.id,area:station.area,source:station.source,url:station.url,
+     sampleCount:records.length,seasons:years.size,codes:taxa.length,records,estimates};
+ }
+ function candidates(windows){
+   const seen=new Map();
+   for(const w of windows)for(const t of w.composition?.estimates.slice(0,2)||[]){
+     if(!seen.has(t.code))seen.set(t.code,{code:t.code,name:t.name});
+   }
+   return [...seen.values()].map(t=>({...t,forecasts:windows.map(w=>w.composition?.estimates.find(r=>r.code===t.code)||null)}));
  }
  function stationHistory(s,names,target){
    if(!s)return null;
@@ -50,10 +139,12 @@ const AlgaDocAlgae=(()=>{
    const issued=record?.issued||book.issued;
    if(!issued||record?.replay||issued>asOf||record&&Number(record.lake_id)!==Number(id))return null;
    const windows=[14,30].map((lead,i)=>{
-     const w=record?record.windows.find(w=>w.lead===lead):row&&{status:row[9+i],probability:row[7+i],p80:i?(row[18]??row[6]):row[6],mode:row[12+2*i],input_date:row[13+2*i],product:row[16+i]};
+     const w=record?record.windows?.find(w=>w.lead===lead):row&&{status:row[9+i],probability:row[7+i],p80:i?(row[18]??row[6]):row[6],mode:row[12+2*i],input_date:row[13+2*i],product:row[16+i]};
      const start=add(issued,lead),end=add(start,6);
-     const ok=w?.status==='ok'&&Number.isFinite(w.probability)&&w.probability>=0&&w.probability<=1&&end>=asOf;
-     return {lead,start,end,probability:ok?w.probability:null,threshold:ok?w.p80:null,mode:w?.mode,source:w?.product||row?.[16+i]||'Lakes_cci',input:w?.input_date};
+     const aligned=(!w?.start||w.start===start)&&(!w?.end||w.end===end);
+     const level=(record?.level_forecast||book.level_forecasts?.[id])?.windows?.find(t=>t.lead===lead);
+     const ok=aligned&&w?.status==='ok'&&Number.isFinite(w.probability)&&w.probability>=0&&w.probability<=1&&end>=asOf;
+     return {lead,start,end,probability:ok?w.probability:null,threshold:ok?w.p80:null,mode:w?.mode,source:w?.product||row?.[16+i]||'Lakes_cci',input:w?.input_date,adjusted:!!level?.applied||!!w?.enso?.applied||!!book.enso_windows?.[id]?.[i+1]?.applied};
    });
    const valid=windows.filter(w=>Number.isFinite(w.probability));
    const sample=record?.olci_comparison?.screened;
@@ -72,8 +163,22 @@ const AlgaDocAlgae=(()=>{
    if(!id)return null;
    const info=fromOutlook(id,book,record);
    if(!info)return null;
+   await enrich(info);
    const target=info.windows.find(w=>w.probability!==null)?.start||info.issued;
    info.past=await history(id,book,target).catch(()=>null);
+   return info;
+ }
+ async function enrich(info){
+   const {id}=info;
+   const evidence=info.hasForecast?await load('bloom-evidence').catch(()=>null):null;
+   const linked=evidence?.lakes?.[id];
+   const series=linked?await load('bloom').catch(()=>null):null;
+   const station=series?.asOf===evidence?.asOf&&series?.stations?.find(s=>s.id===linked.station&&Number(s.lakeId)===id);
+   for(const w of info.windows){
+     w.check=w.mode==='season'&&evidence?.asOf!==info.issued?null:calibration(w,evidence);
+     w.composition=participation(w,info.issued,station,series?.names,evidence,id);
+   }
+   info.candidates=candidates(info.windows);
    return info;
  }
  const seasonLabel=p=>p.month?'Past '+p.month+' samples':'Recorded '+when(p.last,true);
@@ -83,36 +188,89 @@ const AlgaDocAlgae=(()=>{
    return first+'–'+when(w.end,year);
  }
  function metrics(v){
-   return v.windows.map(w=>'<div><span>'+(v.issued===today()?'In '+w.lead+' days':w.lead+'-day outlook')+'</span><strong>'+percent(w.probability)+'</strong><small>'+
-     (w.probability===null?'No estimate':week(w,v.issued))+'</small></div>').join('');
+   return v.windows.map(w=>{
+     const verdict=classify(w.probability);
+     const check=w.check?'<small class="ab-accuracy">Past accuracy <b>'+percent(w.check.accuracy)+'</b></small>':'';
+     return '<div data-lead-days="'+w.lead+'" data-tone="'+verdict.tone+'"><span>'+(v.issued===today()?'In '+w.lead+' days':w.lead+'-day outlook')+
+       '</span><small>'+week(w,v.issued)+'</small><div class="ab-verdict"><strong>'+percent(w.probability)+'</strong><b>'+verdict.text+'</b></div>'+check+'</div>';
+   }).join('');
+ }
+ function checkText(w){
+   const c=w.check;
+   if(!c)return w.probability===null?'No estimate for this week.':'No comparable accuracy check available.';
+   return 'In '+c.period+', '+Math.round(c.n*c.accuracy).toLocaleString('en-GB')+' of '+c.n.toLocaleString('en-GB')+
+     ' comparable lake weeks were '+(c.above?'above':'at or below')+' the local threshold ('+percent(c.accuracy)+'). The test covers predictions from '+
+     c.low+'% to '+(c.high===100?'100%':'under '+c.high+'%')+' across lakes.'+
+     (c.gap?' The seasonal test used an archive at least '+c.gap.toLocaleString('en-GB')+' days old.':'');
+ }
+ function confidence(v,full=false){
+   if(!v?.hasForecast)return '';
+   const active=v.windows.filter(w=>w.probability!==null);
+   const intro=v.threshold!=null?'The signal is a weekly median chlorophyll-a above '+amount(v.threshold)+' mg/m³ for this lake.':
+     'The signal is a weekly median chlorophyll-a above the local threshold for each satellite product.';
+   const checks=v.windows.map(w=>'<p><b>'+w.lead+' days</b> · '+checkText(w)+'</p>').join('');
+   const detail=active.some(w=>w.check)?'<p>Past accuracy counts how often the more likely outcome was correct in the same forecast range and time horizon. This is a historical check across many lakes using the same satellite product and model. Accuracy at this lake is unknown.</p>':'';
+   const support=active.filter(w=>w.composition?.estimates.length);
+   const methods=support.length?'<p><b>Species if the signal appears</b> · The percentages show how often each species reached 10% of total biomass in comparable local samples. Several species can qualify together.</p>'+
+     support.map(w=>{
+       const m=w.composition;
+       return '<p><b>'+w.lead+' days</b> · '+m.sampleCount+' weeks across '+m.seasons+' seasons, '+m.records[0].date.slice(0,4)+'–'+m.records.at(-1).date.slice(0,4)+'.</p>';
+     }).join('')+'<p>We match the first complete local sample in each high week within 45 calendar days of the target time of year. Each season has equal weight. The estimates rely on older samples and may change with local conditions.</p>'+
+     (full?'<p>We require at least '+rules.weeks+' high weeks across '+rules.seasons+' seasons and a contribution in at least '+rules.positiveSeasons+' seasons. We can name '+support[0].composition.codes+' monitored taxa here. All other biomass stays in the total.</p>':''):'';
+   return '<p>'+intro+' A water sample is needed to confirm a bloom.</p>'+checks+detail+methods;
+ }
+ function candidateText(v,item){
+   return v.windows.map((w,i)=>{
+     const t=item.forecasts[i],m=w.composition;
+     if(!t||!m)return '<p><b>'+w.lead+' days</b> · Too few local observations.</p>';
+     return '<p><b>'+w.lead+' days · '+percent(t.chance)+'</b> · Reached 10% of biomass in '+t.hits+' of '+m.sampleCount+
+       ' high weeks. Leaving out one season at a time gives '+percent(t.low)+'–'+percent(t.high)+'.</p>';
+   }).join('');
+ }
+ function conditional(v,compact=false){
+   if(!v.candidates?.length)return '';
+   const rows=v.candidates.map(item=>{
+     const result='<summary><i>'+esc(item.name)+'</i>'+item.forecasts.map((t,i)=>'<b aria-label="'+v.windows[i].lead+' days · '+
+       (t?percent(t.chance):'not enough data')+'">'+percent(t?.chance)+'</b>').join('')+'</summary>';
+     return '<details class="ab-species" data-code="'+esc(item.code)+'">'+result+'<div class="ab-profile">'+
+       (compact?'':candidateText(v,item))+'</div></details>';
+   }).join('');
+   const numbers=v.windows.map(w=>w.composition?.sampleCount||null);
+   const basis=numbers.every(Boolean)?numbers.join(' and ')+' past weeks':numbers.filter(Boolean)[0]+' past weeks for one horizon';
+   return '<div class="ab-record ab-conditional"><span class="ab-table-head"><span>If chlorophyll is high</span><span>14 d</span><span>30 d</span></span>'+
+     rows+'<small class="ab-definition">Chance of reaching 10% of biomass</small>'+
+     '<small class="ab-support">Limited data · '+basis+'</small></div>';
  }
  function species(p){
    const rows=p.items.map(t=>'<details class="ab-species" data-code="'+esc(t.code)+'"><summary><i>'+esc(t.name)+'</i>'+
      (Number.isInteger(t.n)?'<small>'+t.n+' of '+p.n+'</small>':'')+'</summary><div class="ab-profile"></div></details>');
    return '<div class="ab-record"><span>'+esc(seasonLabel(p))+'</span>'+rows.join('')+'</div>';
  }
- function connectSpecies(el,p){
+ function connectSpecies(el,v){
+   const p=v.candidates?.length?v.windows.find(w=>w.composition?.estimates.length).composition:v.past;
    for(const entry of el.querySelectorAll('.ab-species')){
      entry.ontoggle=async()=>{
-       if(!entry.open)return;
+       if(!entry.open||entry.dataset.loading)return;
+       entry.dataset.loading='true';
        const box=entry.querySelector('.ab-profile'),code=entry.dataset.code;
-       const item=p.items.find(t=>t.code===code);
+       const item=(v.candidates?.length?v.candidates:p.items).find(t=>t.code===code);
        const source=item.source||p.source||'',url=item.url||p.url;
-       const record=p.month?'Seen in '+item.n+' of '+p.n+' '+p.month+' samples, '+p.first.slice(0,4)+'–'+p.last.slice(0,4):'Recorded '+when(p.last,true);
+       const record=item.forecasts?'Local biomass · '+p.area:p.month?'Seen in '+item.n+' of '+p.n+' '+p.month+' samples, '+p.first.slice(0,4)+'–'+p.last.slice(0,4):'Recorded '+when(p.last,true);
        const credit=/^https:\/\//.test(url||'')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(source)+' ↗</a>':esc(source);
-       box.innerHTML='<p>'+esc(record)+' · '+credit+'</p>';
+       box.innerHTML=(item.forecasts?candidateText(v,item):'')+'<p>'+esc(record)+' · '+credit+'</p>';
        try{
          const t=(await taxonReference.catalogue())[code];
          if(!t||t.name!==item.name)throw Error('Unknown profile');
          const impact=t.evidence==='field_case'?'Reported filter impact':'Possible filter impact';
          box.innerHTML+='<p><b>'+esc(t.group)+'</b> · '+esc(t.shape)+'</p><p><b>'+impact+'</b> · '+esc(t.filter)+'</p>';
        }catch{box.innerHTML+='<p>Taxon reference unavailable.</p>'}
+       delete entry.dataset.loading;
        // Keep the selected row and the start of its profile in view on short screens.
        if(entry.isConnected&&entry.open){
          const parent=document.getElementById('detail');
          const end=entry.getBoundingClientRect().bottom;
          if(end>parent.getBoundingClientRect().bottom-20){
-           const anchors=[el.querySelector('.ab-observation'),entry.parentElement,entry];
+           const anchors=[entry.parentElement,entry];
            const start=anchors.find(node=>node&&end-node.getBoundingClientRect().top<=parent.clientHeight-32)||entry;
            parent.scrollTop+=Math.max(0,start.getBoundingClientRect().top-parent.getBoundingClientRect().top-5);
          }
@@ -121,15 +279,17 @@ const AlgaDocAlgae=(()=>{
    }
  }
  function compact(v){
-   if(!v)return '<div class="ab-heading">Algae outlook</div><p>No matching lake record. Species unknown.</p>';
+   if(!v)return '<div class="ab-heading">Bloom outlook</div><p>No matching lake record. Species unknown.</p>';
    const sample=v.latest,p=v.past;
-   const caption=v.hasForecast?'Chance of high chlorophyll':'No current chlorophyll forecast';
-   return '<div class="ab-heading"><b>Algae outlook</b><span>Issued '+when(v.issued,true)+'</span></div>'+
-     '<p>'+caption+(v.seasonal?' · seasonal':'')+'</p>'+
+   const caption=v.hasForecast?'High chlorophyll can indicate a bloom.':'No current bloom estimate.';
+   const speciesList=conditional(v,true)||(p?'<p class="ab-gap">Species forecast unavailable.</p>'+species(p):
+     '<p class="ab-gap">Too few local samples to estimate species.</p>');
+   return '<div class="ab-heading"><b>Bloom outlook</b><span>Issued '+when(v.issued,true)+'</span></div>'+
+     '<p class="ab-caption">'+caption+'</p>'+
      (v.hasForecast?'<div class="ab-grid">'+metrics(v)+'</div>':'')+
+     (v.seasonal?'<p class="ab-gap">Seasonal history only. The outcome is uncertain.</p>':'')+speciesList+
      (sample?'<div class="ab-observation"><span>Chlorophyll · '+when(sample.date)+'</span><strong>'+amount(sample.value)+' mg/m³</strong></div>':'')+
-     (p?species(p):
-       '<p class="ab-gap">No local species sample available.</p>');
+     (v.hasForecast?'<details class="ab-checks"><summary>How reliable is this?</summary>'+confidence(v)+'</details>':'');
  }
  let active;
  function show(site){
@@ -140,13 +300,13 @@ const AlgaDocAlgae=(()=>{
    delete el.dataset.lake;
    el.replaceChildren();
    if(el.hidden)return;
-   el.textContent='Checking algae observations…';
+   el.textContent='Checking bloom indicators…';
    lake(site).then(v=>{
      if(site!==active)return;
      el.innerHTML=compact(v);
-     if(v?.past)connectSpecies(el,v.past);
+     if(v?.past||v?.candidates?.length)connectSpecies(el,v);
      el.dataset.lake=String(v?.id||'');
    }).catch(()=>{if(active===site)el.textContent='Algae outlook unavailable. Try again in Lake outlook.'});
  }
- return {load,lake,fromOutlook,stationHistory,metrics,compact,show,when,amount,seasonLabel};
+ return {rules,classify,performance,confidence,conditional,participation,calibration,candidates,load,lake,enrich,fromOutlook,stationHistory,metrics,compact,show,when,amount,seasonLabel};
 })();
