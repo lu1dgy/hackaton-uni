@@ -1,0 +1,520 @@
+'use strict';
+// Retrospective samples are deliberately isolated from streams, Live and alerts.
+window.satelliteHistory = (() => {
+  const file = 'assets/AlgaDoc-satellite-history.json';
+  const api = '/observations/satellite';
+  const local = !window.bundle && /^https?:$/.test(location.protocol) &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const presets = [
+    {id:'kinneret-tal-a', name:'Lake Kinneret · Station A', lat:32.82058, lon:35.58735},
+    {id:'kinneret-control', name:'Lake Kinneret · C1 control', lat:32.82, lon:35.59},
+    {id:'tahoe', name:'Lake Tahoe · USA', lat:39.095, lon:-120.04}
+  ];
+  const el = id => document.getElementById('sh-' + id);
+  const same = (a,b) => a.lat === b.lat && a.lon === b.lon;
+  const day = 86400000;
+  const iso = time => new Date(time).toISOString().slice(0,10);
+  const label = time => new Date(time).toLocaleDateString('en-GB', {
+    day:'numeric', month:'short', year:'numeric', timeZone:'UTC'
+  });
+  const stamp = time => label(time) + ' · ' + time.slice(11,16) + ' UTC';
+  const signed = value => value.toFixed(5).replace('-', '−');
+  const count = (n, label) => n + ' ' + label + (n === 1 ? '' : 's');
+  let box, sites, point, archive, rows, coords, selected;
+  let serial = 0, timer, bundled, apiReady, linked;
+
+  function create() {
+    box = document.createElement('dialog');
+    box.id = 'satellite-history';
+    box.setAttribute('aria-labelledby','sh-title');
+    box.innerHTML = `
+      <div class="sh-top"><span>Copernicus · Sentinel-2 L2A · Retrospective</span>
+        <button id="sh-close" aria-label="Close satellite archive" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+      <h3 id="sh-title">Satellite archive</h3>
+      <div class="sh-site">
+        <select id="sh-site" aria-label="Archive site"></select>
+        <span id="sh-coords"></span>
+      </div>
+      <div id="sh-message"><span id="sh-status" role="status"></span> <button id="sh-retry" hidden>Retry</button></div>
+      <div id="sh-body" hidden>
+        <div class="sh-row">
+          <strong id="sh-span"></strong>
+          <select id="sh-year" aria-label="Archive year"></select>
+          <button id="sh-download" aria-label="Download displayed observations as CSV">CSV ↓</button>
+        </div>
+        <p id="sh-count"></p>
+        <p id="sh-missing"></p>
+        <div id="sh-series">
+          <div class="sh-reading">
+            <strong id="sh-value"></strong>
+            <span>NDCI</span>
+            <div class="sh-step">
+              <button id="sh-prev" aria-label="Previous observation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+              <select id="sh-date" aria-label="Observation date, UTC"></select>
+              <button id="sh-next" aria-label="Next observation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="sh-graph">
+            <div id="sh-axis"></div>
+            <svg id="sh-plot" role="img"></svg>
+            <div id="sh-ticks" aria-hidden="true"></div>
+          </div>
+          <div class="sh-meta" aria-live="polite">
+            <span id="sh-capture"></span> <a id="sh-scene" target="_blank" rel="noopener">Scene ↗</a>
+            <span id="sh-first"></span>
+          </div>
+        </div>
+        <details id="sh-months">
+          <summary>Monthly coverage &amp; gaps</summary>
+          <div class="sh-row" id="sh-check">
+            <label>Check UTC day <input type="date" id="sh-inspect"></label>
+            <button id="sh-log">Scene log CSV ↓</button>
+          </div>
+          <div id="sh-results" aria-live="polite"></div>
+          <p id="sh-extent"></p>
+          <p id="sh-quality"></p>
+          <div class="sh-table">
+            <table>
+              <thead><tr><th>Month</th><th>Days<br>checked</th><th>Usable<br>days</th><th>Scenes</th><th>Filtered</th><th>Read<br>errors</th></tr></thead>
+              <tbody id="sh-breakdown"></tbody>
+            </table>
+          </div>
+        </details>
+        <details id="sh-weekly" hidden>
+          <summary>Station A · IOLR &amp; weather</summary>
+          <p id="sh-conditions"></p>
+          <div id="sh-week">
+            <label>IOLR date · 00:00 UTC <select id="sh-event"></select></label>
+            <div aria-live="polite">
+              <div><span>M. flos-aquae · normalized biomass</span><b id="sh-biomass"></b></div>
+              <div><span>ERA5 · preceding 168 h</span><b id="sh-complete"></b></div>
+              <div><span>Sentinel-2</span><button id="sh-pick" title="Show on chart"></button><b id="sh-gap"></b></div>
+              <div id="sh-paired"><span>NDCI · age at cutoff</span><b id="sh-age"></b></div>
+            </div>
+          </div>
+          <p id="sh-overlap"></p>
+          <p id="sh-shared"></p>
+          <p id="sh-weather"></p>
+          <p>Each weekly date uses the last usable scene in the 168 hours before 00:00 UTC. IOLR gives no exact sampling or result time. Zero is a valid normalized biomass value. ERA5 is a reanalysis.</p>
+          <p><a href="https://doi.org/10.1002/ece3.11475" target="_blank" rel="noopener">Tal et al.</a> ·
+            <a href="https://doi.org/10.5281/zenodo.11207098" target="_blank" rel="noopener">IOLR weekly data</a> ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+            <button id="sh-era" aria-haspopup="dialog">ERA5 weather archive ↗</button>
+          </p>
+        </details>
+      </div>
+      <details id="sh-load" hidden>
+        <summary>Load a date range</summary>
+        <form id="sh-form">
+          <label>From <input id="sh-start" type="date" min="2015-01-01" required></label>
+          <label>Through <input id="sh-end" type="date" min="2015-01-01" required></label>
+          <button id="sh-submit">Load dates</button>
+        </form>
+        <p>Both dates are included in UTC. AlgaDoc sends this point to the satellite catalogues. You can close the archive while the local server works.</p>
+      </details>
+      <p class="sh-note">NDCI measures an optical signal over 100 × 100 m. It cannot confirm a bloom or toxins. This archive does not affect Live assessments.</p>
+      <details>
+        <summary>Method &amp; sources</summary>
+        <p id="sh-origin"></p>
+        <p>Contains modified Copernicus Sentinel-2 data. The water mask must cover 7 × 7 pixels. At least 20 of the central 25 pixels must yield a valid index. Each dot marks the last usable scene of a UTC day. Empty intervals have no recorded reading.</p>
+        <p>Each rejected scene counts once. Where the mask shows both land or vegetation and cloud or shadow, land takes priority.</p>
+        <p>“First received” records when AlgaDoc obtained the sample. An older scene may have arrived much later. Choose a year to narrow the plot and the CSV export.</p>
+      </details>`;
+    document.body.append(box);
+    el('close').onclick = () => box.close();
+    box.onclick = event => {
+      if (event.target !== box) return;
+      const b = box.getBoundingClientRect();
+      if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) box.close();
+    };
+    box.onclose = () => {
+      if (box.open) return;
+      serial++;
+      clearTimeout(timer);
+      if (linked && location.hash.startsWith('#satellite/')) history.replaceState(null,'',location.pathname + location.search);
+    };
+    el('site').onchange = () => {
+      const next = sites[el('site').selectedIndex];
+      if (linked) history.replaceState(null,'','#satellite/' + next.id);
+      choose(next);
+    };
+    el('year').onchange = draw;
+    el('prev').onclick = () => show(selected-1);
+    el('next').onclick = () => show(selected+1);
+    el('date').onchange = () => show(el('date').selectedIndex);
+    el('plot').onpointerdown = pick;
+    el('plot').onpointermove = event => { if (event.buttons === 1) pick(event); };
+    el('download').onclick = () => download(false);
+    el('log').onclick = () => download(true);
+    el('inspect').onchange = () => {
+      const date = el('inspect').value;
+      const i = rows.findIndex(r => r.observed_at.startsWith(date + 'T'));
+      if (i >= 0) show(i);
+      else inspect(date);
+    };
+    el('era').onclick = () => weatherHistory.open();
+    el('retry').onclick = () => choose(point);
+    el('start').onchange = () => { el('end').min = el('start').value; };
+    el('form').onsubmit = event => {
+      event.preventDefault();
+      if (!apiReady || el('submit').disabled) return;
+      message('Requesting scenes…', true);
+      query(serial, {start:el('start').value, end:el('end').value});
+    };
+  }
+
+  // These are independent of the current globe pin. Never match by lake name.
+  function open(site, preset) {
+    if (!box) create();
+    linked = !!preset;
+    sites = presets.slice();
+    if (site) {
+      const pin = {lat:+site.y.toFixed(6), lon:+site.x.toFixed(6), name:site.name};
+      const saved = presets.find(p => same(p,pin));
+      sites = [{...pin, name:'Map point · ' + (saved?.name || pin.name)}, ...presets.filter(p => p !== saved)];
+    }
+    el('site').replaceChildren(...sites.map(p => new Option(p.name)));
+    el('site').selectedIndex = preset ? sites.indexOf(preset) : 0;
+    if (!box.open) box.showModal();
+    choose(sites[el('site').selectedIndex]);
+  }
+
+  function message(text, busy = false, retry = false) {
+    el('message').hidden = !text;
+    el('status').textContent = text;
+    el('retry').hidden = !retry;
+    for (const input of el('form').elements) input.disabled = busy;
+  }
+
+  async function choose(site) {
+    const ticket = ++serial;
+    clearTimeout(timer);
+    point = site;
+    archive = null;
+    apiReady = false;
+    clearSeries();
+    el('body').hidden = el('load').hidden = true;
+    el('origin').textContent = '';
+    for (const details of box.querySelectorAll('details')) details.open = false;
+    el('coords').textContent = formatPoint(site.lon, site.lat, 6);
+    const now = Date.now();
+    el('start').max = el('end').max = el('end').value = iso(now);
+    el('end').min = el('start').value = iso(now-29*day);
+    box.scrollTop = 0;
+    message('Reading archive…', true);
+    if (local) {
+      try {
+        const flags = await fetch('/observations/status', {cache:'no-store',signal:AbortSignal.timeout(3000)});
+        const enabled = flags.ok && (await flags.json()).satellite_history === true;
+        if (ticket !== serial) return;
+        if (enabled) {
+          apiReady = true;
+          return query(ticket);
+        }
+      } catch { /* An older server can still serve the packaged data. */ }
+    }
+    await fallback(ticket);
+  }
+
+  async function fallback(ticket, failed = false) {
+    try {
+      if (!bundled) {
+        let data = window.atlasFiles?.[file];
+        if (!data) {
+          const response = await fetch(file,{signal:AbortSignal.timeout(10000)});
+          if (!response.ok) throw Error();
+          data = await response.json();
+        }
+        bundled = data.archives;
+      }
+      if (ticket !== serial) return;
+      const saved = bundled.find(a => same(a.site,point));
+      if (saved && !archive) display(saved);
+      const hint = 'Open AlgaDoc-history.command on your Mac to load more dates.';
+      message((failed ? 'Local server unavailable. ' : '') +
+        (archive ? 'Saved archive. ' : 'No archive saved at this point. Choose a saved site above. ') + hint, false, local);
+    } catch {
+      if (ticket === serial) message('Could not read the saved archive.', false, true);
+    }
+  }
+
+  async function query(ticket, range) {
+    const {lat,lon} = point;
+    try {
+      const url = api + (range ? '' : '?' + new URLSearchParams({lat,lon}));
+      const response = await fetch(url,{
+        cache:'no-store', signal:AbortSignal.timeout(12000),
+        ...(range && {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat,lon,...range})})
+      });
+      if (ticket !== serial) return;
+      if (response.status === 409) {
+        message('Another range is loading at this point. Checking progress…', true);
+        timer = setTimeout(() => query(ticket), 2000);
+        return;
+      }
+      if (response.status === 429) return message('Server busy. Try loading the range again in a moment.');
+      if (!response.ok && ![400,503].includes(response.status)) throw Error();
+      const result = await response.json();
+      if (ticket !== serial) return;
+      if (response.status === 503 && !archive) throw Error();
+      if (result.archive && !same(result.archive.site,point)) throw Error();
+      if (result.start && result.end) {
+        el('end').min = el('start').value = result.start;
+        el('end').value = result.end;
+      }
+      el('load').hidden = false;
+      if (result.archive && (!archive || result.status !== 'running')) display(result.archive);
+      if (result.status === 'running') {
+        const progress = result.total ? ' · ' + result.done + '/' + result.total + ' scenes' : '';
+        const dates = result.start && result.end ? ' · ' + result.start + ' – ' + result.end : '';
+        message('Loading' + dates + progress + '…', true);
+        timer = setTimeout(() => query(ticket), 2500);
+      } else {
+        const error = result.error || (result.status === 'error' ? 'Source unavailable. Retry the date range.' : '');
+        message(error || (archive ? '' : 'No archive yet for this point. Load a range or choose a saved site above.'));
+        el('load').open = !archive || !!error;
+      }
+    } catch {
+      if (ticket !== serial) return;
+      apiReady = false;
+      el('load').hidden = true;
+      await fallback(ticket,true);
+    }
+  }
+
+  function display(data) {
+    archive = data;
+    const years = Array.from(new Set(data.months.map(m => m.month.slice(0,4))));
+    el('year').replaceChildren(new Option('All years',''), ...years.reverse().map(y => new Option(y,y)));
+    el('year').hidden = years.length < 2;
+    el('origin').textContent = data.source + ' · ' + data.algorithm +
+      (data.checked_at ? ' · Checked ' + stamp(data.checked_at) : '');
+    el('body').hidden = false;
+    draw();
+  }
+
+  function draw() {
+    const year = el('year').value;
+    const months = archive.months.filter(m => m.month.startsWith(year));
+    rows = archive.days.filter(r => r.observed_at.startsWith(year));
+    const start = year && archive.start < year + '-01-01' ? year + '-01-01' : archive.start;
+    const end = year && archive.end > year + '-12-31' ? year + '-12-31' : archive.end;
+    const sum = key => months.reduce((total,m) => total + m[key], 0);
+    const checked = sum('checked_days');
+    const unchecked = (Date.parse(end) - Date.parse(start))/day + 1 - checked;
+    el('span').textContent = start === end ? label(start) : label(start) + ' – ' + label(end);
+    el('download').disabled = !rows.length;
+    el('count').textContent = count(rows.length,'usable day') + ' · ' + count(sum('candidates'),'scene') +
+      ' · ' + sum('filtered') + ' filtered · ' + count(sum('read_error'),'read error');
+    const gaps = [];
+    if (unchecked > 0) gaps.push(count(checked,'day') + ' checked · ' + count(unchecked,'day') + ' with incomplete or missing coverage');
+    else if (checked > rows.length) gaps.push(count(checked-rows.length,'checked day') + ' without a reading');
+    const failures = archive.errors.filter(e => e.start <= end && e.end >= start);
+    if (failures.length) gaps.push('Catalogue errors · ' + failures.map(e => e.start + ' – ' + e.end + ' (' + e.reason + ')').join(', '));
+    el('missing').textContent = gaps.join(' · ');
+    el('missing').hidden = !gaps.length;
+    el('series').hidden = !rows.length;
+    el('inspect').min = start;
+    el('inspect').max = end;
+    el('check').hidden = !archive.scenes;
+    el('log').disabled = !sum('candidates');
+    el('conditions').textContent = '';
+    if (rows.length) plot(start,end);
+    else {
+      clearSeries();
+      inspect(archive.scenes?.find(r => r.observed_at.startsWith(year))?.observed_at.slice(0,10) || start);
+    }
+    el('extent').textContent = rows.length ? 'First reading ' + label(rows[0].observed_at) +
+      ' · Last reading ' + label(rows.at(-1).observed_at) : 'No usable readings in this range.';
+    el('quality').textContent = 'Cloud or shadow ' + sum('cloud') + ' · Land or vegetation ' + sum('land') +
+      ' · Other masks ' + sum('other') + ' · Too few pixels ' + sum('insufficient_pixels');
+    el('breakdown').replaceChildren(...months.map(m => {
+      const tr = document.createElement('tr');
+      for (const v of [m.month, m.checked_days + '/' + m.calendar_days, m.usable_days, m.candidates, m.filtered, m.read_error])
+        tr.insertCell().textContent = v;
+      return tr;
+    }));
+    const weekly = archive.weekly;
+    el('weekly').hidden = !weekly;
+    pairedDates(weekly?.rows?.filter(r => r.event.startsWith(year)) || []);
+    if (!weekly) return;
+    const matches = year ? weekly.by_year[year] : weekly.pilot;
+    el('overlap').textContent = 'No paired weekly records for ' + year + '.';
+    if (matches) {
+      el('overlap').textContent = (year || '2018–2020') + ' · ' + matches.satellite_dates + '/' + matches.iolr_dates +
+        ' weekly dates have a prior reading. ' + matches.weather_complete + ' have complete weather. ' +
+        matches.matched_dates + '/' + matches.biomass_dates + ' dates with M. flos-aquae biomass have both. ' +
+        'Matches confirmed available at the time · ' + matches.matched_as_of_dates + '.' +
+        (matches.matched_verified_dates < matches.matched_dates ?
+          ' The latest scene could only be verified for ' + matches.matched_verified_dates + ' matches.' : '');
+    }
+    const shared = weekly.overlap;
+    el('shared').textContent = shared && !year ? label(shared.start) + ' – ' + label(shared.end) +
+      ' · Across the overlapping records, ' + shared.matched_dates + '/' + shared.biomass_dates +
+      ' biomass dates have a prior reading and complete weather.' : '';
+    const w = weekly.weather_at_scenes;
+    el('weather').textContent = w && !year ? 'Complete 168 h ERA5 windows for ' +
+      w.weather_complete + '/' + w.satellite_dates + ' satellite dates' +
+      (w.start && w.end ? ' · ' + label(w.start) + ' – ' + label(w.end) : '') + '.' : '';
+  }
+
+  function pairedDates(weeks) {
+    const menu = el('event');
+    el('week').hidden = !weeks.length;
+    menu.replaceChildren(...weeks.map(w => new Option(label(w.event),w.event)));
+    if (!weeks.length) return;
+    const reasons = {
+      catalogue_error:'Catalogue unavailable', outside_archive:'Outside archive', partial_window:'Partial window',
+      read_error:'Scene read failed', filtered:'Failed quality checks', no_scene:'No scene in 168 h'
+    };
+    const latest = weeks.findLast(w => w.biomass_normalized != null && w.observed_at && w.weather_complete);
+    menu.value = (latest || weeks.at(-1)).event;
+    menu.onchange = () => {
+      const w = weeks[menu.selectedIndex];
+      el('biomass').textContent = w.biomass_normalized ?? 'Missing';
+      el('complete').textContent = w.weather_complete ? 'Complete' : 'Incomplete';
+      const pick = el('pick');
+      pick.hidden = el('paired').hidden = !w.observed_at;
+      el('gap').hidden = !!w.observed_at;
+      el('gap').textContent = reasons[w.gap_reason] || 'No reading';
+      const i = rows.findIndex(r => r.observed_at === w.observed_at);
+      pick.disabled = i < 0;
+      pick.textContent = w.observed_at ? label(w.observed_at) + (i >= 0 ? ' ↗' : '') : '';
+      el('age').textContent = w.observed_at ? signed(w.ndci) + ' · ' + w.age_hours.toFixed(1) + ' h' : '';
+      pick.onclick = () => {
+        show(i);
+        el('date').focus({preventScroll:true});
+        el('series').scrollIntoView({block:'nearest'});
+      };
+    };
+    menu.onchange();
+  }
+
+  function clearSeries() {
+    rows = coords = [];
+    for (const id of ['date','axis','plot','ticks','capture','first','value']) el(id).replaceChildren();
+    el('plot').removeAttribute('aria-label');
+    el('scene').removeAttribute('href');
+    el('scene').removeAttribute('title');
+  }
+
+  function plot(start,end) {
+    const times = rows.map(r => Date.parse(r.observed_at));
+    const values = rows.map(r => r.ndci);
+    const first = Date.parse(start), span = Date.parse(end) + day - first;
+    const lo = Math.floor(Math.min(...values)*100)/100;
+    const hi = Math.max(lo+.01, Math.ceil(Math.max(...values)*100)/100);
+    coords = times.map((t,i) => [100*(t-first)/span, 100*(hi-values[i])/(hi-lo)]);
+    el('axis').innerHTML = [hi,(hi+lo)/2,lo].map(v => '<span>' + v.toFixed(3).replace('-', '−') + '</span>').join('');
+    const ticks = new Set([first, first+(span-day)/2, first+span-day].map(label));
+    el('ticks').innerHTML = Array.from(ticks,t => '<span>' + t + '</span>').join('');
+    const radius = rows.length > 200 ? 2 : 3;
+    const graph = el('plot');
+    graph.setAttribute('aria-label', 'NDCI by UTC date. ' + rows.length + ' observations between ' +
+      label(times[0]) + ' and ' + label(times.at(-1)) + '. Use the date menu to read each value.');
+    graph.innerHTML = [0,50,100].map(y => `<line x1="0" y1="${y}%" x2="100%" y2="${y}%"/>`).join('') +
+      coords.map(([x,y]) => `<circle cx="${x}%" cy="${y}%" r="${radius}"/>`).join('') +
+      '<line id="sh-guide" y1="0" y2="100%"/><circle id="sh-dot" r="5"/>';
+    el('date').replaceChildren(...times.map((t,i) => new Option(label(t),i)));
+    show(rows.length-1);
+  }
+
+  function pick(event) {
+    const b = el('plot').getBoundingClientRect();
+    let nearest = Infinity, index;
+    coords.forEach(([x,y],i) => {
+      const d = Math.hypot(event.clientX-b.left-x*b.width/100, event.clientY-b.top-y*b.height/100);
+      if (d < nearest) {nearest = d; index = i;}
+    });
+    show(index);
+  }
+
+  function show(i) {
+    const row = rows[i];
+    if (!row) return;
+    selected = i;
+    el('date').selectedIndex = i;
+    el('prev').disabled = i === 0;
+    el('next').disabled = i === rows.length-1;
+    const [x,y] = coords[i];
+    el('guide').setAttribute('x1',x+'%');
+    el('guide').setAttribute('x2',x+'%');
+    el('dot').setAttribute('cx',x+'%');
+    el('dot').setAttribute('cy',y+'%');
+    el('value').textContent = signed(row.ndci);
+    el('capture').textContent = stamp(row.observed_at) + ' · ' + row.valid_pixels + '/' + row.total_pixels + ' pixels';
+    el('first').textContent = 'First received ' + stamp(row.available_at);
+    el('scene').hidden = !/^https:\/\//.test(row.source);
+    el('scene').href = el('scene').hidden ? '' : row.source;
+    el('scene').title = row.scene_id;
+    inspect(row.observed_at.slice(0,10));
+    const w = archive.weekly?.weather?.[row.observed_at];
+    if (w) {
+      const prefix = 'Before the ' + label(row.observed_at) + ' scene · ';
+      el('conditions').textContent = prefix + (w.min_hours < 168 ?
+        'ERA5 incomplete. At least one field has only ' + w.min_hours + '/168 hours.' :
+        '168 h means · Air ' + w.mean_air_temp_c.toFixed(1) + ' °C · Wind ' +
+        w.mean_wind_m_s.toFixed(1) + ' m/s · Solar radiation ' + w.mean_shortwave_w_m2.toFixed(1) +
+        ' W/m² · Total precipitation ' + w.sum_precip_mm.toFixed(1) + ' mm.');
+    }
+  }
+
+  function inspect(date) {
+    const panel = el('results'), input = el('inspect');
+    panel.replaceChildren();
+    if (!archive.scenes || !date || date < input.min || date > input.max) {
+      panel.textContent = 'Pick a date in the displayed range.';
+      return;
+    }
+    input.value = date;
+    const items = archive.scenes.filter(r => r.observed_at.startsWith(date));
+    const includes = r => r.start <= date && date <= r.end;
+    if (archive.errors.some(includes)) panel.textContent = 'Catalogue request failed. Saved results may be incomplete.';
+    else if (!archive.coverage.some(includes)) panel.textContent = 'Catalogue coverage is incomplete for this date.';
+    else if (!items.length) panel.textContent = 'No scene in the checked catalogues for this day.';
+    const labels = {cloud:'Cloud or shadow',land:'Land or vegetation',other:'Other mask',
+      insufficient_pixels:'Too few pixels',masked_pixels:'Masked pixels',incomplete_window:'Incomplete sample area'};
+    for (const scene of items) {
+      const p = document.createElement('p'), a = document.createElement('a');
+      a.textContent = scene.observed_at.slice(11,19) + ' UTC ↗';
+      a.title = scene.scene_id;
+      if (/^https:\/\//.test(scene.source)) a.href = scene.source;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      const info = scene.status === 'usable' ? 'NDCI ' + signed(scene.ndci) + ' · ' + scene.valid_pixels + '/25 pixels' :
+        scene.status === 'read_error' ? 'Read error · ' + scene.reason :
+        (labels[scene.reason] || labels[scene.exclusion] || 'Filtered') +
+        (scene.scl_classes ? ' · SCL ' + scene.scl_classes : '') +
+        (scene.valid_pixels != null ? ' · ' + scene.valid_pixels + '/25 pixels' : '');
+      p.append(a, ' · ', info);
+      panel.append(p);
+    }
+  }
+
+  function download(log) {
+    const fields = ['reservoir_id','site_id','lat','lon','observed_at','available_at','scene_id','ndci',
+                    'valid_pixels','total_pixels','area_m2','source'];
+    if (log) fields.push('algorithm','status','reason','scl_classes');
+    const data = log ? archive.scenes.filter(r => r.observed_at.startsWith(el('year').value)) : rows;
+    const quote = value => '"' + String(value ?? '').replaceAll('"','""') + '"';
+    const csv = data.map(r => fields.map(k => quote(archive.site[k] ?? r[k])).join(','));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([[fields.join(','),...csv,''].join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.download = 'AlgaDoc-' + (log ? 'scenes-' : 'water-') + archive.site.site_id + (el('year').value ? '-' + el('year').value : '') + '.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href),1000);
+  }
+
+  // Open the data sheet even while the globe is loading, or without WebGL.
+  function route() {
+    const preset = presets.find(p => location.hash === '#satellite/' + p.id);
+    if (preset) open(null,preset);
+    else if (box?.open) box.close();
+  }
+  window.addEventListener('hashchange',route);
+  document.addEventListener('DOMContentLoaded',route);
+  return {open};
+})();

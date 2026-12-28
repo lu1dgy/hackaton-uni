@@ -1,0 +1,84 @@
+/* Field Atlas · Station A retrospective */
+#weather-history {
+  --wh-muted:#48655b; --wh-rule:#113c3135; --wh-copper:#974415;
+  color:#113c31; background:#f6f3e8; width:min(94vw,680px); max-width:100%;
+  max-height:92vh; max-height:92dvh; padding:24px clamp(18px,4vw,36px) 22px; overscroll-behavior:contain;
+}
+#weather-history button,#weather-history select {font:500 14px var(--sans); color:inherit; cursor:pointer}
+#weather-history select {border:0; border-radius:0; background:transparent; min-height:38px; padding:0 2px}
+#weather-history button {display:grid; place-items:center; min-height:38px; min-width:34px}
+#weather-history button:disabled {opacity:.3; cursor:default}
+#weather-history button:enabled:hover,#weather-history select:hover {background:#113c310d}
+#weather-history :focus-visible {outline:2px solid var(--wh-copper); outline-offset:1px}
+#weather-history :is(.wh-top, .wh-tools, .wh-dates, .wh-legend, .wh-ticks, #wh-axis, #wh-windows) {
+  display:flex; align-items:center; justify-content:space-between;
+}
+#weather-history :is(.wh-top,#wh-range,.wh-ticks,#wh-axis) {color:var(--wh-muted); font:11px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.045em}
+#weather-history .wh-top {margin:-8px -7px 0 0}
+#weather-history h3 {font:400 clamp(36px,4vw,46px)/1.04 var(--ser); letter-spacing:-.05em}
+#weather-history .wh-site {margin:1px 0 17px; color:var(--wh-muted); display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 13px}
+#weather-history .wh-site strong {font-weight:550; color:#113c31}
+#weather-history .wh-site span {font:12px var(--mono)}
+#weather-history .wh-tools {border-block:1px solid var(--wh-rule); gap:6px; padding:5px 0; flex-wrap:wrap}
+#weather-history .wh-dates {gap:6px; margin-left:-7px}
+#weather-history .wh-dates :is(select,button) {font-size:16px}
+#weather-history .wh-dates svg {width:17px}
+#wh-windows button {padding:0 15px}
+#wh-windows button[aria-pressed=true] {background:#113c31; color:#f7f4e9}
+#weather-history #wh-windows button[aria-pressed=true]:hover {background:#205d4d}
+#weather-history #wh-range {margin:10px 0 4px; letter-spacing:.01em}
+#weather-history .wh-legend {gap:6px; margin:3px 0}
+#weather-history #wh-metric {padding:0; font-weight:600}
+#wh-reference {white-space:nowrap; font-size:12px; color:var(--wh-copper)}
+#wh-reference:before {content:''; display:inline-block; vertical-align:middle; margin-right:6px; width:20px; border-top:1.5px dashed}
+#weather-history .wh-chart {display:grid; grid-template-columns:30px 1fr; gap:6px; height:clamp(80px,13vh,118px)}
+#weather-history #wh-axis {flex-direction:column; align-items:flex-end; justify-content:space-between; letter-spacing:0}
+#weather-history .wh-trace {position:relative}
+#weather-history #wh-plot,#wh-scrub {width:100%; height:100%; position:absolute; inset:0}
+#wh-plot path {vector-effect:non-scaling-stroke}
+#wh-plot .wh-line {stroke:#125747; stroke-width:1.9}
+#wh-plot .wh-grid {stroke:var(--wh-rule); stroke-width:.8}
+#wh-plot .wh-ref {stroke:var(--wh-copper); stroke-width:1.45; stroke-dasharray:4 3}
+#wh-plot .wh-guide {stroke:#113c31; stroke-width:1; opacity:.7}
+#wh-plot circle {fill:#113c31; stroke:#f6f3e8; stroke-width:1.6}
+#wh-scrub {margin:0; opacity:0; cursor:ew-resize}
+#weather-history .wh-trace:focus-within {outline:1px solid var(--wh-copper); outline-offset:1px}
+#weather-history .wh-ticks {margin:1px 0 12px 36px; font-size:10px}
+#weather-history table {color:#113c31; width:100%; border-collapse:collapse; text-align:right; font-size:14px; line-height:1.3}
+#weather-history tr {border-bottom:1px solid var(--wh-rule)}
+#weather-history td,#weather-history th {padding:8px 0 8px 6px; font-weight:400}
+#weather-history th:first-child {padding-left:0; text-align:left}
+#weather-history td {font:13px var(--mono); width:18%; white-space:nowrap}
+#weather-history td:nth-child(2) {font-weight:600}
+#weather-history td:nth-child(3),#weather-history th small {color:var(--wh-muted)}
+#weather-history td:last-child {color:var(--wh-copper)}
+#weather-history thead th {font:11px var(--mono); text-transform:uppercase; color:var(--wh-muted)}
+#weather-history :is(#wh-coverage,#wh-note,details p) {font-size:13px; color:var(--wh-muted); line-height:1.45}
+#weather-history #wh-coverage {margin-top:12px; color:inherit}
+#weather-history #wh-note {margin-top:2px}
+#weather-history details {margin-top:12px; border-top:1px solid var(--wh-rule)}
+#weather-history summary {font-size:13px; padding:13px 0 2px; font-weight:550; cursor:pointer}
+#weather-history a {text-underline-offset:2px}
+@media(max-width:535px) {
+  #weather-history {padding:16px; max-height:95dvh; width:96vw}
+  #weather-history .wh-site {margin-bottom:10px; gap:0 12px}
+  #weather-history .wh-tools {gap:2px}
+  #weather-history :is(.wh-dates,#wh-windows) {width:100%; margin:0}
+  #weather-history #wh-windows button {flex:1}
+  #weather-history #wh-range {font-size:10px; letter-spacing:0}
+  #weather-history .wh-top {font-size:10px}
+  #weather-history #wh-metric {font-size:13px; max-width:65%}
+  #weather-history #wh-reference {font-size:11px}
+  #weather-history #wh-reference:before {width:13px}
+  #weather-history table {font-size:13px}
+  #weather-history td {font-size:12px}
+  #weather-history td,#weather-history th {padding:7px 0 7px 3px}
+  #weather-history thead th {font-size:10px}
+  #weather-history th small {font-size:11px}
+}
+@media(max-width:390px) {
+  #weather-history {padding:14px 11px}
+  #weather-history th small {display:block}
+  #weather-history #wh-metric {font-size:12px}
+  #weather-history #wh-reference:before {display:none}
+}

@@ -1,0 +1,52 @@
+{
+  "levels": 11430,
+  "geisha": {
+    "dates": 1013,
+    "chl_dates": 429,
+    "secchi": 817,
+    "comparison": {
+      "n": 45,
+      "from_date": "2002-06-16",
+      "to_date": "2011-12-18",
+      "spearman": 0.6470453791669029,
+      "mae": 5.053999999933333,
+      "bias_sat_minus_lab": -4.655259259177778
+    }
+  },
+  "erie": {
+    "samples": 1244,
+    "dates": 140,
+    "secchi": 844,
+    "particulate_mc_reported": 1225,
+    "dissolved_mc_reported": 993,
+    "comparison": {
+      "n": 73,
+      "from_date": "2012-05-15",
+      "to_date": "2018-10-09",
+      "spearman": 0.42231049910824753,
+      "mae": 26.504520547945205,
+      "bias_sat_minus_lab": -26.353424657534248
+    }
+  },
+  "epa": {
+    "visits": 1225,
+    "sites": 1129,
+    "positions": 1224,
+    "toxins": 2450,
+    "quantified_unflagged": 405,
+    "secchi": 1224
+  },
+  "currents": {
+    "LEOFS_stations": 28,
+    "LEOFS_datetimes": 61,
+    "LEOFS_end": "2026-12-10T18:00:00Z",
+    "ADCP_samples": 6493,
+    "ADCP_last": "2026-11-10T20:00:00Z"
+  },
+  "reservoirs": {
+    "reservoirs": 21825,
+    "points": 21825,
+    "excluded": 3874,
+    "observations": 174092
+  }
+}

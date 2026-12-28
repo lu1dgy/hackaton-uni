@@ -1,0 +1,82 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 120,
+      "includeFiles": "{modules/**,design/globe/*.py,lib/**}",
+      "excludeFiles": "public/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/observations/outlook",
+      "destination": "/api/index?route=outlook"
+    },
+    {
+      "source": "/observations/weather",
+      "destination": "/api/index?route=weather"
+    },
+    {
+      "source": "/observations/risk",
+      "destination": "/api/index?route=risk"
+    },
+    {
+      "source": "/observations/water",
+      "destination": "/api/index?route=water"
+    },
+    {
+      "source": "/observations/status",
+      "destination": "/api/index?route=status"
+    },
+    {
+      "source": "/observations/history",
+      "destination": "/api/index?route=history"
+    },
+    {
+      "source": "/api/outlook",
+      "destination": "/api/index?route=outlook"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/index?route=health"
+    },
+    {
+      "source": "/scenes",
+      "destination": "/api/index?route=scenes"
+    },
+    {
+      "source": "/monitoring",
+      "destination": "/api/index?route=monitoring"
+    },
+    {
+      "source": "/api/refresh",
+      "destination": "/api/index?route=refresh"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/refresh",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

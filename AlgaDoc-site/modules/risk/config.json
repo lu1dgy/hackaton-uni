@@ -1,0 +1,16 @@
+{
+  "min_valid_pixels": 20,
+  "total_pixels": 25,
+  "max_observation_age_hours": 240,
+  "max_pair_gap_hours": 504,
+  "max_forecast_age_hours": 12,
+  "quality_fresh_hours": 72,
+  "ndci_level": 0.10,
+  "ndci_increase": 0.05,
+  "actions": {
+    "routine": "monitor",
+    "watch": "review_observation",
+    "priority": "priority_review",
+    "unknown": "refresh_data"
+  }
+}

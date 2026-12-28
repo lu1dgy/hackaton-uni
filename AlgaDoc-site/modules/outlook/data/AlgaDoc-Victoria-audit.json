@@ -1,0 +1,19 @@
+{
+  "source": "10.5281/zenodo.4247352",
+  "first": "2018-03-29",
+  "last": "2019-06-17",
+  "days": 32,
+  "temperature": 19126,
+  "excluded": {
+    "date_outside_cruise": 692,
+    "metadata_range": 2,
+    "geometry": 107
+  },
+  "surface": 79,
+  "surface_inside": 77,
+  "at_campaign_resolution": {
+    "secchi_m": 78,
+    "mixed_depth_m": 79,
+    "chlorophyll_ug_l": 79
+  }
+}

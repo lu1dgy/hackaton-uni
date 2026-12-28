@@ -1,0 +1,46 @@
+{
+ "Ontario": {
+  "n": 118040,
+  "sites": 3477,
+  "hydro": 32,
+  "first": "1933-10-05",
+  "last": "2025-11-15",
+  "recent": 11639,
+  "skips": {
+   "invalid_value_or_date": 20
+  },
+  "source": "Ontario Lake Partner Program 2025"
+ },
+ "Atitlan": {
+  "n": 30312,
+  "days": 183,
+  "first": "2010-01-27",
+  "last": "2024-05-14",
+  "contrasts": 174,
+  "source": "10.5281/zenodo.18673028"
+ },
+ "East Africa": {
+  "sites": 375,
+  "countries": {
+   "Kenya": 20,
+   "Malawi": 13,
+   "Rwanda": 30,
+   "Uganda": 74,
+   "Zambia": 68,
+   "Burundi": 5,
+   "Eritrea": 5,
+   "Djibouti": 2,
+   "Ethiopia": 67,
+   "Mozambique": 12,
+   "United Republic of Tanzania": 76,
+   "Democratic Republic of the Congo": 3
+  },
+  "matched": 50,
+  "source": "10.5281/zenodo.15633094"
+ },
+ "Yangtze": {
+  "sites": 1722,
+  "matched": 20,
+  "source": "10.5281/zenodo.17422644"
+ }
+}

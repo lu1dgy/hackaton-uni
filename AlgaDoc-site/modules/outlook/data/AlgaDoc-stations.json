@@ -1,0 +1,5817 @@
+{
+ "769": {
+  "turbidity": {
+   "n": 20,
+   "stations": 10,
+   "start": "2023-06-12",
+   "through": "2023-07-24",
+   "latest": [
+    "2023-07-24",
+    "USGS-431946118493610",
+    22.0,
+    "FNU",
+    "0.15",
+    "meters",
+    "TS087"
+   ],
+   "days": 2,
+   "units": {
+    "FNU": 20
+   }
+  },
+  "chlorophyll": {
+   "n": 40,
+   "stations": 10,
+   "start": "2023-06-12",
+   "through": "2023-07-24",
+   "latest": [
+    "2023-07-24",
+    "USGS-431946118493610",
+    78.2,
+    "ug/l",
+    "0.15",
+    "meters",
+    "00050"
+   ],
+   "days": 2,
+   "units": {
+    "ug/l": 40
+   }
+  },
+  "temperature": {
+   "n": 20,
+   "stations": 10,
+   "start": "2023-06-12",
+   "through": "2023-07-24",
+   "latest": [
+    "2023-07-24",
+    "USGS-431946118493610",
+    24.7,
+    "deg C",
+    "0.15",
+    "meters",
+    "THM01"
+   ],
+   "days": 2,
+   "units": {
+    "deg C": 20
+   }
+  }
+ },
+ "7": {
+  "turbidity": {
+   "n": 7,
+   "stations": 1,
+   "start": "2023-04-04",
+   "through": "2023-10-25",
+   "latest": [
+    "2023-10-25",
+    "USGS-0423207760",
+    18.0,
+    "FNU",
+    "",
+    "",
+    "TS213"
+   ],
+   "days": 7,
+   "units": {
+    "FNU": 7
+   }
+  },
+  "chlorophyll": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-05-04",
+   "through": "2023-10-25",
+   "latest": [
+    "2023-10-25",
+    "USGS-0423207760",
+    136.0,
+    "ug/l",
+    "",
+    "",
+    "00050"
+   ],
+   "days": 6,
+   "units": {
+    "ug/l": 6
+   }
+  },
+  "temperature": {
+   "n": 7,
+   "stations": 1,
+   "start": "2023-04-04",
+   "through": "2023-10-25",
+   "latest": [
+    "2023-10-25",
+    "USGS-0423207760",
+    13.4,
+    "deg C",
+    "",
+    "",
+    "THM01"
+   ],
+   "days": 7,
+   "units": {
+    "deg C": 7
+   }
+  }
+ },
+ "9526": {
+  "turbidity": {
+   "n": 34,
+   "stations": 4,
+   "start": "2023-07-11",
+   "through": "2023-12-21",
+   "latest": [
+    "2023-12-21",
+    "USGS-302607095360901",
+    5.8,
+    "FNU",
+    "35",
+    "feet",
+    "TS087"
+   ],
+   "days": 2,
+   "units": {
+    "FNU": 34
+   }
+  },
+  "chlorophyll": {
+   "n": 20,
+   "stations": 4,
+   "start": "2023-01-04",
+   "through": "2026-04-01",
+   "latest": [
+    "2026-04-01",
+    "TCEQMAIN-16641",
+    12.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 12,
+   "units": {
+    "ug/L": 20
+   }
+  },
+  "secchi": {
+   "n": 161,
+   "stations": 8,
+   "start": "2023-01-04",
+   "through": "2026-04-01",
+   "latest": [
+    "2026-04-01",
+    "TCEQMAIN-16641",
+    0.9,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 40,
+   "units": {
+    "m": 161
+   }
+  },
+  "temperature": {
+   "n": 34,
+   "stations": 4,
+   "start": "2023-07-11",
+   "through": "2023-12-21",
+   "latest": [
+    "2023-12-21",
+    "USGS-302607095360901",
+    15.0,
+    "deg C",
+    "2",
+    "feet",
+    "THM01"
+   ],
+   "days": 2,
+   "units": {
+    "deg C": 34
+   }
+  }
+ },
+ "9523": {
+  "turbidity": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-07-11",
+   "through": "2023-12-21",
+   "latest": [
+    "2023-12-21",
+    "USGS-302714095372201",
+    2.6,
+    "FNU",
+    "23",
+    "feet",
+    "TS087"
+   ],
+   "days": 2,
+   "units": {
+    "FNU": 6
+   }
+  },
+  "chlorophyll": {
+   "n": 9,
+   "stations": 3,
+   "start": "2025-11-05",
+   "through": "2026-04-01",
+   "latest": [
+    "2026-04-01",
+    "TCEQMAIN-16645",
+    6.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 3,
+   "units": {
+    "ug/L": 9
+   }
+  },
+  "secchi": {
+   "n": 115,
+   "stations": 4,
+   "start": "2023-01-04",
+   "through": "2026-04-01",
+   "latest": [
+    "2026-04-01",
+    "TCEQMAIN-16645",
+    0.7,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 40,
+   "units": {
+    "m": 115
+   }
+  },
+  "temperature": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-07-11",
+   "through": "2023-12-21",
+   "latest": [
+    "2023-12-21",
+    "USGS-302714095372201",
+    15.0,
+    "deg C",
+    "2",
+    "feet",
+    "THM01"
+   ],
+   "days": 2,
+   "units": {
+    "deg C": 6
+   }
+  }
+ },
+ "6": {
+  "turbidity": {
+   "n": 33532,
+   "stations": 177,
+   "start": "2023-04-24",
+   "through": "2025-11-06",
+   "latest": [
+    "2025-11-06",
+    "WI_MMSD-SS-12",
+    4.9,
+    "FNU",
+    "6.7",
+    "m",
+    ""
+   ],
+   "days": 135,
+   "units": {
+    "FNU": 33532
+   }
+  },
+  "chlorophyll": {
+   "n": 1458,
+   "stations": 28,
+   "start": "2023-04-24",
+   "through": "2025-11-05",
+   "latest": [
+    "2025-11-05",
+    "WI_MMSD-OH-17",
+    5.8,
+    "mg/m3",
+    "3.5",
+    "m",
+    "10200-H"
+   ],
+   "days": 105,
+   "units": {
+    "mg/m3": 1458
+   }
+  },
+  "secchi": {
+   "n": 2094,
+   "stations": 60,
+   "start": "2023-04-24",
+   "through": "2026-07-23",
+   "latest": [
+    "2026-07-23",
+    "WIDNR_WQX-10004048",
+    0.5,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 126,
+   "units": {
+    "m": 2079,
+    "ft": 15
+   }
+  },
+  "temperature": {
+   "n": 33937,
+   "stations": 179,
+   "start": "2023-04-24",
+   "through": "2026-07-23",
+   "latest": [
+    "2026-07-23",
+    "WIDNR_WQX-10004048",
+    25.53,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 139,
+   "units": {
+    "deg C": 33937
+   }
+  }
+ },
+ "69": {
+  "turbidity": {
+   "n": 1897,
+   "stations": 30,
+   "start": "2023-01-10",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21FLSFWM_WQX-49087",
+    22.6,
+    "NTU",
+    ".5",
+    "m",
+    "2130-B"
+   ],
+   "days": 170,
+   "units": {
+    "NTU": 1897
+   }
+  },
+  "secchi": {
+   "n": 1901,
+   "stations": 32,
+   "start": "2023-01-10",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21FLSFWM_WQX-49087",
+    0.4,
+    "m",
+    ".5",
+    "m",
+    "SFWMD-FSM"
+   ],
+   "days": 171,
+   "units": {
+    "m": 1901
+   }
+  },
+  "temperature": {
+   "n": 1897,
+   "stations": 32,
+   "start": "2023-01-10",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21FLSFWM_WQX-49087",
+    29.6,
+    "deg C",
+    ".5",
+    "m",
+    "SFWMD-FSM"
+   ],
+   "days": 169,
+   "units": {
+    "deg C": 1897
+   }
+  }
+ },
+ "832": {
+  "turbidity": {
+   "n": 94,
+   "stations": 3,
+   "start": "2023-01-10",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-21173",
+    3.7,
+    "NTU",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 32,
+   "units": {
+    "NTU": 94
+   }
+  },
+  "chlorophyll": {
+   "n": 29,
+   "stations": 1,
+   "start": "2023-01-10",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-10434",
+    27.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 29,
+   "units": {
+    "ug/L": 29
+   }
+  },
+  "secchi": {
+   "n": 97,
+   "stations": 4,
+   "start": "2023-01-10",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-21173",
+    0.74,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 35,
+   "units": {
+    "m": 94,
+    "ft": 3
+   }
+  },
+  "temperature": {
+   "n": 11,
+   "stations": 1,
+   "start": "2023-05-23",
+   "through": "2023-09-27",
+   "latest": [
+    "2023-09-27",
+    "USGS-325512096031700",
+    29.3,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 3,
+   "units": {
+    "deg C": 11
+   }
+  }
+ },
+ "805": {
+  "turbidity": {
+   "n": 48,
+   "stations": 6,
+   "start": "2023-04-17",
+   "through": "2024-10-29",
+   "latest": [
+    "2024-10-29",
+    "21VASWCB-4AROA038.49",
+    3.53,
+    "NTU",
+    ".3",
+    "m",
+    "2130-B"
+   ],
+   "days": 19,
+   "units": {
+    "NTU": 48
+   }
+  },
+  "chlorophyll": {
+   "n": 20,
+   "stations": 4,
+   "start": "2024-06-05",
+   "through": "2024-10-07",
+   "latest": [
+    "2024-10-07",
+    "21NC03WQ-ROA037IJ",
+    7.7,
+    "ug/L",
+    "4.2",
+    "m",
+    "445.0"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 20
+   }
+  },
+  "secchi": {
+   "n": 955,
+   "stations": 10,
+   "start": "2023-04-17",
+   "through": "2026-08-13",
+   "latest": [
+    "2026-08-13",
+    "21VASWCB-4AROA043.14",
+    0.6,
+    "m",
+    "3",
+    "m",
+    "SECCHI"
+   ],
+   "days": 28,
+   "units": {
+    "m": 955
+   }
+  },
+  "temperature": {
+   "n": 1225,
+   "stations": 10,
+   "start": "2023-04-17",
+   "through": "2026-08-13",
+   "latest": [
+    "2026-08-13",
+    "21VASWCB-4AROA043.14",
+    30.55,
+    "deg C",
+    ".3",
+    "m",
+    "2550"
+   ],
+   "days": 28,
+   "units": {
+    "deg C": 1225
+   }
+  }
+ },
+ "788": {
+  "turbidity": {
+   "n": 211,
+   "stations": 12,
+   "start": "2023-05-08",
+   "through": "2025-08-18",
+   "latest": [
+    "2025-08-18",
+    "UTAHDWQ_WQX-4917715",
+    132.0,
+    "NTU",
+    "3.047",
+    "m",
+    "180.1"
+   ],
+   "days": 16,
+   "units": {
+    "NTU": 211
+   }
+  },
+  "secchi": {
+   "n": 254,
+   "stations": 12,
+   "start": "2023-05-08",
+   "through": "2026-03-17",
+   "latest": [
+    "2026-03-17",
+    "UTAHDWQ_WQX-4917450",
+    0.15,
+    "m",
+    "0.253",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 21,
+   "units": {
+    "m": 254
+   }
+  },
+  "temperature": {
+   "n": 6854,
+   "stations": 15,
+   "start": "2023-05-08",
+   "through": "2026-03-17",
+   "latest": [
+    "2026-03-17",
+    "UTAHDWQ_WQX-4917450",
+    11.01,
+    "deg C",
+    "0.253",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 33,
+   "units": {
+    "deg C": 6854
+   }
+  }
+ },
+ "5": {
+  "turbidity": {
+   "n": 322,
+   "stations": 10,
+   "start": "2023-05-17",
+   "through": "2026-08-10",
+   "latest": [
+    "2026-08-10",
+    "KBICNRD_WQX-LS3PS",
+    1.1,
+    "NTU",
+    "",
+    "",
+    ""
+   ],
+   "days": 32,
+   "units": {
+    "NTU": 322
+   }
+  },
+  "chlorophyll": {
+   "n": 8,
+   "stations": 2,
+   "start": "2023-06-21",
+   "through": "2024-09-04",
+   "latest": [
+    "2024-09-04",
+    "GPC5_WQX-LS_PT_2",
+    1.9,
+    "ug/L",
+    "1.2",
+    "ft",
+    "10200-H"
+   ],
+   "days": 6,
+   "units": {
+    "ug/L": 8
+   }
+  },
+  "secchi": {
+   "n": 108,
+   "stations": 13,
+   "start": "2023-05-17",
+   "through": "2026-08-04",
+   "latest": [
+    "2026-08-04",
+    "GPC5_WQX-LS_PT_2",
+    6.6,
+    "m",
+    "1",
+    "ft",
+    ""
+   ],
+   "days": 39,
+   "units": {
+    "m": 108
+   }
+  },
+  "temperature": {
+   "n": 763,
+   "stations": 18,
+   "start": "2023-05-17",
+   "through": "2026-08-10",
+   "latest": [
+    "2026-08-10",
+    "KBICNRD_WQX-LS3PS",
+    15.966,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 54,
+   "units": {
+    "deg C": 763
+   }
+  }
+ },
+ "9411": {
+  "turbidity": {
+   "n": 313,
+   "stations": 3,
+   "start": "2023-02-17",
+   "through": "2026-01-05",
+   "latest": [
+    "2026-01-05",
+    "CHOCNATWQX-HUG-001",
+    14.46,
+    "NTU",
+    "1",
+    "m",
+    ""
+   ],
+   "days": 25,
+   "units": {
+    "NTU": 313
+   }
+  },
+  "temperature": {
+   "n": 337,
+   "stations": 3,
+   "start": "2023-02-17",
+   "through": "2026-01-05",
+   "latest": [
+    "2026-01-05",
+    "CHOCNATWQX-HUG-001",
+    11.194,
+    "deg C",
+    "1",
+    "m",
+    ""
+   ],
+   "days": 28,
+   "units": {
+    "deg C": 337
+   }
+  }
+ },
+ "849": {
+  "turbidity": {
+   "n": 78,
+   "stations": 6,
+   "start": "2023-01-10",
+   "through": "2025-12-17",
+   "latest": [
+    "2025-12-17",
+    "21FLSJWM_WQX-44673",
+    3.0419,
+    "NTU",
+    "",
+    "",
+    "2130-B"
+   ],
+   "days": 74,
+   "units": {
+    "NTU": 78
+   }
+  },
+  "secchi": {
+   "n": 360,
+   "stations": 6,
+   "start": "2023-01-10",
+   "through": "2025-12-17",
+   "latest": [
+    "2025-12-17",
+    "21FLSJWM_WQX-44673",
+    0.6,
+    "m",
+    "3.59",
+    "m",
+    "FDEP FT1700"
+   ],
+   "days": 75,
+   "units": {
+    "m": 360
+   }
+  },
+  "temperature": {
+   "n": 364,
+   "stations": 6,
+   "start": "2023-01-10",
+   "through": "2025-12-17",
+   "latest": [
+    "2025-12-17",
+    "21FLSJWM_WQX-44673",
+    15.884,
+    "deg C",
+    ".5",
+    "m",
+    "FDEP FT1400"
+   ],
+   "days": 75,
+   "units": {
+    "deg C": 364
+   }
+  }
+ },
+ "847": {
+  "turbidity": {
+   "n": 22,
+   "stations": 2,
+   "start": "2023-11-21",
+   "through": "2024-10-15",
+   "latest": [
+    "2024-10-15",
+    "LADEQWPD_WQX-0901",
+    14.4,
+    "NTU",
+    "1.00000",
+    "m",
+    "2130-B"
+   ],
+   "days": 22,
+   "units": {
+    "NTU": 22
+   }
+  },
+  "temperature": {
+   "n": 24,
+   "stations": 2,
+   "start": "2023-11-08",
+   "through": "2024-10-15",
+   "latest": [
+    "2024-10-15",
+    "LADEQWPD_WQX-0901",
+    25.71,
+    "deg C",
+    "1.00000",
+    "m",
+    ""
+   ],
+   "days": 24,
+   "units": {
+    "deg C": 24
+   }
+  }
+ },
+ "61": {
+  "turbidity": {
+   "n": 468,
+   "stations": 10,
+   "start": "2023-01-23",
+   "through": "2026-10-14",
+   "latest": [
+    "2026-10-14",
+    "REDLAKE_WQX-URW",
+    18.5,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 49,
+   "units": {
+    "NTU": 468
+   }
+  },
+  "secchi": {
+   "n": 406,
+   "stations": 10,
+   "start": "2023-05-16",
+   "through": "2026-10-14",
+   "latest": [
+    "2026-10-14",
+    "REDLAKE_WQX-URW",
+    2.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 45,
+   "units": {
+    "ft": 406
+   }
+  },
+  "temperature": {
+   "n": 3678,
+   "stations": 10,
+   "start": "2023-01-23",
+   "through": "2026-10-14",
+   "latest": [
+    "2026-10-14",
+    "REDLAKE_WQX-URW",
+    11.522,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 50,
+   "units": {
+    "deg C": 3678
+   }
+  }
+ },
+ "838": {
+  "turbidity": {
+   "n": 154,
+   "stations": 5,
+   "start": "2023-01-10",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-18054",
+    1.3,
+    "NTU",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 32,
+   "units": {
+    "NTU": 154
+   }
+  },
+  "chlorophyll": {
+   "n": 24,
+   "stations": 1,
+   "start": "2023-01-10",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-10404",
+    5.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 24,
+   "units": {
+    "ug/L": 24
+   }
+  },
+  "secchi": {
+   "n": 153,
+   "stations": 5,
+   "start": "2023-01-10",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-18054",
+    1.1,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 32,
+   "units": {
+    "m": 153
+   }
+  }
+ },
+ "812": {
+  "turbidity": {
+   "n": 212,
+   "stations": 7,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-46",
+    39.3753,
+    "NTU",
+    "0.1",
+    "m",
+    ""
+   ],
+   "days": 35,
+   "units": {
+    "NTU": 212
+   }
+  },
+  "chlorophyll": {
+   "n": 369,
+   "stations": 7,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-46",
+    142.212,
+    "ug/L",
+    "0.1",
+    "m",
+    "445.0"
+   ],
+   "days": 35,
+   "units": {
+    "ug/L": 369
+   }
+  },
+  "secchi": {
+   "n": 203,
+   "stations": 7,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-46",
+    0.25,
+    "m",
+    "0.1",
+    "m",
+    ""
+   ],
+   "days": 35,
+   "units": {
+    "m": 203
+   }
+  },
+  "temperature": {
+   "n": 212,
+   "stations": 7,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-46",
+    26.38,
+    "deg C",
+    "0.1",
+    "m",
+    ""
+   ],
+   "days": 35,
+   "units": {
+    "deg C": 212
+   }
+  }
+ },
+ "824": {
+  "turbidity": {
+   "n": 242,
+   "stations": 9,
+   "start": "2023-01-18",
+   "through": "2026-09-22",
+   "latest": [
+    "2026-09-22",
+    "21SC60WQ_WQX-S-310",
+    3.8,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 105,
+   "units": {
+    "NTU": 242
+   }
+  },
+  "secchi": {
+   "n": 178,
+   "stations": 9,
+   "start": "2023-01-18",
+   "through": "2026-07-15",
+   "latest": [
+    "2026-07-15",
+    "21SC60WQ_WQX-S-326",
+    0.75,
+    "m",
+    "",
+    "",
+    "Secchi"
+   ],
+   "days": 76,
+   "units": {
+    "m": 178
+   }
+  },
+  "temperature": {
+   "n": 237,
+   "stations": 13,
+   "start": "2023-01-18",
+   "through": "2026-07-15",
+   "latest": [
+    "2026-07-15",
+    "21SC60WQ_WQX-S-326",
+    30.1,
+    "deg C",
+    "",
+    "",
+    "2550"
+   ],
+   "days": 101,
+   "units": {
+    "deg C": 237
+   }
+  }
+ },
+ "9475": {
+  "turbidity": {
+   "n": 52,
+   "stations": 2,
+   "start": "2023-05-04",
+   "through": "2025-10-16",
+   "latest": [
+    "2025-10-16",
+    "21MSWQ_WQX-549RBR02",
+    12.1,
+    "NTU",
+    "",
+    "",
+    ""
+   ],
+   "days": 17,
+   "units": {
+    "NTU": 52
+   }
+  },
+  "secchi": {
+   "n": 44,
+   "stations": 2,
+   "start": "2023-05-04",
+   "through": "2025-10-16",
+   "latest": [
+    "2025-10-16",
+    "21MSWQ_WQX-549RBR02",
+    0.65,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 17,
+   "units": {
+    "m": 44
+   }
+  },
+  "temperature": {
+   "n": 486,
+   "stations": 2,
+   "start": "2023-05-04",
+   "through": "2025-10-16",
+   "latest": [
+    "2025-10-16",
+    "21MSWQ_WQX-549RBR02",
+    23.46,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 17,
+   "units": {
+    "deg C": 486
+   }
+  }
+ },
+ "9636": {
+  "turbidity": {
+   "n": 95,
+   "stations": 12,
+   "start": "2023-01-11",
+   "through": "2026-07-09",
+   "latest": [
+    "2026-07-09",
+    "21FLSFWM_WQX-10010",
+    11.6,
+    "NTU",
+    ".5",
+    "m",
+    "2130-B"
+   ],
+   "days": 26,
+   "units": {
+    "NTU": 95
+   }
+  },
+  "secchi": {
+   "n": 168,
+   "stations": 19,
+   "start": "2023-01-11",
+   "through": "2026-07-09",
+   "latest": [
+    "2026-07-09",
+    "21FLSFWM_WQX-10010",
+    0.3,
+    "m",
+    ".5",
+    "m",
+    "SFWMD-FSM"
+   ],
+   "days": 47,
+   "units": {
+    "m": 102,
+    "ft": 66
+   }
+  },
+  "temperature": {
+   "n": 106,
+   "stations": 13,
+   "start": "2023-01-11",
+   "through": "2026-07-09",
+   "latest": [
+    "2026-07-09",
+    "21FLSFWM_WQX-10010",
+    31.4,
+    "deg C",
+    ".5",
+    "m",
+    "SFWMD-FSM"
+   ],
+   "days": 32,
+   "units": {
+    "deg C": 106
+   }
+  }
+ },
+ "823": {
+  "turbidity": {
+   "n": 151,
+   "stations": 6,
+   "start": "2023-04-17",
+   "through": "2026-08-20",
+   "latest": [
+    "2026-08-20",
+    "21GAEPD_WQX-LK_12_4028",
+    1.12,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 52,
+   "units": {
+    "NTU": 151
+   }
+  },
+  "secchi": {
+   "n": 171,
+   "stations": 6,
+   "start": "2023-04-17",
+   "through": "2026-09-24",
+   "latest": [
+    "2026-09-24",
+    "21GAEPD_WQX-LK_12_4028",
+    2.65,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 53,
+   "units": {
+    "m": 171
+   }
+  },
+  "temperature": {
+   "n": 3547,
+   "stations": 6,
+   "start": "2023-04-17",
+   "through": "2026-09-24",
+   "latest": [
+    "2026-09-24",
+    "21GAEPD_WQX-LK_12_4028",
+    27.985,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 48,
+   "units": {
+    "deg C": 3547
+   }
+  }
+ },
+ "827": {
+  "turbidity": {
+   "n": 100,
+   "stations": 4,
+   "start": "2023-01-24",
+   "through": "2026-08-18",
+   "latest": [
+    "2026-08-18",
+    "21GAEPD_WQX-LK_01_40",
+    1.24,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 63,
+   "units": {
+    "NTU": 100
+   }
+  },
+  "secchi": {
+   "n": 85,
+   "stations": 4,
+   "start": "2023-01-24",
+   "through": "2026-09-08",
+   "latest": [
+    "2026-09-08",
+    "21GAEPD_WQX-LK_01_40",
+    2.5,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 52,
+   "units": {
+    "m": 85
+   }
+  },
+  "temperature": {
+   "n": 1472,
+   "stations": 4,
+   "start": "2023-01-24",
+   "through": "2026-09-08",
+   "latest": [
+    "2026-09-08",
+    "21GAEPD_WQX-LK_01_40",
+    29.3,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 64,
+   "units": {
+    "deg C": 1472
+   }
+  }
+ },
+ "822": {
+  "turbidity": {
+   "n": 228,
+   "stations": 13,
+   "start": "2023-01-31",
+   "through": "2026-07-07",
+   "latest": [
+    "2026-07-07",
+    "21SC60WQ_WQX-SV-363",
+    3.2,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 95,
+   "units": {
+    "NTU": 228
+   }
+  },
+  "secchi": {
+   "n": 164,
+   "stations": 13,
+   "start": "2023-01-31",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21GAEPD_WQX-LK_01_22",
+    4.0,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 77,
+   "units": {
+    "m": 164
+   }
+  },
+  "temperature": {
+   "n": 1003,
+   "stations": 13,
+   "start": "2023-01-31",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21GAEPD_WQX-LK_01_22",
+    29.3,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 105,
+   "units": {
+    "deg C": 1003
+   }
+  }
+ },
+ "9597": {
+  "turbidity": {
+   "n": 62,
+   "stations": 6,
+   "start": "2023-01-10",
+   "through": "2026-08-05",
+   "latest": [
+    "2026-08-05",
+    "21FLLCPC_WQX-LLHARRISS",
+    5.9,
+    "NTU",
+    ".2",
+    "m",
+    "FDEP FT1600"
+   ],
+   "days": 52,
+   "units": {
+    "NTU": 62
+   }
+  },
+  "secchi": {
+   "n": 175,
+   "stations": 17,
+   "start": "2023-01-10",
+   "through": "2026-08-05",
+   "latest": [
+    "2026-08-05",
+    "21FLLCPC_WQX-LLHARRISS",
+    0.2,
+    "m",
+    ".2",
+    "m",
+    "FDEP FT1700"
+   ],
+   "days": 91,
+   "units": {
+    "ft": 109,
+    "m": 66
+   }
+  },
+  "temperature": {
+   "n": 67,
+   "stations": 8,
+   "start": "2023-01-10",
+   "through": "2026-08-05",
+   "latest": [
+    "2026-08-05",
+    "21FLLCPC_WQX-LLHARRISS",
+    28.5,
+    "deg C",
+    ".2",
+    "m",
+    "FDEP FT1400"
+   ],
+   "days": 56,
+   "units": {
+    "deg C": 67
+   }
+  }
+ },
+ "854": {
+  "turbidity": {
+   "n": 48,
+   "stations": 10,
+   "start": "2023-02-09",
+   "through": "2026-08-20",
+   "latest": [
+    "2026-08-20",
+    "21FLSFWM_WQX-5669",
+    7.5,
+    "NTU",
+    ".5",
+    "m",
+    "2130-B"
+   ],
+   "days": 23,
+   "units": {
+    "NTU": 48
+   }
+  },
+  "secchi": {
+   "n": 48,
+   "stations": 10,
+   "start": "2023-02-09",
+   "through": "2026-08-20",
+   "latest": [
+    "2026-08-20",
+    "21FLSFWM_WQX-5669",
+    0.6,
+    "m",
+    ".5",
+    "m",
+    "SFWMD-FSM"
+   ],
+   "days": 23,
+   "units": {
+    "m": 48
+   }
+  },
+  "temperature": {
+   "n": 55,
+   "stations": 10,
+   "start": "2023-02-09",
+   "through": "2026-08-20",
+   "latest": [
+    "2026-08-20",
+    "21FLSFWM_WQX-5669",
+    33.5,
+    "deg C",
+    ".5",
+    "m",
+    "SFWMD-FSM"
+   ],
+   "days": 23,
+   "units": {
+    "deg C": 55
+   }
+  }
+ },
+ "9432": {
+  "turbidity": {
+   "n": 35,
+   "stations": 1,
+   "start": "2023-01-17",
+   "through": "2026-02-23",
+   "latest": [
+    "2026-02-23",
+    "TCEQMAIN-21714",
+    18.0,
+    "NTU",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 35,
+   "units": {
+    "NTU": 35
+   }
+  },
+  "chlorophyll": {
+   "n": 59,
+   "stations": 3,
+   "start": "2023-01-17",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TCEQMAIN-17075",
+    42.1,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 47,
+   "units": {
+    "ug/L": 59
+   }
+  },
+  "secchi": {
+   "n": 68,
+   "stations": 3,
+   "start": "2023-01-17",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TCEQMAIN-17075",
+    0.65,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 53,
+   "units": {
+    "m": 68
+   }
+  }
+ },
+ "746": {
+  "turbidity": {
+   "n": 61,
+   "stations": 3,
+   "start": "2023-06-21",
+   "through": "2024-10-08",
+   "latest": [
+    "2024-10-08",
+    "MLBO_DNR_WQX-ML006",
+    2.4,
+    "NTU",
+    "7.089",
+    "m",
+    ""
+   ],
+   "days": 8,
+   "units": {
+    "NTU": 61
+   }
+  },
+  "secchi": {
+   "n": 83,
+   "stations": 16,
+   "start": "2023-05-10",
+   "through": "2025-09-17",
+   "latest": [
+    "2025-09-17",
+    "MNPCA-48-0002-00-223",
+    2.13,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 58,
+   "units": {
+    "m": 56,
+    "ft": 27
+   }
+  },
+  "temperature": {
+   "n": 85,
+   "stations": 4,
+   "start": "2023-05-10",
+   "through": "2025-09-17",
+   "latest": [
+    "2025-09-17",
+    "MNPCA-48-0002-00-223",
+    20.56,
+    "deg C",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 32,
+   "units": {
+    "deg C": 85
+   }
+  }
+ },
+ "57": {
+  "turbidity": {
+   "n": 50,
+   "stations": 5,
+   "start": "2023-05-22",
+   "through": "2025-08-28",
+   "latest": [
+    "2025-08-28",
+    "REDLAKE_WQX-BIGT-BAY",
+    4.59,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 14,
+   "units": {
+    "NTU": 50
+   }
+  },
+  "secchi": {
+   "n": 69,
+   "stations": 11,
+   "start": "2023-05-22",
+   "through": "2026-10-05",
+   "latest": [
+    "2026-10-05",
+    "REDLAKE_WQX-MUSKEG",
+    6.5,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 25,
+   "units": {
+    "ft": 51,
+    "m": 18
+   }
+  },
+  "temperature": {
+   "n": 669,
+   "stations": 11,
+   "start": "2023-05-22",
+   "through": "2026-10-05",
+   "latest": [
+    "2026-10-05",
+    "REDLAKE_WQX-MUSKEG",
+    14.369,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 24,
+   "units": {
+    "deg C": 669
+   }
+  }
+ },
+ "843": {
+  "turbidity": {
+   "n": 10,
+   "stations": 1,
+   "start": "2023-01-10",
+   "through": "2023-10-03",
+   "latest": [
+    "2023-10-03",
+    "LADEQWPD_WQX-0659",
+    6.85,
+    "NTU",
+    "1.00000",
+    "m",
+    "2130-B"
+   ],
+   "days": 10,
+   "units": {
+    "NTU": 10
+   }
+  },
+  "temperature": {
+   "n": 13,
+   "stations": 1,
+   "start": "2023-01-13",
+   "through": "2023-10-03",
+   "latest": [
+    "2023-10-03",
+    "LADEQWPD_WQX-0659",
+    26.75,
+    "deg C",
+    "1.00000",
+    "m",
+    ""
+   ],
+   "days": 13,
+   "units": {
+    "deg C": 13
+   }
+  }
+ },
+ "825": {
+  "turbidity": {
+   "n": 15,
+   "stations": 3,
+   "start": "2023-01-03",
+   "through": "2025-03-10",
+   "latest": [
+    "2025-03-10",
+    "TCEQMAIN-17480",
+    3.3,
+    "NTU",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 5,
+   "units": {
+    "NTU": 15
+   }
+  },
+  "chlorophyll": {
+   "n": 12,
+   "stations": 3,
+   "start": "2023-01-03",
+   "through": "2025-03-10",
+   "latest": [
+    "2025-03-10",
+    "TCEQMAIN-17480",
+    7.71,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 4,
+   "units": {
+    "ug/L": 12
+   }
+  },
+  "secchi": {
+   "n": 20,
+   "stations": 6,
+   "start": "2023-01-03",
+   "through": "2025-03-10",
+   "latest": [
+    "2025-03-10",
+    "TCEQMAIN-17480",
+    1.4,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 8,
+   "units": {
+    "m": 15,
+    "ft": 5
+   }
+  },
+  "temperature": {
+   "n": 52,
+   "stations": 3,
+   "start": "2023-06-27",
+   "through": "2023-08-24",
+   "latest": [
+    "2023-08-24",
+    "USGS-340005096371800",
+    31.8,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 4,
+   "units": {
+    "deg C": 52
+   }
+  }
+ },
+ "816": {
+  "turbidity": {
+   "n": 15,
+   "stations": 1,
+   "start": "2023-03-30",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TDECWR_WQX-TNW000006292",
+    3.7,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 13,
+   "units": {
+    "NTU": 15
+   }
+  },
+  "secchi": {
+   "n": 10,
+   "stations": 1,
+   "start": "2023-08-17",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TDECWR_WQX-TNW000006292",
+    6.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 10,
+   "units": {
+    "ft": 10
+   }
+  },
+  "temperature": {
+   "n": 13,
+   "stations": 1,
+   "start": "2023-03-30",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TDECWR_WQX-TNW000006292",
+    28.21,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 13,
+   "units": {
+    "deg C": 13
+   }
+  }
+ },
+ "852": {
+  "turbidity": {
+   "n": 77,
+   "stations": 8,
+   "start": "2023-01-11",
+   "through": "2025-12-09",
+   "latest": [
+    "2025-12-09",
+    "21FLSJWM_WQX-45193",
+    25.2312,
+    "NTU",
+    ".51",
+    "m",
+    "2130-B"
+   ],
+   "days": 39,
+   "units": {
+    "NTU": 77
+   }
+  },
+  "secchi": {
+   "n": 78,
+   "stations": 8,
+   "start": "2023-01-11",
+   "through": "2025-12-09",
+   "latest": [
+    "2025-12-09",
+    "21FLSJWM_WQX-45193",
+    0.35,
+    "m",
+    ".51",
+    "m",
+    "FDEP FT1700"
+   ],
+   "days": 39,
+   "units": {
+    "m": 78
+   }
+  },
+  "temperature": {
+   "n": 83,
+   "stations": 9,
+   "start": "2023-01-11",
+   "through": "2025-12-09",
+   "latest": [
+    "2025-12-09",
+    "21FLSJWM_WQX-45193",
+    18.164,
+    "deg C",
+    ".51",
+    "m",
+    "FDEP FT1400"
+   ],
+   "days": 40,
+   "units": {
+    "deg C": 83
+   }
+  }
+ },
+ "797": {
+  "turbidity": {
+   "n": 3,
+   "stations": 3,
+   "start": "2023-06-13",
+   "through": "2023-06-15",
+   "latest": [
+    "2023-06-15",
+    "MDNR-7205/6.2/9.3",
+    1.0,
+    "FNU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 3,
+   "units": {
+    "FNU": 3
+   }
+  },
+  "chlorophyll": {
+   "n": 181,
+   "stations": 33,
+   "start": "2023-04-03",
+   "through": "2025-10-07",
+   "latest": [
+    "2025-10-07",
+    "UMC-7205/7.4",
+    16.0,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 95,
+   "units": {
+    "ug/L": 181
+   }
+  },
+  "secchi": {
+   "n": 172,
+   "stations": 33,
+   "start": "2023-04-03",
+   "through": "2025-10-07",
+   "latest": [
+    "2025-10-07",
+    "UMC-7205/7.4",
+    1.8,
+    "m",
+    "",
+    "",
+    "DEPTHSECCHI"
+   ],
+   "days": 91,
+   "units": {
+    "m": 172
+   }
+  },
+  "temperature": {
+   "n": 167,
+   "stations": 33,
+   "start": "2023-04-03",
+   "through": "2025-10-07",
+   "latest": [
+    "2025-10-07",
+    "UMC-7205/7.4",
+    24.4,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 87,
+   "units": {
+    "deg C": 167
+   }
+  }
+ },
+ "842": {
+  "turbidity": {
+   "n": 12,
+   "stations": 3,
+   "start": "2023-05-16",
+   "through": "2023-05-16",
+   "latest": [
+    "2023-05-16",
+    "LADEQWPD_WQX-5256",
+    12.4,
+    "NTU",
+    "1.47000",
+    "m",
+    "2130-B"
+   ],
+   "days": 1,
+   "units": {
+    "NTU": 12
+   }
+  },
+  "temperature": {
+   "n": 78,
+   "stations": 10,
+   "start": "2023-05-16",
+   "through": "2023-05-16",
+   "latest": [
+    "2023-05-16",
+    "LADEQWPD_WQX-5256",
+    28.65,
+    "deg C",
+    "0.51000",
+    "m",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 78
+   }
+  }
+ },
+ "1060345": {
+  "turbidity": {
+   "n": 33,
+   "stations": 1,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-4",
+    16.225,
+    "NTU",
+    "0.1",
+    "m",
+    ""
+   ],
+   "days": 33,
+   "units": {
+    "NTU": 33
+   }
+  },
+  "chlorophyll": {
+   "n": 59,
+   "stations": 1,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-4",
+    115.614,
+    "ug/L",
+    "0.1",
+    "m",
+    "445.0"
+   ],
+   "days": 34,
+   "units": {
+    "ug/L": 59
+   }
+  },
+  "secchi": {
+   "n": 33,
+   "stations": 1,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-4",
+    0.35,
+    "m",
+    "0.1",
+    "m",
+    ""
+   ],
+   "days": 33,
+   "units": {
+    "m": 33
+   }
+  },
+  "temperature": {
+   "n": 34,
+   "stations": 1,
+   "start": "2023-01-23",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "UNC_IMS-4",
+    24.1088,
+    "deg C",
+    "0.1",
+    "m",
+    ""
+   ],
+   "days": 34,
+   "units": {
+    "deg C": 34
+   }
+  }
+ },
+ "817": {
+  "turbidity": {
+   "n": 9,
+   "stations": 1,
+   "start": "2023-04-18",
+   "through": "2026-05-19",
+   "latest": [
+    "2026-05-19",
+    "21AWIC-3096",
+    3.48,
+    "NTU",
+    "",
+    "",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "NTU": 9
+   }
+  },
+  "chlorophyll": {
+   "n": 9,
+   "stations": 1,
+   "start": "2023-04-18",
+   "through": "2026-05-19",
+   "latest": [
+    "2026-05-19",
+    "21AWIC-3096",
+    11.7,
+    "mg/m3",
+    "",
+    "",
+    "10200-H"
+   ],
+   "days": 9,
+   "units": {
+    "mg/m3": 9
+   }
+  },
+  "secchi": {
+   "n": 9,
+   "stations": 1,
+   "start": "2023-04-18",
+   "through": "2026-05-19",
+   "latest": [
+    "2026-05-19",
+    "21AWIC-3096",
+    1.57,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "m": 9
+   }
+  },
+  "temperature": {
+   "n": 54,
+   "stations": 1,
+   "start": "2023-04-18",
+   "through": "2026-05-19",
+   "latest": [
+    "2026-05-19",
+    "21AWIC-3096",
+    23.5129,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 54
+   }
+  }
+ },
+ "846": {
+  "turbidity": {
+   "n": 10,
+   "stations": 1,
+   "start": "2023-01-09",
+   "through": "2023-10-03",
+   "latest": [
+    "2023-10-03",
+    "LADEQWPD_WQX-0310",
+    64.7,
+    "NTU",
+    "1.00000",
+    "m",
+    "2130-B"
+   ],
+   "days": 10,
+   "units": {
+    "NTU": 10
+   }
+  },
+  "temperature": {
+   "n": 10,
+   "stations": 1,
+   "start": "2023-01-09",
+   "through": "2023-10-03",
+   "latest": [
+    "2023-10-03",
+    "LADEQWPD_WQX-0310",
+    27.95,
+    "deg C",
+    "1.00000",
+    "m",
+    ""
+   ],
+   "days": 10,
+   "units": {
+    "deg C": 10
+   }
+  }
+ },
+ "9618": {
+  "turbidity": {
+   "n": 18,
+   "stations": 2,
+   "start": "2023-03-06",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21FLPOLK_WQX-HANCOCK1",
+    33.0,
+    "NTU",
+    ".5",
+    "m",
+    "2130-B"
+   ],
+   "days": 16,
+   "units": {
+    "NTU": 18
+   }
+  },
+  "secchi": {
+   "n": 39,
+   "stations": 4,
+   "start": "2023-03-06",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21FLPOLK_WQX-HANCOCK1",
+    0.22,
+    "m",
+    ".5",
+    "m",
+    "FDEP FT1700"
+   ],
+   "days": 36,
+   "units": {
+    "m": 39
+   }
+  },
+  "temperature": {
+   "n": 39,
+   "stations": 4,
+   "start": "2023-03-06",
+   "through": "2026-09-16",
+   "latest": [
+    "2026-09-16",
+    "21FLPOLK_WQX-HANCOCK1",
+    28.7,
+    "deg C",
+    ".5",
+    "m",
+    "FDEP FT1400"
+   ],
+   "days": 36,
+   "units": {
+    "deg C": 39
+   }
+  }
+ },
+ "839": {
+  "turbidity": {
+   "n": 39,
+   "stations": 3,
+   "start": "2023-02-28",
+   "through": "2026-05-12",
+   "latest": [
+    "2026-05-12",
+    "TCEQMAIN-15674",
+    1.3,
+    "NTU",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 13,
+   "units": {
+    "NTU": 39
+   }
+  },
+  "chlorophyll": {
+   "n": 43,
+   "stations": 4,
+   "start": "2023-01-04",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TCEQMAIN-14906",
+    17.1,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 25,
+   "units": {
+    "ug/L": 43
+   }
+  },
+  "secchi": {
+   "n": 89,
+   "stations": 7,
+   "start": "2023-01-04",
+   "through": "2026-06-16",
+   "latest": [
+    "2026-06-16",
+    "TCEQMAIN-14906",
+    1.6,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 41,
+   "units": {
+    "m": 89
+   }
+  }
+ },
+ "818": {
+  "turbidity": {
+   "n": 1,
+   "stations": 1,
+   "start": "2023-08-01",
+   "through": "2023-08-01",
+   "latest": [
+    "2023-08-01",
+    "21AWIC-3394",
+    7.1,
+    "NTU",
+    "",
+    "",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "NTU": 1
+   }
+  },
+  "secchi": {
+   "n": 1,
+   "stations": 1,
+   "start": "2023-08-01",
+   "through": "2023-08-01",
+   "latest": [
+    "2023-08-01",
+    "21AWIC-3394",
+    1.16,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "m": 1
+   }
+  },
+  "temperature": {
+   "n": 294,
+   "stations": 1,
+   "start": "2023-07-31",
+   "through": "2023-08-01",
+   "latest": [
+    "2023-08-01",
+    "21AWIC-3394",
+    31.4478,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 2,
+   "units": {
+    "deg C": 294
+   }
+  }
+ },
+ "837": {
+  "turbidity": {
+   "n": 24,
+   "stations": 1,
+   "start": "2023-04-24",
+   "through": "2026-08-20",
+   "latest": [
+    "2026-08-20",
+    "21GAEPD_WQX-LK_12_4103",
+    2.04,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 23,
+   "units": {
+    "NTU": 24
+   }
+  },
+  "secchi": {
+   "n": 25,
+   "stations": 1,
+   "start": "2023-04-24",
+   "through": "2026-09-23",
+   "latest": [
+    "2026-09-23",
+    "21GAEPD_WQX-LK_12_4103",
+    1.25,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 25,
+   "units": {
+    "m": 25
+   }
+  },
+  "temperature": {
+   "n": 605,
+   "stations": 1,
+   "start": "2023-04-24",
+   "through": "2026-09-23",
+   "latest": [
+    "2026-09-23",
+    "21GAEPD_WQX-LK_12_4103",
+    29.9,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 25,
+   "units": {
+    "deg C": 605
+   }
+  }
+ },
+ "730": {
+  "turbidity": {
+   "n": 131,
+   "stations": 5,
+   "start": "2023-06-26",
+   "through": "2026-08-19",
+   "latest": [
+    "2026-08-19",
+    "CSKTRIBE-FHL-SB1",
+    0.33,
+    "NTU",
+    "",
+    "",
+    ""
+   ],
+   "days": 18,
+   "units": {
+    "FNU": 41,
+    "NTU": 90
+   }
+  },
+  "temperature": {
+   "n": 166,
+   "stations": 5,
+   "start": "2023-06-26",
+   "through": "2026-08-19",
+   "latest": [
+    "2026-08-19",
+    "CSKTRIBE-FHL-SB1",
+    21.135,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 19,
+   "units": {
+    "deg C": 166
+   }
+  }
+ },
+ "9069": {
+  "turbidity": {
+   "n": 20,
+   "stations": 6,
+   "start": "2023-07-24",
+   "through": "2024-09-10",
+   "latest": [
+    "2024-09-10",
+    "21IOWA_WQX-22300009",
+    0.3,
+    "NTU",
+    "",
+    "",
+    "ISU 2130-B"
+   ],
+   "days": 4,
+   "units": {
+    "NTU": 20
+   }
+  },
+  "chlorophyll": {
+   "n": 35,
+   "stations": 6,
+   "start": "2023-06-05",
+   "through": "2024-09-10",
+   "latest": [
+    "2024-09-10",
+    "21IOWA_WQX-22300009",
+    6.97,
+    "ug/L",
+    "",
+    "",
+    "445"
+   ],
+   "days": 6,
+   "units": {
+    "ug/L": 35
+   }
+  },
+  "secchi": {
+   "n": 36,
+   "stations": 6,
+   "start": "2023-06-05",
+   "through": "2024-09-10",
+   "latest": [
+    "2024-09-10",
+    "21IOWA_WQX-22300009",
+    3.775,
+    "m",
+    "",
+    "",
+    "Unknown"
+   ],
+   "days": 6,
+   "units": {
+    "m": 36
+   }
+  },
+  "temperature": {
+   "n": 40,
+   "stations": 6,
+   "start": "2023-06-05",
+   "through": "2024-09-10",
+   "latest": [
+    "2024-09-10",
+    "21IOWA_WQX-22300009",
+    21.5,
+    "deg C",
+    "",
+    "",
+    "ISU 2550"
+   ],
+   "days": 6,
+   "units": {
+    "deg C": 40
+   }
+  }
+ },
+ "9": {
+  "turbidity": {
+   "n": 121,
+   "stations": 15,
+   "start": "2024-04-15",
+   "through": "2024-09-19",
+   "latest": [
+    "2024-09-19",
+    "21OHIO_WQX-301788",
+    23.7,
+    "NTU",
+    "",
+    "",
+    "2130-B"
+   ],
+   "days": 35,
+   "units": {
+    "NTU": 121
+   }
+  }
+ },
+ "724": {
+  "turbidity": {
+   "n": 127,
+   "stations": 6,
+   "start": "2024-07-24",
+   "through": "2024-07-31",
+   "latest": [
+    "2024-07-31",
+    "STOI-U6",
+    1.4295939,
+    "NTU",
+    "8.892687",
+    "m",
+    ""
+   ],
+   "days": 5,
+   "units": {
+    "NTU": 127
+   }
+  },
+  "temperature": {
+   "n": 127,
+   "stations": 6,
+   "start": "2024-07-24",
+   "through": "2024-07-31",
+   "latest": [
+    "2024-07-31",
+    "STOI-U6",
+    20.625074,
+    "deg C",
+    "1.1915154",
+    "m",
+    ""
+   ],
+   "days": 5,
+   "units": {
+    "deg C": 127
+   }
+  }
+ },
+ "802": {
+  "turbidity": {
+   "n": 17,
+   "stations": 2,
+   "start": "2024-09-09",
+   "through": "2025-12-08",
+   "latest": [
+    "2025-12-08",
+    "UTAHDWQ_WQX-5952435",
+    0.52,
+    "NTU",
+    "0.5",
+    "m",
+    "FIELD TURBIDITY"
+   ],
+   "days": 4,
+   "units": {
+    "NTU": 17
+   }
+  },
+  "secchi": {
+   "n": 27,
+   "stations": 3,
+   "start": "2023-06-19",
+   "through": "2026-03-29",
+   "latest": [
+    "2026-03-29",
+    "GLEC-CGPOW-A",
+    8.0,
+    "m",
+    "0",
+    "m",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "m": 27
+   }
+  },
+  "temperature": {
+   "n": 2303,
+   "stations": 3,
+   "start": "2023-06-19",
+   "through": "2026-03-29",
+   "latest": [
+    "2026-03-29",
+    "GLEC-CGPOW-A",
+    16.7,
+    "deg C",
+    "1.0",
+    "m",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 2303
+   }
+  }
+ },
+ "778": {
+  "turbidity": {
+   "n": 51,
+   "stations": 6,
+   "start": "2024-05-21",
+   "through": "2024-10-03",
+   "latest": [
+    "2024-10-03",
+    "UTAHDWQ_WQX-4917190",
+    0.28,
+    "NTU",
+    "1.744",
+    "m",
+    "FIELD TURBIDITY"
+   ],
+   "days": 5,
+   "units": {
+    "NTU": 51
+   }
+  },
+  "secchi": {
+   "n": 86,
+   "stations": 8,
+   "start": "2023-05-22",
+   "through": "2024-10-03",
+   "latest": [
+    "2024-10-03",
+    "UTAHDWQ_WQX-4917190",
+    8.0,
+    "m",
+    "1.744",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 12,
+   "units": {
+    "m": 86
+   }
+  },
+  "temperature": {
+   "n": 1143,
+   "stations": 8,
+   "start": "2023-05-22",
+   "through": "2024-10-03",
+   "latest": [
+    "2024-10-03",
+    "UTAHDWQ_WQX-4917190",
+    17.11,
+    "deg C",
+    "1.744",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 12,
+   "units": {
+    "deg C": 1143
+   }
+  }
+ },
+ "794": {
+  "turbidity": {
+   "n": 73,
+   "stations": 1,
+   "start": "2024-03-11",
+   "through": "2026-09-30",
+   "latest": [
+    "2026-09-30",
+    "CA_BVR-BVCL17",
+    27.1,
+    "NTU",
+    "2.14",
+    "m",
+    ""
+   ],
+   "days": 26,
+   "units": {
+    "NTU": 73
+   }
+  },
+  "chlorophyll": {
+   "n": 73,
+   "stations": 1,
+   "start": "2024-03-11",
+   "through": "2026-09-30",
+   "latest": [
+    "2026-09-30",
+    "CA_BVR-BVCL17",
+    8.67,
+    "ug/L",
+    "2.14",
+    "m",
+    "Probe_C"
+   ],
+   "days": 26,
+   "units": {
+    "ug/L": 73
+   }
+  },
+  "temperature": {
+   "n": 73,
+   "stations": 1,
+   "start": "2024-03-11",
+   "through": "2026-09-30",
+   "latest": [
+    "2026-09-30",
+    "CA_BVR-BVCL17",
+    21.51,
+    "deg C",
+    "0.965",
+    "m",
+    ""
+   ],
+   "days": 26,
+   "units": {
+    "deg C": 73
+   }
+  }
+ },
+ "795": {
+  "turbidity": {
+   "n": 8,
+   "stations": 4,
+   "start": "2024-02-21",
+   "through": "2025-10-17",
+   "latest": [
+    "2025-10-17",
+    "21NEV1_WQX-WL3t",
+    43.0,
+    "NTU",
+    "0.00",
+    "m",
+    "2130-B"
+   ],
+   "days": 3,
+   "units": {
+    "NTU": 8
+   }
+  },
+  "chlorophyll": {
+   "n": 2,
+   "stations": 2,
+   "start": "2024-02-21",
+   "through": "2025-10-17",
+   "latest": [
+    "2025-10-17",
+    "21NEV1_WQX-WL3t",
+    92.9,
+    "ug/L",
+    "0.00",
+    "m",
+    "10200-H"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 2
+   }
+  }
+ },
+ "8": {
+  "turbidity": {
+   "n": 17,
+   "stations": 1,
+   "start": "2024-08-13",
+   "through": "2025-08-15",
+   "latest": [
+    "2025-08-15",
+    "BMIC_WQX-SUGIS",
+    1.52,
+    "NTU",
+    "3",
+    "m",
+    ""
+   ],
+   "days": 3,
+   "units": {
+    "NTU": 17
+   }
+  },
+  "secchi": {
+   "n": 2,
+   "stations": 1,
+   "start": "2024-08-13",
+   "through": "2025-08-15",
+   "latest": [
+    "2025-08-15",
+    "BMIC_WQX-SUGIS",
+    2.5,
+    "m",
+    "0",
+    "m",
+    ""
+   ],
+   "days": 2,
+   "units": {
+    "m": 2
+   }
+  },
+  "temperature": {
+   "n": 21,
+   "stations": 1,
+   "start": "2023-10-17",
+   "through": "2025-08-15",
+   "latest": [
+    "2025-08-15",
+    "BMIC_WQX-SUGIS",
+    20.5,
+    "deg C",
+    "1",
+    "m",
+    ""
+   ],
+   "days": 4,
+   "units": {
+    "deg C": 21
+   }
+  }
+ },
+ "784": {
+  "turbidity": {
+   "n": 30,
+   "stations": 5,
+   "start": "2024-08-21",
+   "through": "2025-07-10",
+   "latest": [
+    "2025-07-10",
+    "UTAHDWQ_WQX-4938600",
+    0.08,
+    "NTU",
+    "1.5",
+    "m",
+    "FIELD TURBIDITY"
+   ],
+   "days": 5,
+   "units": {
+    "NTU": 30
+   }
+  },
+  "secchi": {
+   "n": 32,
+   "stations": 6,
+   "start": "2024-05-30",
+   "through": "2025-07-10",
+   "latest": [
+    "2025-07-10",
+    "UTAHDWQ_WQX-4938601",
+    6.9,
+    "m",
+    "0.5",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 6,
+   "units": {
+    "m": 32
+   }
+  },
+  "temperature": {
+   "n": 1430,
+   "stations": 6,
+   "start": "2024-05-30",
+   "through": "2025-07-10",
+   "latest": [
+    "2025-07-10",
+    "UTAHDWQ_WQX-4938601",
+    19.72,
+    "deg C",
+    "0.5",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 6,
+   "units": {
+    "deg C": 1430
+   }
+  }
+ },
+ "9286": {
+  "turbidity": {
+   "n": 8,
+   "stations": 1,
+   "start": "2024-09-10",
+   "through": "2025-12-09",
+   "latest": [
+    "2025-12-09",
+    "UTAHDWQ_WQX-5952590",
+    8.29,
+    "NTU",
+    "42",
+    "m",
+    "FIELD TURBIDITY"
+   ],
+   "days": 4,
+   "units": {
+    "NTU": 8
+   }
+  },
+  "secchi": {
+   "n": 16,
+   "stations": 1,
+   "start": "2023-06-20",
+   "through": "2025-12-09",
+   "latest": [
+    "2025-12-09",
+    "UTAHDWQ_WQX-5952590",
+    5.84,
+    "m",
+    "1",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 8,
+   "units": {
+    "m": 16
+   }
+  },
+  "temperature": {
+   "n": 816,
+   "stations": 1,
+   "start": "2023-06-20",
+   "through": "2025-12-09",
+   "latest": [
+    "2025-12-09",
+    "UTAHDWQ_WQX-5952590",
+    13.3,
+    "deg C",
+    "",
+    "",
+    "FIELD MEASURES"
+   ],
+   "days": 8,
+   "units": {
+    "deg C": 816
+   }
+  }
+ },
+ "799": {
+  "turbidity": {
+   "n": 4,
+   "stations": 1,
+   "start": "2024-09-11",
+   "through": "2024-12-04",
+   "latest": [
+    "2024-12-04",
+    "UTAHDWQ_WQX-5952920",
+    24.32,
+    "NTU",
+    "5",
+    "m",
+    "FIELD TURBIDITY"
+   ],
+   "days": 2,
+   "units": {
+    "NTU": 4
+   }
+  },
+  "secchi": {
+   "n": 12,
+   "stations": 1,
+   "start": "2023-06-21",
+   "through": "2024-12-04",
+   "latest": [
+    "2024-12-04",
+    "UTAHDWQ_WQX-5952920",
+    0.07,
+    "m",
+    "1",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 6,
+   "units": {
+    "m": 12
+   }
+  },
+  "temperature": {
+   "n": 121,
+   "stations": 1,
+   "start": "2023-06-21",
+   "through": "2024-12-04",
+   "latest": [
+    "2024-12-04",
+    "UTAHDWQ_WQX-5952920",
+    6.1,
+    "deg C",
+    "",
+    "",
+    "FIELD MEASURES"
+   ],
+   "days": 6,
+   "units": {
+    "deg C": 121
+   }
+  }
+ },
+ "9129": {
+  "turbidity": {
+   "n": 6523,
+   "stations": 13,
+   "start": "2025-04-09",
+   "through": "2025-09-23",
+   "latest": [
+    "2025-09-23",
+    "RPI-JPCL_HAB2025_7",
+    94.85,
+    "FTU",
+    "",
+    "",
+    ""
+   ],
+   "days": 7,
+   "units": {
+    "FTU": 6523
+   }
+  },
+  "secchi": {
+   "n": 119,
+   "stations": 10,
+   "start": "2025-05-08",
+   "through": "2025-05-08",
+   "latest": [
+    "2025-05-08",
+    "RPI-JPCL_VP_004",
+    1.905,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "m": 119
+   }
+  },
+  "temperature": {
+   "n": 6523,
+   "stations": 13,
+   "start": "2025-04-09",
+   "through": "2025-09-23",
+   "latest": [
+    "2025-09-23",
+    "RPI-JPCL_HAB2025_7",
+    20.94,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 7,
+   "units": {
+    "deg C": 6523
+   }
+  }
+ },
+ "9340": {
+  "turbidity": {
+   "n": 10,
+   "stations": 2,
+   "start": "2025-05-01",
+   "through": "2025-09-24",
+   "latest": [
+    "2025-09-24",
+    "21NC03WQ-PAS012D",
+    3.7,
+    "NTU",
+    "1.4",
+    "m",
+    "2130-B"
+   ],
+   "days": 5,
+   "units": {
+    "NTU": 10
+   }
+  },
+  "chlorophyll": {
+   "n": 10,
+   "stations": 2,
+   "start": "2025-05-01",
+   "through": "2025-09-24",
+   "latest": [
+    "2025-09-24",
+    "21NC03WQ-PAS012D",
+    2.7,
+    "ug/L",
+    "1.4",
+    "m",
+    "445.0"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 10
+   }
+  },
+  "secchi": {
+   "n": 9,
+   "stations": 2,
+   "start": "2025-05-01",
+   "through": "2025-09-24",
+   "latest": [
+    "2025-09-24",
+    "21NC03WQ-PAS012D",
+    1.2,
+    "m",
+    "",
+    "",
+    "WSSSOP"
+   ],
+   "days": 5,
+   "units": {
+    "m": 9
+   }
+  },
+  "temperature": {
+   "n": 30,
+   "stations": 2,
+   "start": "2025-05-01",
+   "through": "2025-09-24",
+   "latest": [
+    "2025-09-24",
+    "21NC03WQ-PAS012D",
+    25.2,
+    "deg C",
+    "0.2",
+    "m",
+    "170.1"
+   ],
+   "days": 5,
+   "units": {
+    "deg C": 30
+   }
+  }
+ },
+ "800": {
+  "turbidity": {
+   "n": 25,
+   "stations": 2,
+   "start": "2025-07-16",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TDECWR_WQX-TNW000007803",
+    10.2,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 12,
+   "units": {
+    "NTU": 25
+   }
+  },
+  "temperature": {
+   "n": 33,
+   "stations": 4,
+   "start": "2023-11-13",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TDECWR_WQX-TNW000007803",
+    24.6,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 15,
+   "units": {
+    "deg C": 33
+   }
+  }
+ },
+ "743": {
+  "turbidity": {
+   "n": 302,
+   "stations": 3,
+   "start": "2026-06-18",
+   "through": "2026-10-07",
+   "latest": [
+    "2026-10-07",
+    "MDEQ_WQ_WQX-M09CYNFL03",
+    3.77,
+    "NTU",
+    "3",
+    "m",
+    ""
+   ],
+   "days": 5,
+   "units": {
+    "NTU": 302
+   }
+  },
+  "secchi": {
+   "n": 12,
+   "stations": 3,
+   "start": "2026-06-18",
+   "through": "2026-10-07",
+   "latest": [
+    "2026-10-07",
+    "MDEQ_WQ_WQX-M09CYNFL03",
+    4.075,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 4,
+   "units": {
+    "m": 12
+   }
+  },
+  "temperature": {
+   "n": 302,
+   "stations": 3,
+   "start": "2026-06-18",
+   "through": "2026-10-07",
+   "latest": [
+    "2026-10-07",
+    "MDEQ_WQ_WQX-M09CYNFL03",
+    16.15,
+    "deg C",
+    "3",
+    "m",
+    ""
+   ],
+   "days": 5,
+   "units": {
+    "deg C": 302
+   }
+  }
+ },
+ "810": {
+  "turbidity": {
+   "n": 2,
+   "stations": 1,
+   "start": "2026-07-08",
+   "through": "2026-07-08",
+   "latest": [
+    "2026-07-08",
+    "TDECWR_WQX-TNW000007676",
+    3.41,
+    "NTU",
+    "",
+    "",
+    "180.1"
+   ],
+   "days": 1,
+   "units": {
+    "NTU": 2
+   }
+  },
+  "temperature": {
+   "n": 3,
+   "stations": 2,
+   "start": "2026-07-08",
+   "through": "2026-08-13",
+   "latest": [
+    "2026-08-13",
+    "TDECWR_WQX-TNW000009346",
+    29.9,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 3,
+   "units": {
+    "deg C": 3
+   }
+  }
+ },
+ "777": {
+  "chlorophyll": {
+   "n": 77,
+   "stations": 8,
+   "start": "2023-04-24",
+   "through": "2023-09-25",
+   "latest": [
+    "2023-09-25",
+    "USGS-423124121583400",
+    83.4,
+    "ug/l",
+    "0.9",
+    "meters",
+    "00090"
+   ],
+   "days": 20,
+   "units": {
+    "ug/l": 77
+   }
+  },
+  "temperature": {
+   "n": 105,
+   "stations": 8,
+   "start": "2023-04-24",
+   "through": "2023-09-25",
+   "latest": [
+    "2023-09-25",
+    "USGS-423124121583400",
+    12.5,
+    "deg C",
+    "0.77",
+    "meters",
+    "THM01"
+   ],
+   "days": 23,
+   "units": {
+    "deg C": 105
+   }
+  }
+ },
+ "8978": {
+  "chlorophyll": {
+   "n": 377,
+   "stations": 2,
+   "start": "2023-06-06",
+   "through": "2024-09-16",
+   "latest": [
+    "2024-09-16",
+    "IDEQ_WQX-CRS",
+    5.89,
+    "ug/L",
+    "",
+    "",
+    "10200-H"
+   ],
+   "days": 9,
+   "units": {
+    "ug/L": 356,
+    "mg/m3": 21
+   }
+  },
+  "secchi": {
+   "n": 18,
+   "stations": 2,
+   "start": "2023-06-06",
+   "through": "2024-09-16",
+   "latest": [
+    "2024-09-16",
+    "IDEQ_WQX-CRS",
+    3.0,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "m": 18
+   }
+  },
+  "temperature": {
+   "n": 199,
+   "stations": 2,
+   "start": "2024-06-18",
+   "through": "2024-09-16",
+   "latest": [
+    "2024-09-16",
+    "IDEQ_WQX-CRS",
+    16.7,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 4,
+   "units": {
+    "deg C": 199
+   }
+  }
+ },
+ "719": {
+  "chlorophyll": {
+   "n": 39,
+   "stations": 2,
+   "start": "2023-04-19",
+   "through": "2025-10-23",
+   "latest": [
+    "2025-10-23",
+    "USACENWS_WQX-ALFLPS",
+    1.958,
+    "ug/L",
+    "",
+    "",
+    "10200H"
+   ],
+   "days": 20,
+   "units": {
+    "ug/L": 39
+   }
+  }
+ },
+ "9430": {
+  "chlorophyll": {
+   "n": 25,
+   "stations": 5,
+   "start": "2023-03-27",
+   "through": "2026-06-24",
+   "latest": [
+    "2026-06-24",
+    "TCEQMAIN-14044",
+    13.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 10,
+   "units": {
+    "ug/L": 25
+   }
+  },
+  "secchi": {
+   "n": 92,
+   "stations": 12,
+   "start": "2023-01-05",
+   "through": "2026-08-26",
+   "latest": [
+    "2026-08-26",
+    "TCEQMAIN-14044",
+    1.2,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 34,
+   "units": {
+    "m": 76,
+    "ft": 16
+   }
+  },
+  "temperature": {
+   "n": 166,
+   "stations": 4,
+   "start": "2023-02-09",
+   "through": "2023-09-18",
+   "latest": [
+    "2023-09-18",
+    "USGS-332138097024101",
+    26.9,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 7,
+   "units": {
+    "deg C": 166
+   }
+  }
+ },
+ "738": {
+  "chlorophyll": {
+   "n": 38,
+   "stations": 10,
+   "start": "2023-06-08",
+   "through": "2023-09-07",
+   "latest": [
+    "2023-09-07",
+    "LEECHLAK_WQX-Walker Bay",
+    3.0,
+    "ug/L",
+    "",
+    "",
+    "10200-H"
+   ],
+   "days": 4,
+   "units": {
+    "ug/L": 38
+   }
+  },
+  "secchi": {
+   "n": 156,
+   "stations": 15,
+   "start": "2023-05-14",
+   "through": "2025-10-10",
+   "latest": [
+    "2025-10-10",
+    "MNPCA-11-0203-01-204",
+    4.572,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 74,
+   "units": {
+    "m": 156
+   }
+  },
+  "temperature": {
+   "n": 1105,
+   "stations": 14,
+   "start": "2023-05-27",
+   "through": "2025-10-10",
+   "latest": [
+    "2025-10-10",
+    "MNPCA-11-0203-01-204",
+    15.5568,
+    "deg C",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 65,
+   "units": {
+    "deg C": 1057,
+    "deg F": 48
+   }
+  }
+ },
+ "804": {
+  "chlorophyll": {
+   "n": 129,
+   "stations": 7,
+   "start": "2023-04-24",
+   "through": "2025-09-16",
+   "latest": [
+    "2025-09-16",
+    "UMC-7313/3.4/1.3/0.2",
+    5.3,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 83,
+   "units": {
+    "ug/L": 129
+   }
+  },
+  "secchi": {
+   "n": 120,
+   "stations": 7,
+   "start": "2023-04-23",
+   "through": "2025-09-16",
+   "latest": [
+    "2025-09-16",
+    "UMC-7313/3.4/1.3/0.2",
+    1.5,
+    "m",
+    "",
+    "",
+    "DEPTHSECCHI"
+   ],
+   "days": 80,
+   "units": {
+    "m": 120
+   }
+  },
+  "temperature": {
+   "n": 117,
+   "stations": 7,
+   "start": "2023-04-23",
+   "through": "2025-09-16",
+   "latest": [
+    "2025-09-16",
+    "UMC-7313/3.4/1.3/0.2",
+    26.7,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 79,
+   "units": {
+    "deg C": 117
+   }
+  }
+ },
+ "9443": {
+  "chlorophyll": {
+   "n": 24,
+   "stations": 4,
+   "start": "2023-02-28",
+   "through": "2026-06-08",
+   "latest": [
+    "2026-06-08",
+    "TCEQMAIN-13997",
+    48.6,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 10,
+   "units": {
+    "ug/L": 24
+   }
+  },
+  "secchi": {
+   "n": 95,
+   "stations": 12,
+   "start": "2023-01-04",
+   "through": "2026-06-08",
+   "latest": [
+    "2026-06-08",
+    "TCEQMAIN-13997",
+    0.71,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 32,
+   "units": {
+    "m": 81,
+    "ft": 14
+   }
+  },
+  "temperature": {
+   "n": 103,
+   "stations": 5,
+   "start": "2023-02-13",
+   "through": "2023-08-01",
+   "latest": [
+    "2023-08-01",
+    "USGS-330822097000901",
+    31.6,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 3,
+   "units": {
+    "deg C": 103
+   }
+  }
+ },
+ "9484": {
+  "chlorophyll": {
+   "n": 37,
+   "stations": 3,
+   "start": "2023-03-27",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TCEQMAIN-20319",
+    39.5,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 13,
+   "units": {
+    "ug/L": 37
+   }
+  },
+  "secchi": {
+   "n": 44,
+   "stations": 3,
+   "start": "2023-01-05",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TCEQMAIN-20319",
+    0.65,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 15,
+   "units": {
+    "m": 44
+   }
+  }
+ },
+ "9605": {
+  "chlorophyll": {
+   "n": 5,
+   "stations": 1,
+   "start": "2023-01-10",
+   "through": "2023-09-21",
+   "latest": [
+    "2023-09-21",
+    "TCEQMAIN-13020",
+    24.8,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 5
+   }
+  },
+  "secchi": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-01-10",
+   "through": "2023-10-18",
+   "latest": [
+    "2023-10-18",
+    "TCEQMAIN-13020",
+    0.2,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 6,
+   "units": {
+    "m": 6
+   }
+  }
+ },
+ "723": {
+  "chlorophyll": {
+   "n": 61,
+   "stations": 7,
+   "start": "2023-05-23",
+   "through": "2025-10-09",
+   "latest": [
+    "2025-10-09",
+    "21NDHDWQ_WQX-385029",
+    9.36,
+    "ug/L",
+    "",
+    "",
+    "447.0"
+   ],
+   "days": 13,
+   "units": {
+    "ug/L": 61
+   }
+  },
+  "secchi": {
+   "n": 67,
+   "stations": 7,
+   "start": "2023-05-23",
+   "through": "2025-10-09",
+   "latest": [
+    "2025-10-09",
+    "21NDHDWQ_WQX-385029",
+    0.4,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 13,
+   "units": {
+    "m": 67
+   }
+  },
+  "temperature": {
+   "n": 902,
+   "stations": 8,
+   "start": "2023-05-23",
+   "through": "2025-10-09",
+   "latest": [
+    "2025-10-09",
+    "21NDHDWQ_WQX-385029",
+    13.831,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 15,
+   "units": {
+    "deg C": 902
+   }
+  }
+ },
+ "8645": {
+  "chlorophyll": {
+   "n": 10,
+   "stations": 2,
+   "start": "2023-05-11",
+   "through": "2023-08-27",
+   "latest": [
+    "2023-08-27",
+    "21MICH_MICORPS-660182",
+    6.9,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 10
+   }
+  },
+  "secchi": {
+   "n": 19,
+   "stations": 2,
+   "start": "2023-05-11",
+   "through": "2023-09-27",
+   "latest": [
+    "2023-09-27",
+    "21MICH_MICORPS-660182",
+    6.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 10,
+   "units": {
+    "ft": 19
+   }
+  },
+  "temperature": {
+   "n": 152,
+   "stations": 2,
+   "start": "2023-05-11",
+   "through": "2023-09-27",
+   "latest": [
+    "2023-09-27",
+    "21MICH_MICORPS-660182",
+    18.3,
+    "deg C",
+    "1",
+    "ft",
+    ""
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 152
+   }
+  }
+ },
+ "796": {
+  "chlorophyll": {
+   "n": 18,
+   "stations": 1,
+   "start": "2023-05-24",
+   "through": "2025-09-05",
+   "latest": [
+    "2025-09-05",
+    "UMC-7207/0.4",
+    19.2,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 14,
+   "units": {
+    "ug/L": 18
+   }
+  },
+  "secchi": {
+   "n": 8,
+   "stations": 1,
+   "start": "2023-05-24",
+   "through": "2025-09-05",
+   "latest": [
+    "2025-09-05",
+    "UMC-7207/0.4",
+    1.12,
+    "m",
+    "",
+    "",
+    "DEPTHSECCHI"
+   ],
+   "days": 8,
+   "units": {
+    "m": 8
+   }
+  },
+  "temperature": {
+   "n": 9,
+   "stations": 1,
+   "start": "2023-05-24",
+   "through": "2024-09-11",
+   "latest": [
+    "2024-09-11",
+    "UMC-7207/0.4",
+    25.2355,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 9
+   }
+  }
+ },
+ "110792": {
+  "chlorophyll": {
+   "n": 5,
+   "stations": 1,
+   "start": "2023-05-18",
+   "through": "2023-09-14",
+   "latest": [
+    "2023-09-14",
+    "21MICH_MICORPS-640089",
+    15.0,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 5
+   }
+  },
+  "secchi": {
+   "n": 25,
+   "stations": 1,
+   "start": "2023-03-15",
+   "through": "2023-10-21",
+   "latest": [
+    "2023-10-21",
+    "21MICH_MICORPS-640089",
+    9.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 25,
+   "units": {
+    "ft": 25
+   }
+  },
+  "temperature": {
+   "n": 136,
+   "stations": 1,
+   "start": "2023-05-18",
+   "through": "2023-10-19",
+   "latest": [
+    "2023-10-19",
+    "21MICH_MICORPS-640089",
+    13.1,
+    "deg C",
+    "1",
+    "ft",
+    ""
+   ],
+   "days": 8,
+   "units": {
+    "deg C": 136
+   }
+  }
+ },
+ "9460": {
+  "chlorophyll": {
+   "n": 21,
+   "stations": 4,
+   "start": "2023-03-14",
+   "through": "2026-08-24",
+   "latest": [
+    "2026-08-24",
+    "TCEQMAIN-11001",
+    33.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 12,
+   "units": {
+    "ug/L": 21
+   }
+  },
+  "secchi": {
+   "n": 86,
+   "stations": 12,
+   "start": "2023-01-11",
+   "through": "2026-08-24",
+   "latest": [
+    "2026-08-24",
+    "TCEQMAIN-11001",
+    0.67,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 33,
+   "units": {
+    "m": 76,
+    "ft": 10
+   }
+  },
+  "temperature": {
+   "n": 75,
+   "stations": 5,
+   "start": "2023-02-28",
+   "through": "2023-08-17",
+   "latest": [
+    "2023-08-17",
+    "USGS-325645096301401",
+    30.3,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 3,
+   "units": {
+    "deg C": 75
+   }
+  }
+ },
+ "110992": {
+  "chlorophyll": {
+   "n": 4,
+   "stations": 2,
+   "start": "2023-06-12",
+   "through": "2023-09-15",
+   "latest": [
+    "2023-09-15",
+    "21MICH_MICORPS-610349",
+    9.3,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 4
+   }
+  },
+  "secchi": {
+   "n": 16,
+   "stations": 2,
+   "start": "2023-06-12",
+   "through": "2023-09-15",
+   "latest": [
+    "2023-09-15",
+    "21MICH_MICORPS-610349",
+    9.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 8,
+   "units": {
+    "ft": 16
+   }
+  },
+  "temperature": {
+   "n": 266,
+   "stations": 2,
+   "start": "2023-06-12",
+   "through": "2023-09-15",
+   "latest": [
+    "2023-09-15",
+    "21MICH_MICORPS-610349",
+    20.3,
+    "deg C",
+    "5",
+    "ft",
+    ""
+   ],
+   "days": 8,
+   "units": {
+    "deg C": 266
+   }
+  }
+ },
+ "9528": {
+  "chlorophyll": {
+   "n": 33,
+   "stations": 3,
+   "start": "2023-05-17",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TCEQMAIN-22060",
+    41.6,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 11,
+   "units": {
+    "ug/L": 33
+   }
+  },
+  "secchi": {
+   "n": 39,
+   "stations": 3,
+   "start": "2023-02-22",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TCEQMAIN-22060",
+    0.44,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 13,
+   "units": {
+    "m": 39
+   }
+  }
+ },
+ "836": {
+  "chlorophyll": {
+   "n": 10,
+   "stations": 5,
+   "start": "2023-12-06",
+   "through": "2024-03-06",
+   "latest": [
+    "2024-03-06",
+    "TCEQMAIN-15199",
+    34.7,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 10
+   }
+  },
+  "secchi": {
+   "n": 10,
+   "stations": 5,
+   "start": "2023-12-06",
+   "through": "2024-03-06",
+   "latest": [
+    "2024-03-06",
+    "TCEQMAIN-15199",
+    0.58,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "m": 10
+   }
+  }
+ },
+ "9485": {
+  "chlorophyll": {
+   "n": 27,
+   "stations": 3,
+   "start": "2023-03-27",
+   "through": "2026-01-22",
+   "latest": [
+    "2026-01-22",
+    "TCEQMAIN-20318",
+    41.8,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 13,
+   "units": {
+    "ug/L": 27
+   }
+  },
+  "secchi": {
+   "n": 34,
+   "stations": 4,
+   "start": "2023-01-05",
+   "through": "2026-06-02",
+   "latest": [
+    "2026-06-02",
+    "TCEQMAIN-20318",
+    0.8,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 19,
+   "units": {
+    "m": 32,
+    "ft": 2
+   }
+  },
+  "temperature": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-04-27",
+   "through": "2023-09-11",
+   "latest": [
+    "2023-09-11",
+    "USGS-320742095290700",
+    29.8,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 2,
+   "units": {
+    "deg C": 6
+   }
+  }
+ },
+ "110999": {
+  "chlorophyll": {
+   "n": 5,
+   "stations": 1,
+   "start": "2023-05-17",
+   "through": "2023-09-15",
+   "latest": [
+    "2023-09-15",
+    "21MICH_MICORPS-610778",
+    3.7,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 5
+   }
+  },
+  "secchi": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-06-20",
+   "through": "2023-09-15",
+   "latest": [
+    "2023-09-15",
+    "21MICH_MICORPS-610778",
+    10.5,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 6,
+   "units": {
+    "ft": 6
+   }
+  },
+  "temperature": {
+   "n": 135,
+   "stations": 1,
+   "start": "2023-05-17",
+   "through": "2023-09-15",
+   "latest": [
+    "2023-09-15",
+    "21MICH_MICORPS-610778",
+    20.8,
+    "deg C",
+    "1",
+    "ft",
+    ""
+   ],
+   "days": 7,
+   "units": {
+    "deg C": 135
+   }
+  }
+ },
+ "715": {
+  "chlorophyll": {
+   "n": 31,
+   "stations": 2,
+   "start": "2023-04-18",
+   "through": "2025-10-22",
+   "latest": [
+    "2025-10-22",
+    "USACENWS_WQX-LIBTMC",
+    2.136,
+    "ug/L",
+    "",
+    "",
+    "10200H"
+   ],
+   "days": 16,
+   "units": {
+    "ug/L": 31
+   }
+  }
+ },
+ "8993": {
+  "chlorophyll": {
+   "n": 2,
+   "stations": 1,
+   "start": "2023-06-22",
+   "through": "2023-07-10",
+   "latest": [
+    "2023-07-10",
+    "21MICH_MICORPS-720159",
+    4.5,
+    "ug/L",
+    "",
+    "",
+    "445.0"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 2
+   }
+  },
+  "secchi": {
+   "n": 6,
+   "stations": 1,
+   "start": "2023-06-22",
+   "through": "2023-08-28",
+   "latest": [
+    "2023-08-28",
+    "21MICH_MICORPS-720159",
+    5.5,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 6,
+   "units": {
+    "ft": 6
+   }
+  }
+ },
+ "835": {
+  "chlorophyll": {
+   "n": 23,
+   "stations": 6,
+   "start": "2023-12-13",
+   "through": "2024-04-03",
+   "latest": [
+    "2024-04-03",
+    "TCEQMAIN-21427",
+    17.8,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 23
+   }
+  },
+  "secchi": {
+   "n": 13,
+   "stations": 6,
+   "start": "2024-01-03",
+   "through": "2024-04-03",
+   "latest": [
+    "2024-04-03",
+    "TCEQMAIN-21427",
+    0.46,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 3,
+   "units": {
+    "m": 13
+   }
+  }
+ },
+ "848": {
+  "chlorophyll": {
+   "n": 2,
+   "stations": 1,
+   "start": "2023-01-18",
+   "through": "2023-04-26",
+   "latest": [
+    "2023-04-26",
+    "TCEQMAIN-13835",
+    4.14,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 2
+   }
+  },
+  "secchi": {
+   "n": 2,
+   "stations": 1,
+   "start": "2023-01-18",
+   "through": "2023-04-26",
+   "latest": [
+    "2023-04-26",
+    "TCEQMAIN-13835",
+    2.6,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "m": 2
+   }
+  }
+ },
+ "113473": {
+  "chlorophyll": {
+   "n": 2,
+   "stations": 1,
+   "start": "2023-02-28",
+   "through": "2025-10-14",
+   "latest": [
+    "2025-10-14",
+    "TCEQMAIN-14002",
+    59.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 2
+   }
+  },
+  "secchi": {
+   "n": 3,
+   "stations": 1,
+   "start": "2023-02-28",
+   "through": "2025-10-14",
+   "latest": [
+    "2025-10-14",
+    "TCEQMAIN-14002",
+    0.32,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 3,
+   "units": {
+    "m": 3
+   }
+  }
+ },
+ "855": {
+  "chlorophyll": {
+   "n": 3,
+   "stations": 1,
+   "start": "2023-09-26",
+   "through": "2024-06-26",
+   "latest": [
+    "2024-06-26",
+    "TCEQMAIN-13189",
+    35.7,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 3,
+   "units": {
+    "ug/L": 3
+   }
+  },
+  "secchi": {
+   "n": 3,
+   "stations": 1,
+   "start": "2023-09-26",
+   "through": "2024-06-26",
+   "latest": [
+    "2024-06-26",
+    "TCEQMAIN-13189",
+    1.0,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 3,
+   "units": {
+    "m": 3
+   }
+  }
+ },
+ "8484": {
+  "chlorophyll": {
+   "n": 4,
+   "stations": 1,
+   "start": "2024-05-21",
+   "through": "2024-10-08",
+   "latest": [
+    "2024-10-08",
+    "21NDHDWQ_WQX-380990",
+    4.44,
+    "ug/L",
+    "",
+    "",
+    "447.0"
+   ],
+   "days": 4,
+   "units": {
+    "ug/L": 4
+   }
+  },
+  "secchi": {
+   "n": 6,
+   "stations": 1,
+   "start": "2024-05-21",
+   "through": "2024-10-08",
+   "latest": [
+    "2024-10-08",
+    "21NDHDWQ_WQX-380990",
+    3.2,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 4,
+   "units": {
+    "m": 6
+   }
+  },
+  "temperature": {
+   "n": 80,
+   "stations": 1,
+   "start": "2024-05-21",
+   "through": "2024-10-08",
+   "latest": [
+    "2024-10-08",
+    "21NDHDWQ_WQX-380990",
+    15.003,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 4,
+   "units": {
+    "deg C": 80
+   }
+  }
+ },
+ "735": {
+  "chlorophyll": {
+   "n": 43,
+   "stations": 4,
+   "start": "2024-05-14",
+   "through": "2025-10-14",
+   "latest": [
+    "2025-10-14",
+    "LEECHLAK_WQX-MH-31085701-CFS",
+    3.7,
+    "ug/L",
+    "",
+    "",
+    "10200-H"
+   ],
+   "days": 12,
+   "units": {
+    "ug/L": 43
+   }
+  },
+  "secchi": {
+   "n": 54,
+   "stations": 7,
+   "start": "2024-05-14",
+   "through": "2025-10-14",
+   "latest": [
+    "2025-10-14",
+    "LEECHLAK_WQX-MH-31085701-CFS",
+    3.2,
+    "m",
+    "0",
+    "m",
+    ""
+   ],
+   "days": 14,
+   "units": {
+    "m": 54
+   }
+  },
+  "temperature": {
+   "n": 886,
+   "stations": 8,
+   "start": "2023-06-26",
+   "through": "2025-10-14",
+   "latest": [
+    "2025-10-14",
+    "LEECHLAK_WQX-MH-31092600-SL",
+    11.21,
+    "deg C",
+    "1",
+    "m",
+    ""
+   ],
+   "days": 16,
+   "units": {
+    "deg C": 886
+   }
+  }
+ },
+ "841": {
+  "chlorophyll": {
+   "n": 2,
+   "stations": 1,
+   "start": "2024-12-19",
+   "through": "2025-04-24",
+   "latest": [
+    "2025-04-24",
+    "TCEQMAIN-10899",
+    13.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 2
+   }
+  },
+  "secchi": {
+   "n": 5,
+   "stations": 3,
+   "start": "2023-05-31",
+   "through": "2025-04-24",
+   "latest": [
+    "2025-04-24",
+    "TCEQMAIN-10899",
+    0.51,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 4,
+   "units": {
+    "ft": 3,
+    "m": 2
+   }
+  },
+  "temperature": {
+   "n": 23,
+   "stations": 2,
+   "start": "2023-05-31",
+   "through": "2023-10-17",
+   "latest": [
+    "2023-10-17",
+    "USGS-304414095053000",
+    23.4,
+    "deg C",
+    "1",
+    "feet",
+    "THM01"
+   ],
+   "days": 2,
+   "units": {
+    "deg C": 23
+   }
+  }
+ },
+ "9512": {
+  "chlorophyll": {
+   "n": 2,
+   "stations": 1,
+   "start": "2024-12-19",
+   "through": "2025-04-24",
+   "latest": [
+    "2025-04-24",
+    "TCEQMAIN-10913",
+    15.0,
+    "ug/L",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 2,
+   "units": {
+    "ug/L": 2
+   }
+  },
+  "secchi": {
+   "n": 3,
+   "stations": 2,
+   "start": "2023-06-01",
+   "through": "2025-04-24",
+   "latest": [
+    "2025-04-24",
+    "TCEQMAIN-10913",
+    0.13,
+    "m",
+    "",
+    "",
+    "N/A Calculation"
+   ],
+   "days": 3,
+   "units": {
+    "ft": 1,
+    "m": 2
+   }
+  },
+  "temperature": {
+   "n": 3,
+   "stations": 1,
+   "start": "2023-06-01",
+   "through": "2023-06-01",
+   "latest": [
+    "2023-06-01",
+    "USGS-304840095075500",
+    28.8,
+    "deg C",
+    "10",
+    "feet",
+    "THM01"
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 3
+   }
+  }
+ },
+ "8514": {
+  "chlorophyll": {
+   "n": 5,
+   "stations": 1,
+   "start": "2025-05-22",
+   "through": "2025-10-15",
+   "latest": [
+    "2025-10-15",
+    "LEECHLAK_WQX-MH-11041500-PB",
+    2.4,
+    "ug/L",
+    "",
+    "",
+    "10200-H"
+   ],
+   "days": 5,
+   "units": {
+    "ug/L": 5
+   }
+  },
+  "secchi": {
+   "n": 6,
+   "stations": 1,
+   "start": "2025-05-22",
+   "through": "2025-10-15",
+   "latest": [
+    "2025-10-15",
+    "LEECHLAK_WQX-MH-11041500-PB",
+    5.0,
+    "m",
+    "0",
+    "m",
+    ""
+   ],
+   "days": 6,
+   "units": {
+    "m": 6
+   }
+  },
+  "temperature": {
+   "n": 252,
+   "stations": 3,
+   "start": "2024-07-30",
+   "through": "2025-10-15",
+   "latest": [
+    "2025-10-15",
+    "LEECHLAK_WQX-MH-11041500-PB",
+    13.96,
+    "deg C",
+    "5",
+    "m",
+    ""
+   ],
+   "days": 8,
+   "units": {
+    "deg C": 252
+   }
+  }
+ },
+ "762": {
+  "secchi": {
+   "n": 390,
+   "stations": 11,
+   "start": "2023-05-02",
+   "through": "2026-10-30",
+   "latest": [
+    "2026-10-30",
+    "WIDNR_WQX-713335",
+    3.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 205,
+   "units": {
+    "ft": 390
+   }
+  },
+  "temperature": {
+   "n": 694,
+   "stations": 7,
+   "start": "2023-05-10",
+   "through": "2026-10-20",
+   "latest": [
+    "2026-10-20",
+    "WIDNR_WQX-713245",
+    57.98,
+    "deg F",
+    "",
+    "",
+    ""
+   ],
+   "days": 76,
+   "units": {
+    "deg C": 354,
+    "deg F": 340
+   }
+  }
+ },
+ "722": {
+  "secchi": {
+   "n": 165,
+   "stations": 10,
+   "start": "2023-05-14",
+   "through": "2025-10-05",
+   "latest": [
+    "2025-10-05",
+    "MNPCA-69-0378-01-206",
+    1.52,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 99,
+   "units": {
+    "m": 165
+   }
+  },
+  "temperature": {
+   "n": 280,
+   "stations": 12,
+   "start": "2023-05-14",
+   "through": "2025-10-05",
+   "latest": [
+    "2025-10-05",
+    "MNPCA-69-0378-01-206",
+    16.67,
+    "deg C",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 97,
+   "units": {
+    "deg C": 280
+   }
+  }
+ },
+ "8641": {
+  "secchi": {
+   "n": 146,
+   "stations": 4,
+   "start": "2023-05-21",
+   "through": "2025-10-18",
+   "latest": [
+    "2025-10-18",
+    "MNPCA-56-0747-01-208",
+    3.66,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 63,
+   "units": {
+    "m": 146
+   }
+  },
+  "temperature": {
+   "n": 95,
+   "stations": 3,
+   "start": "2023-05-21",
+   "through": "2025-09-20",
+   "latest": [
+    "2025-09-20",
+    "MNPCA-56-0747-02-202",
+    20.0,
+    "deg C",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 44,
+   "units": {
+    "deg C": 95
+   }
+  }
+ },
+ "9156": {
+  "secchi": {
+   "n": 24,
+   "stations": 4,
+   "start": "2023-05-25",
+   "through": "2023-10-10",
+   "latest": [
+    "2023-10-10",
+    "UTAHDWQ_WQX-4920470",
+    0.7,
+    "m",
+    "1.06",
+    "m",
+    "FIELD MEASURES"
+   ],
+   "days": 3,
+   "units": {
+    "m": 24
+   }
+  },
+  "temperature": {
+   "n": 111,
+   "stations": 4,
+   "start": "2023-05-25",
+   "through": "2023-10-10",
+   "latest": [
+    "2023-10-10",
+    "UTAHDWQ_WQX-4920470",
+    18.07,
+    "deg C",
+    "",
+    "",
+    "FIELD MEASURES"
+   ],
+   "days": 3,
+   "units": {
+    "deg C": 111
+   }
+  }
+ },
+ "8306": {
+  "secchi": {
+   "n": 132,
+   "stations": 1,
+   "start": "2023-06-20",
+   "through": "2025-06-24",
+   "latest": [
+    "2025-06-24",
+    "NALMS-F398012",
+    11.5,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 11,
+   "units": {
+    "m": 132
+   }
+  },
+  "temperature": {
+   "n": 932,
+   "stations": 1,
+   "start": "2023-06-20",
+   "through": "2025-06-24",
+   "latest": [
+    "2025-06-24",
+    "NALMS-F398012",
+    21.2999992370605,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 11,
+   "units": {
+    "deg C": 932
+   }
+  }
+ },
+ "110101": {
+  "secchi": {
+   "n": 11,
+   "stations": 1,
+   "start": "2023-06-03",
+   "through": "2023-09-09",
+   "latest": [
+    "2023-09-09",
+    "21MICH_MICORPS-100085",
+    16.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 11,
+   "units": {
+    "ft": 11
+   }
+  }
+ },
+ "8411": {
+  "secchi": {
+   "n": 95,
+   "stations": 2,
+   "start": "2023-05-14",
+   "through": "2025-10-03",
+   "latest": [
+    "2025-10-03",
+    "MNPCA-69-0841-00-202",
+    2.13,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 50,
+   "units": {
+    "m": 95
+   }
+  },
+  "temperature": {
+   "n": 95,
+   "stations": 2,
+   "start": "2023-05-14",
+   "through": "2025-10-03",
+   "latest": [
+    "2025-10-03",
+    "MNPCA-69-0841-00-202",
+    17.78,
+    "deg C",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 50,
+   "units": {
+    "deg C": 95
+   }
+  }
+ },
+ "9100": {
+  "secchi": {
+   "n": 40,
+   "stations": 2,
+   "start": "2023-04-13",
+   "through": "2026-09-29",
+   "latest": [
+    "2026-09-29",
+    "WIDNR_WQX-283119",
+    2.0,
+    "ft",
+    "",
+    "",
+    ""
+   ],
+   "days": 38,
+   "units": {
+    "ft": 40
+   }
+  },
+  "temperature": {
+   "n": 130,
+   "stations": 2,
+   "start": "2023-04-13",
+   "through": "2026-09-11",
+   "latest": [
+    "2026-09-11",
+    "WIDNR_WQX-10022780",
+    22.5,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 23,
+   "units": {
+    "deg C": 69,
+    "deg F": 61
+   }
+  }
+ },
+ "8638": {
+  "secchi": {
+   "n": 21,
+   "stations": 1,
+   "start": "2023-05-21",
+   "through": "2025-09-22",
+   "latest": [
+    "2025-09-22",
+    "MNPCA-56-0760-01-201",
+    4.6,
+    "m",
+    "0",
+    "m",
+    "FLD"
+   ],
+   "days": 21,
+   "units": {
+    "m": 21
+   }
+  },
+  "temperature": {
+   "n": 21,
+   "stations": 2,
+   "start": "2023-07-08",
+   "through": "2025-06-09",
+   "latest": [
+    "2025-06-09",
+    "MNPCA-56-0760-01-101",
+    17.2,
+    "deg C",
+    "6.4",
+    "m",
+    "FLD"
+   ],
+   "days": 7,
+   "units": {
+    "deg C": 21
+   }
+  }
+ },
+ "8425": {
+  "secchi": {
+   "n": 8,
+   "stations": 1,
+   "start": "2023-06-23",
+   "through": "2025-08-13",
+   "latest": [
+    "2025-08-13",
+    "11NPSWRD_WQX-ISRO_07",
+    6.165,
+    "m",
+    "",
+    "",
+    "GLKN_SECHI"
+   ],
+   "days": 8,
+   "units": {
+    "m": 8
+   }
+  },
+  "temperature": {
+   "n": 292,
+   "stations": 1,
+   "start": "2023-06-23",
+   "through": "2025-08-13",
+   "latest": [
+    "2025-08-13",
+    "11NPSWRD_WQX-ISRO_07",
+    22.21,
+    "deg C",
+    "1.03",
+    "m",
+    "GLKN_MANTA_PLUS20"
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 292
+   }
+  }
+ },
+ "104782": {
+  "secchi": {
+   "n": 11,
+   "stations": 1,
+   "start": "2023-05-16",
+   "through": "2025-08-29",
+   "latest": [
+    "2025-08-29",
+    "11NPSWRD_WQX-ISRO_09",
+    2.66,
+    "m",
+    "",
+    "",
+    "GLKN_SECHI"
+   ],
+   "days": 11,
+   "units": {
+    "m": 11
+   }
+  },
+  "temperature": {
+   "n": 119,
+   "stations": 1,
+   "start": "2023-05-16",
+   "through": "2025-08-29",
+   "latest": [
+    "2025-08-29",
+    "11NPSWRD_WQX-ISRO_09",
+    18.16,
+    "deg C",
+    "0.49",
+    "m",
+    "GLKN_MANTA_PLUS20"
+   ],
+   "days": 11,
+   "units": {
+    "deg C": 119
+   }
+  }
+ },
+ "8496": {
+  "secchi": {
+   "n": 10,
+   "stations": 1,
+   "start": "2023-05-21",
+   "through": "2024-09-16",
+   "latest": [
+    "2024-09-16",
+    "MNPCA-04-0130-02-201",
+    4.6,
+    "m",
+    "0",
+    "m",
+    "FLD"
+   ],
+   "days": 10,
+   "units": {
+    "m": 10
+   }
+  },
+  "temperature": {
+   "n": 27,
+   "stations": 1,
+   "start": "2025-08-07",
+   "through": "2025-08-07",
+   "latest": [
+    "2025-08-07",
+    "MNPCA-04-0130-02-205",
+    22.3,
+    "deg C",
+    "1",
+    "m",
+    "FLD"
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 27
+   }
+  }
+ },
+ "104523": {
+  "secchi": {
+   "n": 9,
+   "stations": 1,
+   "start": "2023-06-21",
+   "through": "2025-08-20",
+   "latest": [
+    "2025-08-20",
+    "11NPSWRD_WQX-ISRO_08",
+    1.49,
+    "m",
+    "",
+    "",
+    "GLKN_SECHI"
+   ],
+   "days": 9,
+   "units": {
+    "m": 9
+   }
+  },
+  "temperature": {
+   "n": 209,
+   "stations": 1,
+   "start": "2023-06-21",
+   "through": "2025-08-20",
+   "latest": [
+    "2025-08-20",
+    "11NPSWRD_WQX-ISRO_08",
+    21.3,
+    "deg C",
+    "0.48",
+    "m",
+    "GLKN_MANTA_PLUS20"
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 209
+   }
+  }
+ },
+ "107091": {
+  "secchi": {
+   "n": 9,
+   "stations": 1,
+   "start": "2023-06-22",
+   "through": "2025-08-26",
+   "latest": [
+    "2025-08-26",
+    "11NPSWRD_WQX-PIRO_04",
+    2.6,
+    "m",
+    "",
+    "",
+    "GLKN_SECHI"
+   ],
+   "days": 9,
+   "units": {
+    "m": 9
+   }
+  },
+  "temperature": {
+   "n": 131,
+   "stations": 1,
+   "start": "2023-06-22",
+   "through": "2025-08-26",
+   "latest": [
+    "2025-08-26",
+    "11NPSWRD_WQX-PIRO_04",
+    20.15,
+    "deg C",
+    "1.05",
+    "m",
+    "GLKN_MANTA_PLUS20"
+   ],
+   "days": 9,
+   "units": {
+    "deg C": 131
+   }
+  }
+ },
+ "710": {
+  "secchi": {
+   "n": 7,
+   "stations": 1,
+   "start": "2023-06-13",
+   "through": "2025-07-20",
+   "latest": [
+    "2025-07-20",
+    "MNPCA-69-0694-00-203",
+    2.44,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 7,
+   "units": {
+    "m": 7
+   }
+  }
+ },
+ "9068": {
+  "secchi": {
+   "n": 7,
+   "stations": 1,
+   "start": "2024-06-24",
+   "through": "2025-06-02",
+   "latest": [
+    "2025-06-02",
+    "NALMS-F1775851",
+    6.30000019073486,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 6,
+   "units": {
+    "m": 7
+   }
+  },
+  "temperature": {
+   "n": 196,
+   "stations": 3,
+   "start": "2025-05-28",
+   "through": "2025-09-09",
+   "latest": [
+    "2025-09-09",
+    "11113300-SUNSUN2D",
+    20.1,
+    "deg C",
+    "7",
+    "m",
+    "2550"
+   ],
+   "days": 4,
+   "units": {
+    "deg C": 196
+   }
+  }
+ },
+ "829": {
+  "secchi": {
+   "n": 2,
+   "stations": 1,
+   "start": "2024-07-16",
+   "through": "2024-07-16",
+   "latest": [
+    "2024-07-16",
+    "NALMS-F248771",
+    0.6985,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "m": 2
+   }
+  }
+ },
+ "718": {
+  "secchi": {
+   "n": 3,
+   "stations": 3,
+   "start": "2025-06-20",
+   "through": "2025-09-04",
+   "latest": [
+    "2025-09-04",
+    "MNPCA-69-0224-00-206",
+    0.762,
+    "m",
+    "",
+    "",
+    "FLD"
+   ],
+   "days": 3,
+   "units": {
+    "m": 3
+   }
+  },
+  "temperature": {
+   "n": 82,
+   "stations": 1,
+   "start": "2024-08-04",
+   "through": "2025-07-31",
+   "latest": [
+    "2025-07-31",
+    "MNPCA-69-0224-00-213",
+    24.1,
+    "deg C",
+    "0",
+    "m",
+    "FLD"
+   ],
+   "days": 3,
+   "units": {
+    "deg C": 82
+   }
+  }
+ },
+ "64": {
+  "secchi": {
+   "n": 47,
+   "stations": 1,
+   "start": "2025-10-01",
+   "through": "2026-10-02",
+   "latest": [
+    "2026-10-02",
+    "NALMS-F946367",
+    4.5,
+    "m",
+    "",
+    "",
+    ""
+   ],
+   "days": 20,
+   "units": {
+    "m": 47
+   }
+  }
+ },
+ "809": {
+  "secchi": {
+   "n": 1,
+   "stations": 1,
+   "start": "2026-03-27",
+   "through": "2026-03-27",
+   "latest": [
+    "2026-03-27",
+    "GLEC-CGMEAUSGS",
+    14.25,
+    "m",
+    "0",
+    "m",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "m": 1
+   }
+  },
+  "temperature": {
+   "n": 17,
+   "stations": 1,
+   "start": "2026-03-27",
+   "through": "2026-03-27",
+   "latest": [
+    "2026-03-27",
+    "GLEC-CGMEAUSGS",
+    21.3,
+    "deg C",
+    "1.0",
+    "m",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 17
+   }
+  }
+ },
+ "9360": {
+  "secchi": {
+   "n": 1,
+   "stations": 1,
+   "start": "2026-03-26",
+   "through": "2026-03-26",
+   "latest": [
+    "2026-03-26",
+    "GLEC-CLMOH-A",
+    13.25,
+    "m",
+    "0",
+    "m",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "m": 1
+   }
+  },
+  "temperature": {
+   "n": 18,
+   "stations": 1,
+   "start": "2026-03-26",
+   "through": "2026-03-26",
+   "latest": [
+    "2026-03-26",
+    "GLEC-CLMOH-A",
+    18.0,
+    "deg C",
+    "1.0",
+    "m",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 18
+   }
+  }
+ },
+ "67": {
+  "temperature": {
+   "n": 21,
+   "stations": 3,
+   "start": "2023-01-10",
+   "through": "2023-12-06",
+   "latest": [
+    "2023-12-06",
+    "USGS-410401112134801",
+    3.8,
+    "deg C",
+    "",
+    "",
+    ""
+   ],
+   "days": 18,
+   "units": {
+    "deg C": 21
+   }
+  }
+ },
+ "9046": {
+  "temperature": {
+   "n": 73,
+   "stations": 3,
+   "start": "2023-06-12",
+   "through": "2023-06-12",
+   "latest": [
+    "2023-06-12",
+    "11113300-SQUHOL3D",
+    20.1,
+    "deg C",
+    "0.2",
+    "m",
+    "2550"
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 73
+   }
+  }
+ },
+ "833": {
+  "temperature": {
+   "n": 32,
+   "stations": 2,
+   "start": "2023-04-28",
+   "through": "2025-10-25",
+   "latest": [
+    "2025-10-25",
+    "AWW_WQX-aww_2601",
+    22.0,
+    "deg C",
+    "",
+    "",
+    "AWW_QAP"
+   ],
+   "days": 17,
+   "units": {
+    "deg C": 32
+   }
+  }
+ },
+ "107019": {
+  "temperature": {
+   "n": 13,
+   "stations": 1,
+   "start": "2023-08-07",
+   "through": "2023-08-07",
+   "latest": [
+    "2023-08-07",
+    "MNPCA-56-0749-00-101",
+    24.4,
+    "deg C",
+    "5.5",
+    "m",
+    "FLD"
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 13
+   }
+  }
+ },
+ "62": {
+  "temperature": {
+   "n": 1,
+   "stations": 1,
+   "start": "2023-10-12",
+   "through": "2023-10-12",
+   "latest": [
+    "2023-10-12",
+    "21NDHDWQ_WQX-381310",
+    12.0,
+    "deg C",
+    "",
+    "",
+    "170.1"
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 1
+   }
+  }
+ },
+ "8848": {
+  "temperature": {
+   "n": 256,
+   "stations": 2,
+   "start": "2025-05-27",
+   "through": "2025-10-15",
+   "latest": [
+    "2025-10-15",
+    "LTBBWATR_WQX-CXL2",
+    16.767,
+    "deg C",
+    "3.017",
+    "m",
+    ""
+   ],
+   "days": 4,
+   "units": {
+    "deg C": 256
+   }
+  }
+ },
+ "8783": {
+  "temperature": {
+   "n": 5,
+   "stations": 1,
+   "start": "2026-06-10",
+   "through": "2026-06-10",
+   "latest": [
+    "2026-06-10",
+    "USACEMVP_WQX-T3",
+    24.555,
+    "deg C",
+    "1.286",
+    "m",
+    ""
+   ],
+   "days": 1,
+   "units": {
+    "deg C": 5
+   }
+  }
+ }
+}

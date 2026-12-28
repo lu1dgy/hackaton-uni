@@ -1,0 +1,36 @@
+{
+ "accepted": 7329,
+ "lakes": 935,
+ "lake_days": 4587,
+ "new_ids": 904,
+ "skipped": {},
+ "first": "2023-02-07",
+ "last": "2026-11-05",
+ "sources": [
+  [
+   "ARPAV Base",
+   "https://opendata.arpa.veneto.it/dataset/laghi-concentrazione-dei-parametri-di-base",
+   "CC BY 4.0"
+  ],
+  [
+   "ARPAV EQB",
+   "https://opendata.arpa.veneto.it/dataset/laghi-eqb-clorofilla",
+   "CC BY 4.0"
+  ],
+  [
+   "Australian Capital Territory · Office of Water",
+   "https://www.data.act.gov.au/d/kcii-s5em",
+   "CC BY 3.0 AU (portal); CC BY 4.0 (description)"
+  ],
+  [
+   "Syke ja ELY-keskukset · VESLA",
+   "https://rajapinnat.ymparisto.fi/api/vesla/2.0/odata/Result_Wide",
+   "CC BY 4.0"
+  ],
+  [
+   "Zhai et al. (2024)",
+   "https://doi.org/10.5281/zenodo.12730086",
+   "CC BY 4.0"
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "assigned_stations": 976,
+ "Stone": {
+  "samples": 3074,
+  "post2022": 664,
+  "through": "2024-10-22",
+  "chlorophyll": 660,
+  "microcystin": 531
+ },
+ "turbidity": {
+  "raw": 156453,
+  "lakes": 57,
+  "matched": 46277,
+  "units": {
+   "FNU": 33643,
+   "NTU": 6111,
+   "FTU": 6523
+  }
+ },
+ "chlorophyll": {
+  "raw": 39492,
+  "lakes": 50,
+  "matched": 3530,
+  "units": {
+   "ug/l": 123,
+   "ug/L": 1919,
+   "mg/m3": 1488
+  }
+ },
+ "secchi": {
+  "raw": 175735,
+  "lakes": 91,
+  "matched": 10968,
+  "units": {
+   "ft": 1251,
+   "m": 9717
+  }
+ },
+ "temperature": {
+  "raw": 620111,
+  "lakes": 95,
+  "matched": 80239,
+  "units": {
+   "deg C": 79790,
+   "deg F": 449
+  }
+ }
+}

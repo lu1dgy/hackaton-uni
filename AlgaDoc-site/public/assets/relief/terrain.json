@@ -1,0 +1,206 @@
+[
+  {
+    "name": "kinneret",
+    "lon": 35.59,
+    "lat": 32.82,
+    "span": 0.58,
+    "latSpan": 0.48741892706226925,
+    "west": 35.300000000000004,
+    "south": 32.57629053646887,
+    "east": 35.88,
+    "north": 33.06370946353113,
+    "dim": 257,
+    "z": 10,
+    "sourcePixels": 422,
+    "sampling": "Bilinear at pixel centers of EPSG:3857 tiles. Output EPSG:4326 node grid, inclusive bounds, rows north to south, columns west to east, i16le metres.",
+    "min": -268,
+    "max": 1184,
+    "center": -216,
+    "samples": 66049,
+    "bytes": 132098,
+    "sha256": "118f86fb7b9c9c2c6bacf50cc53a643cd0aefcdeeccdfa6b58e4fa32141fdbb8",
+    "sources": [
+      "srtm",
+      "gmted",
+      "etopo1"
+    ],
+    "sourceFiles": [
+      "srtm/N32E035.tif",
+      "srtm/N33E035.tif",
+      "gmted/30N030E_20101117_gmted_mea075.tif",
+      "etopo1/ETOPO1_Bed_g.tif",
+      "srtm/N32E036.tif",
+      "srtm/N33E036.tif"
+    ],
+    "tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/612/412.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/613/412.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/614/412.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/612/413.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/613/413.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/614/413.png"
+    ]
+  },
+  {
+    "name": "geneva",
+    "lon": 6.57,
+    "lat": 46.45,
+    "span": 1.33,
+    "latSpan": 0.9163531383419554,
+    "west": 5.905,
+    "south": 45.99182343082902,
+    "east": 7.235,
+    "north": 46.90817656917098,
+    "dim": 257,
+    "z": 9,
+    "sourcePixels": 484,
+    "sampling": "Bilinear at pixel centers of EPSG:3857 tiles. Output EPSG:4326 node grid, inclusive bounds, rows north to south, columns west to east, i16le metres.",
+    "min": 325,
+    "max": 3401,
+    "center": 371,
+    "samples": 66049,
+    "bytes": 132098,
+    "sha256": "220d7badbf1bb8df44a74cce51e71fe08b12eca001b7082c1784418d04c0b871",
+    "sources": [
+      "eudem"
+    ],
+    "sourceFiles": [
+      "eudem/eudem_dem_5deg_n45e005.tif"
+    ],
+    "tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/264/180.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/265/180.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/266/180.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/264/181.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/265/181.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/266/181.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/264/182.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/265/182.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/266/182.png"
+    ]
+  },
+  {
+    "name": "garda",
+    "lon": 10.69,
+    "lat": 45.66,
+    "span": 1.12,
+    "latSpan": 0.7827845345334394,
+    "west": 10.129999999999999,
+    "south": 45.26860773273328,
+    "east": 11.25,
+    "north": 46.05139226726671,
+    "dim": 257,
+    "z": 9,
+    "sourcePixels": 408,
+    "sampling": "Bilinear at pixel centers of EPSG:3857 tiles. Output EPSG:4326 node grid, inclusive bounds, rows north to south, columns west to east, i16le metres.",
+    "min": 13,
+    "max": 2797,
+    "center": 61,
+    "samples": 66049,
+    "bytes": 132098,
+    "sha256": "2a1a202dbb1ddbd39600b1c85e759bf67bcbbfd4e19be8dbb53cae7d2d926514",
+    "sources": [
+      "eudem",
+      "srtm"
+    ],
+    "sourceFiles": [
+      "eudem/eudem_dem_5deg_n45e010.tif",
+      "eudem/eudem_dem_5deg_n45e005.tif",
+      "srtm/N45E011.tif"
+    ],
+    "tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/270/182.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/271/182.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/272/182.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/270/183.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/271/183.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/272/183.png"
+    ]
+  },
+  {
+    "name": "tahoe",
+    "lon": -120.04,
+    "lat": 39.095,
+    "span": 0.84,
+    "latSpan": 0.6519252104049487,
+    "west": -120.46000000000001,
+    "south": 38.76903739479752,
+    "east": -119.62,
+    "north": 39.420962605202476,
+    "dim": 257,
+    "z": 10,
+    "sourcePixels": 612,
+    "sampling": "Bilinear at pixel centers of EPSG:3857 tiles. Output EPSG:4326 node grid, inclusive bounds, rows north to south, columns west to east, i16le metres.",
+    "min": 94,
+    "max": 3357,
+    "center": 1898,
+    "samples": 66049,
+    "bytes": 132098,
+    "sha256": "ae6431621df9d2f53833f5d0ef7c025c7a51fd689815b59a1b8b4360eeb4334f",
+    "sources": [
+      "srtm",
+      "gmted"
+    ],
+    "sourceFiles": [
+      "srtm/N39W121.tif",
+      "gmted/30N150W_20101117_gmted_mea075.tif",
+      "srtm/N39W120.tif",
+      "gmted/30N120W_20101117_gmted_mea075.tif",
+      "srtm/N38W121.tif",
+      "srtm/N38W120.tif"
+    ],
+    "tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/169/389.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/170/389.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/171/389.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/169/390.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/170/390.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/171/390.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/169/391.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/170/391.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/171/391.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/169/392.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/170/392.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/171/392.png"
+    ]
+  },
+  {
+    "name": "baikal",
+    "lon": 108,
+    "lat": 53.5,
+    "span": 11.8,
+    "latSpan": 7.018908883665828,
+    "west": 102.1,
+    "south": 49.990545558167085,
+    "east": 113.9,
+    "north": 57.009454441832915,
+    "dim": 257,
+    "z": 6,
+    "sourcePixels": 537,
+    "sampling": "Bilinear at pixel centers of EPSG:3857 tiles. Output EPSG:4326 node grid, inclusive bounds, rows north to south, columns west to east, i16le metres.",
+    "min": 277,
+    "max": 2545,
+    "center": 449,
+    "samples": 66049,
+    "bytes": 132098,
+    "sha256": "d53a7032a8ea4c88d7a80e3057c899ed6633a0bd2ef6fce54bd4cb92d5471369",
+    "sources": [
+      "gmted"
+    ],
+    "sourceFiles": [
+      "gmted/50N090E_20101117_gmted_mea075.tif",
+      "gmted/30N090E_20101117_gmted_mea075.tif"
+    ],
+    "tiles": [
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/50/19.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/51/19.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/52/19.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/50/20.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/51/20.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/52/20.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/50/21.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/51/21.png",
+      "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/52/21.png"
+    ]
+  }
+]
