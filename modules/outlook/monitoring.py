@@ -114,6 +114,30 @@ def polygons(rows,net):
             out[xy]=(i,state)
         if net:print(j,len(info),len(out))
     return out,info
+def northern_ireland(tests):
+    folder=DATA.parents[2]/'tasks/AlgaDoc-field/AlgaDoc-toxins'
+    meta=json.loads((folder/'AlgaDoc-audit.json').read_bytes())
+    rows=runpy.run_path(str(folder/'AlgaDoc-read.py'))['rows'](history=True)
+    assert len(rows)==259 and sum(r['qualifier']=='lt_lor'for r in rows)==241
+    # Interior markers from HydroLAKES. These are never used as sampling points.
+    markers={'1180':[54.620286,-6.406252],'162603':[54.793118,-6.481979]}
+    country='United Kingdom'
+    links={r['report_year']:r['source_url']for r in rows}
+    SOURCES[country]=['DAERA Northern Ireland and NIEA',links['2025'],'Open Government Licence v3.0']
+    sites={}
+    for r in rows:
+        i=r['hylak_id']
+        assert i in markers and r['country']==country and r['unit']=='µg/L' and not r['lat'] and not r['lon']
+        assert r['verified_sample_point']==r['pixel_eligible']=='0' and r['qualifier'] in ('numeric','lt_lor')
+        if r['qualifier']=='lt_lor':assert not r['reported_number'] and r['reporting_limit']=='1'
+        else:assert float(r['reported_number'])>=0
+        sites[i]=[*markers[i],country,r['lake']]
+        flag='lt_lor' if r['qualifier']=='lt_lor' else ''
+        tests[i].append([country,r['station'],r['day'],r['uid'],r['analyte']+' '+r['fraction']+' '+r['statistic'],flag])
+    return dict(markers=sites,links=links,attribution=meta['attribution'],licences=meta['license_urls'],
+        sha256=meta['sha256']['AlgaDoc-results.csv'],fields=len(rows),eligible_for_training=0,
+        scope='Named sites linked by report and waterbody polygons. No verified sample coordinates or depth.')
+
 def run(net=False):
     rows=list(parse(net))
     geo,meta=polygons(rows,net)
@@ -141,6 +165,7 @@ def run(net=False):
                  country=country,lat=y,lon=x,hylak_id=i,site=name,date=date,time_local=clock,
                  method=method,metric=metric,value=v,unit=unit,sampling='bathing water',
                  depth_top_m='',depth_bottom_m='',geometry_file=meta[i][0],sample=sid))
+    ni=northern_ireland(tests)
     for a in records.values():a.sort(key=lambda r:(r['date'],r['id']))
     for a in tests.values():a.sort(key=lambda r:(r[2],r[3]))
     with zipfile.ZipFile(DATA/'AlgaDoc-monitoring.zip','w',compression=zipfile.ZIP_DEFLATED)as z:
@@ -151,6 +176,10 @@ def run(net=False):
         assert len(set(r[3] for r in a))==len(a)
         summary[i]=dict(country=a[0][0],n=len(a),stations=len({r[1]for r in a}),start=a[0][2],end=a[-1][2],
                         censored=sum(bool(r[5])for r in a),source=SOURCES[a[0][0]])
+    for i,marker in ni['markers'].items():
+        summary[i].update(marker=marker,sample_gps=False,unit_of_count='analyte and fraction fields',
+            site_dates=len({(r[1],r[2])for r in tests[i]}),reports=ni['links'],reporting_limit_ug_L=1,
+            credit=ni['attribution'],licences=ni['licences'],model_input=False)
     save('test-index',summary)
     save('test-coverage',tests)
     def report(items,pos):
@@ -163,7 +192,8 @@ def run(net=False):
                field=report(records,'date'),tests=report(tests,2),excluded_after_source_screen=counts,
                countries={c:dict(by_metric=Counter(r['metric'] for a in records.values() for r in a if r['country']==c),
                         tests=sum(len(a)for a in tests.values()if a[0][0]==c),qualified=sum(bool(r[5])for a in tests.values() for r in a if r[0]==c)) for c in SOURCES})
-    assert len(rows)==sum(counts.values())+audit['field']['rows']+audit['tests']['rows']
+    audit['northern_ireland']=ni
+    assert len(rows)+ni['fields']==sum(counts.values())+audit['field']['rows']+audit['tests']['rows']
     (DATA/'AlgaDoc-monitoring.json').write_text(json.dumps(audit,indent=1,ensure_ascii=False))
     print(audit['field'],audit['tests'],audit['countries'],counts)
 if __name__=='__main__':run('--download' in sys.argv)

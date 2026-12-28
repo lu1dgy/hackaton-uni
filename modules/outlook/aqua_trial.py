@@ -78,6 +78,17 @@ def fit(rows,supply,h):
     geo=(g==1)&(t>=day('2026-01-01'))
     out.update(train=int(train.sum()),train_lakes=len(set(i[train])),train_input_lake_days=len(set(zip(i[train],x[train]))),
                train_dates=len(set(x[train])),total=len(m))
+    if train.any():
+        import gzip
+        from .timeline import BASE,pairs
+        base=json.loads(gzip.decompress(BASE.read_bytes()))
+        reference=set(base['ids'])
+        previous=pairs(base['days'].get('aqua',{}),reference)
+        used={(str(int(k)),iso(date))for k,date in zip(i[train],x[train])}
+        out.update(train_first=min(d for k,d in used),train_last=max(d for k,d in used),
+                   new_input_lake_days=len(used-previous),
+                   new_input_lakes=len({k for k,d in used}-{k for k,d in previous}),
+                   new_catalogue_ids=len({k for k,d in used}-reference))
     if train.sum()<200 or not all(q.any()for q in (dev,test,geo)):return out,{}
     assert d[train].max()<t[dev].min()-64 and d[dev].max()<min(t[test].min(),t[geo].min())-64
     assert not set(b[train])&set(b[geo]) and not set(i[train])&set(i[geo])

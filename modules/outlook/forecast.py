@@ -138,6 +138,21 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
                                when,result['water_since_2023'],output)
             from .water_weather import forecast as properties
             properties(features,anomaly,when,output,read('water-weather'))
+            weather_temperature=output.get('water_forecasts',{}).get('temperature')
+            if weather_temperature and weather_temperature.get('source')=='NASA POWER':
+                audit=read('season-check')
+                check=audit['temperature'+str(h)]
+                if not check['prior_weather_ok'] or audit['issued']!=date:
+                    # Keep this reference outside the operational predictions and their counts.
+                    del output['water_forecasts']['temperature']
+                    if not output['water_forecasts']:del output['water_forecasts']
+                    test=check['season_geographic']
+                    output['temperature_reference']=dict(
+                        value=weather_temperature['baseline'],unit='°C',method='Lakes_cci seasonal reference',
+                        target=weather_temperature['target'],checked=audit['issued'],
+                        reason='seasonal_validation' if not check['prior_weather_ok'] else 'season_check_expired',
+                        n=test['n'],lakes=test['lakes'],gap_days=check['gap'],
+                        seasonal_mae=test['seasonal'],weather_mae=test['prior_weather'])
         if 'era5' in result and 'weather'+str(h) in artifacts:
             key='weather'+str(h)
             output['weather_experiment']=dict(probability=round(predict(artifacts[key],features),5),
@@ -181,7 +196,9 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
             result['level_tracks']=dict(**track,credit=levels['credit'],columns=levels['columns'],availability=levels['availability'])
         result['temperature_layers']=read('temperature-layers').get(str(i),[])
         checks=read('test-index').get(str(i))
-        if checks:result['toxin_monitoring']=checks
+        if checks:
+            result['toxin_monitoring']=checks
+            if not meta and 'marker' in checks:result['additional_site']=checks['marker']
         stations=read('field-index').get(str(i))
         if stations:
             result['station_archive']=stations
@@ -221,6 +238,14 @@ def evaluate(i,date,weather=None,climate=None,spatial=None,update=None):
                     if assessment['enabled']:
                         w.update(mode='atmosphere',method='Seasonal + NASA POWER departures',input_date=iso(when-5),input_age=5,
                                  probability=round(p,5),local_test=None,validation=pct(assessment['geographic']),benchmark=pct(assessment['geographic']))
+        for w in result['windows']:
+            if w.get('mode')!='season':continue
+            product=w.get('product','Lakes_cci')
+            end=((result.get('glcd_outlook') or {}).get('end') if product=='GLCD250-MOD'
+                 else result.get('latest_water',{}).get('date'))
+            if not end:continue
+            reference=read('history-age')[product][str(w['lead'])]
+            w['history_check']=dict(**reference,last_archive_day=end,age_days=when-day(end),live_score=None)
     if i==1414 and not result['replay']:
         point=read('point').get('kinneret-tal-a')
         if point and point['issued']==date:result['station_ndci']=point

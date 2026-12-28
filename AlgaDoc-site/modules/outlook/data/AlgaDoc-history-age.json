@@ -1,0 +1,81 @@
+{
+ "sources": {
+  "AlgaDoc-kpi.csv": "547d514598a61cf93c387adbaeffc7c81dc9d984df4e264e768e5ce6c69a8d1f",
+  "AlgaDoc-GLCD-age727.csv": "12626c62b577b73e85be2e244c1553370b110ab0537f3fd7bc5a0aa04bb1bb0a"
+ },
+ "snapshot": "2026-12-28T01:22:57Z",
+ "prospective_score": null,
+ "scope": "Paired archive replay. At least two target days per week. All eligible lakes in the source snapshot. These are historical discrimination and probability scores, not current performance.",
+ "Lakes_cci": {
+  "14": {
+   "period": "2021–22",
+   "product": "Lakes_cci",
+   "minimum_days": 2,
+   "weeks": 105319,
+   "lakes": 2085,
+   "blocks": 472,
+   "history_gap_days": 1458,
+   "auc_60": 0.8167322648388282,
+   "auc_gap": 0.7243464325516186,
+   "brier_60": 0.13937617515392378,
+   "brier_gap": 0.16403524783573048,
+   "difference_ci95": [
+    0.021517814158450638,
+    0.028095664092942913
+   ]
+  },
+  "30": {
+   "period": "2021–22",
+   "product": "Lakes_cci",
+   "minimum_days": 2,
+   "weeks": 103765,
+   "lakes": 2080,
+   "blocks": 472,
+   "history_gap_days": 1458,
+   "auc_60": 0.8155542150464024,
+   "auc_gap": 0.697669043493163,
+   "brier_60": 0.13976924266250276,
+   "brier_gap": 0.16965321111955764,
+   "difference_ci95": [
+    0.02601414396454554,
+    0.03396194943697746
+   ]
+  }
+ },
+ "GLCD250-MOD": {
+  "14": {
+   "period": "2023–24",
+   "product": "GLCD250-MOD",
+   "minimum_days": 2,
+   "weeks": 14457,
+   "lakes": 582,
+   "blocks": 100,
+   "history_gap_days": 727,
+   "auc_60": 0.7742013012951673,
+   "auc_gap": 0.7482374582812736,
+   "brier_60": 0.13859592976800167,
+   "brier_gap": 0.14252239298178046,
+   "difference_ci95": [
+    0.0022152467364858603,
+    0.005777043356660167
+   ]
+  },
+  "30": {
+   "period": "2023–24",
+   "product": "GLCD250-MOD",
+   "minimum_days": 2,
+   "weeks": 14146,
+   "lakes": 579,
+   "blocks": 100,
+   "history_gap_days": 727,
+   "auc_60": 0.7741228959112327,
+   "auc_gap": 0.7473351462991826,
+   "brier_60": 0.13816876452021773,
+   "brier_gap": 0.1424784122313587,
+   "difference_ci95": [
+    0.00208797643522236,
+    0.006727105765258835
+   ]
+  }
+ }
+}

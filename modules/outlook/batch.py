@@ -65,8 +65,13 @@ def publish(live=False):
         if k not in index:
             index[k]=[lat,lon,country,0,None,0,None,None]
             names[k]=[name,country]
+    for k,test in read('test-index').items():
+        if 'marker' in test and k not in index:
+            lat,lon,country,name=test['marker']
+            index[k]=[lat,lon,country,0,None,0,None,None]
+            names[k]=[name,country]
     global_rows={}
-    scores=Counter()
+    scores=Counter(temperature_14=0,temperature_30=0,temperature_reference_14=0,temperature_reference_30=0)
     temperatures={14:set(),30:set()}
     with (DATA/'AlgaDoc-outlook.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
@@ -86,12 +91,15 @@ def publish(live=False):
             extra=[a.get('mode'),a.get('input_date'),b.get('mode'),b.get('input_date'),
                    *[updated.get(k,{}).get('end')for k in ('olci','aqua','glcd')],sites.get('turbidity',{}).get('through')]
             products=[w.get('product','Lakes_cci') if w['status']=='ok' else None for w in (a,b)]
-            source='Lakes_cci' if i in read('lakes') else 'GLCD250-MOD' if i in read('GLCD-archive') else 'Sentinel-2' if i in read('optical-sites') else 'Field'
+            source='Lakes_cci' if i in read('lakes') else 'GLCD250-MOD' if i in read('GLCD-archive') else 'Sentinel-2' if i in read('optical-sites') else 'DAERA' if i in read('test-index') and 'marker' in read('test-index')[i] else 'Field'
             extra.extend([*products,b.get('p80'),source])
             global_rows[i]=details+extra[:4]+extra[-4:]
             forecasts=item.get('aqua_outlook',[])
             scores['aqua_temperature_any']+=int(bool(forecasts))
             for forecast in forecasts:scores['aqua_temperature_'+str(forecast['lead'])]+=1
+            scores['temperature_reference_any']+=int(any('temperature_reference' in w for w in (a,b)))
+            for w in (a,b):
+                if 'temperature_reference' in w:scores['temperature_reference_'+str(w['lead'])]+=1
             scores['fresh_any']+=int(any(w.get('input_date')for w in (a,b)))
             scores['season_only']+=int(any(w.get('mode')=='season'for w in (a,b)) and not any(w.get('input_date')for w in (a,b)))
             scores['unavailable']+=int(all(w['status']!='ok' for w in (a,b)))

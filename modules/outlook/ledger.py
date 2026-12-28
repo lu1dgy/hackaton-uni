@@ -170,6 +170,10 @@ def run():
         add(12,'SISAGUA · '+stage,'reported analyte rows',1,d,d,c='Brazil')
     for i,tests in read('test-coverage').items():
         for c,site,d,uid,k,flag in tests:
+            if c=='United Kingdom':
+                kind='named site fields · '+('below reporting limit' if flag else 'numeric, varying statistics')
+                add(12,'DAERA Northern Ireland',kind,1,d,d,i,c,site)
+                continue
             src='ARS bathing water' if c=='France' else 'Ontario MECP'
             kind='reported water tests with qualifier' if flag else 'reported water tests'
             add(12,src,kind,1,d,d,i,c,site)

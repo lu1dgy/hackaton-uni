@@ -225,88 +225,7 @@
   {
    "metric": 2,
    "label": "Daily NDCI change",
-   "lakes": 23,
-   "countries": 19,
-   "country_list": [
-    "Australia",
-    "Bolivia",
-    "Canada",
-    "Chile",
-    "China",
-    "Finland",
-    "Ghana",
-    "Guatemala",
-    "Honduras",
-    "Hungary",
-    "India",
-    "Israel",
-    "Italy",
-    "Japan",
-    "Kenya",
-    "Mexico",
-    "New Zealand",
-    "Thailand",
-    "United States"
-   ],
-   "start": "2023-06-11",
-   "end": "2026-12-27",
-   "sources": [
-    "Sentinel-2"
-   ],
-   "linked": {
-    "lakes": 23,
-    "countries": 19,
-    "start": "2023-06-11",
-    "end": "2026-12-27",
-    "sources": [
-     "Sentinel-2"
-    ]
-   }
-  },
-  {
-   "metric": 3,
-   "label": "Seasonal NDCI anomaly",
-   "lakes": 19,
-   "countries": 18,
-   "country_list": [
-    "Argentina",
-    "Australia",
-    "Canada",
-    "Chile",
-    "China",
-    "Finland",
-    "Ghana",
-    "Guatemala",
-    "Honduras",
-    "Hungary",
-    "India",
-    "Israel",
-    "Japan",
-    "Kenya",
-    "Mexico",
-    "New Zealand",
-    "Rwanda",
-    "Thailand"
-   ],
-   "start": "2025-09-17",
-   "end": "2026-12-27",
-   "sources": [
-    "Sentinel-2"
-   ],
-   "linked": {
-    "lakes": 19,
-    "countries": 18,
-    "start": "2025-09-17",
-    "end": "2026-12-27",
-    "sources": [
-     "Sentinel-2"
-    ]
-   }
-  },
-  {
-   "metric": 4,
-   "label": "Spatial NDCI standard deviation",
-   "lakes": 27,
+   "lakes": 35,
    "countries": 22,
    "country_list": [
     "Argentina",
@@ -324,23 +243,23 @@
     "Israel",
     "Italy",
     "Japan",
+    "Kazakhstan",
     "Kenya",
     "Mexico",
     "New Zealand",
     "Rwanda",
-    "Switzerland",
     "Thailand",
     "United States"
    ],
-   "start": "2021-06-16",
+   "start": "2023-06-11",
    "end": "2026-12-27",
    "sources": [
     "Sentinel-2"
    ],
    "linked": {
-    "lakes": 27,
+    "lakes": 35,
     "countries": 22,
-    "start": "2021-06-16",
+    "start": "2023-06-11",
     "end": "2026-12-27",
     "sources": [
      "Sentinel-2"
@@ -348,14 +267,13 @@
    }
   },
   {
-   "metric": 5,
-   "label": "Share of paired area with an optical increase",
-   "lakes": 24,
-   "countries": 21,
+   "metric": 3,
+   "label": "Seasonal NDCI anomaly",
+   "lakes": 30,
+   "countries": 20,
    "country_list": [
     "Argentina",
     "Australia",
-    "Bolivia",
     "Canada",
     "Chile",
     "China",
@@ -375,14 +293,103 @@
     "Thailand",
     "United States"
    ],
+   "start": "2023-06-11",
+   "end": "2026-12-27",
+   "sources": [
+    "Sentinel-2"
+   ],
+   "linked": {
+    "lakes": 30,
+    "countries": 20,
+    "start": "2023-06-11",
+    "end": "2026-12-27",
+    "sources": [
+     "Sentinel-2"
+    ]
+   }
+  },
+  {
+   "metric": 4,
+   "label": "Spatial NDCI standard deviation",
+   "lakes": 37,
+   "countries": 23,
+   "country_list": [
+    "Argentina",
+    "Australia",
+    "Bolivia",
+    "Canada",
+    "Chile",
+    "China",
+    "Finland",
+    "Ghana",
+    "Guatemala",
+    "Honduras",
+    "Hungary",
+    "India",
+    "Israel",
+    "Italy",
+    "Japan",
+    "Kazakhstan",
+    "Kenya",
+    "Mexico",
+    "New Zealand",
+    "Rwanda",
+    "Switzerland",
+    "Thailand",
+    "United States"
+   ],
+   "start": "2020-06-21",
+   "end": "2026-12-27",
+   "sources": [
+    "Sentinel-2"
+   ],
+   "linked": {
+    "lakes": 37,
+    "countries": 23,
+    "start": "2020-06-21",
+    "end": "2026-12-27",
+    "sources": [
+     "Sentinel-2"
+    ]
+   }
+  },
+  {
+   "metric": 5,
+   "label": "Share of paired area with an optical increase",
+   "lakes": 33,
+   "countries": 22,
+   "country_list": [
+    "Argentina",
+    "Australia",
+    "Bolivia",
+    "Canada",
+    "Chile",
+    "China",
+    "Finland",
+    "Ghana",
+    "Guatemala",
+    "Honduras",
+    "Hungary",
+    "India",
+    "Israel",
+    "Italy",
+    "Japan",
+    "Kazakhstan",
+    "Kenya",
+    "Mexico",
+    "New Zealand",
+    "Rwanda",
+    "Thailand",
+    "United States"
+   ],
    "start": "2023-06-14",
    "end": "2026-12-27",
    "sources": [
     "Sentinel-2"
    ],
    "linked": {
-    "lakes": 24,
-    "countries": 21,
+    "lakes": 33,
+    "countries": 22,
     "start": "2023-06-14",
     "end": "2026-12-27",
     "sources": [
@@ -1180,18 +1187,20 @@
   {
    "metric": 12,
    "label": "Toxin tests",
-   "lakes": 29,
-   "countries": 4,
+   "lakes": 31,
+   "countries": 5,
    "country_list": [
     "Brazil",
     "Canada",
     "France",
+    "United Kingdom",
     "United States"
    ],
    "start": "2012-05-15",
    "end": "2026-11-24",
    "sources": [
     "ARS bathing water",
+    "DAERA Northern Ireland",
     "NOAA GLERL",
     "NOAA Stone",
     "Ontario MECP",
@@ -1203,12 +1212,13 @@
     "US EPA NLA"
    ],
    "linked": {
-    "lakes": 29,
-    "countries": 3,
+    "lakes": 31,
+    "countries": 4,
     "start": "2012-05-15",
-    "end": "2025-09-01",
+    "end": "2025-11-10",
     "sources": [
      "ARS bathing water",
+     "DAERA Northern Ireland",
      "NOAA GLERL",
      "NOAA Stone",
      "Ontario MECP",

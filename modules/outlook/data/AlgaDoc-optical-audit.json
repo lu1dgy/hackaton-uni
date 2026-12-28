@@ -1,33 +1,33 @@
 {
  "station_matches": {
-  "sha256": "ccd0096407ac46ecb92d9ef4de9338a0ed374d66caf5f32c0e55c100b383bcb0",
-  "rows": 57,
-  "lakes": 5,
+  "sha256": "bb3d211e13f39f60a9106680f68dfcc430eb23c96005ae31f1dda2a831812054",
+  "rows": 300,
+  "lakes": 13,
   "training_used": 0,
   "reason": "Sparse local matchups. Dates and spatial scales differ.",
-  "same_local_day": 29,
-  "valid_center": 32,
-  "all_scenes_within_24h": 49,
-  "strict_pre_sample": 2
+  "same_local_day": 121,
+  "valid_center": 172,
+  "all_scenes_within_24h": 146,
+  "strict_pre_sample": 10
  },
  "as_of": "2026-12-28",
  "source": "Sentinel-2 L2A",
- "sha256": "1e56eeeecb8a344bd7e15ca6e62519db89ccae09bc240030b6655a49cff54e74",
- "days": 157,
- "dates": 109,
- "first": "2021-06-16",
+ "sha256": "8615e05565e8b2e845625138fae226ab3782c94154d64ca5b367b61a966bbca1",
+ "days": 275,
+ "dates": 171,
+ "first": "2020-06-21",
  "last": "2026-12-27",
- "lakes": 22,
- "additional": 4,
+ "lakes": 37,
+ "additional": 9,
  "metrics": {
-  "sd": 157,
-  "change_per_day": 84,
-  "recent_fraction": 45,
-  "season_delta_median": 62
+  "sd": 275,
+  "change_per_day": 142,
+  "recent_fraction": 69,
+  "season_delta_median": 114
  },
  "gaps": {
-  "change_per_day": 73,
-  "season_delta_median": 95,
-  "recent_fraction": 112
+  "change_per_day": 133,
+  "season_delta_median": 161,
+  "recent_fraction": 206
  }
 }

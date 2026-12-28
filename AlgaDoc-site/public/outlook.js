@@ -118,7 +118,11 @@ const lakeOutlook=(()=>{
    if(v.station_archive?.sources)coverage+='<p>'+v.station_archive.sources.map(([name,url,lic])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(name)+'</a> · '+esc(lic)).join('<br>')+'</p>';
    if(v.toxin_monitoring){
      const a=v.toxin_monitoring;
-     body+='<h3>Toxin tests</h3><p>'+count(a.n)+' results from '+a.stations+(a.stations===1?' station':' stations')+' · '+esc(a.start)+' to '+esc(a.end)+'. '+count(a.censored)+' results had reporting bounds. These counts cannot establish current toxin levels or water safety.</p><small><a href="'+esc(a.source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(a.source[0])+'</a> · '+esc(a.source[2])+'</small>';
+     if(a.sample_gps===false){
+       body+='<h3>Reported toxin analyses</h3><p>'+count(a.n)+' fields across '+count(a.site_dates)+' site and date combinations · '+esc(a.start)+' to '+esc(a.end)+'. '+count(a.censored)+' fields are below the reporting limit of '+fmt(a.reporting_limit_ug_L,0)+' µg/L. Fractions and analytes are reported separately. These counts do not measure concentration or the number of independent tests.</p>'+
+         '<p>Named sites only. The marker locates the lake. Sample coordinates, sampling depth and current conditions are unknown. Excluded from modelling.</p><small>'+
+         Object.entries(a.reports).map(([year,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">DAERA '+esc(year)+'</a>').join(' · ')+'<br>'+a.credit.map(esc).join(' ')+'</small>';
+     }else body+='<h3>Toxin tests</h3><p>'+count(a.n)+' results from '+a.stations+(a.stations===1?' station':' stations')+' · '+esc(a.start)+' to '+esc(a.end)+'. '+count(a.censored)+' results had reporting bounds. These counts cannot establish current toxin levels or water safety.</p><small><a href="'+esc(a.source[1])+'" target="_blank" rel="noopener noreferrer">'+esc(a.source[0])+'</a> · '+esc(a.source[2])+'</small>';
    }
    body+=info(list.length?'Monthly coverage and sources':'Sources and availability',coverage);
    const surveyed=v.station_archive||[...Object.values(v.gems||{}),...Object.values(v.surveys||{})].some(v=>v.end>='2023-01-01');
@@ -186,7 +190,7 @@ const lakeOutlook=(()=>{
    const c=book.counts,days=book.growth?.dates?.current?.lake_days;
    let text='<p>'+count(total-c.unavailable)+' of '+count(total)+' lakes have a forecast for at least one week. '+count(c.both)+' have both. At '+count(c.unavailable)+' lakes there are too few records for a forecast.</p>'+
      (c.observed_since_2023!=null?'<p>Observations since 2023 cover '+count(c.observed_since_2023)+' lakes'+(days!=null?' and '+count(days)+' lake-days':'')+'.</p>':'')+
-     '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Separate weekly lake temperature forecasts cover '+count(c.property_forecasts)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
+     '<p>'+count(c.water_le30)+' lakes have water observations within 30 days of issue, including satellite level tracks. '+count(c.quality_le30||0)+' have water quality, temperature or optical observations. Chlorophyll outlooks use recent water data at '+count(c.water_used)+' lakes, recent weather alone at '+count(c.fresh_any-c.water_used)+' and seasonal records alone at '+count(c.season_only)+'. Weekly water forecasts on the Lakes_cci scale cover '+count(c.property_forecasts)+' lakes. Seasonal temperature references are listed separately at '+count(c.temperature_reference_any||0)+' lakes. Daytime Aqua forecasts use recent water temperatures at '+count(c.aqua_temperature_any||0)+' lakes. The groups can overlap.</p>'+
      '<p>Each metric counts lakes with a HydroLAKES ID. Countries may include additional stations.</p>';
    for(const m of book.coverage.metrics){
      const layers=m.metric===1&&m.layers?.length;
@@ -254,7 +258,13 @@ const lakeOutlook=(()=>{
      const test=s.geographic_test||s.test;
      rows.push('<h3>'+esc(k[0].toUpperCase()+k.slice(1))+' · '+w.lead+' days · '+fmt(s.value,2)+' '+esc(s.unit)+'</h3><p>Estimated 80% range '+s.interval80.map(n=>fmt(n,2)).join(' to ')+' '+esc(s.unit)+' · '+esc(sensors[s.source]||s.source)+' through '+esc(s.input_date)+'.</p><small>Mean absolute error '+fmt(test.mae,2)+' '+esc(s.unit)+' on '+test.n.toLocaleString('en-US')+' weeks at '+test.lakes+' lakes. Observed interval coverage '+pct(test.coverage80,1)+'.</small>');
    }
-   return rows.length?info('Forecast water conditions','<p>Weekly lake-wide medians on the historical Lakes_cci scale. Only forecasts that outperformed a seasonal estimate are shown.</p>'+rows.join('')):'';
+   const references=windows.filter(w=>w.temperature_reference).map(w=>{
+     const s=w.temperature_reference;
+     return '<h3>'+w.lead+' days · '+fmt(s.value,2)+' °C</h3><small>Seasonal mean absolute error '+fmt(s.seasonal_mae,2)+' °C · with weather '+fmt(s.weather_mae,2)+' °C. Tested on '+s.n.toLocaleString('en-US')+' weeks across '+s.lakes+' lakes.</small>';
+   });
+   const baseline=references.length?info('Seasonal water temperature · Lakes_cci',
+     '<p>Historical reference for the target week. The weather adjustment did not pass all checks for this season and observation gap. These values are separate from current measurements and Aqua forecasts.</p>'+references.join('')):'';
+   return baseline+(rows.length?info('Forecast water conditions','<p>Weekly lake-wide medians on the historical Lakes_cci scale. Only forecasts that outperformed a seasonal estimate are shown.</p>'+rows.join('')):'');
  }
  function aquaTable(items){
    if(!items?.length)return '';
@@ -386,16 +396,31 @@ const lakeOutlook=(()=>{
    if(e.nla_count)body+='<p>EPA NLA · '+e.nla_count+' historical visits inside the lake. Laboratory flags are preserved in JSON.</p>';
    return body+'<p>Intake flow, filter pressure drop and current toxin levels require local measurements.</p>';
  }
+ function archiveAge(days){
+   const audits=days.filter(w=>w.history_check);
+   if(!audits.length)return '';
+   const grouped=new Map(audits.map(w=>[w.history_check.product,w.history_check]));
+   return '<p class="ol-note">'+[...grouped.values()].map(a=>esc(a.product)+' chlorophyll archive ends '+esc(a.last_archive_day)+' ('+count(a.age_days)+' days ago).').join(' ')+
+     ' Current accuracy is unknown. Historical AUC with a similar gap · '+audits.map(w=>'+'+w.lead+' days '+fmt(w.history_check.auc_gap,3)).join(' · ')+'.</p>';
+ }
  function checks(v){
    const days=v.windows.filter(w=>w.validation);
    if(!days.length)return '<p>Model tests are unavailable for these weeks.</p>';
-   const rows=days.map(w=>{const z=w.benchmark||w.validation;return ['+'+w.lead,z.lakes,z.n,fmt(z.auc,3),fmt(z.brier,3),fmt(z.season_brier,3)]});
+   const history=days.filter(w=>w.history_check);
+   const stress=history.length?'<p>Historical seasonal estimates. AUC measures how well forecasts rank weeks. Lower Brier scores mean smaller probability errors. Each comparison uses the same weeks, with at least two target days. Current forecast accuracy is unknown.</p>'+
+    history.map(w=>{
+      const a=w.history_check;
+      return '<h3>'+esc(a.product)+' · +'+w.lead+' days</h3><p>'+esc(a.period)+' · '+count(a.weeks)+' weeks at '+count(a.lakes)+' lakes. The archive was cut off before each historical issue.</p>'+
+        table(['Gap','AUC','Brier'],[['60 days',fmt(a.auc_60,3),fmt(a.brier_60,4)],[count(a.history_gap_days)+' days',fmt(a.auc_gap,3),fmt(a.brier_gap,4)]]);
+    }).join(''):'';
+   if(history.length===days.length)return stress;
+   const rows=days.filter(w=>!w.history_check).map(w=>{const z=w.benchmark||w.validation;return ['+'+w.lead,z.lakes,z.n,fmt(z.auc,3),fmt(z.brier,3),fmt(z.season_brier,3)]});
    const notes=[];
    if(days.some(w=>!w.product&&!w.sensor_test))notes.push('Lakes_cci · fit 2017–2019, calibration 2020, spatial holdout in 2021–2022.');
    if(days.some(w=>w.sensor_test))notes.push('Cross-sensor model · fit through 2020, development 2021 and temporal test 2022. Some regions were also held out.');
    if(days.some(w=>w.product==='GLCD250-MOD'))notes.push('GLCD250-MOD · separate threshold and spatial holdout in 2023–2024.');
    if(days.some(w=>w.mode==='atmosphere'))notes.push('Weather update · recent departures from the same season in earlier years. Small historical gains can vary by region.');
-   return '<p>'+notes.join(' ')+' Historical tests assume processing delays. Only observable weeks can be checked.</p>'+
+   return stress+'<p>'+notes.join(' ')+' Historical tests assume processing delays. Only observable weeks can be checked.</p>'+
      table(['Lead','Lakes','Weeks','AUC','Brier','Season'],rows)+'<p>Lower Brier is better. The last column uses updated seasonal frequencies. These are group results. Validation refers to the product, years and group listed here. Weekly satellite values cannot confirm toxicity.</p>'+
      (days[0].weather_experiment?'<p>The experimental ERA5 model was assessed separately on '+days[0].weather_experiment.validation.lakes+' held-out lakes at D + 14. It uses historic air temperature, pressure, rain, radiation, wind speed and direction. Forecasts from EC46 are shown separately.</p>':'');
  }
@@ -421,7 +446,7 @@ const lakeOutlook=(()=>{
    el('view').innerHTML='<div class="ol-heading"><div><h2>'+esc(name)+'</h2>'+
     (row?.[1]?'<div class="ol-country">'+esc(row[1])+'</div>':'')+'</div>'+issued(r.issued,r.replay)+'</div>'+
     '<p class="ol-intro">'+headline+'</p>'+(sameGap?'':'<div class="ol-pair">'+r.windows.map(w=>card(w,products.size>1)).join('')+'</div>')+
-    (forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
+    archiveAge(forecasts)+(forecasts.length?'<p class="ol-note">For sampling plans only. Lake-wide estimates cannot predict toxins, filter failure or conditions at an intake.</p>':'')+
     (r.replay?'':info('Water observations since 2023',waterTimeline(r),true))+
     hydrology(r)+temperatureLayers(r.temperature_layers)+propertyTable(r.windows)+aquaTable(r.aqua_outlook)+
     (r.replay||r.summaryOnly?'':info('Weather forecast',wx(r.windows,r))+info('Satellite change and temperature',optical(r.spatial)+(server&&!hosted?button('scan','Refresh imagery')+'<p id="ol-progress" role="status"></p>':''),!!r.spatial?.recent))+

@@ -1,0 +1,203 @@
+{
+  "accepted": {
+    "by_qualifier": {
+      "lt_lor": 241,
+      "numeric": 18
+    },
+    "days": 65,
+    "fields": 259,
+    "first": "2023-09-07",
+    "lake_days": 67,
+    "last": "2025-11-10",
+    "numeric_by_statistic": {
+      "actual_result": 4,
+      "reported_result": 7,
+      "uncertainty_upper": 2,
+      "unspecified": 5
+    },
+    "site_days": 75,
+    "stations": 8
+  },
+  "attribution": [
+    "DAERA Northern Ireland and NIEA. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "HydroLAKES, Messager et al. (2016), https://doi.org/10.1038/ncomms13603, CC BY 4.0. Polygon intersections calculated by AlgaDoc."
+  ],
+  "by_lake": {
+    "Lough Beg": {
+      "by_qualifier": {
+        "lt_lor": 2,
+        "numeric": 2
+      },
+      "days": 2,
+      "fields": 4,
+      "first": "2023-10-11",
+      "lake_days": 2,
+      "last": "2023-10-31",
+      "numeric_by_statistic": {
+        "unspecified": 2
+      },
+      "site_days": 2,
+      "stations": 1
+    },
+    "Lough Neagh": {
+      "by_qualifier": {
+        "lt_lor": 239,
+        "numeric": 16
+      },
+      "days": 65,
+      "fields": 255,
+      "first": "2023-09-07",
+      "lake_days": 65,
+      "last": "2025-11-10",
+      "numeric_by_statistic": {
+        "actual_result": 4,
+        "reported_result": 7,
+        "uncertainty_upper": 2,
+        "unspecified": 3
+      },
+      "site_days": 73,
+      "stations": 7
+    }
+  },
+  "by_year": {
+    "2023": {
+      "by_qualifier": {
+        "lt_lor": 33,
+        "numeric": 7
+      },
+      "days": 10,
+      "fields": 40,
+      "first": "2023-09-07",
+      "lake_days": 12,
+      "last": "2023-11-07",
+      "numeric_by_statistic": {
+        "uncertainty_upper": 2,
+        "unspecified": 5
+      },
+      "site_days": 20,
+      "stations": 8
+    },
+    "2024": {
+      "by_qualifier": {
+        "lt_lor": 92,
+        "numeric": 4
+      },
+      "days": 24,
+      "fields": 96,
+      "first": "2024-06-10",
+      "lake_days": 24,
+      "last": "2024-11-25",
+      "numeric_by_statistic": {
+        "actual_result": 4
+      },
+      "site_days": 24,
+      "stations": 1
+    },
+    "2025": {
+      "by_qualifier": {
+        "lt_lor": 116,
+        "numeric": 7
+      },
+      "days": 31,
+      "fields": 123,
+      "first": "2025-06-16",
+      "lake_days": 31,
+      "last": "2025-11-10",
+      "numeric_by_statistic": {
+        "reported_result": 7
+      },
+      "site_days": 31,
+      "stations": 1
+    }
+  },
+  "excluded": {
+    "canal": 4,
+    "control": 2,
+    "repeat": 2,
+    "reported_total": 24,
+    "zero_below_lor": 1
+  },
+  "format_version": 1,
+  "inputs": {
+    "ni-2023.pdf": {
+      "ctype": "application/pdf",
+      "fetched_utc": "2026-12-28T01:26:20+00:00",
+      "key": "ni-2023.pdf",
+      "modified": "Fri, 15 Dec 2023 02:46:35 GMT",
+      "sha256": "a7df1ce9c93460ced7dc898676c273ce8b38fa3bffebab241dc201975e75fb37",
+      "size": 4919791,
+      "status": 200,
+      "url": "https://www.daera-ni.gov.uk/sites/default/files/publications/daera/Summary%20of%20blue-green%20algae%20monitoring%20in%20bathing%20waters%202023%20-%20v141223.pdf"
+    },
+    "ni-2024.pdf": {
+      "ctype": "application/pdf",
+      "fetched_utc": "2026-12-28T01:23:49+00:00",
+      "key": "ni-2024.pdf",
+      "modified": "Thu, 05 Jun 2025 07:24:20 GMT",
+      "sha256": "20ff1134e19ef6994d9de504ac1f10607766d5ce0ed6f7f522723679671c5a94",
+      "size": 2845136,
+      "status": 200,
+      "url": "https://www.daera-ni.gov.uk/sites/default/files/2025-06/Summary%20of%20Blue-Green%20Algae%20Monitoring%20in%20NI%20Bathing%20Waters%202024.PDF"
+    },
+    "ni-2025.pdf": {
+      "ctype": "application/pdf",
+      "fetched_utc": "2026-12-28T01:26:26+00:00",
+      "key": "ni-2025.pdf",
+      "modified": "Wed, 07 Oct 2026 11:18:34 GMT",
+      "sha256": "a6f1d2b65d0a4cae72f4d45085bcb5a0617b96732dae69a9d61c3f21d662773b",
+      "size": 5136682,
+      "status": 200,
+      "url": "https://www.daera-ni.gov.uk/sites/default/files/2026-10/Summary%20of%20Blue-Green%20Algae%20Monitoring%20in%20Northern%20Ireland%20Bathing%20Waters%202025.pdf"
+    },
+    "ni-hydro.geojson": {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:29:48+00:00",
+      "key": "ni-hydro.geojson",
+      "modified": "Fri, 05 Sep 2025 15:02:13 GMT",
+      "sha256": "95a2afd03bfe095ee7f19cfea0ef928f1cd88578d1df81fb20134a3860a0e957",
+      "size": 46962,
+      "status": 200,
+      "url": "https://services5.arcgis.com/caWDr9qv9f34KIAZ/arcgis/rest/services/HydroLAKES_Polygons/FeatureServer/0/query?geometry=-6.8%2C54.4%2C-6.1%2C54.89&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=Hylak_id%2CLake_name%2CCountry%2CLake_area&returnGeometry=true&outSR=4326&f=geojson"
+    },
+    "ni-wfd.geojson": {
+      "ctype": "application/json; charset=utf-8",
+      "fetched_utc": "2026-12-28T01:29:37+00:00",
+      "key": "ni-wfd.geojson",
+      "modified": "Sat, 17 Jul 2021 12:32:11 GMT",
+      "sha256": "0fcd59782f6d24bcccea9a39db8d266c169ed745037ed0ce55c26004b7873ed9",
+      "size": 3087485,
+      "status": 200,
+      "url": "https://services-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services/Lake_Water_Bodies_2016/FeatureServer/0/query?geometry=-6.8%2C54.4%2C-6.1%2C54.89&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson"
+    }
+  },
+  "license_urls": [
+    "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "sha256": {
+    "AlgaDoc-excluded.csv": "ac9b9325d2ec88fc832d929f5fb74e2e75dfc6dadf959ed3197589b0921e44c8",
+    "AlgaDoc-results.csv": "25c144d7d590bf31800f25752c74beff413c21d18c0325577bd48f25d77edb6d"
+  },
+  "source_fields": 292,
+  "source_table_rows": 79,
+  "waterbody_links": {
+    "Lough Beg": {
+      "fraction_of_hydro": 0.771436,
+      "fraction_of_wfd": 0.91686,
+      "hydro_name": "",
+      "hylak_id": "162603",
+      "intersecting_hydro_polygons": 1,
+      "intersection_over_union": 0.721,
+      "wfd_id": "UKGBNI3NB0035"
+    },
+    "Lough Neagh": {
+      "fraction_of_hydro": 0.99916,
+      "fraction_of_wfd": 0.986722,
+      "hydro_name": "Neagh",
+      "hylak_id": "1180",
+      "intersecting_hydro_polygons": 1,
+      "intersection_over_union": 0.985904,
+      "wfd_id": "UKGBNI3NB0032"
+    }
+  }
+}

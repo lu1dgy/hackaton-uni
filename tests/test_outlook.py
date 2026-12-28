@@ -316,6 +316,46 @@ class TestAlgaDoc(unittest.TestCase):
         layers=read('coverage')['metrics'][0]['layers']
         self.assertEqual(set(a['key']for a in layers),{'satellite','shallow','mixed','deep','unknown'})
 
+    def test_seasonal_archive_age_and_named_sites(self):
+        for lake,expected in ((1180,255),(162603,4)):
+            info=evaluate(lake,str(utc()))
+            aux=info['toxin_monitoring']
+            self.assertEqual(aux['n'],expected)
+            self.assertFalse(aux['sample_gps'])
+            self.assertFalse(aux['model_input'])
+            self.assertNotIn('station_location',info)
+        self.assertEqual(sum(read('test-index')[i]['censored']for i in ('1180','162603')),241)
+        for w in evaluate(1414,str(utc()))['windows']:
+            if w.get('mode')!='season':continue
+            audit=w['history_check']
+            self.assertIsNone(audit['live_score'])
+            self.assertEqual(day(str(utc()))-day(audit['last_archive_day']),audit['age_days'])
+            self.assertEqual(audit['minimum_days'],2)
+            self.assertLess(audit['auc_gap'],audit['auc_60'])
+        self.assertNotIn('history_check',evaluate(1414,'2022-04-04')['windows'][0])
+
+    def test_cci_season_check(self):
+        audit=read('season-check')
+        issued=audit['issued']
+        self.assertEqual(issued,read('support')['issued'])
+        from unittest.mock import patch
+        with patch('modules.outlook.forecast.utc',return_value=dt.date.fromisoformat(issued)):
+            sample=evaluate(1414,issued)
+        for w in sample['windows']:
+            h=str(w['lead'])
+            outcome=audit['temperature'+h]
+            pred=w.get('water_forecasts',{}).get('temperature',{})
+            if not outcome['prior_weather_ok']:
+                self.assertNotEqual(pred.get('source'),'NASA POWER')
+                if read('water-weather')['temperature'+h]['enabled'] and issued in read('power-anomalies').get('1414',{}):
+                    ref=w['temperature_reference']
+                    self.assertEqual(ref['seasonal_mae'],outcome['season_geographic']['seasonal'])
+                    self.assertTrue(-2<=ref['value']<=45)
+                    self.assertNotIn('input_date',ref)
+            if pred.get('source')=='NASA POWER':
+                self.assertTrue(outcome['prior_weather_ok'])
+                self.assertNotIn('temperature_reference',w)
+
     def test_monthly_water_coverage(self):
         with (DATA/'AlgaDoc-periods.csv').open(encoding='utf-8-sig')as f:
             a=list(csv.DictReader(f))
@@ -328,6 +368,9 @@ class TestAlgaDoc(unittest.TestCase):
         self.assertEqual(sum(bool(r['last'])for r in a),c['observed_since_2023'])
         self.assertEqual(sum(bool(r['last'])and day(g['issued'])-day(r['last'])<=30 for r in a),c['water_le30'])
         self.assertEqual(sum(int(r['temperature_14'])for r in a),c.get('temperature_14',0))
+        for h in ('14','30'):
+            self.assertEqual(sum(int(r['aqua'+h])for r in a),c.get('aqua_temperature_'+h,0))
+            self.assertEqual(g['forecasts'][h]['aqua_temperature']['lakes'],c.get('aqua_temperature_'+h,0))
         for r in a:
             months=[int(v)for k,v in r.items() if k.startswith('20')]
             self.assertEqual(sum(months),int(r['since_2023_days']))

@@ -102,9 +102,14 @@ def update(counts,issued,property_ids):
     counts['station_centre_only']=len(set(data)-{i for i,t in direct})
     counts['water_le30']=len(recent)
     counts['observed_since_2023']=len(data)
+    aqua=load(DATA,'aqua-next')
+    usage={h:{(i,r['input_date']) for i,s in aqua.items() if i in ids for r in s
+              if r['lead']==h and r['issued']==issued}for h in (14,30)}
+    active={h:{i for i,d in obs} for h,obs in usage.items()}
+    for h in active:assert len(active[h])==counts.get('aqua_temperature_'+str(h),0)
     with (DATA/'AlgaDoc-periods.csv').open('w',encoding='utf-8-sig',newline='')as f:
         w=csv.writer(f)
-        w.writerow(['HydroLAKES','country','since_2023_days','first','last','sampled_months','missing_months','sources','new_lake_days','temperature_14','temperature_30','recent_water_input_14','recent_water_input_30',*months])
+        w.writerow(['HydroLAKES','country','since_2023_days','first','last','sampled_months','missing_months','sources','new_lake_days','temperature_14','temperature_30','recent_water_input_14','recent_water_input_30','aqua14','aqua30',*months])
         for i in sorted(ids,key=int):
             r=records[i];days=data.get(i,set())
             m=Counter(d[:7]for d in days)
@@ -113,7 +118,7 @@ def update(counts,issued,property_ids):
                         '|'.join(s for s in sorted(now)if i in now[s]),sum((i,t)not in a for t in days),
                         *[int(i in property_ids[h])for h in (14,30)],
                         *[int(r['mode'+h] in ('recent','aqua','olci','glcd'))for h in ('14','30')],
-                        *[m[t] for t in months]])
+                        *[int(i in active[h])for h in (14,30)],*[m[t] for t in months]])
     info=dict(reference=base['counts']['issued'],issued=issued,reference_sha256=hashlib.sha256(BASE.read_bytes()).hexdigest(),
           scope='Distinct HydroLAKES ID and date among indexed satellite water series, station archive, WQP, GEMS, NASA USDA GWM, surveys and retained spatial observations. Excludes weather, toxin test counts, model outputs and point-only optical observations.',
           comparison='Issue dates differ by one or more days. Catalogue and forecast counts are descriptive, not a skill comparison.',
@@ -127,6 +132,12 @@ def update(counts,issued,property_ids):
             recent_weather=sum(records[i]['mode'+h] in ('power','atmosphere') for i in y),
             recent_water=sum(records[i]['mode'+h] in ('aqua','olci','glcd','recent') for i in y),
             temperature_new_ids=len(property_ids[int(h)]-before))
+    for h,trial in load(DATA,'aqua-trial').items():
+        pairs_used=usage[int(h)]
+        info['forecasts'][h]['aqua_temperature']=dict(**summary(pairs_used),new_ids=len(active[int(h)]-before),
+            new_input_dates=summary(pairs_used-pairs(old.get('aqua',{}),before)))
+        info['fits']['Aqua_'+h]={k:trial.get(k) for k in ('train','train_lakes','train_input_lake_days','train_dates',
+            'train_first','train_last','new_input_lake_days','new_input_lakes','new_catalogue_ids','enabled')}
     for name,(n,r) in fitcounts(DATA).items():
         m,t=base['fit'].get(name,[0,0])
         info['fits'][name]=dict(lakes=n,rows=r,net_lakes=n-m,net_rows=r-t)

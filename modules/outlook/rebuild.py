@@ -4,7 +4,7 @@ import subprocess,sys,datetime as dt,time,os
 from .archive import CACHE
 from .spatial import utc
 
-STEPS=['optical_series','monitoring','field_import','sample_sites','hydrology','power --package','modstudy','fresh','aqua_trial','transfer','train_relative','meteorology','train_water_weather',
+STEPS=['optical_series','monitoring','field_import','sample_sites','hydrology','power --package','modstudy','fresh','aqua_trial','aqua_season','age_audit','transfer','train_relative','meteorology','train_water_weather','season_check',
        'train_trends','train_align','train --weather','validation','stations','insitu','regional',
        'gems','localities','victoria','taxa','point','ledger','batch --live','tests/test_outlook.py']
 

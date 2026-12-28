@@ -126,7 +126,7 @@ def lookup(query,directory,body=None):
             if not CONDITIONS.acquire(blocking=False):return 429,dict(error='Weather service busy')
             try:
                 meta=read('lakes').get(str(i)) or read('more-lakes').get(str(i)) or read('optical-sites').get(str(i),[])[2:]
-                if not meta:meta=read('flow-sites').get(str(i))
+                if not meta:meta=read('flow-sites').get(str(i)) or read('test-index').get(str(i),{}).get('marker')
                 if not meta and str(i)in read('field-index'):
                     sample=read('field-index')[str(i)]
                     meta=[sample['y'],sample['x']]

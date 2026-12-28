@@ -9,6 +9,11 @@
    "Ontario Ministry of the Environment, Conservation and Parks",
    "https://data.ontario.ca/dataset/7c801867-1d50-4e9a-b658-363aa241426c",
    "Open Government Licence – Ontario"
+  ],
+  "United Kingdom": [
+   "DAERA Northern Ireland and NIEA",
+   "https://www.daera-ni.gov.uk/sites/default/files/2026-10/Summary%20of%20Blue-Green%20Algae%20Monitoring%20in%20Northern%20Ireland%20Bathing%20Waters%202025.pdf",
+   "Open Government Licence v3.0"
   ]
  },
  "downloaded": {
@@ -60,11 +65,11 @@
   "lake_days": 1006
  },
  "tests": {
-  "rows": 1174,
-  "lakes": 21,
+  "rows": 1433,
+  "lakes": 23,
   "start": "2017-05-30",
-  "end": "2025-09-01",
-  "lake_days": 167
+  "end": "2025-11-10",
+  "lake_days": 234
  },
  "excluded_after_source_screen": {
   "no_polygon": 35603,
@@ -86,6 +91,44 @@
    "by_metric": {},
    "tests": 927,
    "qualified": 618
+  },
+  "United Kingdom": {
+   "by_metric": {},
+   "tests": 259,
+   "qualified": 241
   }
+ },
+ "northern_ireland": {
+  "markers": {
+   "1180": [
+    54.620286,
+    -6.406252,
+    "United Kingdom",
+    "Lough Neagh"
+   ],
+   "162603": [
+    54.793118,
+    -6.481979,
+    "United Kingdom",
+    "Lough Beg"
+   ]
+  },
+  "links": {
+   "2023": "https://www.daera-ni.gov.uk/sites/default/files/publications/daera/Summary%20of%20blue-green%20algae%20monitoring%20in%20bathing%20waters%202023%20-%20v141223.pdf",
+   "2024": "https://www.daera-ni.gov.uk/sites/default/files/2025-06/Summary%20of%20Blue-Green%20Algae%20Monitoring%20in%20NI%20Bathing%20Waters%202024.PDF",
+   "2025": "https://www.daera-ni.gov.uk/sites/default/files/2026-10/Summary%20of%20Blue-Green%20Algae%20Monitoring%20in%20Northern%20Ireland%20Bathing%20Waters%202025.pdf"
+  },
+  "attribution": [
+   "DAERA Northern Ireland and NIEA. Contains public sector information licensed under the Open Government Licence v3.0.",
+   "HydroLAKES, Messager et al. (2016), https://doi.org/10.1038/ncomms13603, CC BY 4.0. Polygon intersections calculated by AlgaDoc."
+  ],
+  "licences": [
+   "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "sha256": "25c144d7d590bf31800f25752c74beff413c21d18c0325577bd48f25d77edb6d",
+  "fields": 259,
+  "eligible_for_training": 0,
+  "scope": "Named sites linked by report and waterbody polygons. No verified sample coordinates or depth."
  }
 }
