@@ -74,7 +74,10 @@ async function check(b,width,height){
      await p.goto(base,{waitUntil:'domcontentloaded'});await q('#loading').waitFor({state:'hidden'});
      const tex=await p.evaluate(()=>window.textures);
      assert(tex.some(([w,hidden,earth])=>w===8192&&!hidden&&(earth||base.startsWith('file:'))),JSON.stringify(tex));
+     assert(tex.some(([w,hidden])=>w===6144&&!hidden),JSON.stringify(tex));
+     assert.equal(await q('.lake-pin .flag:visible').count(),4);
      assert((await q('.lake-pin').count())>0);assert.equal(await q('.lake-pin i').count(),0);
+     if(dir&&!base.startsWith('file:'))await p.waitForFunction(()=>document.querySelector('#list .site .badge[data-state]'),null,{timeout:12000}).catch(()=>{});
      await shot('Earth');
      await q('#query').fill('Zurich');await q('#matches [data-species="zurich"]').waitFor();
      await q('#query').fill('Lingulodinium polyedra');await q('#matches [data-species="ca-scrippspier"]').waitFor();
@@ -83,6 +86,7 @@ async function check(b,width,height){
      await q('#algaeBrief[data-lake="1414"] .ab-grid').waitFor();
      await p.waitForFunction(()=>!document.getElementById('atlas').classList.contains('flying'));
      await q('#tag').waitFor();await p.waitForTimeout(1200);assert(!await q('#station').isVisible());
+     if(dir)await p.waitForFunction(()=>!document.querySelector('#tag').textContent.includes('Checking'),null,{timeout:12000}).catch(()=>{});
      await shot('Kinneret');
      await q('#next').click();await q('#algaeBrief[data-lake="1261"] .ab-browse').click();
      await q('#matches [data-species="ca-scrippspier"]').waitFor();

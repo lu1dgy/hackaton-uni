@@ -5,12 +5,14 @@
 <title>AlgaDoc — Water atlas</title>
 <script>
 if (location.protocol.startsWith('http') && !navigator.connection?.saveData) {
+ for (const map of ['earth','night']) {
   const link = document.createElement('link');
   link.rel = 'preload';
   link.as = 'image';
   link.fetchPriority = 'high';
-  link.href = 'assets/earth.jpg';
+  link.href = 'assets/'+map+'.jpg';
   document.head.append(link);
+ }
 }
 </script>
 <script>

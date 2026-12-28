@@ -424,21 +424,31 @@ function pinLocations(){
    s.pin.hidden=!on;if(!on)continue;
    s.pin.style.left=px+'px';s.pin.style.top=py+'px';
    s.pin.style.opacity=(1-smooth(.32,.53,phase))*smooth(.03,.12,viewZ);
-   const dx=s.dx*(small.matches||height<530?.73:1);
-   const dy=s.dy*(small.matches?(height<660?.60:.72):height<530?.55:1);
-   s.pin.style.setProperty('--dx',dx+'px');s.pin.style.setProperty('--dy',dy+'px');
-   s.pin.style.setProperty('--angle',Math.atan2(dx,dy)+'rad');s.pin.style.setProperty('--length',hypot(dx,dy)+'px');
    const top=full?36:small.matches?(height<660?78:92):height<530?78:max(height*.049+86,110);
    const half=min(100,16+s.pin.querySelector('.flag').textContent.length*(small.matches?3.1:4));
-   const covered=py-dy<top||px+dx+half>width-6||px+dx-half<(small.matches||full?6:width*.30);
+   const dx=s.dx*(small.matches||height<530?.73:1);
+   let dy=s.dy*(small.matches?(height<660?.60:.72):height<530?.55:1);
+   if(small.matches&&s.pin.classList.contains('lake-pin')&&py>=top)dy=min(dy,py-top);
+   const covered=py-dy<top-.01||px+dx+half>width-6||px+dx-half<(small.matches||full?6:width*.30);
+   const place=x=>{
+     const offset=x-px;
+     s.pin.style.setProperty('--dx',offset+'px');s.pin.style.setProperty('--dy',dy+'px');
+     s.pin.style.setProperty('--angle',Math.atan2(offset,dy)+'rad');s.pin.style.setProperty('--length',hypot(offset,dy)+'px');
+   };
+   place(px+dx);
    s.pin.classList.toggle('dot',covered);
-   if(!covered)visible.push({s,x:px+dx,y:py-dy,w:half*2});
+   if(!covered)visible.push({s,x:px+dx,y:py-dy,w:half*2,place,px});
  }
  visible.sort((a,b)=>a.s.i===hover?-1:b.s.i===hover?1:0);
  const used=[];
  for(const item of visible){
-    if(used.some(p=>abs(item.x-p.x)<(p.w+item.w)*.5+6&&abs(item.y-p.y)<36))item.s.pin.classList.add('dot');
-    else used.push(item);
+    const fits=x=>!used.some(p=>abs(x-p.x)<(p.w+item.w)*.5+6&&abs(item.y-p.y)<(small.matches?28:36));
+    if(fits(item.x)){used.push(item);continue}
+    // Try the other side of the anchor before collapsing a mobile label.
+    const alternative=small.matches&&item.s.pin.classList.contains('lake-pin')?
+      [30,-30,48,-48].map(d=>item.px+d).find(x=>x>item.w/2+6&&x<width-item.w/2-6&&fits(x)):undefined;
+    if(alternative!==undefined){item.x=alternative;item.place(alternative);used.push(item)}
+    else item.s.pin.classList.add('dot');
  }
 }
 function resize(){
@@ -771,7 +781,7 @@ async function init(){
  const upgrades=[];
  const textures=Promise.all(maps.map(async ([file,repeat])=>{
    if(!progressive)return loadMap(file,repeat);
-   const critical=file==='earth'||(direct&&file==='relief/'+direct.id);
+   const critical=file==='earth'||file==='night'||(direct&&file==='relief/'+direct.id);
    if(critical&&!save){
      try{await loadMap(file,repeat,false,'high');return}
      catch{/* If the full map is offline, use the small bundled mip. */}
@@ -793,7 +803,8 @@ async function init(){
  const upgrade=async()=>{
    while(upgrades.length){
      const cost=([f])=>{
-       if(chosen&&f==='relief/'+chosen.id)return -1;
+       if(chosen&&f==='relief/'+chosen.id)return -2;
+       if(f==='clouds'&&!chosen&&zoom<2)return -1;
        const region=regionNames.indexOf(f.split('/')[1]);
        if(f.startsWith('regional/')&&region>=0){
          const [x,y]=positions[region];return hypot(wrap(lon-x*rad),lat-y*rad);
