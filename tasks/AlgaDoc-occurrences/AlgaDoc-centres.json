@@ -1,0 +1,389 @@
+{
+ "12563": {
+  "area_km2": 35.42,
+  "coordinate_role": "map_only",
+  "country": "Finland",
+  "crs": "EPSG:4326",
+  "geometry_id": "12563",
+  "lat": 61.224173,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 24.8902805,
+  "name": "Kuohijärvi",
+  "name_ids": [
+   "35.782.1.001"
+  ],
+  "name_source": "Syke · VESLA",
+  "name_url": "https://rajapinnat.ymparisto.fi/api/vesla/2.0/odata/Site_Wide?$filter=Site_Id%20eq%201894%20or%20Site_Id%20eq%204881&$select=Site_Id,Name,LakeCode,Lake,CoordEUREFFIN_WGS84_Lat,CoordEUREFFIN_WGS84_Long",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1284465": {
+  "area_km2": 0.36,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1284465",
+  "lat": 60.4484112,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.4669364,
+  "name": "Mæna",
+  "name_ids": [
+   431273
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "12875": {
+  "area_km2": 36.74,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "12875",
+  "lat": 59.4218388,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.860313,
+  "name": "Vansjø",
+  "name_ids": [
+   63316
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "point_on_surface",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "12894": {
+  "area_km2": 55.13,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "12894",
+  "lat": 59.2925036,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 9.3322482,
+  "name": "Norsjø",
+  "name_ids": [
+   299096,
+   365936
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1289984": {
+  "area_km2": 0.62,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1289984",
+  "lat": 59.7965566,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 5.1682448,
+  "name": "Storavatnet",
+  "name_ids": [
+   65527
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1290490": {
+  "area_km2": 0.31,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1290490",
+  "lat": 59.7306914,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.8823332,
+  "name": "Midsjøvannet",
+  "name_ids": [
+   367546
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1290500": {
+  "area_km2": 0.66,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1290500",
+  "lat": 59.7261699,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.9012857,
+  "name": "Nærevannet",
+  "name_ids": [
+   853551
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1291647": {
+  "area_km2": 0.27,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1291647",
+  "lat": 59.5770809,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.5410968,
+  "name": "Røskestadvannet",
+  "name_ids": [
+   3704
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1291797": {
+  "area_km2": 0.41,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1291797",
+  "lat": 59.5499692,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 11.4819877,
+  "name": "Lundebyvannet",
+  "name_ids": [
+   549446
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "1297010": {
+  "area_km2": 0.49,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "1297010",
+  "lat": 58.8051533,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 5.7880741,
+  "name": "Bråsteinvatnet",
+  "name_ids": [
+   244915
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "151160": {
+  "area_km2": 2.55,
+  "coordinate_role": "map_only",
+  "country": "Finland",
+  "crs": "EPSG:4326",
+  "geometry_id": "151160",
+  "lat": 62.6269479,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 23.3995404,
+  "name": "Kuotesjärvi",
+  "name_ids": [
+   "44.096.1.001"
+  ],
+  "name_source": "Syke · VESLA",
+  "name_url": "https://rajapinnat.ymparisto.fi/api/vesla/2.0/odata/Site_Wide?$filter=Site_Id%20eq%201894%20or%20Site_Id%20eq%204881&$select=Site_Id,Name,LakeCode,Lake,CoordEUREFFIN_WGS84_Lat,CoordEUREFFIN_WGS84_Long",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "157504": {
+  "area_km2": 1.17,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "157504",
+  "lat": 59.6888598,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.7446762,
+  "name": "Årungen",
+  "name_ids": [
+   792399
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "157525": {
+  "area_km2": 1.68,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "157525",
+  "lat": 59.7027082,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 11.052954,
+  "name": "Mjær",
+  "name_ids": [
+   307422
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "157727": {
+  "area_km2": 1.44,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "157727",
+  "lat": 59.53457,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.1163748,
+  "name": "Haugestadvannet / Vikevannet",
+  "name_ids": [
+   306904,
+   609935
+  ],
+  "name_note": "Two distinct named waters in one HydroLAKES polygon.",
+  "name_source": "Kartverket · SSR",
+  "name_type": "composite",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "point_on_surface",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "157761": {
+  "area_km2": 1.54,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "157761",
+  "lat": 59.5146777,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.1560152,
+  "name": "Hillestadvannet",
+  "name_ids": [
+   610989
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "157859": {
+  "area_km2": 1.54,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "157859",
+  "lat": 59.4271804,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.9824997,
+  "name": "Sæbyvannet",
+  "name_ids": [
+   63367
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "158103": {
+  "area_km2": 2.52,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "158103",
+  "lat": 59.2477379,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 10.3288927,
+  "name": "Akersvannet",
+  "name_ids": [
+   1331
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "158706": {
+  "area_km2": 4.82,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "158706",
+  "lat": 58.7593835,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 5.6820009,
+  "name": "Frøylandsvatnet",
+  "name_ids": [
+   902
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_note": "centroid_near_shore",
+  "point_type": "point_on_surface",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "158794": {
+  "area_km2": 1.09,
+  "coordinate_role": "map_only",
+  "country": "Norway",
+  "crs": "EPSG:4326",
+  "geometry_id": "158794",
+  "lat": 58.647733,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 5.8907079,
+  "name": "Oslandsvatnet",
+  "name_ids": [
+   546056
+  ],
+  "name_source": "Kartverket · SSR",
+  "name_url": "https://ws.geonorge.no/stedsnavn/v1/",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ },
+ "180767": {
+  "area_km2": 2.4,
+  "coordinate_role": "map_only",
+  "country": "Uganda",
+  "crs": "EPSG:4326",
+  "geometry_id": "180767",
+  "lat": -1.2186683,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "lon": 29.7218628,
+  "name": "Lake Mulehe",
+  "name_ids": [
+   "6919677577",
+   "6919677583",
+   "6919677595"
+  ],
+  "name_source": "NaFIRRI · 2026 survey",
+  "name_url": "https://doi.org/10.15468/bzeace",
+  "point_type": "centroid",
+  "source": "HydroLAKES",
+  "source_url": "https://www.hydrosheds.org/products/hydrolakes"
+ }
+}

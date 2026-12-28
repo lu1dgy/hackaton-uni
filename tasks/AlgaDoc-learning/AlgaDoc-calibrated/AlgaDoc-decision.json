@@ -1,0 +1,55 @@
+{
+ "enabled": false,
+ "gates": [
+  {
+   "enabled": false,
+   "failed": [
+    "validation_gain_brier",
+    "validation_equal_lake_gain",
+    "time_gain_brier",
+    "time_equal_lake_gain",
+    "time_gain_ece",
+    "time_year2023_gain_brier",
+    "time_year2024_gain_brier",
+    "time_season_gain_brier",
+    "geo_gain_brier",
+    "geo_equal_lake_gain",
+    "geo_gain_ece",
+    "geo_year2023_gain_brier",
+    "geo_season_gain_brier",
+    "geo_gain_brier_lo",
+    "geo_equal_tile_gain_lo"
+   ],
+   "lead": 14,
+   "retrospective_pass": false
+  },
+  {
+   "enabled": false,
+   "failed": [
+    "validation_equal_lake_gain",
+    "time_gain_brier",
+    "time_equal_lake_gain",
+    "time_gain_ece",
+    "time_year2023_gain_brier",
+    "time_year2024_gain_brier",
+    "time_season_gain_brier",
+    "geo_gain_brier",
+    "geo_equal_lake_gain",
+    "geo_gain_ece",
+    "geo_year2023_gain_brier",
+    "geo_gain_brier_lo",
+    "geo_equal_tile_gain_lo"
+   ],
+   "lead": 30,
+   "retrospective_pass": false
+  }
+ ],
+ "issue": "2026-12-28",
+ "lag": 727,
+ "predictions": "840f0c0d5efe2dc713a2c7103e2d514ce280cc9ac536fa60fa3e4410d8554a87",
+ "product": "GLCD250-MOD",
+ "scope": "Retrospective only. No live outcome verification.",
+ "seal": "359508ad46f7e25e87f5b54f3da98706d6d26b5ab2dc138b358eac12e506d5f4",
+ "source_release": "2026-10-02",
+ "weights": "4aabdce7eaf2b0957b8638452f996fb026b7421db9414a7b5e0dfd2920e08060"
+}

@@ -1,0 +1,24 @@
+{
+ "commitments": {
+  "external": 100,
+  "external_tiles": 35,
+  "files": {
+   "apply.py": "7df5e8c51e2025698e5a60ca0b2211aa2c481b1ff12b1174616f5548baf0fd8c",
+   "data.py": "678ab131906ec1bdd37381a771fd9487aa3485f27fc54db06490daa9dbbcdf67",
+   "evaluate.py": "6488e3a148afd95e1d50331ded0b6de130a09d6627d936f384597d9e878090ea",
+   "metrics.py": "794c84eca47efa4053fcb8400828917dbfecedd64d44318b886e17e85888010a",
+   "predict.py": "5e473ec1d0f61d86f33e66906a2602d40f67768fc6a7c8ce1152d94e5824974f",
+   "protocol.md": "bcd118808ad8a3a8874da30f92e434ee6af3a2864d5497741e940e8d85916a5e",
+   "seal.py": "d63e2a028eabad8259791901da8dd954b2daf8552d4f40820740b832df56ed26",
+   "train.py": "c98ece9c19f761652cfc07af5799887c7ddde4c34ab1f39471e525d30d7d784d"
+  },
+  "glcd_sha": "67b8a5d0f7f05c06035162a61ca96f6e55a96d38f5218186325fcc9a5f78375e",
+  "ids": 586,
+  "regular": 500,
+  "regular_tiles": 83,
+  "reserved": 86,
+  "reserved_tiles": 17,
+  "source_sha": "afab6f21df9a1ca43f84aff23bbacd8c662597996a7be9f0ae5eb90a35b5de64"
+ },
+ "created_utc": "2026-12-28T01:59:48.390607+00:00"
+}

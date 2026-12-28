@@ -1,0 +1,70 @@
+{
+ "calendar": {
+  "dec2814": {
+   "eligible_ids": 99,
+   "expected": 586,
+   "first": "2023-12-28",
+   "issued": 99,
+   "last": "2023-12-28",
+   "max_water_date": "2021-12-31"
+  },
+  "dec2830": {
+   "eligible_ids": 93,
+   "expected": 586,
+   "first": "2023-12-28",
+   "issued": 93,
+   "last": "2023-12-28",
+   "max_water_date": "2021-12-31"
+  },
+  "external14": {
+   "eligible_ids": 100,
+   "expected": 10200,
+   "first": "2023-01-01",
+   "issued": 5887,
+   "last": "2024-12-08",
+   "max_water_date": "2022-12-12"
+  },
+  "external30": {
+   "eligible_ids": 100,
+   "expected": 10000,
+   "first": "2023-01-01",
+   "issued": 5866,
+   "last": "2024-11-24",
+   "max_water_date": "2022-11-27"
+  },
+  "test14": {
+   "eligible_ids": 584,
+   "expected": 59772,
+   "first": "2023-01-01",
+   "issued": 31576,
+   "last": "2024-12-08",
+   "max_water_date": "2022-12-12"
+  },
+  "test30": {
+   "eligible_ids": 584,
+   "expected": 58600,
+   "first": "2023-01-01",
+   "issued": 31390,
+   "last": "2024-11-24",
+   "max_water_date": "2022-11-28"
+  },
+  "validation14": {
+   "eligible_ids": 498,
+   "expected": 25000,
+   "first": "2022-01-02",
+   "issued": 13323,
+   "last": "2022-12-11",
+   "max_water_date": "2020-12-14"
+  },
+  "validation30": {
+   "eligible_ids": 498,
+   "expected": 23500,
+   "first": "2022-01-02",
+   "issued": 13086,
+   "last": "2022-11-20",
+   "max_water_date": "2020-11-23"
+  }
+ },
+ "fit": "286e6f428922e66b3c4be99efa9da9ae2e2ad291c33ff789f60f1055886513f9",
+ "forecasts": "840f0c0d5efe2dc713a2c7103e2d514ce280cc9ac536fa60fa3e4410d8554a87"
+}

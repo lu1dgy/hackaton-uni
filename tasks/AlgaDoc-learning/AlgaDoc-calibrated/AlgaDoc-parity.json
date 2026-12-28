@@ -1,0 +1,92 @@
+{
+ "artifact_sha": "4aabdce7eaf2b0957b8638452f996fb026b7421db9414a7b5e0dfd2920e08060",
+ "cases_sha": "5a6166d5453be19d9024084b04998b0bb62108d67094931ea3af7a84cf14ec21",
+ "current": [
+  {
+   "all_product_ids": 99,
+   "lead": 14,
+   "primary_ids": 44
+  },
+  {
+   "all_product_ids": 93,
+   "lead": 30,
+   "primary_ids": 51
+  }
+ ],
+ "forecast_sha": "840f0c0d5efe2dc713a2c7103e2d514ce280cc9ac536fa60fa3e4410d8554a87",
+ "method_sha": "2d2a796e6006c6a531f9e8b0b55a138a7c889622f6bc70da8918719449ad0e30",
+ "replays": [
+  {
+   "expected": 25000,
+   "independent_vectors": 32,
+   "lead": 14,
+   "scalar_weights": 96,
+   "section": "validation",
+   "series": 498,
+   "single_issue": 13323
+  },
+  {
+   "expected": 59772,
+   "independent_vectors": 32,
+   "lead": 14,
+   "scalar_weights": 96,
+   "section": "test",
+   "series": 584,
+   "single_issue": 31576
+  },
+  {
+   "expected": 10200,
+   "independent_vectors": 32,
+   "lead": 14,
+   "scalar_weights": 96,
+   "section": "external",
+   "series": 100,
+   "single_issue": 5887
+  },
+  {
+   "expected": 586,
+   "independent_vectors": 4,
+   "lead": 14,
+   "scalar_weights": 12,
+   "section": "dec28",
+   "series": 584,
+   "single_issue": 99
+  },
+  {
+   "expected": 23500,
+   "independent_vectors": 32,
+   "lead": 30,
+   "scalar_weights": 96,
+   "section": "validation",
+   "series": 498,
+   "single_issue": 13086
+  },
+  {
+   "expected": 58600,
+   "independent_vectors": 32,
+   "lead": 30,
+   "scalar_weights": 96,
+   "section": "test",
+   "series": 584,
+   "single_issue": 31390
+  },
+  {
+   "expected": 10000,
+   "independent_vectors": 32,
+   "lead": 30,
+   "scalar_weights": 96,
+   "section": "external",
+   "series": 100,
+   "single_issue": 5866
+  },
+  {
+   "expected": 586,
+   "independent_vectors": 3,
+   "lead": 30,
+   "scalar_weights": 9,
+   "section": "dec28",
+   "series": 584,
+   "single_issue": 93
+  }
+ ]
+}

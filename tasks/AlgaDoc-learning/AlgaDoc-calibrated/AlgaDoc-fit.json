@@ -1,0 +1,8 @@
+{
+ "seal": "359508ad46f7e25e87f5b54f3da98706d6d26b5ab2dc138b358eac12e506d5f4",
+ "sha256": {
+  "all-fits.json": "a818325dd5acf2d9be62f7aebb1b0c95b64825e5bfdb5bd3c8e85db2a6dfbe95",
+  "training.csv": "68f81b0e124e1bdf5e8ded7806f13c66b3148fe630047cd23fb2304e62e38ea1",
+  "weights.json": "4aabdce7eaf2b0957b8638452f996fb026b7421db9414a7b5e0dfd2920e08060"
+ }
+}
