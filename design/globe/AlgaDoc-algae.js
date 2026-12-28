@@ -109,8 +109,13 @@ const AlgaDocAlgae=(()=>{
        }catch{box.innerHTML+='<p>Taxon reference unavailable.</p>'}
        // Keep the selected row and the start of its profile in view on short screens.
        if(entry.isConnected&&entry.open){
-         const parent=document.getElementById('detail'),top=entry.getBoundingClientRect().top-parent.getBoundingClientRect().top;
-         if(top+entry.offsetHeight>parent.clientHeight-20)parent.scrollTop+=Math.max(0,top-8);
+         const parent=document.getElementById('detail');
+         const end=entry.getBoundingClientRect().bottom;
+         if(end>parent.getBoundingClientRect().bottom-20){
+           const anchors=[el.querySelector('.ab-observation'),entry.parentElement,entry];
+           const start=anchors.find(node=>node&&end-node.getBoundingClientRect().top<=parent.clientHeight-32)||entry;
+           parent.scrollTop+=Math.max(0,start.getBoundingClientRect().top-parent.getBoundingClientRect().top-5);
+         }
        }
      };
    }
