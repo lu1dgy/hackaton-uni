@@ -24,8 +24,10 @@ window.AlgaDocSolutionView=(()=>{
   function editor(r){
     const min=new Date(Date.parse(r.issued)-30*86400000).toISOString().slice(0,10);
     const fields=questions.map(([key,label,choices])=>{
-      const values=choices||[['yes','Yes'],['no','No']];
-      return '<label><span>'+esc(label)+'</span><select name="'+key+'"><option value="unknown">Unknown</option>'+
+      const diet=key==='edible';
+      const values=choices||(diet?[['yes','Yes · Observed'],['no','No · Not observed']]:[['yes','Yes'],['no','No']]);
+      const unknown=diet?'Unknown · Unverified':'Unknown';
+      return '<label><span>'+esc(label)+'</span><select name="'+key+'"><option value="unknown">'+unknown+'</option>'+
         values.map(([k,v])=>'<option value="'+k+'">'+esc(v)+'</option>').join('')+'</select></label>';
     });
     return '<details class="sol-editor"><summary>Add local findings</summary>'+
@@ -54,11 +56,13 @@ window.AlgaDocSolutionView=(()=>{
     const location=document.querySelector('#ol-view h2')?.textContent||'Lake '+result.lake_id;
     get('.sol-context').textContent=location+' · '+context;
     const ordered=['candidate','investigate','history','gap','hold'];
-    get('.sol-options').innerHTML=[...result.options].sort((a,b)=>ordered.indexOf(a.status)-ordered.indexOf(b.status)).map(o=>
-      '<div data-option="'+o.id+'" data-status="'+o.status+'"><div class="sol-name">'+icon(o.id)+'<div><b>'+esc(o.name)+'</b>'+
-      '<span>'+labels[o.status]+'</span></div></div><div>'+
-      (o.reason===result.why?'<p>'+esc(o.next)+'</p>':'<p>'+esc(o.reason)+'</p><small>'+esc(o.next)+'</small>')+
-      '</div></div>').join('');
+    get('.sol-options').innerHTML=[...result.options].sort((a,b)=>ordered.indexOf(a.status)-ordered.indexOf(b.status)).map(o=>{
+      // A negative survey has one explanation and next step in the summary for all three holds.
+      const detail=local?.bloom==='no'?'':o.reason===result.why?'<p>'+esc(o.next)+'</p>':
+        '<p>'+esc(o.reason)+'</p><small>'+esc(o.next)+'</small>';
+      return '<div data-option="'+o.id+'" data-status="'+o.status+'"><div class="sol-name">'+icon(o.id)+'<div><b>'+esc(o.name)+'</b>'+
+        '<span>'+labels[o.status]+'</span></div></div>'+(detail?'<div>'+detail+'</div>':'')+'</div>';
+    }).join('');
     const d=result.evidence;
     get('.sol-observations').innerHTML='<ul>'+list(result.observations)+'</ul>'+
       (d.sources.length?'<small class="sol-links">'+d.sources.map(link).join(' · ')+'</small>':'');

@@ -104,6 +104,12 @@ test('each candidate requires its own conditions and a confirmed bloom', () => {
   for (const [id, answers] of Object.entries({inflow: inlet, zoo: grazers, fish: predators})) {
     const result = manual(answers);
     assert.deepEqual(result.candidate, [id]);
+    assert.match(result.heading, /^For expert review/);
+    if (id === 'fish') {
+      assert.match(result.heading, /local food web/i);
+      assert.doesNotMatch(result.heading, /stocking/i);
+      assert.match(result.options.find(o => o.id === id).next, /fisheries specialist/i);
+    }
     assert.deepEqual(result.review, [id]);
     assert.equal(status(result)[id], 'candidate');
     for (const key of ['bloom', ...Object.keys(answers)]) {
@@ -131,6 +137,8 @@ test('negative findings override other evidence and explain the hold', () => {
     const option = result.options.find(o => o.id === id);
     assert.equal(option.status, 'hold', id);
     assert.match(option.reason, reason);
+    assert.ok(option.next.length > 0);
+    assert.doesNotMatch(option.next, /compare filters|filter compatibility|considering any introduction|stocking/i);
     assert.ok(!result.review.includes(id));
   }
   const negative = run(strong, {...survey, ...inlet, ...predators, bloom: 'no'});
@@ -139,6 +147,45 @@ test('negative findings override other evidence and explain the hold', () => {
   for (const option of negative.options) {
     assert.equal(option.status, 'hold');
     assert.match(option.reason, /bloom/i);
+    assert.match(option.next, /newer observations/i);
+  }
+});
+
+test('only a later, usable lake rise prompts another field check after a negative survey', () => {
+  const date = '2024-03-26';
+  const entry = {...survey, date, ...inlet, ...predators, bloom: 'no'};
+  const rising = {status: 'ok', day: '2024-03-27', delta: 0.08, flag: true};
+  const check = lake => run({inflow: flow()}, entry, {ndci_review: {
+    issued, max_age_days: 10, lake, stations: [{comparison: rising}]
+  }});
+  const result = check(rising);
+  assert.match(result.heading, /newer satellite/i);
+  assert.ok(result.why.includes(date) && result.why.includes(rising.day));
+  assert.match(result.why, /locations/i);
+  assert.deepEqual(result.candidate, []);
+  assert.deepEqual(result.review, []);
+  for (const o of result.options) {
+    assert.equal(o.status, 'hold');
+    assert.match(o.next, /field check/i);
+  }
+  for (const patch of [{day: date}, {day: '2024-03-25', held_by_date: issued},
+    {day: future}, {held_by_date: future}, {lake_id: 43}, {status: 'stale'}, {flag: false}]) {
+    const unchanged = check({...rising, ...patch});
+    assert.equal(unchanged.heading, check(null).heading);
+    assert.deepEqual(unchanged.options, check(null).options);
+  }
+});
+
+test('an observed negative diet finding is specific to this survey and differs from unknown', () => {
+  for (const [id, answers] of [['fish', predators], ['zoo', grazers]]) {
+    const negative = manual({...answers, edible: 'no'});
+    const unknown = manual({...answers, edible: 'unknown'});
+    const option = negative.options.find(o => o.id === id);
+    assert.equal(option.status, 'hold');
+    assert.match(option.reason, /survey.*observed conditions/i);
+    assert.doesNotMatch(option.reason, /cannot consume/i);
+    assert.equal(status(unknown)[id], 'investigate');
+    assert.deepEqual(unknown.candidate, []);
   }
 });
 

@@ -23,7 +23,7 @@ const AlgaDocSolutions=(()=>{
     ['bloom','A local survey confirms a nuisance bloom'],
     ['load','Paired flow and nutrient samples identify a major incoming load'],
     ['feasible','An engineering review supports interception while preserving water exchange'],
-    ['edible','Native grazers consume the dominant algae in local samples'],
+    ['edible','Did native grazers consume the dominant algae in this survey?'],
     ['constraint','What limits grazing here?',[
       ['fish','Fish predation on grazers'],['scarce','Too few grazers for other reasons'],['none','No grazing deficit']
     ]],
@@ -97,12 +97,16 @@ const AlgaDocSolutions=(()=>{
       optical,weeks,sources:[...sources.values()]};
   }
 
-  function observations(data,issued){
+  function observations(data,issued,local){
     const {optical,weeks,flow,nutrients,residence_days:res,species,taxon_dates:days}=data;
     const facts=[];
     if(optical){
+      const note=!optical.flag?'Below the optical review threshold.':
+        local?.bloom!=='no'?'Check this rise in the field.':
+        optical.day===local.date?'The image and survey share a date. Compare their locations.':
+        optical.day<local.date?'This image predates the field survey.':'This image postdates the field survey.';
       facts.push('Sentinel-2 · '+optical.day+' · NDCI change '+(optical.delta>0?'+':'')+fmt(optical.delta)+
-        ' over the observed lake area. '+(optical.flag?'Check this rise in the field.':'Below the optical review threshold.'));
+        ' over the observed lake area. '+note);
     }
     if(weeks.length)facts.push('Chance of high weekly chlorophyll · '+weeks.map(w=>{
       const p=w.probability*100;
@@ -131,11 +135,18 @@ const AlgaDocSolutions=(()=>{
     const recentAlgae=d.species.some(v=>recent(issued,v.day));
     const lastSample=d.nutrients.map(n=>n.date).sort().at(-1);
     const historic={inflow:lastSample&&!recent(issued,lastSample),zoo:d.taxon_dates&&!recentAlgae};
+    // Compare acquisition and survey dates, not the date the image reached the atlas.
+    const newerRise=bloom==='no'&&d.optical?.flag&&age(d.optical.day,local.date)>0;
+    const surveyHold=bloom==='no'&&{
+      reason:'The local survey did not confirm a nuisance bloom.',
+      next:newerRise?'Compare the sampling locations and repeat the field check.':
+        'Check for newer observations before reviewing options.'
+    };
     const options=[];
     function add(id,contra,fit,lead,why,next){
       let status='gap',reason=why;
-      if(bloom==='no'){status='hold';reason='The local survey did not confirm a nuisance bloom.'}
-      else if(contra){status='hold';reason=contra}
+      const hold=surveyHold||contra;
+      if(hold){status='hold';reason=hold.reason;next=hold.next}
       else if(fit&&bloom==='yes')status='candidate';
       else if(fit||lead)status='investigate';
       else if(historic[id])status='history';
@@ -143,8 +154,13 @@ const AlgaDocSolutions=(()=>{
       options.push({id,name:names[id],status,reason,next});
     }
 
-    const hydraulicBlock=load==='no'?'Local samples do not identify a major incoming nutrient load.':
-      feasible==='no'?'The site review does not support interception while preserving throughflow.':'';
+    const hydraulicBlock=load==='no'?{
+      reason:'Local samples do not identify a major incoming nutrient load.',
+      next:'Check for other nutrient sources before revisiting the inlet.'
+    }:feasible==='no'&&{
+      reason:'The site review does not support interception while preserving throughflow.',
+      next:'Ask the site engineer to document the water exchange constraints.'
+    };
     const flowReason=load==='yes'?
       (feasible==='yes'?'The site report identifies an incoming nutrient load and a feasible way to intercept it.':'The site report identifies an incoming nutrient load. Engineering feasibility remains open.'):
       freshFlow?'Inflow reached '+fmt(d.flow.latest[1])+' m³/s on '+d.flow.latest[0]+'. Measuring the nutrients it carries would help assess filtration.':
@@ -156,9 +172,17 @@ const AlgaDocSolutions=(()=>{
       load==='yes'&&feasible==='yes'?'Have an engineer compare filters against the measured nutrient forms. Restricting flow with a dam can prolong water retention.':
       'Match inlet nitrogen and phosphorus with flow. Check filter compatibility and how a barrier would change residence time.');
 
-    const grazeBlock=edible==='no'?'Local grazers cannot consume the dominant algae reported here.':
-      constraint==='none'?'The local survey found no grazing deficit.':'';
-    const zooBlock=grazeBlock||(constraint==='fish'?'The survey links grazer losses to fish. Adding grazers leaves that pressure in place.':'');
+    const grazeBlock=edible==='no'?{
+      reason:'The survey found no evidence that local grazers consumed the dominant algae under the observed conditions.',
+      next:'Recheck grazer diets if the dominant forms or local conditions change.'
+    }:constraint==='none'&&{
+      reason:'The local survey found no grazing deficit.',
+      next:'Check other possible causes of the bloom.'
+    };
+    const zooBlock=grazeBlock||(constraint==='fish'&&{
+      reason:'The survey links grazer losses to fish.',
+      next:'Review the evidence for predation on local grazers.'
+    });
     const zooReason=constraint==='scarce'&&edible==='yes'?
       'The survey found too few grazers for reasons other than fish predation. They can consume the dominant algae.':
       constraint==='scarce'?'The survey found few grazers. Their ability to consume the dominant algae is unknown.':
@@ -172,8 +196,13 @@ const AlgaDocSolutions=(()=>{
       'Check grazer abundance, size and diet with a local ecologist. Assess support for resident populations before considering any introduction.';
     add('zoo',zooBlock,constraint==='scarce'&&edible==='yes',recentAlgae||constraint==='scarce'||edible==='yes',zooReason,grazingCheck);
 
-    const fishBlock=grazeBlock||(constraint==='scarce'?'The survey links grazer losses to causes other than fish predation.':
-      habitat==='no'?'The survey does not support a native predator shortage with suitable habitat.':'');
+    const fishBlock=grazeBlock||(constraint==='scarce'?{
+      reason:'The survey links grazer losses to causes other than fish predation.',
+      next:'Investigate the reported causes of grazer loss.'
+    }:habitat==='no'&&{
+      reason:'The survey does not support a native predator shortage with suitable habitat.',
+      next:'Review the local predator counts and habitat findings with a fisheries specialist.'
+    });
     const fishReason=constraint==='fish'&&habitat==='yes'&&edible==='yes'?
       'Fish suppress grazers that eat the dominant algae. The survey also reports few native predators and suitable habitat.':
       constraint==='fish'?'Fish predation limits grazers here. Check the native predator population, habitat and grazer diet.':
@@ -185,13 +214,17 @@ const AlgaDocSolutions=(()=>{
     const tier=options.some(o=>o.status==='candidate')?'candidate':'investigate';
     const leaders=options.filter(o=>o.status===tier);
     const review=leaders.map(o=>o.id);
-    const heading=leaders.length>1?(tier==='candidate'?'Compare two options with a specialist':'Investigate two possible causes'):
-      leaders.length===1?(tier==='candidate'?'Consider ':'Investigate ')+({inflow:tier==='candidate'?'inflow control':'nutrient inputs',zoo:tier==='candidate'?'zooplankton support':'local grazing',fish:tier==='candidate'?'fish stocking':'fish predation'}[review[0]]):
-      bloom==='no'?'No intervention indicated by the survey':d.optical?.flag&&bloom!=='yes'?'Verify the optical rise first':
+    const expertTopics={inflow:'Inflow control and filtration',zoo:'Local zooplankton',fish:'Local food web'};
+    const questionsToCheck={inflow:'nutrient inputs',zoo:'local grazing',fish:'fish predation'};
+    const heading=newerRise?'A newer satellite signal needs a field check':
+      leaders.length>1?(tier==='candidate'?'Compare two options with a specialist':'Investigate two possible causes'):
+      leaders.length===1?(tier==='candidate'?'For expert review · '+expertTopics[review[0]]:'Investigate '+questionsToCheck[review[0]]):
+      surveyHold?'Survey did not confirm a bloom':d.optical?.flag&&bloom!=='yes'?'Verify the optical rise first':
       options.some(o=>o.status==='history')?'Update the field evidence first':'Insufficient evidence to choose a measure';
-    const why=leaders.length===1?leaders[0].reason:
+    const why=newerRise?'The survey on '+local.date+' did not confirm a bloom. Sentinel-2 recorded an NDCI rise on '+d.optical.day+'. '+surveyHold.next:
+      leaders.length===1?leaders[0].reason:
       leaders.length>1?leaders.map(o=>o.name).join(' and ')+'. The available evidence does not rank their effectiveness.':
-      bloom==='no'?'Continue local monitoring and check new changes.':
+      surveyHold?surveyHold.next:
       d.optical?.flag&&bloom!=='yes'?'Sentinel-2 detected an NDCI increase of +'+fmt(d.optical.delta)+' on '+d.optical.day+'. It cannot identify the cause.':
       options.every(o=>o.status==='hold')?'The site findings weigh against all three options. Review other causes with a specialist.':
       options.some(o=>o.id==='zoo'&&o.status==='history')?'Repeat the plankton survey. Algae were recorded on '+d.taxon_dates+(d.taxon_dates===1?' date':' dates')+
@@ -201,7 +234,7 @@ const AlgaDocSolutions=(()=>{
       d.optical?'The observed NDCI change is below the review threshold. Check inlet samples and the local food web before choosing a measure.':
       'Start with lake and inlet samples and a local food-web survey. There is no current lake-wide comparison.';
     return {version:1,lake_id,issued,scope:'Local screening for expert review only',heading,why,review,
-      candidate: tier==='candidate'?review:[],options,observations:observations(d,issued),evidence:d,local,guidance};
+      candidate: tier==='candidate'?review:[],options,observations:observations(d,issued,local),evidence:d,local,guidance};
   }
   return {assess,questions,recent};
 })();
