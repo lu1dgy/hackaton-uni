@@ -4,6 +4,15 @@ import sys,importlib.util,json,re
 CYRILLIC = re.compile(r'[\u0400-\u052f]')
 stage=Path(sys.argv[1]).resolve()
 assert (stage/'.algadoc-stage').exists()
+public=stage/'public'
+icons=('AlgaDoc-mark.svg','favicon.ico','AlgaDoc-mark-180.png')
+for icon in icons:
+    assert (public/icon).stat().st_size > 0, icon
+for page in public.glob('*.html'):
+    head=page.read_text().split('</head>',1)[0]
+    assert 'rel="icon" href="data:' not in head, page
+    assert all(f'href="/{name}"' in head for name in icons), page
+
 spec=importlib.util.spec_from_file_location('AlgaDoc',stage/'api/index.py')
 api=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(api)

@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = "AlgaDoc-site"
-INPUTS = ["deploy/AlgaDoc", "design/globe", "modules"]
+INPUTS = ["deploy/AlgaDoc", "design/globe", "design/AlgaDoc-logo", "modules"]
 
 
 def git(*args, **kwargs):
