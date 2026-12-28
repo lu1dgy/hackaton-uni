@@ -98,7 +98,7 @@ const atlasNavigation = (() => {
   // Avoid a square patch of different-coloured imagery. Fade in only once
   // the photo's four edges are outside the unobscured map viewport.
   function detail() {
-    if(zoom<6 || chosen || (extraMap && zoom<extraMap.zoom*1.7 &&
+    if(zoom<3 || chosen || (extraMap && zoom<extraMap.zoom*1.7 &&
         abs(wrap(lon-extraMap.x*rad))<extraMap.w*rad*.21 &&
         abs(lat-extraMap.y*rad)<extraMap.h*rad*.21))return extraMap;
     const full=$('atlas').classList.contains('map-only');

@@ -334,9 +334,11 @@ function program(v,f){
  };
 }
 let earthProgram,terrainProgram;
-async function loadMap(file,repeat,preview=false){
+const anisotropy=gl?.getExtension('EXT_texture_filter_anisotropic');
+const maxAnisotropy=anisotropy?Math.min(4,gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;
+async function loadMap(file,repeat,preview=false,priority='auto'){
  const name='assets/'+file+(preview?'.start.webp':'.jpg'),image=new Image();
- if(!preview&&window.AlgaDocProgressive)image.fetchPriority='low';
+ image.fetchPriority=priority;
  image.src=window.bundle?.[name]||name;
  try{await image.decode()}catch(err){if(preview)return loadMap(file,repeat,false);throw err}
  let src=image;
@@ -355,6 +357,9 @@ function putTexture(file,src,repeat=false){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ if(anisotropy&&(repeat||file==='detail'||file.startsWith('relief/')||file.startsWith('regional/'))){
+   gl.texParameterf(gl.TEXTURE_2D,anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,maxAnisotropy);
+ }
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
  gl.generateMipmap(gl.TEXTURE_2D);images[file]=texture;
 }
@@ -452,7 +457,7 @@ function render(){
  gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindVertexArray(null);
  const m=atlasNavigation.detail();
  earthProgram({size,center,radius:scale*zoom,focus:[lon,lat],regCenter:positions[p],zoom,factor:dpr,style,fade,cloudShift:0,
-   detailAmount:m?smooth(4,6,zoom)*(m.opacity??1):0,detailCenter:m?[wrap(lon-m.x*rad)/rad,lat/rad-m.y]:[0,0],
+   detailAmount:m?smooth(2.6,4,zoom)*(m.opacity??1):0,detailCenter:m?[wrap(lon-m.x*rad)/rad,lat/rad-m.y]:[0,0],
    detailSize:m?[m.w,-m.h]:[1,1],detailMap:[6,m?.texture||(m?'detail':'earth')],
    albedo:[0,'earth'],clouds:[1,'clouds'],night:[2,'night'],regional:[3,'regional/'+regionNames[p]]});
  gl.drawArrays(gl.TRIANGLES,0,3);
@@ -519,6 +524,8 @@ function frame(t){
  zoomLocal=reduced.matches?framing:lerp(zoomLocal,framing,1-exp(-dt*12));
  if(depthFlight)animateDepth(dt);
  render();
+ // Start the viewport image while wheel zoom is still settling.
+ if(!chosen&&!touch.size&&zoom>=3&&abs(target-zoom)>.0001&&abs(target-zoom)<zoom*.055&&!regionTimer)queueRegion();
  if(direction||depthFlight||signalIn<1||reveal<1||(!chosen&&((abs(vx)+abs(vy))*zoom>.0005||abs(target-zoom)>.0001))||abs(localTarget-zoomLocal)>.0001)wake();
  else if(!chosen)queueRegion();
 }
@@ -565,7 +572,7 @@ function magnify(f,px=cx,py=cy){
    cancelPick();stopRegion();vx=vy=0;
    const point=pointAt(px,py);anchor=point?{px,py,point}:null;
    target=clamp(target*f,.69,18000);
-   if(target<6)updateSource(null);
+   if(target<3)updateSource(null);
  }
  wake();
 }
@@ -712,8 +719,8 @@ function chooseStyle(name){
 function setup(profiles){
  for(const s of data){
    const shape=profiles[s.id],pin=s.pin=document.createElement('button'),item=s.item=document.createElement('button');
-   pin.className='pin';pin.setAttribute('aria-label','Fly to '+s.name);pin.hidden=true;
-   pin.innerHTML='<i></i><span class="stem"></span><span class="flag">'+s.name.replace(/^Lake /,'')+'</span>';
+   pin.className='pin lake-pin';pin.setAttribute('aria-label','Fly to '+s.name);pin.hidden=true;
+   pin.innerHTML='<span class="stem"></span><span class="flag">'+s.name.replace(/^Lake /,'')+'</span>';
    item.className='site';item.innerHTML='<svg aria-hidden="true" class="profile" viewBox="0 0 '+shape.w+' '+shape.h+'"><path d="'+shape.d+'"/></svg>'+
    '<span class="copy"><b>'+s.name+'</b><small>'+s.country+'</small></span><svg class="go" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg>';
    for(const btn of [pin,item]){
@@ -756,25 +763,49 @@ async function init(){
  if(!gl)throw new Error('WebGL 2 is unavailable. Enable hardware acceleration and reopen the atlas.');
  if(!window.bundle&&location.protocol==='file:')throw new Error('Open the standalone AlgaDoc.html, or serve this folder with a local web server.');
  earthProgram=program(vertex,pixel);terrainProgram=program(meshVertex,meshPixel);
- const [profiles,rows,shores,depths,contours,models,samples]=await Promise.all(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json'].map(async key=>window.atlasFiles?.[key]||await (await fetch(key)).json()));
+ // Start decoding Earth alongside the catalog. A deep link gets its own full relief on the first frame.
+ const progressive=!!window.AlgaDocProgressive;
+ const save=!!navigator.connection?.saveData;
+ const direct=data.find(s=>s.id===location.hash.slice(1).split('/')[0]);
+ const maps=[...['earth','clouds','night'].map(f=>[f,true]),...regionNames.map(n=>['regional/'+n,false]),...data.map(site=>['relief/'+site.id,false])];
+ const upgrades=[];
+ const textures=Promise.all(maps.map(async ([file,repeat])=>{
+   if(!progressive)return loadMap(file,repeat);
+   const critical=file==='earth'||(direct&&file==='relief/'+direct.id);
+   if(critical&&!save){
+     try{await loadMap(file,repeat,false,'high');return}
+     catch{/* If the full map is offline, use the small bundled mip. */}
+   }
+   await loadMap(file,repeat,true);
+   if(!save)upgrades.push([file,repeat]);
+ }));
+ const [profiles,rows,shores,depths,contours,models,samples]=await Promise.all(['assets/lakes.json','assets/world.json','shorelines.json','assets/depths.json','assets/kinneret-depth.json','assets/bathymetry/index.json','assets/observations.json'].map(async key=>window.atlasFiles?.[key]||await (await fetch(key)).json()).concat(textures));
  initWorld(rows,shores,depths);
  initDepth(contours,models);
  setup(profiles);
  if(!window.atlasFiles)window.atlasFiles={'assets/lakes.json':profiles,'assets/depths.json':depths};
  fieldTools.init();atlasNavigation.init();
- const maps=[...['earth','clouds','night'].map(f=>[f,true]),...regionNames.map(n=>['regional/'+n,false]),...data.map(site=>['relief/'+site.id,false])];
- const progressive=!!window.AlgaDocProgressive;
- await Promise.all([monitor.init(samples),...maps.map(([f,repeat])=>loadMap(f,repeat,progressive)),
+ await Promise.all([monitor.init(samples),
    ...data.filter(site=>site.i!==0&&depthCatalog[site.lakeId]).map(site=>modelDepth(site,new AbortController().signal,false).catch(()=>{})),
    ...data.map(site=>makeTerrain(site)),document.fonts.ready]);
  isReady=true;resize();$('loading').hidden=true;
- if(progressive&&!navigator.connection?.saveData){
-   (async()=>{
-     for(const [f,repeat]of maps){
-       try{await loadMap(f,repeat);wake()}catch{ /* The first mip remains usable offline. */ }
-     }
-   })();
- }
+ // Bound simultaneous decodes and prioritize the region of the current camera.
+ const upgrade=async()=>{
+   while(upgrades.length){
+     const cost=([f])=>{
+       if(chosen&&f==='relief/'+chosen.id)return -1;
+       const region=regionNames.indexOf(f.split('/')[1]);
+       if(f.startsWith('regional/')&&region>=0){
+         const [x,y]=positions[region];return hypot(wrap(lon-x*rad),lat-y*rad);
+       }
+       return f.startsWith('relief/')?4:5;
+     };
+     upgrades.sort((a,b)=>cost(a)-cost(b));
+     const [file,repeat]=upgrades.shift();
+     try{await loadMap(file,repeat,false);wake()}catch{/* Keep the available mip. */}
+   }
+ };
+ if(upgrades.length){upgrade();upgrade();upgrade()}
  window.addEventListener('hashchange',openView);
  if(location.hash)openView();
 }

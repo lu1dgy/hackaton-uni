@@ -4,6 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AlgaDoc — Water atlas</title>
 <script>
+if (location.protocol.startsWith('http') && !navigator.connection?.saveData) {
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.fetchPriority = 'high';
+  link.href = 'assets/earth.jpg';
+  document.head.append(link);
+}
+</script>
+<script>
 if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
   const assets = ['AlgaDoc-satellite-history'];
   if (location.hash.startsWith('#satellite/kinneret-tal-a/')) assets.push('AlgaDoc-taxa');
@@ -34,7 +44,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/AlgaDoc-mark.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/AlgaDoc-mark-180.png">
-<script>window.AlgaDocHosted=true;</script><script>window.AlgaDocProgressive=true;</script><link rel="preload" href="assets/earth.start.webp" as="image"></head>
+<script>window.AlgaDocHosted=true;</script><script>window.AlgaDocProgressive=true;</script></head>
 <body data-theme="dusk">
 <main id="atlas">
 <canvas id="earth" tabindex="0" aria-label="3D globe. Drag to rotate, scroll to zoom. Use the arrow keys to rotate or choose a lake from the index."></canvas>
@@ -69,7 +79,7 @@ if (location.protocol === 'https:' && location.hash.startsWith('#satellite/')) {
 <h1 class="sr-only">AlgaDoc water atlas</h1>
 <form id="search">
 <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-<input id="query" type="search" placeholder="Lake, coast or coordinates" enterkeyhint="search" aria-label="Search lakes, coasts or enter latitude, longitude" autocomplete="off" spellcheck="false" maxlength="90">
+<input id="query" type="search" placeholder="Lake, coast, species or lat/lon" enterkeyhint="search" aria-label="Search lakes, coasts, species or enter latitude, longitude" autocomplete="off" spellcheck="false" maxlength="90">
 <button type="button" id="clear" aria-label="Clear search" hidden>×</button>
 </form>
 <nav id="browse" class="tabs" aria-label="Lake lists">

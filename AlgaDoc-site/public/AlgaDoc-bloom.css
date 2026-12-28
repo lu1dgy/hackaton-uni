@@ -187,3 +187,15 @@ h1{margin:0;font-size:clamp(40px,5vw,64px)}
 .station-direction{color:var(--leaf);font-weight:500}
 .station-direction[data-tone=close]{color:var(--gold)}
 .station-direction[data-tone=high]{color:#ff9782}
+#controls[data-mode=local]{grid-template-columns:minmax(0,490px) minmax(205px,330px)}
+#reading.local-reading .head span{overflow-wrap:anywhere}
+#reading.local-reading .local-note{max-width:45ch}
+#reading.local-reading .local-period span{font-weight:600;color:var(--ivory)}
+#reading.local-reading .local-period{margin-block:12px}
+#reading.local-reading .lake-observation{gap:4px 12px}
+@media(max-width:740px){
+ #controls[data-mode=local]{grid-template-columns:minmax(0,1fr)}
+ #reading.local-reading .head{align-items:flex-start;flex-direction:column;gap:6px}
+ #reading.local-reading .lake-observation{align-items:flex-start;flex-direction:column;font-size:13px}
+ #reading.local-reading .lake-observation span{margin:0;font-size:13px}
+}

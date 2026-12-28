@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const dir=path.resolve(__dirname,'../design/globe');
 const read=f=>fs.readFileSync(path.join(dir,f),'utf8');
-const assets=Object.fromEntries(['outlook','bloom','bloom-evidence','occurrences','taxa'].map(name=>{
+const assets=Object.fromEntries(['outlook','bloom','bloom-evidence','occurrences','taxa','species'].map(name=>{
  const file='assets/AlgaDoc-'+name+'.json';return [file,JSON.parse(read(file))];
 }));
 const book=assets['assets/AlgaDoc-outlook.json'],catalogue=assets['assets/AlgaDoc-taxa.json'];
@@ -12,10 +12,47 @@ class Issued extends Date{constructor(...args){super(...(args.length?args:[clock
 const api=vm.runInNewContext(read('AlgaDoc-algae.js')+'\nAlgaDocAlgae',{window:{atlasFiles:assets},location:{protocol:'file:'},Date:Issued});
 (async()=>{
  const evidence=assets['assets/AlgaDoc-bloom-evidence.json'],series=assets['assets/AlgaDoc-bloom.json'];
+ const db=assets['assets/AlgaDoc-species.json'];
+ const names=Object.fromEntries(Object.entries(catalogue).map(([k,v])=>[k,v.name]));
+ assert.equal(db.issued,book.issued);
+ assert.equal(db.radius,api.rules.radius);
+ assert.equal(new Set(db.stations.map(s=>s.id)).size,db.stations.length);
+ const byLake=new Map();
+ for(const station of db.stations){
+   if(station.lakeId){
+     assert(book.catalogue[station.lakeId]);
+     if(!byLake.has(station.lakeId))byLake.set(station.lakeId,station.id);
+   }
+   const v=api.stationEstimate(station,db.issued,names);
+   assert(v.list.length>0&&v.site===station.id);
+   assert.equal(api.stationEstimate(station,db.issued,names,'2099-12-31'),null);
+   assert.equal(api.stationEstimate(station,db.issued,names,'2001-01-01'),null);
+   assert.equal(api.stationEstimate(station,db.issued,{}),null);
+   const short={...station,windows:station.windows.map(w=>({...w,high:{...w.high,n:2}}))};
+   assert.equal(api.stationEstimate(short,db.issued,names).elevated,false);
+   for(const w of v.windows){
+     assert.equal(Date.parse(w.start)-Date.parse(db.issued),w.lead*86400000);
+     for(const g of [w.season,w.high].filter(Boolean)){
+       assert(g.n>=api.rules.weeks&&g.seasons>=api.rules.seasons&&g.seasons<=g.n);
+       for(const e of g.estimates){
+         assert(e.hits>=api.rules.positiveSeasons&&e.hits<=g.n);
+         assert(e.low<=e.chance&&e.chance<=e.high);
+         assert.equal(e.name,catalogue[e.code].name);
+       }
+     }
+     if(w.signal)assert(w.signal.hits<=w.signal.n&&w.signal.chance>=0&&w.signal.chance<=1);
+     if(w.high&&w.signal)assert.equal(w.high.n,w.signal.hits);
+   }
+ }
  let dated=0,paired=0,checked=0,both=0,available=0;
  for(const [id,row] of Object.entries(book.catalogue)){
    const v=await api.lake({lakeId:id});
    assert.equal(v.id,Number(id));
+   assert.equal(v.local?.site,byLake.get(Number(id)));
+   if(v.local){
+     assert(api.compact(v).includes('?site='+v.local.site));
+     if(!v.hasForecast&&v.local.hasSignal)assert(api.compact(v).includes('Seasonal chance of high'));
+   }
    for(const [i,w] of v.windows.entries()){
      assert.equal(w.lead,[14,30][i]);
      assert.equal(w.probability,row[9+i]==='ok'?row[7+i]:null,'Wrong lake or window '+id);
