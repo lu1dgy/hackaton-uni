@@ -220,3 +220,12 @@ footer .brand{font-size:29px}
 #phaseResults .table {margin:16px 0}
 @media(max-width:535px){header{align-items:flex-start;flex-direction:column;gap:10px}nav{width:100%;gap:10px;flex-wrap:wrap}}
 @media print {#enso {display:none}}
+body.operator .study{padding:0;border-top:1px solid var(--rule)}
+body.operator .study>summary{padding:18px 0;font-size:18px;color:var(--ink)}
+body.operator .study>section{padding-top:15px;border-top:0}
+body.operator .study,body.operator .study>section{scroll-margin-top:14px}
+@media(max-width:600px){
+ body.operator header{gap:12px}
+ body.operator nav{flex-wrap:wrap;justify-content:start}
+ body.operator .location{min-width:0}
+}

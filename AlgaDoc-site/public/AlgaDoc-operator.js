@@ -662,6 +662,8 @@
    if(!['pilot','sensorReplay','timing','deadlineStudy','additionalStations','weeklyComparison','enso','performance','hourTests','stationAlerts','modelComparison'].includes(id))return;
    const target=$(id);
    if(!target||target.hidden)return;
+   const section=target.closest('details.study');
+   if(section)section.open=true;
    if(target.tagName==='DETAILS')target.open=true;
    target.scrollIntoView({block:'start'});
  }

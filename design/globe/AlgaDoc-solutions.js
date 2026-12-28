@@ -219,7 +219,7 @@ const AlgaDocSolutions=(()=>{
     const heading=newerRise?'A newer satellite signal needs a field check':
       leaders.length>1?(tier==='candidate'?'Compare two options with a specialist':'Investigate two possible causes'):
       leaders.length===1?(tier==='candidate'?'For expert review · '+expertTopics[review[0]]:'Investigate '+questionsToCheck[review[0]]):
-      surveyHold?'Survey did not confirm a bloom':d.optical?.flag&&bloom!=='yes'?'Verify the optical rise first':
+      surveyHold?'Survey did not confirm a bloom':d.optical?.flag&&bloom!=='yes'?'Check the satellite signal with a sample':
       options.some(o=>o.status==='history')?'Update the field evidence first':'Insufficient evidence to choose a measure';
     const why=newerRise?'The survey on '+local.date+' did not confirm a bloom. Sentinel-2 recorded an NDCI rise on '+d.optical.day+'. '+surveyHold.next:
       leaders.length===1?leaders[0].reason:

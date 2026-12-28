@@ -33,16 +33,19 @@ const browserType=process.env.BROWSER||'chrome';
    assert.ok(await p.locator('#outlook').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
    await shot('outlook');
    if(await p.locator('#ol-map').count()){
+    await p.locator('#ol-imagery > summary').click();
     await p.locator('#ol-map').scrollIntoViewIfNeeded();
     await shot('satellite');
    }
    if(!base.startsWith('file:')){
+    await p.locator('#ol-observations > summary').click();
     await p.locator('#ol-series').click();
     await p.locator('#ol-graph svg circle').first().waitFor({timeout:30000});
     assert.ok((await p.locator('#ol-param option').count())>=2);
     await p.locator('#ol-param').selectOption({index:1});
     await p.locator('#ol-graph').scrollIntoViewIfNeeded();
     await shot('series');
+    await p.locator('#ol-archive > summary').click();
     await p.locator('#ol-replay').click();
     await p.locator('#ol-view').getByText(/Historical replay/i).first().waitFor({timeout:30000});
     assert.match(await p.locator('#ol-view').innerText(),/Observed/);
@@ -60,7 +63,7 @@ const browserType=process.env.BROWSER||'chrome';
    await p.locator('#ol-list').waitFor();
    assert.ok(await p.locator('#outlook').evaluate(e=>e.scrollWidth<=e.clientWidth+2));
    await shot('catalogue');
-   const block=p.locator('#ol-view details').first();
+   const block=p.getByText('Data coverage and sources',{exact:true}).locator('..');
    await block.locator('summary').first().click();
    assert.equal(await block.locator('details').count(),13);
    await block.locator('details summary').first().click();

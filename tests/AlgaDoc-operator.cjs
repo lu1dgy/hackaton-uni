@@ -23,7 +23,7 @@ async function test(browser,width){
  const val=id=>p.locator('#'+id);
  try{
    await p.goto(url,{waitUntil:'domcontentloaded'});
-   await val('model').waitFor();
+   await val('model').waitFor({state:'attached'});
    await p.locator('#reservoir option[value="afek"]').waitFor({state:'attached'});
    await p.evaluate(()=>document.fonts.ready);
    await val('normal').click();
@@ -173,6 +173,7 @@ async function test(browser,width){
    assert.equal(b.comparison.median_routine_minus_request_min,null);
    await checkWidth();
    await p.locator('#pilot > summary').click();
+   for(const group of await p.locator('details.study > summary').all())await group.click();
    await val('leadTime').waitFor();
    assert.equal(await val('leadTime').innerText(),'2 h earlier');
    assert.match(await val('timingResult').innerText(),/15 false requests/);
