@@ -108,6 +108,7 @@ async function test(browser,width){
    assert.equal(file.rows[0].operations.dropKpa,12.5);
    assert.equal(file.rows[0].operations.washWater,0);
    assert.equal(file.rows[0].operations.lostMinutes,null);
+   assert.equal(file.results_by_intake[0].comparison.median_routine_minus_request_min,120);
    assert.match(await val('intakeSummary').innerText(),/1 of 1 timed shifts/);
    assert.match(await val('intakeSummary').innerText(),/0 m³/);
    assert.match(await val('intakeSummary').innerText(),/Unknown/);
@@ -122,8 +123,10 @@ async function test(browser,width){
    const restore=async doc=>{await val('restoreShifts').setInputFiles({name:'AlgaDoc-test.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(doc))})};
    const note=async pat=>{await p.waitForFunction(pattern=>new RegExp(pattern).test(document.getElementById('pilotNote').textContent),pat)};
    file.rows[0].timing.routine_minus_request_min=999;
+   file.results_by_intake[0].comparison.median_routine_minus_request_min=999;
    await restore(file);await note('Imported 1');
    assert.match(await val('shiftSummary').innerText(),/2 h earlier/);
+   assert.match(await val('intakeSummary').innerText(),/120 min earlier/);
    await restore(file);await note('Skipped 1');
    const legacy={...file.rows[0],intake:'second',operations:undefined};
    await restore({...file,rows:[legacy,{...file.rows[0],tests:{...file.rows[0].tests,blockage:'yes'}}]});
@@ -139,6 +142,36 @@ async function test(browser,width){
    await checkWidth();
    await val('undoShift').click();await val('undoShift').click();
    assert.equal(await val('exportShifts').isDisabled(),true);
+   // Synthetic shift logs exercise strict deadlines, ties, negatives and missing results.
+   const fixture=(day,request,receipt,routine,chl,done=null,intake='sample')=>{
+     const at=t=>t?'2026-02-0'+day+'T'+t+':00.000Z':null;
+     return {site:'Test',intake,actualStart:at('08:00'),request,received:at(receipt),routineSeen:at(routine),
+       reviewDone:at(done),tests:{chlorophyll:chl,bloom:'unknown',toxin:'unknown',blockage:'unknown'}};
+   };
+   await restore({...file,rows:[
+     fixture(1,'received','06:00','07:00','yes','08:00'),
+     fixture(2,'received','08:00','07:00','yes','08:05'),
+     fixture(3,'received','07:00','07:00','no'),
+     fixture(4,'received','07:10','06:59','unknown'),
+     fixture(5,'none',null,'07:00','yes'),
+     fixture(6,'unknown',null,null,'no'),
+     fixture(7,'received','08:01',null,'no'),
+     fixture(1,'none',null,null,'unknown',null,'other')
+   ]});
+   await note('Imported 8');
+   assert.match(await val('intakeSummary').innerText(),/5.5 min later/);
+   const [savedReport]=await Promise.all([p.waitForEvent('download'),val('exportShifts').click()]);
+   const [a,b]=JSON.parse(fs.readFileSync(await savedReport.path(),'utf8')).results_by_intake;
+   await savedReport.delete();
+   assert.deepEqual(a.comparison,{pairs:4,earlier:1,tied:1,later:2,unpaired:3,median_routine_minus_request_min:-5.5});
+   assert.deepEqual(a.completion,{known:2,on_time:1,unknown:5});
+   assert.deepEqual(a.chlorophyll,{eligible:5,unknown:2,events:3,before:1,before_without_exceedance:1,
+     at_or_after:1,at_or_after_without_exceedance:1,no_request:1,no_request_without_exceedance:0,
+     early_precision:0.5,early_recall:1/3});
+   assert.equal(b.chlorophyll.early_precision,null);
+   assert.equal(b.chlorophyll.early_recall,null);
+   assert.equal(b.comparison.median_routine_minus_request_min,null);
+   await checkWidth();
    await p.locator('#pilot > summary').click();
    await val('leadTime').waitFor();
    assert.equal(await val('leadTime').innerText(),'2 h earlier');

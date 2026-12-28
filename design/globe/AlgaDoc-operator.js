@@ -256,26 +256,53 @@
      irrigation_minus_completion_min:minutesApart(t.actualStart,t.reviewDone)
    }};
  }
+ // Use UTC differences on observed shifts only. A request at start has no lead time.
+ function pilotMeasures(group){
+   const paired=group.map(s=>s.timing.routine_minus_request_min).filter(n=>n!=null).sort((a,b)=>a-b);
+   const completed=group.map(s=>s.timing.irrigation_minus_completion_min).filter(n=>n!=null);
+   const counts={before:[0,0],late:[0,0],none:[0,0]};
+   for(const s of group){
+     if(s.request==='unknown'||s.tests.chlorophyll==='unknown')continue;
+     const key=s.request==='none'?'none':s.timing.irrigation_minus_request_min>0?'before':'late';
+     counts[key][s.tests.chlorophyll==='yes'?0:1]++;
+   }
+   const [hit,unexpected]=counts.before;
+   const eligible=Object.values(counts).flat().reduce((a,b)=>a+b,0);
+   const events=hit+counts.none[0]+counts.late[0];
+   return {site:group[0].site,intake:group[0].intake,shifts:group.length,
+     completion:{known:completed.length,on_time:completed.filter(v=>v>=0).length,unknown:group.length-completed.length},
+     comparison:{pairs:paired.length,earlier:paired.filter(t=>t>0).length,tied:paired.filter(t=>t===0).length,
+       later:paired.filter(t=>t<0).length,unpaired:group.length-paired.length,
+       median_routine_minus_request_min:paired.length?(paired[Math.floor(paired.length/2)]+paired[Math.floor((paired.length-1)/2)])/2:null},
+     chlorophyll:{eligible,unknown:group.length-eligible,events,before:hit,before_without_exceedance:unexpected,
+       at_or_after:counts.late[0],at_or_after_without_exceedance:counts.late[1],
+       no_request:counts.none[0],no_request_without_exceedance:counts.none[1],
+       early_precision:hit+unexpected?hit/(hit+unexpected):null,early_recall:events?hit/events:null}};
+ }
  function localReport(){
    const id=$('shiftSite').value;
    const group=shifts.filter(s=>identity(s.site,s.intake)===id);
    if(!group.length){set('intakeSummary','');return}
-   const complete=group.filter(s=>s.timing.irrigation_minus_completion_min!=null);
-   const ready=complete.filter(s=>s.timing.irrigation_minus_completion_min>=0).length;
-   const paired=group.filter(s=>s.timing.routine_minus_request_min!=null);
-   const ahead=paired.filter(s=>s.timing.routine_minus_request_min>0).length;
-   const identified=group.filter(s=>s.request!=='unknown'&&s.tests.chlorophyll!=='unknown');
-   const unexpected=identified.filter(s=>s.request==='received'&&s.tests.chlorophyll==='no').length;
-   const missed=identified.filter(s=>s.request==='none'&&s.tests.chlorophyll==='yes').length;
+   const {completion,comparison,chlorophyll:c}=pilotMeasures(group);
+   const med=comparison.median_routine_minus_request_min;
+   const pairedText=med===null?'No paired detection times.':(med===0?'Median difference of zero':fmt(Math.abs(med))+' min '+(med>0?'earlier':'later')+' at the median')+
+     ' across '+comparison.pairs+' independent pairs. Requests came earlier in '+comparison.earlier+', tied in '+comparison.tied+' and came later in '+comparison.later+'.';
    const summary=Object.entries(outcomes).map(([k,label])=>[label,...['yes','no','unknown'].map(x=>group.filter(s=>s.tests[k]===x).length)]);
    const totals=[['washWater','Backwash water','m³'],['lostMinutes','Downtime','min'],['extraTrips','Extra trips','trips']].map(([key,label,unit])=>{
      const vals=group.map(s=>s.operations[key]).filter(v=>v!=null);
      return [label,vals.length?fmt(vals.reduce((sum,v)=>sum+v,0),4)+' '+unit:'Unknown',vals.length+' / '+group.length];
    });
    const pressure=group.filter(s=>s.operations.dropKpa!=null);
-   html('intakeSummary','<p>'+(complete.length?'Review finished by irrigation in '+ready+' of '+complete.length+' timed shifts.':'No timed completions.')+
-     ' Completion unknown for '+(group.length-complete.length)+'. '+(paired.length?'Requests arrived earlier in '+ahead+' of '+paired.length+' independent pairs.':'No paired detection times.')+'</p>'+
-     '<p>Of '+identified.length+' shifts with a known request status and chlorophyll result, '+unexpected+' requests had no exceedance and '+missed+' exceedances had no request.</p>'+
+   html('intakeSummary','<h3>Did the request arrive before routine detection?</h3><p>'+pairedText+' Shifts without a pair · '+comparison.unpaired+'</p>'+
+     '<p>'+(completion.known?'Review finished by irrigation in '+completion.on_time+' of '+completion.known+' timed shifts.':'No timed completions.')+
+     ' Completion unknown for '+completion.unknown+'.</p>'+
+     '<h3>Did the request arrive before irrigation?</h3>'+
+     '<p>We matched the request status to a local chlorophyll result on '+c.eligible+' shifts. Missing evidence excluded '+c.unknown+' shifts. A request at the start leaves no time to act.</p>'+
+     '<div class="table">'+grid(['Request','Above local level','At or below'],[
+       ['Before irrigation',c.before,c.before_without_exceedance],['At or after start',c.at_or_after,c.at_or_after_without_exceedance],
+       ['No request',c.no_request,c.no_request_without_exceedance]])+'</div>'+
+     '<p>'+(c.early_precision===null?'No early requests with matched results.':pct(c.early_precision)+' of matched early requests had a local exceedance.')+
+     ' '+(c.early_recall===null?'No matched exceedances.':pct(c.early_recall)+' of matched exceedances had an early request.')+'</p>'+
      '<div class="table">'+grid(['Local records','Yes','No','Unknown'],summary)+'</div>'+
      '<p>'+pressure.length+' shifts include a dated pressure reading. Totals below cover recorded shifts only. These are observed costs, without an estimate of savings.</p>'+
      '<div class="table">'+grid(['Item','Total','Recorded shifts'],totals)+'</div>');
@@ -354,8 +381,15 @@
  $('undoShift').onclick=()=>{shifts.pop();showShifts();set('pilotNote','Last entry removed. '+shifts.length+' remaining.')};
  $('exportShifts').onclick=()=>{
    if(!shifts.length)return;
+   const byIntake=new Map();
+   for(const s of shifts){
+     const id=identity(s.site,s.intake);
+     if(!byIntake.has(id))byIntake.set(id,[]);
+     byIntake.get(id).push(s);
+   }
    const file={schema:'AlgaDoc-pilot/1',exported:new Date().toISOString(),time_zone:$('zone').textContent,
-     timestamps:'UTC',source:'operator-entered, unverified',rows:shifts.map(({key,...row})=>row)};
+     timestamps:'UTC',source:'operator-entered, unverified',results_by_intake:Array.from(byIntake.values(),pilotMeasures),
+     rows:shifts.map(({key,...row})=>row)};
    const blob=new Blob([JSON.stringify(file,null,2)+'\n'],{type:'application/json'});
    const a=document.createElement('a');
    a.href=URL.createObjectURL(blob);a.download='AlgaDoc-pilot-'+file.exported.slice(0,10)+'.json';

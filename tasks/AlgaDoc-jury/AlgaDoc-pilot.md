@@ -18,6 +18,12 @@ Choose **Save JSON**. To continue, select **Restore or merge saved shifts**. Ide
 
 ## Decide what to report
 
+The saved file includes a separate `results_by_intake` entry for each site and intake code. AlgaDoc recomputes the summary from the individual shifts on restore. Use these three comparisons together.
+
+* **Detection time.** For shifts with both times, subtract request receipt from routine detection. A positive median means earlier notice. Keep ties, late notices and unpaired counts visible. An earlier notice can still arrive after irrigation starts.
+* **Advance notice of high chlorophyll.** Include shifts with both a known request status and a matched local test. Only requests strictly before the start count as early. Precision measures the fraction of early requests with a confirmed local exceedance. Recall measures the fraction of local exceedances with an early request. Each fraction is undefined when its denominator is zero. Show missing results separately.
+* **Completed review.** A review completed exactly at the start meets the deadline with no time to spare. Missing completion times stay unknown. These measurements describe the recorded shifts and cannot prove how much water, labour or downtime a warning saved.
+
 Use the on-time count over shifts with known completion, alongside the number with missing completion. For independent pairs report both the time difference and the number of pairs. Show false requests and misses only for shifts with both request status and matched water evidence. Review missing cases, work and downtime together with the operator. Report each intake separately.
 
 These logs establish what happened. To estimate a benefit, agree on a comparison period or matched shifts before starting. Keep an independent record of skipped irrigation and incident costs. Do not infer a prevented blockage from a warning or a before-and-after change alone.
