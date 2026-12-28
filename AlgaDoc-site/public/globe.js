@@ -414,7 +414,7 @@ async function makeTerrain(site,dem){
  meshes[site.id]={vao,buffers:[buffer,normals,index],total:tri.length,land,lo,hi};
 }
 function pinLocations(){
- const visible=[],full=$('atlas').classList.contains('map-only');
+ const visible=[],markers=[],full=$('atlas').classList.contains('map-only');
  for(const s of [...data,...monitor.pins]){
    if(monitor.onlySaved&&!s.pin.classList.contains('saved')){s.pin.hidden=true;continue}
    const x=cos(s.lat)*sin(s.lon-lon),z=cos(s.lat)*cos(s.lon-lon),y=sin(s.lat);
@@ -423,6 +423,7 @@ function pinLocations(){
    const on=!behindPanel&&viewZ>.03&&px>0&&py>0&&px<width&&py<height&&phase<.55&&(!phase||chosen===s);
    s.pin.hidden=!on;if(!on)continue;
    s.pin.style.left=px+'px';s.pin.style.top=py+'px';
+   if(s.pin.classList.contains('lake-pin'))markers.push({pin:s.pin,px,py});
    s.pin.style.opacity=(1-smooth(.32,.53,phase))*smooth(.03,.12,viewZ);
    const top=full?36:small.matches?(height<660?78:92):height<530?78:max(height*.049+86,110);
    const half=min(100,16+s.pin.querySelector('.flag').textContent.length*(small.matches?3.1:4));
@@ -438,6 +439,22 @@ function pinLocations(){
    place(px+dx);
    s.pin.classList.toggle('dot',covered);
    if(!covered)visible.push({s,x:px+dx,y:py-dy,w:half*2,place,px});
+ }
+ // Keep the full label clickable. Split overlapping hit areas at the midpoint of nearby dots.
+ for(const marker of markers){
+   let diameter=small.matches?9:11;
+   const edges=[0,0,0,0];
+   for(const other of markers){
+     if(other===marker)continue;
+     const dx=other.px-marker.px,dy=other.py-marker.py;
+     const gap=max(abs(dx),abs(dy));
+     if(gap>=22)continue;
+     const side=abs(dx)>abs(dy)?(dx>0?1:3):(dy>0?2:0);
+     edges[side]=max(edges[side],11-gap/2);
+     diameter=min(diameter,hypot(dx,dy)-1);
+   }
+   marker.pin.style.setProperty('--dot-size',max(5,Math.floor(diameter))+'px');
+   marker.pin.style.setProperty('--hit-inset',edges.join('px ')+'px');
  }
  visible.sort((a,b)=>a.s.i===hover?-1:b.s.i===hover?1:0);
  const used=[];
@@ -730,7 +747,7 @@ function setup(profiles){
  for(const s of data){
    const shape=profiles[s.id],pin=s.pin=document.createElement('button'),item=s.item=document.createElement('button');
    pin.className='pin lake-pin';pin.setAttribute('aria-label','Fly to '+s.name);pin.hidden=true;
-   pin.innerHTML='<span class="stem"></span><span class="flag">'+s.name.replace(/^Lake /,'')+'</span>';
+   pin.innerHTML='<i aria-hidden="true"></i><span class="stem"></span><span class="flag">'+s.name.replace(/^Lake /,'')+'</span>';
    item.className='site';item.innerHTML='<svg aria-hidden="true" class="profile" viewBox="0 0 '+shape.w+' '+shape.h+'"><path d="'+shape.d+'"/></svg>'+
    '<span class="copy"><b>'+s.name+'</b><small>'+s.country+'</small></span><svg class="go" viewBox="0 0 24 24"><path d="m8 5 7 7-7 7"/></svg>';
    for(const btn of [pin,item]){

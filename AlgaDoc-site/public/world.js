@@ -431,7 +431,7 @@ function updateStatus(){
 // touch target, not a polygon purporting to show the area of a water change.
 function positionStation(){
  const el=$('station'),s=chosen;
- // A sample marker belongs to Water. The overview uses just the shoreline status arrow.
+ // A sample marker belongs to Water. The overview uses just the shoreline status dot.
  el.hidden=!(s&&phase>.94&&layer!==5&&el.classList.contains('active')&&el.dataset.on==='yes');
  if(el.hidden)return;
  const u=wrap(s.x*rad-s.lon)*cos(s.lat)/s.span,v=(s.lat-s.y*rad)/s.span;
